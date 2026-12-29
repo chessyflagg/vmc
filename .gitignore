@@ -40,3 +40,12 @@
 **/deps/
 **/.idea/
 **/.vscode/
+
+# Runtime per-player/instance state must never be committed
+**/entry-hints.tsv
+**/feedback-private.json
+**/p3-public-world.json
+**/usercache.json
+**/ops.json
+**/whitelist.json
+**/banned-*.json

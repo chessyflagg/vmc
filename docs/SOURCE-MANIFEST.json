@@ -3,15 +3,15 @@
   "files": {
     ".gitignore": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
+      "repo_sha256": "ba3ec99c880282b9fb6cd8eefec18c38e87ac426f3fbab041a1c3b18d450fbcc",
       "source_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
-      "transform": "none"
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "136ea720741238d3fef32c2caeab238c25ef8d5da3547341f6fa9639cff245c1",
+      "repo_sha256": "ad984c8bae3d2576c01480cb962d6a01647cefeddf576588681a55e80073706b",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "collaboration and controlled release entry"
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
@@ -45,9 +45,9 @@
     },
     "docs/BASELINE-IMPORT.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "c0b4634ff88a4e946d1917beca866ccb8cad67722bf349529fcbfcd0f237d5c2",
+      "repo_sha256": "007316cf5c8ace46faecb4a75bea9c4ffc19924c4fa54437ca942872f1f6fe29",
       "source_sha256": "c0b4634ff88a4e946d1917beca866ccb8cad67722bf349529fcbfcd0f237d5c2",
-      "transform": "none"
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     },
     "docs/BUILD-VALIDATION.md": {
       "origin": "maintainer export export:docs/BUILD-VALIDATION.md",
@@ -2955,9 +2955,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "0ba9e841f0d6291050de917a0daf9a8e7d9b9d8ddb0267d43e061b1336c7f13d",
+      "repo_sha256": "6be2ba886cbd5d81ed772d3cfad7e2886e428edbb0936025bdb7e3df02fcbc37",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "collaboration and controlled release entry"
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     },
     "guide/test_demo.py": {
       "origin": "reviewed P1 export: guide/test_demo.py",
@@ -3118,14 +3118,44 @@
     "CONTRIBUTING.md": {
       "origin": "authored collaboration maintenance entry",
       "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "repo_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "transform": "collaboration and controlled release entry"
+      "repo_sha256": "824c0a7ce951557d84f88aa4397c7850f2c59f429b4062c57dca04d42a31c855",
+      "transform": "developer entry and current plugin dependency registry"
     },
     "docs/DEPLOY.md": {
       "origin": "authored collaboration maintenance entry",
       "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
-      "repo_sha256": "9a07829c3ba73b13d325ab1adac8c4363ef4c3a06b3bf7a64ee6d4af53c14e37",
-      "transform": "collaboration workflow verified; approval recheck and evidence"
+      "repo_sha256": "4b0d0ad4796b45bf70568e2c59d7ddcd0d87cd34d0c99d6741394aa592277be6",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "ops/dev.py": {
+      "origin": "authorized developer environment tooling/metadata",
+      "source_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
+      "repo_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "dev/README.md": {
+      "origin": "authorized developer environment tooling/metadata",
+      "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
+      "repo_sha256": "dec6602f8b429d73f53b11f72a84f400694a029134c92a2420c57c4c8a23dfa4",
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
+    },
+    "dev/requirements.txt": {
+      "origin": "authorized developer environment tooling/metadata",
+      "source_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
+      "repo_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "dev/server-lock.json": {
+      "origin": "authorized developer environment tooling/metadata",
+      "source_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
+      "repo_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "docs/FRESH-SERVER-ROADMAP.md": {
+      "origin": "maintenance portability and state exclusion",
+      "source_sha256": "86af819aa3b3722b9964bfbe773f8bf546a9aa5485b7e479123530e983890fae",
+      "repo_sha256": "86af819aa3b3722b9964bfbe773f8bf546a9aa5485b7e479123530e983890fae",
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     }
   },
   "schema": 1

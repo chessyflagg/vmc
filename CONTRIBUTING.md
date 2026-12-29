@@ -6,7 +6,7 @@
 
 1. 本地 clone 仓库，保持 main 干净，`git pull --ff-only origin main`，然后 `git switch -c feature/简短主题`。
 2. 按功能目录修改，一次 PR 聚焦同一主题。优先用现有配置、模板和模块，不重复编写已经存在的算法。
-3. 本地校验：规则或数值只选对应验证；代码构建及一条代表性成功/失败路径；网页用离线示例；版本或依赖变更才做隔离真实运行。详见 [维护 SOP](docs/MAINTENANCE-SOP.md)。
+3. 先按 [本地开发与隔离测试](dev/README.md) 初始化环境；使用 `python ops/dev.py check --type auto --base origin/main` 按改动选测。本地校验：规则或数值只选对应验证；代码构建及一条代表性成功/失败路径；网页用离线示例；版本或依赖变更才做隔离真实运行。详见 [维护 SOP](docs/MAINTENANCE-SOP.md)。
 4. push 功能分支，在 GitHub 提交 PR。由另一名维护者审核并合并；不要直接改 main 或强推，若套餐支持可开启分支保护。
 5. 合并不是正式服发布。服务器维护者按 [发布流程](docs/DEPLOY.md) 同步、预构建并确认发布窗口，才安装。
 

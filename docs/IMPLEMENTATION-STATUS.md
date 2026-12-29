@@ -32,3 +32,11 @@
 - README 功能导航、CONTRIBUTING 及 DEPLOY 已建立协作者统一入口。
 - ops/maintain.py 支持 clean main fast-forward、按组件构建候选、候选 SHA 与提交验证；安装只通过另外审核和明确批准的本地实例专属 driver，暂无适用于任意后续生产版本的通用 driver。
 - 服务器不会随 push 自动部署。
+
+## 开发者体验
+- dev/server-lock.json：Paper 当前28个运行插件的版本、SHA与硬依赖；与编译锁交叉核对。Paper 官方 pinned 下载，其他 JAR 由授权本地输入提供。
+- ops/dev.py：setup-dev、check、dev-server 三入口，按改动选测、隔离 loopback 测试服。完整同玩法新服首启仍需正式初始化模板/授权资源，不混淆开发测试与灾备。
+
+## 同玩法新服与持续同步方向
+以新实例从第1章开始为目标，配置模板与正式服更新保持同源；独立保存真实运行状态。见 docs/FRESH-SERVER-ROADMAP.md（F01开发环境完成首轮，F02–F05待实施及真实玩法验收）。
+- 本轮重新审查规则文件后，已从工作区排除运行态首次登录提示记录，增加忽略规则，不把历史状态作为新服初始模板。

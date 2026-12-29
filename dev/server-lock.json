@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "note": "Reference metadata for current server; no JAR or private config is bundled. Third-party sources are descriptor references unless verified separately. Only Paper can be automatically downloaded (official pinned object).",
+  "paper": {
+    "version": "26.4.1",
+    "build": 81,
+    "channel": "ALPHA",
+    "sha256": "4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20",
+    "size": 55726712,
+    "url": "https://fill-data.papermc.io/v1/objects/4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20/paper-26.4.1-81.jar",
+    "source": "https://docs.papermc.io/misc/downloads-service/"
+  },
+  "plugins": [
+    {
+      "name": "AirdropPro",
+      "version": "2.2.0",
+      "file": "AirdropPro-2.2.0.jar",
+      "sha256": "9aaaad58ffaeab265925543231c436d84e37199fb8e64bcb5cdb65b0fdbfab45",
+      "requires": [],
+      "source": "https://modrinth.com/plugin/airdrop-pro",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "bbanners",
+      "version": "0.5.0",
+      "file": "BetterBanners-0.5.0.jar",
+      "sha256": "b5477a5346515132d1724feb89825b6f03586d0e7487b5f3dfd0dac72efa0135",
+      "requires": [
+        "DefCoreLib"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "BlockShips",
+      "version": "0.0.19",
+      "file": "BlockShips-0.0.19.jar",
+      "sha256": "a3eed44326c6b9cc375e2a399d5f2e484174d90167376f4f1f124906062e1ce3",
+      "requires": [
+        "DefCoreLib"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "Chunky",
+      "version": "1.5.123",
+      "file": "Chunky-Paper-1.5.123.jar",
+      "sha256": "3666cb5fe003a977db0d4acc3519584d3a08f3ddb2d0dd9f92e99ca54e58dc3b",
+      "requires": [],
+      "source": "https://modrinth.com/plugin/chunky",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "FancyNpcs",
+      "version": "2.13.0",
+      "file": "FancyNpcs-2.13.0.jar",
+      "sha256": "37625a6415a111ad2e1025054cfa7e2cd0888fa27d3e09c1ec5b5a5e3297c18e",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "PatsPets",
+      "version": "1.0.2",
+      "file": "HeadPets-1.0.2.jar",
+      "sha256": "eef965ca902c4289a276cff3f3dae75059ceac2c877e338137f08cf6959a14c3",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "LandClaimPlugin",
+      "version": "4.0.2",
+      "file": "LandClaimPlugin-4.0.2.jar",
+      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "mech",
+      "version": "0.5.0",
+      "file": "Mechanism-0.5.0.jar",
+      "sha256": "b5097f86e8a1fbd96645282edf6765947f76852316ba1fe1787e8290ad10a00a",
+      "requires": [
+        "DefCoreLib"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "NobleSteeds",
+      "version": "2.0.0",
+      "file": "NobleSteeds-2.0.0.jar",
+      "sha256": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "P3TpaCouponDurableBridge",
+      "version": "1.0.0-p3-candidate",
+      "file": "P3TpaCouponDurableBridge-1.0.0-p3-candidate.jar",
+      "sha256": "6f76426da366d9db911d153e78318b0c6f56eadf99b6ee3d29701242bf1c56ac",
+      "requires": [
+        "TPHandler",
+        "WastelandProgression"
+      ],
+      "source": "repository plugins/tpa-bridge",
+      "kind": "project-source",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "Quests",
+      "version": "5.3.2-b570",
+      "file": "Quests-5.3.2.jar",
+      "sha256": "d969b77c5beb8f08d54538e43cdb4765507d7faf3bf08e5ffb03d1ebe39140c0",
+      "requires": [],
+      "source": "https://github.com/PikaMug/Quests",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "FastMachines",
+      "version": "1.0.10",
+      "file": "SF_FastMachines1.0.10.jar",
+      "sha256": "08f58a4828c254dd474f2f736873c7358ab585aa6476a04c25a278a6b9ac34f1",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "FluffyMachines",
+      "version": "26.2.26",
+      "file": "SF_FluffyMachines26.2.26.jar",
+      "sha256": "e60628ecde23b4149b386e7ab0b9ee5a684e105cb5fc9e396455218393d988a8",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "JustEnoughGuide",
+      "version": "2.1.78-p4-fix",
+      "file": "SF_JustEnoughGuide2.1.78.jar",
+      "sha256": "9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "patches/jeg (base upstream https://github.com/wickidcow/SF_JustEnoughGuide)",
+      "kind": "patched-upstream",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "Networks",
+      "version": "1.0.73",
+      "file": "SF_Networks1.0.73.jar",
+      "sha256": "807c87e90884cfd1875ac2a485042c7cb5836e0290ba94b4fd4dbccf909316a9",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "https://github.com/wickidcow/SF_NetworksExp",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "SlimeTinker",
+      "version": "2.0.8",
+      "file": "SF_SlimeTinker2.0.8.jar",
+      "sha256": "779130a8c0e7bb481faaf9da8c33b1c329ca4ab6be62a72d0eb122df3374fcb6",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "https://github.com/Sefiraat/SlimeTinker",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "SkinsRestorer",
+      "version": "15.12.7",
+      "file": "SkinsRestorer-15.12.7.jar",
+      "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
+      "requires": [],
+      "source": "https://skinsrestorer.net",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "Slimefun",
+      "version": "4.1.86",
+      "file": "Slimefun-Legacy4.1.86.jar",
+      "sha256": "8134042aa0bca68cef9446ac6d397787799874d033f1fe92ab0da7521dd1fe54",
+      "requires": [],
+      "source": "https://github.com/wickidcow/Slimefun-Legacy",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "SlimefunLegacyTranslation",
+      "version": "1.0.0",
+      "file": "SlimefunLegacyTranslation-1.0.0.jar",
+      "sha256": "8fdda9e8ca073228326478075e37ae8222cd5778349ba45fa9bba31c060cf25a",
+      "requires": [
+        "Slimefun"
+      ],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "TPHandler",
+      "version": "2.2.0",
+      "file": "TPHandler-2.2.0.jar",
+      "sha256": "0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "WastelandGuideLocale",
+      "version": "1.1.8-p3-command-candidate",
+      "file": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
+      "sha256": "f4a038b26a8eeb3c151c29d5629bdd6311aef2ca2173cd877ddd61fa34f14682",
+      "requires": [
+        "Slimefun",
+        "JustEnoughGuide",
+        "SlimefunLegacyTranslation",
+        "SlimeTinker"
+      ],
+      "source": "repository locale/guide",
+      "kind": "project-source",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "WastelandMechanicalLocale",
+      "version": "1.0.3",
+      "file": "WastelandMechanicalLocale-1.0.3.jar",
+      "sha256": "c99b0ab3b3cd259b3ea31187f1ef9a9d5cebc49377ca46cd361c7bac6cf65eaf",
+      "requires": [
+        "DefCoreLib"
+      ],
+      "source": "repository locale/mechanical",
+      "kind": "project-source",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "WastelandProgression",
+      "version": "1.0.0-p3-final-candidate",
+      "file": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+      "sha256": "5d72625c4ecf6f8f281d860135aca154948e6f4c390c5cac574459d716f461a8",
+      "requires": [
+        "xApocalypse",
+        "Quests",
+        "Slimefun"
+      ],
+      "source": "repository plugins/progression",
+      "kind": "project-source",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "WastelandTPGuard",
+      "version": "1.2.0-p3-camp-coupon-candidate",
+      "file": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
+      "sha256": "fb29615082dd01f2e0eb8aaf64f69d4c773a7888f80c6c51ba9e26079a202d57",
+      "requires": [
+        "TPHandler",
+        "LandClaimPlugin"
+      ],
+      "source": "repository plugins/tp-guard",
+      "kind": "project-source",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "BlueMap",
+      "version": "5.31",
+      "file": "bluemap-5.31.jar",
+      "sha256": "161b6001aa746a047bc42f4938c7f54d55bec43f380114002a6ce46522e8cc9a",
+      "requires": [],
+      "source": "https://github.com/BlueMap-Minecraft",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "DefCoreLib",
+      "version": "0.5.0",
+      "file": "defCoreLib-0.5.0.jar",
+      "sha256": "e84d9fab0301ed29917b0e85dc9af745b19dc9f5aa6b6b8bf3ae3798c22ece66",
+      "requires": [],
+      "source": "verify official project source; authorized local input required",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "voicechat",
+      "version": "2.6.28",
+      "file": "voicechat-bukkit-2.6.28.jar",
+      "sha256": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
+      "requires": [],
+      "source": "https://modrepo.de/minecraft/voicechat/overview",
+      "kind": "external",
+      "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "xApocalypse",
+      "version": "1.8.0",
+      "file": "xApocalypse-1.8.0-volcano.jar",
+      "sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+      "requires": [],
+      "source": "authorized local patched upstream; verify upstream license before distribution",
+      "kind": "patched-upstream",
+      "redistribution": "not-bundled; verify license"
+    }
+  ]
+}
