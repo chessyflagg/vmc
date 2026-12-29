@@ -38,6 +38,7 @@ OPTIONAL = ("config", "bukkit.yml", "spigot.yml", "commands.yml", "permissions.y
             "bluemap/web/tech-zh.html", "bluemap/web/guide-zh.html",
             "status.py", "start.sh", "run-java.sh", "stop.sh", "restart.sh", "watchdog.py",
             "log-maintenance.sh", "logrotate.conf", "guide/VERIFICATION.txt", "guide/UX-MAINTENANCE.md",
+            "backup.py", "backup-config.json", "daily_backup_live.py", "STAGED", "VARIANTS_READY",
             "upgrade-2641-stage/frost-delta.zip", "upgrade-2641-stage/FrostPatch.java")
 
 def valid_entry(root, name, directory=False):

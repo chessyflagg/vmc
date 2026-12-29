@@ -49,3 +49,9 @@
 **/ops.json
 **/whitelist.json
 **/banned-*.json
+
+# Private backup configurations and restoration metadata
+**/backup-config.json
+**/.vmc-restore.json
+**/.vmc-backup.lock
+**/*.tar.gz.sha256

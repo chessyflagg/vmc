@@ -25,3 +25,8 @@ jobs:
         run: python ops/dev.py check --type docs --type tools --type rules --type fresh --type guide --type packs
       - name: Standalone Java policy tests
         run: python ops/dev.py check --type pure
+
+      - name: Backup and restore smoke test
+        run: |
+          python ops/test_backup.py
+          python ops/test_backup_manifest.py

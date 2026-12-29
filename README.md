@@ -11,6 +11,7 @@ VMC（Volcano Minecraft）是一套面向多人联机的 Minecraft 末世生存�
 - [依赖获取](dev/DEPENDENCIES.md)：固定版本下载与补丁构建。
 - [贡献指南](CONTRIBUTING.md)：提交修改、代码审查及合并流程。
 - [版本发布与更新](docs/DEPLOY.md)：将审核后的变更应用到已有服务器。
+- [备份与恢复](docs/BACKUP-MANIFEST.md)：配置备份、核验与恢复实例。
 
 ## 目录结构
 
@@ -41,7 +42,7 @@ python guide/build.py --demo
 ## 维护参考
 
 - [模块说明](docs/REUSABLE-MODULES.md) · [维护手册](docs/MAINTENANCE-SOP.md) · [实施记录](docs/IMPLEMENTATION-STATUS.md)
-- [备份与恢复](docs/BACKUP-MANIFEST.md) · [第三方许可](docs/THIRD-PARTY.md) · [源码清单](docs/SOURCE-MANIFEST.json)
+- [第三方许可](docs/THIRD-PARTY.md) · [源码清单](docs/SOURCE-MANIFEST.json)
 - [版本基线](release/baseline.json) · [新服验证记录](fresh/VALIDATION.md) · [新服初始化设计](docs/FRESH-SERVER-ROADMAP.md)
 - [核心插件构建记录](docs/BUILD-VALIDATION.md) · [其他插件构建记录](docs/OPTIONAL-BUILD-VALIDATION.md) · [源码导入说明](docs/BASELINE-IMPORT.md) · [维护规划](docs/MAINTENANCE-ROADMAP-20261229.md)
 

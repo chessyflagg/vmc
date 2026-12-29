@@ -9,15 +9,15 @@
     },
     ".github/workflows/check.yml": {
       "origin": "reviewed source / contributor tools",
-      "repo_sha256": "bc6bd7f49fb2ebfc1552eef4cfb21f87cd60205b3fd67e3abd36fef4bc3eb15f",
+      "repo_sha256": "9fe0679c97cca8b2f849b84a924ab5da03040d5b91ae264a3c84d84026a531cd",
       "source_sha256": "bc6bd7f49fb2ebfc1552eef4cfb21f87cd60205b3fd67e3abd36fef4bc3eb15f",
-      "transform": "no server runtime/player state or third-party binary"
+      "transform": "documented portable backup and restore utilities"
     },
     ".gitignore": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "ba3ec99c880282b9fb6cd8eefec18c38e87ac426f3fbab041a1c3b18d450fbcc",
+      "repo_sha256": "f42f66c69ddde41091020120e5f22e28edddcb272f9172d895b615674ef75f21",
       "source_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
+      "transform": "documented portable backup and restore utilities"
     },
     "CONTRIBUTING.md": {
       "origin": "authored collaboration maintenance entry",
@@ -33,9 +33,9 @@
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "0b038395ae7e8f2105fd2a9e16534c43f1ee234f636e1cc937170a4ec62526fe",
+      "repo_sha256": "940b26460dd092b90d718f3eed18944107a078fba087c4ffc48faab9af4d6398",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "project gameplay overview and documentation navigation"
+      "transform": "documented portable backup and restore utilities"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
@@ -111,9 +111,9 @@
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
-      "repo_sha256": "947cded26a0b7b313b920f6aa029fcb227a66e37c6c12c00fddad5445d9f0fc5",
+      "repo_sha256": "b518e257253c015242345f8b2e7c4fe628c7f012b59ceb54d994e26b09dbbcd5",
       "source_sha256": "947cded26a0b7b313b920f6aa029fcb227a66e37c6c12c00fddad5445d9f0fc5",
-      "transform": "none"
+      "transform": "documented portable backup and restore utilities"
     },
     "docs/BASELINE-IMPORT.md": {
       "origin": "authored maintenance baseline",
@@ -141,9 +141,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "53a0e2d3fd7ef1cbc938ffbcb51d835ed103ff3ab6aac85d0d3d1c045f8e24c5",
+      "repo_sha256": "aa5db0cb648e97535d6f27a7f84479490329d7951bdb21c6a4bcd8687224a040",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "owner-approved GPL-3.0-only licensing and documentation"
+      "transform": "documented portable backup and restore utilities"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -781,17 +781,35 @@
       "source_sha256": "50840295d345c2354384e14a0993fb40bf80fa4b524060715310160a1274e2b8",
       "transform": "none"
     },
+    "ops/backup-config.example.json": {
+      "origin": "authored portable backup tools; no instance data",
+      "repo_sha256": "c40fa38d46ec8acc1f197e78a03eb3a5e8e0b8e8d3c8dbb4a6fa3ecf7b29dce9",
+      "source_sha256": "c40fa38d46ec8acc1f197e78a03eb3a5e8e0b8e8d3c8dbb4a6fa3ecf7b29dce9",
+      "transform": "safe public source and sample configuration only"
+    },
+    "ops/backup.py": {
+      "origin": "authored portable backup tools; no instance data",
+      "repo_sha256": "a96cd9d912a53a9a2a252d8a98c382732cc05432a36dfb43cd120d065f78101e",
+      "source_sha256": "a96cd9d912a53a9a2a252d8a98c382732cc05432a36dfb43cd120d065f78101e",
+      "transform": "safe public source and sample configuration only"
+    },
     "ops/backup_manifest.py": {
       "origin": "maintainer export reuse-20261229:ops/backup_manifest.py",
-      "repo_sha256": "1755d224d4d1d0ca06daf5e005022c96529f83356bbc9ec91f6661f11c764f6b",
+      "repo_sha256": "01a1ff1f63db686d64fe9ec1242e755307aa3f7b9af5fa1e1221ecb2cca87993",
       "source_sha256": "1755d224d4d1d0ca06daf5e005022c96529f83356bbc9ec91f6661f11c764f6b",
-      "transform": "none"
+      "transform": "documented portable backup and restore utilities"
     },
     "ops/commands.yml": {
       "origin": "ops/commands.yml",
       "repo_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "source_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "transform": "none"
+    },
+    "ops/daily_backup_live.py": {
+      "origin": "authored portable backup tools; no instance data",
+      "repo_sha256": "20b6805d919d083e5c9ed244977b44dfe0e49344f7b27526ecafa37bc6da3d2b",
+      "source_sha256": "20b6805d919d083e5c9ed244977b44dfe0e49344f7b27526ecafa37bc6da3d2b",
+      "transform": "safe public source and sample configuration only"
     },
     "ops/dependencies.py": {
       "origin": "reviewed source / contributor tools",
@@ -888,6 +906,12 @@
       "repo_sha256": "e328152f657b554010fdf1afbd78a05d8a630fa44f6eb719461e74c73a6c95ba",
       "source_sha256": "e328152f657b554010fdf1afbd78a05d8a630fa44f6eb719461e74c73a6c95ba",
       "transform": "no server runtime/player state or third-party binary"
+    },
+    "ops/test_backup.py": {
+      "origin": "authored portable backup tools; no instance data",
+      "repo_sha256": "86e9cd2f08008cdc7930ded1bf97f859e7b02f46c544fc0117940df9cd886cb0",
+      "source_sha256": "86e9cd2f08008cdc7930ded1bf97f859e7b02f46c544fc0117940df9cd886cb0",
+      "transform": "safe public source and sample configuration only"
     },
     "ops/test_backup_manifest.py": {
       "origin": "maintainer export reuse-20261229:ops/test_backup_manifest.py",

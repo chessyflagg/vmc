@@ -1,22 +1,94 @@
-# Cold backup source contract (M04)
+# 备份与恢复
 
-**Candidate, not activated.** Previous daily-backup.py selected optional existing paths after stopping and verified only top-level members; this omitted guide/p4_policy_projection.py even though guide/build.py conditionally imports it for P4 reward policy. The new small contract retains the previous private/runtime scope and BlueMap compatibility optional outputs, adds the missing local module + UX maintenance text, and checks required guide source files/directories explicitly. It statically audits current local Python imports so an added local module not in the list fails preflight. Other new content/asset dependencies should be added to REQUIRED; directory tar recursion preserves new files but cannot automatically infer semantic build dependencies.
+[返回项目首页](../README.md) · [安装与部署](../fresh/README.md) · [版本发布](DEPLOY.md)
 
-- `ops/backup_manifest.py`: required/optional list, preflight, exact selected/required tar member checks. This is a read-only inventory tool unless called by the existing backup routine.
-- `ops/patch_daily_backup.py`: exact prior SHA256 guard, creates a candidate outside live. It adds a pre-stop and pre-archive manifest check and replaces the prior top-level-only test with exact checks. No changes to existing stop, lock, timeout, recovery, rotation, or SHA steps.
-- `ops/test_backup_manifest.py`: isolated synthetic tar + missing source/omitted archive/local module drift failures and single-file restore SHA check.
+备份保存实际游戏世界和服务器状态，用于灾难恢复或迁移。源码仓库用于维护玩法，两者不可互相替代。备份及实际配置仅供管理员持有，**不得提交 Git 或公开分享**；异地储存时建议使用加密存储。
 
-Commands from a clean worktree:
+## 配置
+
+使用 Python 3.12+。将 `ops/backup-config.example.json` 复制到服务器目录，命名为 `backup-config.json`，然后按实例调整：
+
+| 参数 | 含义 |
+| --- | --- |
+| `root` | 服务端实例目录，相对于配置文件的位置 |
+| `backup_dir` | 备份位置，可为实例外的独立磁盘目录 |
+| `keep` | 保留的完整备份数量，默认 2 |
+| `profile` | `vmc` 校验完整末世服及网页清单；`instance` 用于独立或未安装网页的服务器 |
+| `mode` | `offline` 手动停服后备份；`live` 使用已有 Linux tmux 冷备适配 |
+| `schedule_hours` / `schedule_minute` | 自动备份的时间，默认 04:05、05:05、06:05、07:05 |
+| `min_free_gib` | 最低剩余空间（GiB） |
+| `extra_paths` | 额外备份的实例相对路径，不包括备份目录本身 |
+| `live` | 当前实例 tmux socket/session、游戏端口及可选主机校验 |
+
+`backup-config.json` 与备份输出目录默认不纳入 Git。查看当前选择范围：
 
 ```sh
-python3 -B ops/test_backup_manifest.py
-python3 -B ops/patch_daily_backup.py --source /path/to/reviewed/daily-backup.py --out /path/to/isolated/daily-backup.py
-# Copy ops/backup_manifest.py to that same isolated directory, then:
-python3 -B /path/to/isolated/daily-backup.py --self-test
+python ops/backup.py --config /path/to/server/backup-config.json paths
 ```
 
-Fresh source baseline: SHA256 `6309c1f12a1f5d5d7afe4ccb6de19cc7878f2d881170a1189f204a8fb3d5902b`. Candidate hash on this baseline: `35b0e56c3cf59b5d25ad77f30fecd70d83a0528457782b092516be0d6c09b3be`. Both verified on 2026-12-29. Synthetic fixture passed 43 metadata-entry checks, missing module/archive and local import drift rejected, restored projection bytes SHA256 matched. Existing retention self-test passed dry-run/rotate/checksum protection in temporary directory. Current source metadata verified 42 required entries excluding the newly introduced helper, all existing optional target types accepted, and guide imports covered. Production daily-backup.py unchanged.
+## 创建备份
 
-Integration after review: compare source hash, stage helper + candidate script locally, run checks, save exact prior script privately, then install both only outside an active maintenance window/backup lock and keep permissions. Run `python3 -B backup_manifest.py --root /path/to/server` from a safe operator terminal for a read-only preflight; use the next scheduled valid cold-backup result as operational evidence (no immediate forced stop). Rollback the script/manifest as a matched pair; never restore player progress merely to roll back a backup script. Actual world restore not performed here.
+手动模式先正常停止服务端，然后执行：
 
-Export boundary: this script describes private runtime paths so the operator can archive them privately; it never makes those contents repository-eligible. Generated outputs can usually be rebuilt from the matching guide source + rules + authorized synthetic/public projection. The actual live guide generator reads installed plugin versions/config metadata and campaign state; a clean checkout is not by itself a complete world/ledger fixture. The archive includes private runtime state, so it must stay out of Git and be encrypted before approved off-host storage.
+```sh
+python ops/backup.py --config /path/to/server/backup-config.json create --stopped
+```
+
+Linux 已有与 VMC 一致的 `status.py`、`start.sh`、tmux 及 watchdog 时，可用 `mode: live`。命令使用原有冷备过程：确认无人在线、控制台未被占用 → 保存并正常停服 → 归档及校验 → 恢复原进程 → 校验保留点后按数量轮换。如果有玩家在线，不强制停服。
+
+```sh
+python ops/backup.py --config /path/to/server/backup-config.json create
+```
+
+定时入口由配置生成，只在 Linux 管理本用户的 crontab；不覆盖其他定时任务：
+
+```sh
+python ops/backup.py --config /path/to/server/backup-config.json schedule
+python ops/backup.py --config /path/to/server/backup-config.json schedule --install
+```
+
+`live` 模式每天首次成功后停止当天重试。`offline` 侦测游戏端口及本机 Java 进程，仍应由服主明确正常停服；定时备份只会在已停止时执行。备份失败不删除旧备份，日志位于实例 `.maintenance/backup.log`。备份目录独立设置后可复制到其他授权存储，但不会自动上传。
+
+## 查看与校验
+
+```sh
+python ops/backup.py --config /path/to/server/backup-config.json list
+python ops/backup.py verify /path/to/backup.tar.gz
+```
+
+创建时同时生成 SHA256 校验文件。`verify` 检查压缩包校验值及必要成员；历史备份可能缺少当时尚未存在的网页模块，报告会显示与当前清单的差异。若缺失校验文件，可提供以前独立保存的可信 `--sha256`；无法取得时才选择 `--allow-unverified`，不把重新计算的未知哈希误当作已知校验值。
+
+## 恢复
+
+```sh
+python ops/backup.py restore /path/to/backup.tar.gz --target /path/to/new-server
+```
+
+恢复入口验证备份 SHA256 并安全解包到一个全新的目录。目标必须不存在，不覆盖正在运行或已有游戏实例中的任何文件；成功后生成 `.vmc-restore.json`，记录此次恢复，不启动游戏。归档内原始世界、插件、账本、权限与配置保持原样。
+
+迁移到另一台主机时，安装与 Paper 匹配的 Java 25，确认 EULA、监听地址、语音及 Web 服务端口、防火墙、插件私有配置后，从新目录运行：
+
+```sh
+java -Xms2G -Xmx6G -jar paper.jar --nogui
+```
+
+首次启动 Paper 会获取所需运行库。**不要直接执行归档中旧主机专属的启停脚本**，尤其不要在同一主机用原端口启动恢复实例。已有正式服需要恢复时，先停止并保留最新现场，验证新实例后再人工切换目录/服务，不提供覆盖当前世界的无确认命令。恢复不等于全量游玩验收。
+
+## 保存范围
+
+- 世界、玩家存档、插件及数据、科技研究、权限、Paper 制品与配置。
+- `vmc` 范围同时包含八个网页生成模块、规则内容、静态资源、客户端包、授权皮肤、运维脚本及可选兼容页面、补丁。
+- Java 安装、Paper 缓存/运行库、生成地图瓦片、滚动日志、历史测试目录及旧备份不重复归档。
+- 当前工具及实际备份配置可作为后续备份的可选成员一并保存，但其输出绝不提交仓库。
+
+## 开发维护
+
+`ops/backup.py` 是通用入口；`ops/backup_manifest.py` 维护完整 VMC 的必需文件；`ops/daily_backup_live.py` 保留 Linux 现有冷备启停与排他机制。已有生产适配器可将这三个文件放在实例目录（将 live adapter 命名为 `daily-backup.py` 以兼容旧定时入口），设置本地配置。原来 `ops/patch_daily_backup.py` 是历史迁移参考，不再作为新安装入口。
+
+```sh
+python ops/test_backup.py
+python ops/test_backup_manifest.py
+python ops/daily_backup_live.py --self-test
+```
+
+已用合成数据验证备份、检查、轮换、恢复、拒绝既有目录及归档越界；另使用 2026-12-28 最新完整备份在新目录恢复了 1,630 个归档条目，SHA256、Paper 核心及世界/插件目录均核对通过，测试副本已清理（未启动或覆盖正式服）。正式服定时入口已切换为原时段的新脚本，2名玩家在线时仅进行了只读预检，下一次实际自动冷备仍待执行。实际运行时请以本机配置和备份状态为准。
