@@ -9,9 +9,9 @@
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "92405d08d15123ed621c4a0fcd704543f1900524a59332a6b5f80dadb74eba2b",
+      "repo_sha256": "2855e40c2e8eb3ff3e7d5daeb6d4e07f03b74fead325368a768d0c1fd06f47ec",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "P1 status and links"
+      "transform": "R07 actual rebuild status and links"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
@@ -69,9 +69,9 @@
     },
     "docs/REUSABLE-MODULES.md": {
       "origin": "maintainer export reuse-20261229:docs/REUSABLE-MODULES.md",
-      "repo_sha256": "e2e9559407fc0727c59781b9083021d2a0fb59b7923e250244296cf53c95dd68",
+      "repo_sha256": "2cd475e6471fae6196157a540c8aa5852dcaee5c47b6d77941d8c8bd22b351e1",
       "source_sha256": "e2e9559407fc0727c59781b9083021d2a0fb59b7923e250244296cf53c95dd68",
-      "transform": "none"
+      "transform": "R07 actual rebuild status and links"
     },
     "docs/THIRD-PARTY.md": {
       "origin": "authored maintenance baseline",
@@ -2955,9 +2955,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "c1131e82d0cf9e62ac2c25013c4537a641d5b56f10897b5c4ba5504ac9581c73",
+      "repo_sha256": "a2ba0f552dcd46ae44e514ad339e732e3cd3abded7b7f417a1523a905042dd01",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "P1 status and links"
+      "transform": "R07 actual rebuild status and links"
     },
     "guide/test_demo.py": {
       "origin": "reviewed P1 export: guide/test_demo.py",
@@ -3047,6 +3047,66 @@
       "origin": "reviewed P1 export: examples/rewards-activities/templates/roam-example.properties",
       "repo_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
       "source_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
+      "transform": "none"
+    },
+    "packs/BUILD-PACKS-VALIDATION.json": {
+      "origin": "reviewed R07 export: packs/BUILD-PACKS-VALIDATION.json",
+      "repo_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
+      "source_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
+      "transform": "none"
+    },
+    "packs/README-REBUILD.md": {
+      "origin": "reviewed R07 export: packs/README-REBUILD.md",
+      "repo_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
+      "source_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
+      "transform": "none"
+    },
+    "packs/build_packs.py": {
+      "origin": "reviewed R07 export: packs/build_packs.py",
+      "repo_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
+      "source_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
+      "transform": "none"
+    },
+    "packs/rebuild-release-v2.json": {
+      "origin": "reviewed R07 export: packs/rebuild-release-v2.json",
+      "repo_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
+      "source_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
+      "transform": "none"
+    },
+    "packs/overrides-templates/README-WASTELAND.txt.tpl": {
+      "origin": "reviewed R07 export: packs/overrides-templates/README-WASTELAND.txt.tpl",
+      "repo_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
+      "source_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
+      "transform": "none"
+    },
+    "packs/overrides-templates/iris.properties": {
+      "origin": "reviewed R07 export: packs/overrides-templates/iris.properties",
+      "repo_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
+      "source_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
+      "transform": "none"
+    },
+    "packs/overrides-templates/lambdynlights.toml.tpl": {
+      "origin": "reviewed R07 export: packs/overrides-templates/lambdynlights.toml.tpl",
+      "repo_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
+      "source_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
+      "transform": "none"
+    },
+    "packs/overrides-templates/options.txt": {
+      "origin": "reviewed R07 export: packs/overrides-templates/options.txt",
+      "repo_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
+      "source_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
+      "transform": "none"
+    },
+    "packs/overrides-templates/xaero-minimap.cfg": {
+      "origin": "reviewed R07 export: packs/overrides-templates/xaero-minimap.cfg",
+      "repo_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+      "source_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+      "transform": "none"
+    },
+    "packs/overrides-templates/xaero-world-map.cfg": {
+      "origin": "reviewed R07 export: packs/overrides-templates/xaero-world-map.cfg",
+      "repo_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
+      "source_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
       "transform": "none"
     }
   },

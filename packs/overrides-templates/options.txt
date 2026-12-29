@@ -1,0 +1,2 @@
+lang:zh_cn
+resourcePacks:["vanilla","file/Subtly Glowing Ores 1.21.9.zip"]

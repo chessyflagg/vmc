@@ -62,7 +62,7 @@
 - **契约**：共用锁、逐层加入、官方CDN、SHA1/SHA512、无第三方JAR捆绑；正式沉浸档默认启用作者默认画质。
 - **合成检查**：重复路径/非批准CDN拒绝；按层合计12/25/31项。
 - **本轮验证通过**：python3 -B packs/verify_lock.py packs/client-packs-v2-lock.json，31项官方条目静态校验通过；哈希格式、相对路径、下载主机、层计数正确，不下载、不证明图形兼容。历史 Fabric resolver 用匹配JAR classpath 编译ResolvePack.java，再运行 java -cp "$FIXTURE_DIR/classes:$FABRIC_DEPS/*" ResolvePack /path/to/isolated-instance。
-- **限制**：归档 build-packs.ps1 仍写“联测候选、默认关闭光影”，不能直接用它覆盖正式v2.2配置。正式v2.2最终覆盖项需另核对后重建。模组/材质/光影从授权官方渠道取得，禁止捆第三方二进制。
+- **限制**：归档 build-packs.ps1 仍写“联测候选、默认关闭光影”，不能直接用它覆盖正式v2.2配置。新 packs/build_packs.py 已按正式v2/v2.2锁及共用配置重建，16/16 ZIP成员内容逐字节一致（封装SHA不同）；历史 .ps1 不作当前发布入口。参见 packs/README-REBUILD.md。模组/材质/光影从授权官方渠道取得，禁止捆第三方二进制。
 
 ## R08 科技、战斗和资源循环
 - **入口**：P4IndustryMilestones、P4IndustryLedger、P4CombatPolicy、CombatLootPolicy/Service、FarmBalancePolicy、SlimefunRewardEligibilityResolver；guide/content/p4-supplement.json。

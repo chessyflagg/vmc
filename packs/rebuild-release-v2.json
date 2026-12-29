@@ -1,0 +1,49 @@
+{
+  "schema": "wasteland-client-packs-rebuild-v2",
+  "reference_lock_schema": "wasteland-client-packs-v2",
+  "tiers": {
+    "light": {
+      "name": "废土复兴 · 轻量流畅版（v2初版）",
+      "summary": "轻量性能、语音、动态照明及日常快捷操作",
+      "pack_heading": "废土复兴 · 轻量流畅版 · v2 初版",
+      "shader_instruction": "沉浸版：默认关闭光影，先确认普通游戏流畅后再启用低档光影。若不适，先关闭光影与声音增强。",
+      "light_mode": "fast",
+      "member_sha256": {
+        "modrinth.index.json": "805e89f6c79f9c3000198b403eb574622fcbd75db596a7b192a0e183a1a36e72",
+        "overrides/README-WASTELAND.txt": "2e7aefac7a2ac36aebd714b59cc76fdb0408f80d471654493b621e3e807a20a5",
+        "overrides/config/lambdynlights.toml": "7c6cea786a85a6c6b4492557aa1b2b9b2796882a6d0f2fc729227d4ca0c5f646"
+      }
+    },
+    "standard": {
+      "name": "废土复兴 · 标准探索版（v2初版）",
+      "summary": "轻量版加地图、战斗信息、仓储操作与矿石微光",
+      "pack_heading": "废土复兴 · 标准探索版 · v2 初版",
+      "shader_instruction": "沉浸版：默认关闭光影，先确认普通游戏流畅后再启用低档光影。若不适，先关闭光影与声音增强。",
+      "light_mode": "fancy",
+      "member_sha256": {
+        "modrinth.index.json": "e03c9af0cb17d555ca46699569f5ce7078ff7e8f648e5ba904bf9bb69e191a7f",
+        "overrides/README-WASTELAND.txt": "53bbf50fcd6c48cb66472265f36c354b70ff6164171b572c44d16fda67a2980e",
+        "overrides/config/lambdynlights.toml": "98e557b4b04b98a3cffe2fcc686794bb007e86efcb8305295b1ce5b341640a17",
+        "overrides/config/xaero/minimap/profiles/default.cfg": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+        "overrides/config/xaero/world-map/profiles/default.cfg": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
+        "overrides/options.txt": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739"
+      }
+    },
+    "immersive": {
+      "name": "废土复兴 · 光影沉浸版（v2.2）",
+      "summary": "标准版加光影、连贯材质、角色动画与环境音效",
+      "pack_heading": "废土复兴 · 光影沉浸版 · v2.2",
+      "shader_instruction": "沉浸版：默认启用 Complementary 光影，画质采用光影包作者的默认配置；如帧率不足，可在视频设置关闭光影或调整档位。若不适，先关闭光影与声音增强。",
+      "light_mode": "fancy",
+      "member_sha256": {
+        "modrinth.index.json": "25213711fa6ab842129b7a8f87775f7a7b92388586cea7ecb5290bcaeb9d278a",
+        "overrides/README-WASTELAND.txt": "19f1a5245221e4f9d8f75f7fa2f49e2bd6d582f213b08bfd8c4b10281d52c7bd",
+        "overrides/config/lambdynlights.toml": "98e557b4b04b98a3cffe2fcc686794bb007e86efcb8305295b1ce5b341640a17",
+        "overrides/config/xaero/minimap/profiles/default.cfg": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+        "overrides/config/xaero/world-map/profiles/default.cfg": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
+        "overrides/options.txt": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
+        "overrides/config/iris.properties": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478"
+      }
+    }
+  }
+}

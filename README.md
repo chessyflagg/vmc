@@ -19,3 +19,4 @@
 - build/OPTIONAL-PLUGINS.md：TPGuard、GuideLocale、MechanicalLocale 的统一可选构建；第三方词典需从授权本地输入提供，缺失拒绝打包。
 - examples/rewards-activities/README.md：用真实结算与活动冻结类运行合成贡献分、领奖事务、周常/节日和原生NPC模板。
 - docs/IMPLEMENTATION-STATUS.md：持续跟踪维护路线状态和剩余工作。
+- packs/README-REBUILD.md：三档客户端包可从锁和共用文本覆盖项离线重建；全部16个包内成员与正式包逐字节相同，沉浸档默认开启光影，不会下载/捆绑第三方二进制。
