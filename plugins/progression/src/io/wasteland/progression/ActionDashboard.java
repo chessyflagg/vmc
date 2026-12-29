@@ -53,7 +53,7 @@ final class ActionDashboard implements Listener {
         if(hasBook(p)){p.getPersistentDataContainer().set(bookIssued,PersistentDataType.BYTE,(byte)1);if(tell)p.sendMessage("§a你已经拥有幸存者手册。");return;}
         if(p.getInventory().firstEmpty()<0){if(tell)p.sendMessage("§e背包已满，腾出一格后输入 /menu book 免费领取。");return;}
         ItemStack item=new ItemStack(Material.KNOWLEDGE_BOOK);var meta=item.getItemMeta();
-        meta.displayName(t("幸存者手册",NamedTextColor.GOLD));meta.lore(lines("手持右键打开行动面板","也可使用 /menu 打开","遗失后 /menu book 免费补领"));
+        meta.displayName(t("幸存者手册",NamedTextColor.GOLD));meta.lore(lines("手持右键打开行动面板","箱子等交互方块：蹲下右键打开手册","也可使用 /menu 打开","遗失后 /menu book 免费补领"));
         meta.getPersistentDataContainer().set(bookKey,PersistentDataType.BYTE,(byte)1);item.setItemMeta(meta);
         if(p.getInventory().addItem(item).isEmpty()){
             p.getPersistentDataContainer().set(bookIssued,PersistentDataType.BYTE,(byte)1);p.saveData();
@@ -64,15 +64,28 @@ final class ActionDashboard implements Listener {
         Player p=e.getPlayer();Bukkit.getScheduler().runTaskLater(plugin,()->{if(p.isOnline()&&!p.getPersistentDataContainer().has(bookIssued,PersistentDataType.BYTE))giveBook(p,false);},20L);
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void bookInteract(PlayerInteractEvent e){
-        // Protect only our tagged knowledge book, including off-hand and block clicks.
-        // Do not cancel block/NPC interactions; only main-hand air clicks open the menu.
+        // Keep the existing item-use denial for both hands, preventing vanilla consumption.
         if(!isBook(e.getItem()))return;
         var action=e.getAction();
         if(action!=org.bukkit.event.block.Action.RIGHT_CLICK_AIR&&action!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)return;
         e.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
-        if(e.getHand()!=EquipmentSlot.HAND||action!=org.bukkit.event.block.Action.RIGHT_CLICK_AIR)return;
-        Player p=e.getPlayer();if(!p.hasPermission(MenuPolicy.PERM_MENU)||!plugin.dashboardPlayerAllowed(p))return;
-        Bukkit.getScheduler().runTask(plugin,()->{if(p.isOnline()&&!p.isDead())open(p,Page.HOME,0);});
+        Player p=e.getPlayer();
+        var block=e.getClickedBlock();
+        boolean interactive=block!=null&&block.getType().isInteractable();
+        if(!opensHandbook(action,e.getHand(),interactive,e.useInteractedBlock()==org.bukkit.event.Event.Result.DENY,p.isSneaking()))return;
+        if(!p.hasPermission(MenuPolicy.PERM_MENU)||!plugin.dashboardPlayerAllowed(p))return;
+        // Normal chest/workbench etc. interactions retain priority; sneaking explicitly selects the book.
+        if(interactive&&p.isSneaking())e.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
+        Bukkit.getScheduler().runTask(plugin,()->{
+            if(!p.isOnline()||p.isDead())return;
+            var type=p.getOpenInventory().getType();
+            if(type==org.bukkit.event.inventory.InventoryType.CRAFTING||type==org.bukkit.event.inventory.InventoryType.CREATIVE)open(p,Page.HOME,0);
+        });
+    }
+    static boolean opensHandbook(org.bukkit.event.block.Action action,EquipmentSlot hand,boolean interactive,boolean blockDenied,boolean sneaking){
+        if(hand!=EquipmentSlot.HAND)return false;
+        if(action==org.bukkit.event.block.Action.RIGHT_CLICK_AIR)return true;
+        return action==org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK&&!blockDenied&&(!interactive||sneaking);
     }
     String trackedId(Player p){return p.getPersistentDataContainer().get(trackKey,PersistentDataType.STRING);}
     private void clearTrack(Player p){p.getPersistentDataContainer().remove(trackKey);}
@@ -178,7 +191,7 @@ final class ActionDashboard implements Listener {
         List<Component> out=new ArrayList<>();out.add(t(c.status(),NamedTextColor.GREEN));
         boolean pinned=c.quest().getId().equals(trackedId(p));
         if(pinned){out.add(t("已固定 · 点击查看或取消",NamedTextColor.GRAY));
-            plugin.dashboardQuestProgress(p,c.quest().getId()).stream().limit(3).forEach(v->out.add(t(v,NamedTextColor.GRAY)));
+            plugin.dashboardQuestProgress(p,c.quest().getId()).stream().limit(3).forEach(v->out.add(v.color(NamedTextColor.GRAY).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)));
         }else out.add(t("点击查看内容",NamedTextColor.GRAY));
         return out;
     }

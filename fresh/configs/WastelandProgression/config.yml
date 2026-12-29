@@ -128,7 +128,7 @@ season-production-mount-rewards: true
 season-production-mount-recovery: true
 season-honor-cosmetic-particles-enabled: true
 player-nickname-enabled: true
-player-nickname-cooldown-hours: 72
+player-nickname-cooldown-hours: 24
 season-optional-bounties-v1-enabled: true
 p4-world-rewards-enabled: true
 p4-world-reward-v4-enabled: true

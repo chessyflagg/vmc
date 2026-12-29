@@ -75,12 +75,64 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
     private CommandExecutor originalAccept, installedAccept;
     private java.lang.reflect.Method nativeFastTeleport;
     private boolean fastEnabled;
+    private NicknameLangBridge nicknameLang;
     private static final String NATIVE_SHA="0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535";
     private static boolean combatClear(Player p){return io.wasteland.progression.api.CouponCombatGate.clear(p);}
     private DurableAccountEntitlementBridge bridge;
     private TpaCouponCore core;
     private BukkitTask activeSweepTask;
     private final List<UUID> trackedRequesters = new ArrayList<>();
+    record IncomingPrompt(TpaRequest request, String token) {
+        boolean matches(UUID actor,String supplied,TpaRequest live,boolean permitted){
+            return permitted&&("wak-"+token).equals(supplied)&&live==request&&live!=null&&!live.isExpired()&&actor.equals(live.getTargetUuid());
+        }
+    }
+    private final java.util.Map<UUID,IncomingPrompt> incomingPrompts = new java.util.HashMap<>();
+
+    // Only add buttons after the original executor has actually created a request.
+    private void notifyIncomingRequest(UUID senderId) {
+        TpaManager mgr=tpHandler.getTpaManager();
+        Player sender=Bukkit.getPlayer(senderId);
+        if(sender==null)return;
+        for(Player target:Bukkit.getOnlinePlayers()){
+            UUID targetId=target.getUniqueId();
+            TpaRequest request=mgr.getRequestForTarget(targetId);
+            if(request==null||request.isExpired()||!senderId.equals(request.getSenderUuid())||!targetId.equals(request.getTargetUuid()))continue;
+            IncomingPrompt old=incomingPrompts.get(targetId);
+            if(old!=null&&old.request()==request)return;
+            if(!target.hasPermission("tphandler.tpaccept")&&!target.hasPermission("tphandler.tpdeny"))return;
+            String token=UUID.randomUUID().toString();
+            incomingPrompts.put(targetId,new IncomingPrompt(request,token));
+            String name=progression==null?sender.getName():progression.friendlyPlayerName(senderId,sender.getName());
+            long seconds=Math.max(1,(request.getExpiresAt()-System.currentTimeMillis()+999)/1000);
+            Component line=nicknameLang!=null?Component.empty():Component.text(name+" 请求传送到你身边（"+seconds+"秒内有效） ",NamedTextColor.GRAY);
+            if(target.hasPermission("tphandler.tpaccept"))line=line.append(Component.text("[接受]",NamedTextColor.GREEN)
+                .clickEvent(ClickEvent.runCommand("/tpaccept wak-"+token)).hoverEvent(HoverEvent.showText(Component.text("接受本次请求"))));
+            if(target.hasPermission("tphandler.tpdeny"))line=line.append(Component.text(" [拒绝]",NamedTextColor.RED)
+                .clickEvent(ClickEvent.runCommand("/tpdeny wak-"+token)).hoverEvent(HoverEvent.showText(Component.text("拒绝本次请求"))));
+            target.sendMessage(line);
+            return;
+        }
+    }
+
+    // Validate the live native request object and target-bound nonce before routing to the original command.
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+    public void onResponseButton(PlayerCommandPreprocessEvent event){
+        String[] parts=event.getMessage().trim().split("\\s+",-1);
+        if(parts.length!=2||!parts[1].startsWith("wak-"))return;
+        String command=parts[0].toLowerCase(Locale.ROOT);
+        if(!command.equals("/tpaccept")&&!command.equals("/tpdeny"))return;
+        Player target=event.getPlayer();UUID id=target.getUniqueId();
+        IncomingPrompt prompt=incomingPrompts.get(id);
+        TpaRequest live=tpHandler.getTpaManager().getRequestForTarget(id);
+        if(prompt==null||!prompt.matches(id,parts[1],live,target.hasPermission("tphandler."+command.substring(1)))){
+            event.setCancelled(true);
+            target.sendMessage(Component.text("此传送请求已失效或已处理。请等待新的请求。",NamedTextColor.YELLOW));
+            return;
+        }
+        incomingPrompts.remove(id);
+        event.setMessage(command); // preserves native executor, permission, coupon and deny monitor
+    }
 
     @Override
     public void onEnable() {
@@ -143,6 +195,14 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
         }
 
         this.tpHandler = tph;
+        // Version-bound display adapter: independent of the coupon bridge and native teleport execution.
+        try {
+            Path jar=root.resolve("plugins/TPHandler-2.2.0.jar");
+            if(progression!=null&&Files.isRegularFile(jar)&&java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(jar))).equals(NATIVE_SHA)){
+                nicknameLang=NicknameLangBridge.install(tph,progression::friendlyPlayerLogin);
+                getLogger().info("TPA_NICKNAME_DISPLAY_READY");
+            }
+        }catch(Exception|LinkageError ex){getLogger().warning("TPA_NICKNAME_DISPLAY_UNAVAILABLE "+ex.getClass().getSimpleName());}
         this.tpaCommand = cmd;
         this.originalExecutor = origExec;
         this.originalTabCompleter = cmd.getTabCompleter();
@@ -174,6 +234,7 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
     @Override
     public void onDisable() {
         stopSweep();
+        if(nicknameLang!=null){try{nicknameLang.close();}catch(RuntimeException e){getLogger().warning("Nickname display restore: "+e.getClass().getSimpleName());}nicknameLang=null;}
         if(acceptCommand!=null&&acceptCommand.getExecutor()==installedAccept&&originalAccept!=null)acceptCommand.setExecutor(originalAccept);
         fastEnabled=false;
         if (this.tpaCommand != null && this.tpaCommand.getExecutor() == this.installedWrapper && this.originalExecutor != null) {
@@ -184,6 +245,7 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
             this.core.markAllActiveAmbiguousOnShutdown();
         }
         this.trackedRequesters.clear();
+        incomingPrompts.clear();
     }
 
     private boolean eligibleCouponActor(Player player){
@@ -240,6 +302,7 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
         int remainingBefore = onCooldownBefore ? mgr.getRemainingCooldown(requesterUuid) : 0;
 
         boolean handled = originalExecutor.onCommand(sender, command, label, args);
+        if(!wasCancel&&!hadOutgoingBefore)notifyIncomingRequest(requesterUuid);
 
         if (wasCancel) {
             if (!mgr.hasOutgoingRequest(requesterUuid) && !mgr.hasActiveSession(requesterUuid)) {
@@ -352,7 +415,9 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
         );
         if (decision.status() == TpaCouponCore.TokenConsumeStatus.USE_NORMAL_NO_CHARGE) {
             player.sendMessage(Component.text("冷却已结束，直接发起普通 /tpa（不消耗券）。", NamedTextColor.GRAY));
-            return originalExecutor.onCommand(player, command, label, new String[]{targetName});
+            boolean handled=originalExecutor.onCommand(player, command, label, new String[]{targetName});
+            notifyIncomingRequest(requesterUuid);
+            return handled;
         }
         if (decision.status() != TpaCouponCore.TokenConsumeStatus.PROCEED_USE_COUPON) {
             player.sendMessage(Component.text("无法使用免冷却券: " + decision.safeMessage(), NamedTextColor.RED));
@@ -393,6 +458,7 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
                 trackedRequesters.add(requesterUuid);
             }
             ensureSweepRunning();
+            notifyIncomingRequest(requesterUuid);
         }
         getLogger().info("TPA_COUPON_DISPATCH tx=" + txId + " outcome=" + outcome);
         return true;
@@ -521,6 +587,8 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         UUID id = event.getPlayer().getUniqueId();
+        incomingPrompts.remove(id);
+        incomingPrompts.values().removeIf(prompt->id.equals(prompt.request().getSenderUuid()));
         var fin = core.releaseIfBeforeTeleport(id, "requester_quit");
         if (fin != null) {
             trackedRequesters.remove(id);

@@ -282,6 +282,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             }catch(Exception ex){getLogger().log(Level.SEVERE,"Region framework unavailable; campaign/quests/expansion independent",ex);regions=null;}
             getServer().getServicesManager().register(io.wasteland.progression.api.RegionSpawnBudget.class,spawnBalance,this,org.bukkit.plugin.ServicePriority.Normal);
             handbook=new HandbookController(ledger,getLogger(),new HandbookController.Gateway(){
+                @Override public String displayPlayer(String uuid,String raw){return friendlyStoredPlayer(uuid,raw);}
                 @Override public HandbookSnapshot collect(Player p,boolean forceRefresh){return collector.collect(p,ledger,xa,quests,expansion,supplies,notices,regions,worldName,active(),feedbackReady,p2aRewards!=null&&p2aRewards.isReady(),forceRefresh);}
                 @Override public boolean campaignDonate(Player p,String goalKey,int amount){return runCampaignTx(p,()->donate(p,goalKey,amount),WastelandProgression.this::problem);}
                 @Override public boolean campaignReport(Player p,String goalKey){
@@ -463,6 +464,11 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     public UUID resolvePlayerNickname(String input){return nicknames==null?null:nicknames.resolveAlias(input);}
     public String playerNickname(UUID id){return nicknames==null?"":nicknames.alias(id);}
     public String friendlyPlayerName(UUID id,String raw){return nicknames==null?raw:nicknames.friendly(id,raw);}
+    public String friendlyPlayerLogin(String raw){return nicknames==null?raw:nicknames.friendlyLogin(raw);}
+    String friendlyStoredPlayer(String uuid,String raw){
+        try{return friendlyPlayerName(UUID.fromString(uuid),raw);}
+        catch(IllegalArgumentException|NullPointerException ex){return raw;}
+    }
     String leaderboardName(UUID id,String fallback){String nickname=nicknames==null?"":nicknames.alias(id);return nickname.isBlank()?fallback:nickname;}
     Component nicknameChatName(Player p){return nicknames==null?Component.text(p.getName(),NamedTextColor.WHITE):nicknames.chatName(p);}
     Component nicknameTabName(Player p){return nicknames==null?Component.text(p.getName(),NamedTextColor.WHITE):nicknames.tabName(p);}
@@ -942,11 +948,11 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         var sl=seasonFacade==null?null:seasonFacade.seasonLedger().orElse(null);
         return HandbookRewardView.collect(p,rewardCatalog,sl,nativeTypedRewards,expansion,combatLoot,regions);
     }
-    List<String> dashboardQuestProgress(Player p,String id){
+    List<Component> dashboardQuestProgress(Player p,String id){
         if(quests==null||!quests.isEnabled()||!p.hasPermission("quests.quest"))return List.of();
         var u=quests.getQuester(p.getUniqueId());if(u==null)return List.of();
         for(var q:u.getCurrentQuests().keySet())if(q!=null&&id.equals(q.getId())){
-            return u.getCurrentObjectives(q,false,false).stream().map(o->Objects.toString(org.bukkit.ChatColor.stripColor(o.getMessage()),"任务目标")+" "+o.getProgress()+"/"+o.getGoal()).toList();
+            return u.getCurrentObjectives(q,false,true).stream().map(QuestObjectiveDisplay::render).toList();
         }
         return List.of();
     }
@@ -1300,7 +1306,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             if(ledger.beginApply()){
                 try{if(old!=next)difficulty.apply(next);
                     if(!ledger.confirm(e,difficulty.matches(next)))throw new IllegalStateException("phase commit failed");
-                    getServer().broadcastMessage("§6【世界复兴】§f "+eraName(ledger.era())+"！"+ledger.pioneerName(e)+" 获得「"+TITLES[e]+"」。/wq history 查看纪念册。");
+                    getServer().broadcastMessage("§6【世界复兴】§f "+eraName(ledger.era())+"！"+friendlyStoredPlayer(ledger.pioneer(e),ledger.pioneerName(e))+" 获得「"+TITLES[e]+"」。/wq history 查看纪念册。");
                 }catch(Exception ex){try{if(difficulty.matches(old))ledger.abort(true);}catch(Exception rollback){ex.addSuppressed(rollback);}throw ex;}
             }
         }catch(Exception e){problem(e);}
@@ -1482,14 +1488,14 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     private void history(CommandSender s,int e){
         if(e<0||e>3)throw new IllegalArgumentException("时代编号1–4");
         if(ledger.pioneer(e).isBlank()){s.sendMessage("§7该时代尚未完成。");return;}
-        s.sendMessage("§6【时代 "+(e+1)+" · "+ERAS[e]+"】");s.sendMessage("§e推动者 "+ledger.pioneerName(e)+" · "+TITLES[e]+" · "+CHINA.format(Instant.parse(ledger.completedAt(e))));
-        for(var c:plan.era(e)){var top=ledger.chapterRanks(c.id());s.sendMessage("§f"+c.title()+"："+(top.isEmpty()?"无":top.getFirst().name()));}
-        s.sendMessage("§e全服贡献积分：");for(var r:ledger.rankings(e))s.sendMessage(String.format(Locale.ROOT,"§7%s §f%.1f 分 %s",r.name(),r.score(),ledger.distinguished(e,r.id())?"§6杰出贡献者":""));
+        s.sendMessage("§6【时代 "+(e+1)+" · "+ERAS[e]+"】");s.sendMessage("§e推动者 "+friendlyStoredPlayer(ledger.pioneer(e),ledger.pioneerName(e))+" · "+TITLES[e]+" · "+CHINA.format(Instant.parse(ledger.completedAt(e))));
+        for(var c:plan.era(e)){var top=ledger.chapterRanks(c.id());s.sendMessage("§f"+c.title()+"："+(top.isEmpty()?"无":friendlyStoredPlayer(top.getFirst().id(),top.getFirst().name())));}
+        s.sendMessage("§e全服贡献积分：");for(var r:ledger.rankings(e))s.sendMessage(String.format(Locale.ROOT,"§7%s §f%.1f 分 %s",friendlyStoredPlayer(r.id(),r.name()),r.score(),ledger.distinguished(e,r.id())?"§6杰出贡献者":""));
     }
     private void contributions(CommandSender s,int chapter){
         var c=plan.chapter(chapter);s.sendMessage("§6"+chapter+". "+c.title());
         for(var g:c.goals())s.sendMessage("§f"+g.title()+" "+ledger.count(g.key())+"/"+g.target()+(s instanceof Player p?" · 本人 "+ledger.contribution(g.key(),p.getUniqueId().toString()):"")+" §7"+g.key());
-        for(var r:ledger.chapterRanks(chapter))s.sendMessage(String.format(Locale.ROOT,"§7%s %.1f 分",r.name(),r.score()));
+        for(var r:ledger.chapterRanks(chapter))s.sendMessage(String.format(Locale.ROOT,"§7%s %.1f 分",friendlyStoredPlayer(r.id(),r.name()),r.score()));
     }
     NativeQuestViews.View personalQuestView(Player p){
         return NativeQuestViews.read(p,quests,(expansion!=null&&expansion.dailyAllowed()||qaDashboardAuthorized&&dashboardPlayerAllowed(p))&&eligible(p),
@@ -1543,7 +1549,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     private void showTitle(Player p){
         UUID u=p.getUniqueId();String selected=ledger.title(u.toString());
         if(selected.isBlank()){if(priorListNames.containsKey(u))p.playerListName(priorListNames.remove(u));return;}
-        priorListNames.putIfAbsent(u,p.playerListName());p.playerListName(Component.text("["+TITLES[Integer.parseInt(selected)]+"] "+p.getName()));
+        priorListNames.putIfAbsent(u,p.playerListName());p.playerListName(Component.text("["+TITLES[Integer.parseInt(selected)]+"] ").append(nicknameTabName(p)));
     }
     @EventHandler public void quit(PlayerQuitEvent e){UUID u=e.getPlayer().getUniqueId();priorListNames.remove(u);vesselChunks.remove(u);if(handbook!=null)handbook.onPlayerQuit(u);if(regions!=null)runRegionIsolated("onPlayerQuit",()->{regions.onPlayerQuit(u);return true;},false);}
     private void titles(Player p,String value)throws Exception{
@@ -1553,7 +1559,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     }
     private void advance(Player p)throws Exception{
         flush();if(!active()||!eligible(p))return;
-        if(ledger.request(p.getUniqueId().toString(),p.getName()))getServer().broadcastMessage("§6【世界复兴】§f "+p.getName()+" 申请时代推进，安全黎明时正式生效。");
+        if(ledger.request(p.getUniqueId().toString(),p.getName()))getServer().broadcastMessage("§6【世界复兴】§f "+friendlyPlayerName(p.getUniqueId(),p.getName())+" 申请时代推进，安全黎明时正式生效。");
         else p.sendMessage("§e目标尚未全部完成、已有推进申请，或没有足够有效贡献。");
     }
     private boolean console(CommandSender s){return s instanceof ConsoleCommandSender;}

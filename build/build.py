@@ -98,6 +98,12 @@ def main():
             ("plugins/progression/tests/P4WorldRewardPolicyTest.java","io.wasteland.progression.season.P4WorldRewardPolicyTest",False),
             ("plugins/progression/tests/P4WorldRewardStateTest.java","io.wasteland.progression.season.P4WorldRewardStateTest",False),
             ("plugins/tpa-bridge/tests/DurableTpaCouponBridgeTest.java","io.wasteland.tpacoupon.DurableTpaCouponBridgeTest",True),
+            ("plugins/tpa-bridge/tests/IncomingPromptTest.java","io.wasteland.tpacoupon.IncomingPromptTest",False),
+            ("plugins/progression/tests/QuestObjectiveDisplayTest.java","io.wasteland.progression.QuestObjectiveDisplayTest",False),
+            ("plugins/progression/tests/HandbookClickTest.java","io.wasteland.progression.HandbookClickTest",False),
+            ("plugins/progression/tests/NicknameEventDisplayTest.java","io.wasteland.progression.NicknameEventDisplayTest",False),
+            ("plugins/progression/tests/NicknameMapDisplayTest.java","io.wasteland.progression.NicknameMapDisplayTest",False),
+            ("plugins/tpa-bridge/tests/NicknameLangBridgeTest.java","io.wasteland.tpacoupon.NicknameLangBridgeTest",False),
             ("build/tests/ActivityPolicySmoke.java","io.wasteland.progression.ActivityPolicySmoke",True),
         ]
         source=[ROOT/s[0] for s in cases]

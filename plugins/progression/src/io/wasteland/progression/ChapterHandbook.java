@@ -375,7 +375,12 @@ final class ChapterHandbook implements Listener {
         rich(h,13,Material.CHEST,"任务奖励",null,detail);
         if(q.state()==NativeQuestViews.State.ACTIVE){
             var progress=plugin.dashboardQuestProgress(p,id);int j=0;
-            for(String line:progress)if(j<18)card(h,18+j++,Material.PAPER,line,null);
+            for(Component line:progress)if(j<18){
+                ItemStack objective=new ItemStack(Material.PAPER);
+                var meta=objective.getItemMeta();
+                meta.displayName(line.color(NamedTextColor.GOLD).decoration(TextDecoration.ITALIC,false));
+                objective.setItemMeta(meta);h.inv.setItem(18+j++,objective);
+            }
             card(h,40,Material.COMPASS,"完整原生目标与地点",x->{x.closeInventory();plugin.dashboardQuestObjectives(x,id);});
             if(plugin.dashboardQuestNavigation(p,id).isPresent())card(h,38,Material.RECOVERY_COMPASS,"导航至公开目标",x->{var target=plugin.dashboardQuestNavigation(x,id);if(target.isPresent()){x.closeInventory();x.setCompassTarget(target.get());x.sendMessage("§a指南针已指向当前公开目标。");}else quest(x,id);},"只设置指南针方向，不传送。");
         }

@@ -18,6 +18,7 @@ final class NicknameService implements Listener,TabExecutor,AutoCloseable {
     final Consumer<Player> refresh;
     record Display(Component beforeChat,Component beforeTab,Component chat,Component tab){}
     final Map<UUID,Display> displays=new HashMap<>();
+    private NicknameMapDisplay mapDisplay;
     NicknameService(WastelandProgression plugin,boolean production,Consumer<Player> refresh)throws IOException{
         this.plugin=plugin;this.production=production;this.refresh=refresh;
         cooldown=Math.max(1,Math.min(720,plugin.getConfig().getInt("player-nickname-cooldown-hours",72)))*3600000L;
@@ -30,12 +31,41 @@ final class NicknameService implements Listener,TabExecutor,AutoCloseable {
             PluginCommand c=Objects.requireNonNull(plugin.getCommand("nick"));c.setExecutor(this);c.setTabCompleter(this);
             plugin.getServer().getPluginManager().registerEvents(this,plugin);
             for(Player p:Bukkit.getOnlinePlayers())if(allowed(p.getUniqueId()))applyBase(p);
+            if(Bukkit.getPluginManager().isPluginEnabled("BlueMap")){
+                try{mapDisplay=new NicknameMapDisplay(this::friendlyMapName,plugin.getLogger());}
+                catch(RuntimeException|LinkageError ex){plugin.getLogger().warning("BlueMap nickname display unavailable: "+ex.getClass().getSimpleName());}
+            }
         }catch(IOException|RuntimeException e){dir.close();throw e;}
     }
     boolean allowed(UUID id){return !production||SeasonPluginGate.isProductionPlayerIdentity(id);}
     String alias(UUID id){return allowed(id)?dir.alias(id):"";}
     UUID resolveAlias(String s){UUID id=dir.exactAlias(s);return id!=null&&allowed(id)?id:null;}
     String friendly(UUID id,String raw){String nick=alias(id);return nick.isEmpty()?raw:nick+" ("+raw+")";}
+    private String friendlyMapName(UUID id,String raw){
+        var entry=dir.get(id);
+        return entry!=null&&entry.login().equals(raw)?friendly(id,raw):raw;
+    }
+    String friendlyLogin(String raw){
+        if(!NicknameDirectory.validLogin(raw)||!dir.ready())return raw;
+        var lookup=dir.lookup(raw);var entry=lookup.entry();
+        return !lookup.ambiguous()&&entry!=null&&entry.login().equals(raw)?friendly(entry.id(),raw):raw;
+    }
+    @EventHandler(priority=EventPriority.HIGHEST) public void joinDisplay(PlayerJoinEvent e){
+        Player p=e.getPlayer();String name=friendly(p.getUniqueId(),p.getName());
+        if(!name.equals(p.getName()))e.joinMessage(NicknameEventDisplay.joinQuit(e.joinMessage(),name,true));
+    }
+    @EventHandler(priority=EventPriority.HIGHEST) public void quitDisplay(PlayerQuitEvent e){
+        Player p=e.getPlayer();String name=friendly(p.getUniqueId(),p.getName());
+        if(!name.equals(p.getName()))e.quitMessage(NicknameEventDisplay.joinQuit(e.quitMessage(),name,false));
+    }
+    @EventHandler(priority=EventPriority.HIGHEST) public void deathDisplay(org.bukkit.event.entity.PlayerDeathEvent e){
+        Player victim=e.getEntity(),killer=victim.getKiller();
+        String v=friendly(victim.getUniqueId(),victim.getName());
+        String k=killer==null?null:friendly(killer.getUniqueId(),killer.getName());
+        e.deathMessage(NicknameEventDisplay.death(e.deathMessage(),v.equals(victim.getName())?null:v,
+            killer==null?null:killer.getName(),killer==null?null:alias(killer.getUniqueId()),
+            killer==null||k.equals(killer.getName())?null:k));
+    }
     Component chatName(Player p){String n=alias(p.getUniqueId());return Component.text(n.isEmpty()?p.getName():n,NamedTextColor.WHITE);}
     Component tabName(Player p){String n=alias(p.getUniqueId());return n.isEmpty()?Component.text(p.getName(),NamedTextColor.WHITE):Component.text(n,NamedTextColor.WHITE).append(Component.text(" ("+p.getName()+")",NamedTextColor.GRAY));}
     void clearBase(Player p){Display d=displays.remove(p.getUniqueId());if(d!=null){if(Objects.equals(p.displayName(),d.chat()))p.displayName(d.beforeChat());if(Objects.equals(p.playerListName(),d.tab()))p.playerListName(d.beforeTab());}}
@@ -115,5 +145,5 @@ final class NicknameService implements Listener,TabExecutor,AutoCloseable {
         else return List.of();
         String prefix=NicknameDirectory.key(a[a.length-1]);return vals.stream().distinct().filter(x->NicknameDirectory.key(x).startsWith(prefix)).limit(100).toList();
     }
-    @Override public void close(){HandlerList.unregisterAll(this);for(Player p:Bukkit.getOnlinePlayers())clearBase(p);dir.close();}
+    @Override public void close(){if(mapDisplay!=null){try{mapDisplay.close();}catch(RuntimeException|LinkageError ex){plugin.getLogger().warning("BlueMap nickname close: "+ex.getClass().getSimpleName());}mapDisplay=null;}HandlerList.unregisterAll(this);for(Player p:Bukkit.getOnlinePlayers())clearBase(p);dir.close();}
 }

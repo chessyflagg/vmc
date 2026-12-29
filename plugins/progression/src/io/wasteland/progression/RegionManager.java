@@ -1272,7 +1272,7 @@ final class RegionManager implements Listener, RegionQueryService, RegionContrib
         for (var rk : ranks) {
             if (shown++ >= 15) break;
             sender.sendMessage(String.format(Locale.ROOT, "§7%d. §f%s §e%.1f 分 §7(%d项) %s",
-                    shown, rk.playerName(), rk.totalScore(), rk.contributedGoals(),
+                    shown, plugin.friendlyStoredPlayer(rk.playerUuid(),rk.playerName()), rk.totalScore(), rk.contributedGoals(),
                     rk.distinguished() ? "§6★杰出贡献者" : ""));
         }
     }
@@ -1429,7 +1429,7 @@ final class RegionManager implements Listener, RegionQueryService, RegionContrib
 
             List<String> topNames = ledger.rankings(r.id()).stream()
                     .limit(3)
-                    .map(rk -> rk.playerName() + " (" + String.format(Locale.ROOT, "%.0f", rk.totalScore()) + "分"
+                    .map(rk -> plugin.friendlyStoredPlayer(rk.playerUuid(),rk.playerName()) + " (" + String.format(Locale.ROOT, "%.0f", rk.totalScore()) + "分"
                             + (rk.distinguished() ? "★" : "") + ")")
                     .toList();
 

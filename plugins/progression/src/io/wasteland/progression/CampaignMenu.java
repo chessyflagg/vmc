@@ -60,6 +60,7 @@ final class CampaignMenu implements InventoryHolder {
     final Map<Integer, MenuAction> actions = new HashMap<>();
     final Inventory inventory;
     private final UiBackend ui;
+    private final java.util.function.BiFunction<String,String,String> displayPlayer;
     boolean busy;
 
     CampaignMenu(Player p, CampaignLedger ledger, HandbookSnapshot snap, Page page, int selectedChapter, String selectedActivity) {
@@ -71,6 +72,10 @@ final class CampaignMenu implements InventoryHolder {
     }
 
     CampaignMenu(Player p, CampaignLedger ledger, HandbookSnapshot snap, Page page, int selectedChapter, String selectedActivity, String selectedRegionId, UiBackend ui) {
+        this(p,ledger,snap,page,selectedChapter,selectedActivity,selectedRegionId,ui,(uuid,raw)->raw);
+    }
+    CampaignMenu(Player p, CampaignLedger ledger, HandbookSnapshot snap, Page page, int selectedChapter, String selectedActivity, String selectedRegionId, UiBackend ui, java.util.function.BiFunction<String,String,String> displayPlayer) {
+        this.displayPlayer=Objects.requireNonNull(displayPlayer);
         this.owner = p.getUniqueId();
         this.era = ledger.era();
         this.chapter = selectedChapter;
@@ -727,7 +732,7 @@ final class CampaignMenu implements InventoryHolder {
         put(8, Material.CLOCK, "§f刷新", List.of("§7重新读取荣誉记录"), MenuAction.refresh());
 
         for (int i = 0; i < 4; i++) {
-            String n = l.pioneerName(i);
+            String n = displayPlayer.apply(l.pioneer(i),l.pioneerName(i));
             List<String> lore = new ArrayList<>();
             lore.add(n.isBlank() ? "§7尚未完成" : "§f推动者：" + n);
             if (!n.isBlank()) lore.add("§7" + l.completedAt(i));

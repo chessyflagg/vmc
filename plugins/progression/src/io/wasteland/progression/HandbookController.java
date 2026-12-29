@@ -24,6 +24,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 final class HandbookController {
     interface Gateway {
         HandbookSnapshot collect(Player p, boolean forceRefresh);
+        default String displayPlayer(String uuid,String raw){return raw;}
         boolean campaignDonate(Player p, String goalKey, int amount);
         boolean campaignReport(Player p, String goalKey);
         boolean campaignClaim(Player p, String receiptId);
@@ -127,7 +128,7 @@ final class HandbookController {
                 page = Page.WORLD;
             }
             HandbookSnapshot snap = gateway.collect(p, forceRefresh);
-            p.openInventory(new CampaignMenu(p, ledger, snap, page, chapter, activityKey, regionId, ui).getInventory());
+            p.openInventory(new CampaignMenu(p, ledger, snap, page, chapter, activityKey, regionId, ui, gateway::displayPlayer).getInventory());
         } catch (RuntimeException | LinkageError ex) {
             logger.log(Level.WARNING, "Could not open handbook page " + page, ex);
             p.sendMessage("§e幸存者手册暂不可用，可先使用 /wq 或 /quests。");
