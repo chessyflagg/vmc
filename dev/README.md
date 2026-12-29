@@ -4,6 +4,10 @@
 
 开发环境可按需加载插件，使用独立的测试世界、配置和端口。测试目录应位于源码及正式服务器目录之外，不导入线上玩家数据。
 
+## 依赖
+
+使用 [依赖获取](DEPENDENCIES.md) 中的统一入口下载已锁定的公开依赖、构建补丁或收集授权本地 JAR。只改文档、网页和部分纯逻辑时无需安装 Paper。
+
 ## 环境准备
 
 1. 安装 Git、Python 3.11/3.12、Java 25（编译需 JDK）。在仓库根目录安装 Python 依赖：`python -m pip install -r dev/requirements.txt`（建议自己创建 venv；不修改系统 Python）。
@@ -31,16 +35,18 @@ python ops/dev.py setup-dev --root ../vmc-dev-land --jdk /path/to/jdk25 --assets
 
 ```sh
 python ops/dev.py check --type auto
+python ops/dev.py check --type rules --type fresh
+python ops/dev.py check --type pure
 python ops/dev.py check --type auto --base origin/main
 python ops/dev.py check --type guide
 python ops/dev.py check --type packs
 python ops/dev.py check --type core --root ../vmc-dev --jdk /path/to/jdk25 --assets /path/to/authorized-jars
-python ops/dev.py check --type extras --extra-modules guide-locale --root ../vmc-dev --jdk /path/to/jdk25 --assets /path/to/authorized-jars
+python ops/dev.py check --type extras --extra-modules guide-locale --jdk /path/to/jdk25 --assets /path/to/authorized-jars
 ```
 
 auto 按当前 diff/未跟踪文件或与 --base 的差异选择组件，无变化时提示无变更。可以明确重复 --type 选择多项。日常无需 clean commit 或正式服环境，check 只在临时目录构建。网页和规则变动运行既有离线投影与链接检查；若规则快照已过期，应从审核过的实例或安全样例更新投影，不绕过检查。客户端包只验证清单/覆盖配置，不声称图形兼容。core 使用现行主构建和五项代表性测试；extras 可选择模块，无授权词库时只编译、明确不会生成可部署 JAR，TPGuard 如需可用 --progression-jar 指定已有审核产物。新增机制/权限/迁移还需要实际隔离测试。
 
-首次运行后 Paper 会生成部分构建库。check 收集精确的锁定文件到开发目录 deps/；不会自动换不同版本或复制不在锁里的 JAR。剩余依赖通过 --assets 按合法来源取得。文档和网页检查不要求 Java 依赖。 
+Paper 首次运行后会生成部分构建库。构建检查支持直接通过 `--assets` 提供依赖目录，不需要创建完整测试服；按模块收集所需依赖到临时目录。剩余依赖通过 --assets 按合法来源取得。文档和网页检查不要求 Java 依赖。
 
 ## 添加新插件或模组
 

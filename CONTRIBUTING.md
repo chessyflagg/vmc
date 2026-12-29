@@ -4,7 +4,7 @@
 
 ## 提交流程
 
-1. 克隆仓库，更新 `main`，创建功能分支：
+1. 外部贡献者在 GitHub Fork 本项目，克隆自己的 Fork；有写入权限的协作者可直接克隆原仓库。更新 `main` 后创建功能分支：
 
    ```sh
    git pull --ff-only origin main
@@ -18,8 +18,8 @@
    python ops/dev.py check --type auto --base origin/main
    ```
 
-   新增玩法、权限或数据迁移时，使用独立测试服验证代表性路径。新服配置改动运行 `python fresh/profile_check.py`；确认静态文件变更后可使用 `--refresh`。
-4. 推送功能分支，创建 Pull Request，由另一位维护者审核合并。不要强推或覆盖其他协作者的工作。
+   仅需公开环境的检查也会由 GitHub PR 自动运行。需要完整插件编译的改动按 [依赖获取](dev/DEPENDENCIES.md) 准备材料。新增玩法、权限或数据迁移时，使用独立测试服验证代表性路径。新服配置改动运行 `python fresh/profile_check.py`；确认静态文件变更后可使用 `--refresh`。
+4. 推送功能分支至自己的 Fork 或原仓库，创建指向 VMC `main` 的 Pull Request，由另一位维护者审核合并。不要强推或覆盖其他协作者的工作。
 5. 合并到 `main` 不会自动更新游戏服务器。由服务器维护者按照[发布文档](docs/DEPLOY.md)安排上线。
 
 ## PR 说明

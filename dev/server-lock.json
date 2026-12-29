@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Reference metadata for current server; no JAR or private config is bundled. Third-party sources are descriptor references unless verified separately. Only Paper can be automatically downloaded (official pinned object).",
+  "note": "Pinned server artifacts. Exact matching public publisher files can be downloaded by ops/dependencies.py; other artifacts require authorized local inputs or source rebuild. No third-party JAR is redistributed.",
   "paper": {
     "version": "26.4.1",
     "build": 81,
@@ -17,9 +17,14 @@
       "file": "AirdropPro-2.2.0.jar",
       "sha256": "9aaaad58ffaeab265925543231c436d84e37199fb8e64bcb5cdb65b0fdbfab45",
       "requires": [],
-      "source": "https://modrinth.com/plugin/airdrop-pro",
+      "source": "https://modrinth.com/project/g02NMvBU/version/YIg2z1sa",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/g02NMvBU/versions/YIg2z1sa/AirdropPro-2.2.0.jar",
+        "size": 84175,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "bbanners",
@@ -29,9 +34,14 @@
       "requires": [
         "DefCoreLib"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/ZLCohjKw/version/8qxgD3oQ",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/ZLCohjKw/versions/8qxgD3oQ/BetterBanners-0.5.0.jar",
+        "size": 28149,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "BlockShips",
@@ -41,9 +51,14 @@
       "requires": [
         "DefCoreLib"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/18sjyZwv/version/c2z7kAVU",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/18sjyZwv/versions/c2z7kAVU/BlockShips-0.0.19.jar",
+        "size": 506367,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "Chunky",
@@ -51,9 +66,14 @@
       "file": "Chunky-Paper-1.5.123.jar",
       "sha256": "3666cb5fe003a977db0d4acc3519584d3a08f3ddb2d0dd9f92e99ca54e58dc3b",
       "requires": [],
-      "source": "https://modrinth.com/plugin/chunky",
+      "source": "https://modrinth.com/project/fALzjamp/version/OHR5NWjD",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/fALzjamp/versions/OHR5NWjD/Chunky-Paper-1.5.123.jar",
+        "size": 405400,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "FancyNpcs",
@@ -61,9 +81,14 @@
       "file": "FancyNpcs-2.13.0.jar",
       "sha256": "37625a6415a111ad2e1025054cfa7e2cd0888fa27d3e09c1ec5b5a5e3297c18e",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/EeyAn23L/version/dUW8LoKR",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/EeyAn23L/versions/dUW8LoKR/FancyNpcs-2.13.0.jar",
+        "size": 7470871,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "PatsPets",
@@ -71,9 +96,14 @@
       "file": "HeadPets-1.0.2.jar",
       "sha256": "eef965ca902c4289a276cff3f3dae75059ceac2c877e338137f08cf6959a14c3",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/oA5HFojN/version/jHhtku5g",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/oA5HFojN/versions/jHhtku5g/HeadPets-1.0.2.jar",
+        "size": 75934,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "LandClaimPlugin",
@@ -81,9 +111,14 @@
       "file": "LandClaimPlugin-4.0.2.jar",
       "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/PAlDTriF/version/myVqkpRB",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/PAlDTriF/versions/myVqkpRB/LandClaimPlugin-4.0.2.jar",
+        "size": 3768486,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "mech",
@@ -93,9 +128,14 @@
       "requires": [
         "DefCoreLib"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/bgtIsXbt/version/JET5cGzX",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/bgtIsXbt/versions/JET5cGzX/Mechanism-0.5.0.jar",
+        "size": 98774,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "NobleSteeds",
@@ -103,9 +143,14 @@
       "file": "NobleSteeds-2.0.0.jar",
       "sha256": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://hangar.papermc.io/Rismr1/NobleSteeds/versions/2.0.0/",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://hangarcdn.papermc.io/plugins/Rismr1/NobleSteeds/versions/2.0.0/PAPER/NobleSteeds-2.0.0.jar",
+        "size": 2196596,
+        "match": "publisher Hangar API SHA256 equals lock"
+      }
     },
     {
       "name": "P3TpaCouponDurableBridge",
@@ -126,9 +171,14 @@
       "file": "Quests-5.3.2.jar",
       "sha256": "d969b77c5beb8f08d54538e43cdb4765507d7faf3bf08e5ffb03d1ebe39140c0",
       "requires": [],
-      "source": "https://github.com/PikaMug/Quests",
+      "source": "https://modrinth.com/project/T8iZG3U1/version/fD1cWOQu",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/T8iZG3U1/versions/fD1cWOQu/Quests-5.3.2.jar",
+        "size": 5304165,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "FastMachines",
@@ -138,9 +188,13 @@
       "requires": [
         "Slimefun"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://github.com/wickidcow/SF_FastMachines/releases/tag/v1.0.10",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://github.com/wickidcow/SF_FastMachines/releases/download/v1.0.10/SF_FastMachines1.0.10.jar",
+        "match": "publisher release SHA256 equals lock"
+      }
     },
     {
       "name": "FluffyMachines",
@@ -150,9 +204,13 @@
       "requires": [
         "Slimefun"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://github.com/wickidcow/SF_FluffyMachines/releases/tag/v26.2.26",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://github.com/wickidcow/SF_FluffyMachines/releases/download/v26.2.26/SF_FluffyMachines26.2.26.jar",
+        "match": "publisher release SHA256 equals lock"
+      }
     },
     {
       "name": "JustEnoughGuide",
@@ -174,9 +232,13 @@
       "requires": [
         "Slimefun"
       ],
-      "source": "https://github.com/wickidcow/SF_NetworksExp",
+      "source": "https://github.com/wickidcow/SF_NetworksExp/releases/tag/v1.0.73",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://github.com/wickidcow/SF_NetworksExp/releases/download/v1.0.73/SF_Networks1.0.73.jar",
+        "match": "publisher release SHA256 equals lock"
+      }
     },
     {
       "name": "SlimeTinker",
@@ -186,9 +248,17 @@
       "requires": [
         "Slimefun"
       ],
-      "source": "https://github.com/Sefiraat/SlimeTinker",
+      "source": "https://github.com/wickidcow/Slimefun-Legacy/releases/tag/v4.1.86",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://github.com/wickidcow/Slimefun-Legacy/releases/download/v4.1.86/SFLAddons_1.21.11-26.4.1.zip",
+        "size": 27087994,
+        "archive_sha256": "5f87d8e366d7d84ac213fff09dff2e734e5750ce9d4bc1dd4b24eeef0d45dc27",
+        "member": "SF_SlimeTinker2.0.8.jar",
+        "member_size": 872318,
+        "match": "downloaded publisher ZIP and exact member SHA256 verified"
+      }
     },
     {
       "name": "SkinsRestorer",
@@ -196,9 +266,14 @@
       "file": "SkinsRestorer-15.12.7.jar",
       "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
       "requires": [],
-      "source": "https://skinsrestorer.net",
+      "source": "https://modrinth.com/project/TsLS8Py5/version/kDI5xf0m",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/TsLS8Py5/versions/kDI5xf0m/SkinsRestorer.jar",
+        "size": 8127194,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "Slimefun",
@@ -206,9 +281,14 @@
       "file": "Slimefun-Legacy4.1.86.jar",
       "sha256": "8134042aa0bca68cef9446ac6d397787799874d033f1fe92ab0da7521dd1fe54",
       "requires": [],
-      "source": "https://github.com/wickidcow/Slimefun-Legacy",
+      "source": "https://modrinth.com/project/FSieFSDs/version/x5SF1OnB",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/FSieFSDs/versions/x5SF1OnB/Slimefun-Legacy4.1.86.jar",
+        "size": 9354168,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "SlimefunLegacyTranslation",
@@ -218,9 +298,13 @@
       "requires": [
         "Slimefun"
       ],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://github.com/wickidcow/Slimefun-Legacy/releases/tag/v4.1.86",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://github.com/wickidcow/Slimefun-Legacy/releases/download/v4.1.86/SlimefunLegacyTranslation-1.0.0.jar",
+        "match": "publisher release SHA256 equals lock"
+      }
     },
     {
       "name": "TPHandler",
@@ -228,9 +312,14 @@
       "file": "TPHandler-2.2.0.jar",
       "sha256": "0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/cA4zLaxu/version/cgotWWoU",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/cA4zLaxu/versions/cgotWWoU/tphandler-2.2.0%2Bmc26.4.jar",
+        "size": 105223,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "WastelandGuideLocale",
@@ -292,9 +381,14 @@
       "file": "bluemap-5.31.jar",
       "sha256": "161b6001aa746a047bc42f4938c7f54d55bec43f380114002a6ce46522e8cc9a",
       "requires": [],
-      "source": "https://github.com/BlueMap-Minecraft",
+      "source": "https://modrinth.com/project/swbUV1cr/version/wTJt3v7t",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/wTJt3v7t/bluemap-5.31-paper.jar",
+        "size": 6421490,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "DefCoreLib",
@@ -302,9 +396,14 @@
       "file": "defCoreLib-0.5.0.jar",
       "sha256": "e84d9fab0301ed29917b0e85dc9af745b19dc9f5aa6b6b8bf3ae3798c22ece66",
       "requires": [],
-      "source": "verify official project source; authorized local input required",
+      "source": "https://modrinth.com/project/4DETv3sR/version/1dTGzsnn",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/4DETv3sR/versions/1dTGzsnn/defCoreLib-0.5.0.jar",
+        "size": 1110770,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "voicechat",
@@ -312,9 +411,14 @@
       "file": "voicechat-bukkit-2.6.28.jar",
       "sha256": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
       "requires": [],
-      "source": "https://modrepo.de/minecraft/voicechat/overview",
+      "source": "https://modrinth.com/project/9eGKb6K1/version/D1HSyonS",
       "kind": "external",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/D1HSyonS/voicechat-bukkit-2.6.28.jar",
+        "size": 899751,
+        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
+      }
     },
     {
       "name": "xApocalypse",
@@ -322,7 +426,7 @@
       "file": "xApocalypse-1.8.0-volcano.jar",
       "sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
       "requires": [],
-      "source": "authorized local patched upstream; verify upstream license before distribution",
+      "source": "patches/xapocalypse/README.md (GPL-3.0-only original: https://modrinth.com/plugin/xapocalypse/version/1.8.0)",
       "kind": "patched-upstream",
       "redistribution": "not-bundled; verify license"
     }

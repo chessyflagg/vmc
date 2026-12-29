@@ -1,15 +1,26 @@
 # JEG Legacy 2.1.78 P4 窄修候选
 
 ## 边界
-- 正式服仍使用原 JEG 2.1.78；本目录仅候选。升级时优先查看 Legacy 官方是否已修复，若已修复移除补丁。
+- 目前发布锁定的 JEG 是 2.1.78-P4 窄补丁，本目录维护其源码构建方式。升级时优先查看 Legacy 官方是否已修复，若已修复移除补丁。
 - 原版 SHA256 4a82fc85365c140283a98ebeb89ae3ae41ad563f7f2728acffeddfb358eaed8d。
 - 候选 SHA256 9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9。
 - 只变化 RecipeCompletionUtils.class 与 plugin.yml 版本；未修改物品 ID、注册、配方、语言词库、研究权限。
 - 仅对精确 2.1.78 / 2.1.78-p4-fix 适配 GuideLocale 守卫；其他版本仍拒绝。核对新官方版本时先审源码小差异，再决定重新应用补丁或移除，不直接放宽版本。
 
-## 复现
-使用原版官方 tag https://github.com/wickidcow/SF_JustEnoughGuide/tree/v2.1.78 与 manifest.json 校验值；保留原版字节、原始源码、JEG-2.1.78-p4.patch、build-patch.py、NOTICE.md、LogicTest.java。编译环境 JDK25.0.3；依赖通过 manifest.json 校验，额外编译依赖不作为运行时插件安装。
-用 `python3 build-patch.py` 构建，输出候选 jar；校验只两项变化。版本升级需要重新 pin 原始 SHA、原文件 SHA、实际依赖与验证脚本，否则构建应拒绝。
+## 构建
+
+原版由发布方 [v2.1.78](https://github.com/wickidcow/SF_JustEnoughGuide/releases/tag/v2.1.78) 获取，补丁源码及原版校验值见 `manifest.json`。
+
+```sh
+python ops/dependencies.py --scope patches --out ../vmc-assets --download
+python patches/jeg/build-patch.py --original ../vmc-assets/SF_JustEnoughGuide2.1.78-original.jar --deps ../vmc-assets --jdk /path/to/jdk25 --out ../SF_JustEnoughGuide2.1.78.jar
+```
+
+若缺少 Paper API 等库，可从独立开发实例的 `libraries/` 收集。构建只应用现有补丁并核对两处变化与原参考制品。候选 ZIP 哈希若不同，需要审查后才更新本地锁；不自动更新正式服。
+
+## 重建记录（2026-12-29）
+
+使用独立 Windows JDK25.0.3 构建，候选 SHA256 与现行版本锁逐字节一致：`9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9`。
 
 ## 实测记录 (2026-12-28)
 - 2.1.79 原版同样 NPE；上游2.3.3填充/合成通过但现有中文搜索API不兼容。

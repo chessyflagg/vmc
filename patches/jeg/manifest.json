@@ -41,5 +41,9 @@
     "ViaVersion-5.13.1.jar": "8c3ddd053a536b77f1a7fedb2846b08c216000f9dd6f40e3f2980ef28938a29f",
     "voicechat-bukkit-2.6.28.jar": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
     "xApocalypse-1.8.0-volcano.jar": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a"
+  },
+  "changed_entry_sha256": {
+    "com/balugaq/jeg/utils/RecipeCompletionUtils.class": "b3b16ac36554553cced8cfcb0c4144d637d920f23d2f43f5504b91099686150e",
+    "plugin.yml": "9aa18fcb0a4f2b414c6cdf214306b100e310f6495491351333949776215527db"
   }
 }

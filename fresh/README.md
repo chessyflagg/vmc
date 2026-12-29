@@ -21,7 +21,7 @@ cd vmc
 python -m pip install -r dev/requirements.txt
 ```
 
-根据[服务端依赖清单](../dev/server-lock.json)准备相应版本的第三方插件。安装器会校验文件哈希，并在需要时从官方渠道下载锁定版本的 Paper。其他第三方 JAR 从各插件的合法来源获取，不随本仓库分发。
+根据[依赖获取指南](../dev/DEPENDENCIES.md)下载对应版本的插件并重建两个上游补丁。安装器会校验文件哈希；Paper 可由安装器下载。第三方 JAR 不随本仓库分发。
 
 提供授权的 Slimefun 中文词库目录。若还需从源码构建 GuideLocale 或 MechanicalLocale，请准备相应授权资源，详见[插件构建](../build/OPTIONAL-PLUGINS.md)。
 

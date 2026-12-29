@@ -12,14 +12,8 @@ import zipfile
 from pathlib import Path
 from build import ROOT, argfile, check, run, sha
 
-COMMON = [
-    "paper-api-26.4.1.build.81-alpha.jar", "adventure-api-5.2.0.jar",
-    "adventure-key-5.2.0.jar", "adventure-text-serializer-plain-5.2.0.jar",
-    "adventure-text-serializer-legacy-5.2.0.jar", "adventure-text-minimessage-5.2.0.jar",
-    "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar",
-    "brigadier-1.3.11.jar", "gson-2.15.0.jar", "guava-33.8.0-jre.jar",
-    "snakeyaml-2.2.jar",
-]
+COMMON = json.loads((ROOT/"build/optional-plugins.lock.json").read_text(encoding="utf-8"))["common_dependencies"]
+
 PROGRESSION_API = [
     "io/wasteland/progression/api/AccountEntitlementService.class",
     "io/wasteland/progression/season/AccountEntitlementLedger.class",

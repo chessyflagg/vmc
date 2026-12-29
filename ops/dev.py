@@ -128,20 +128,22 @@ def order(names,requested):
         visiting.remove(n);ordered.append(n)
     for n in requested:add(n)
     return ordered
-def refresh_deps(dev,assets):
-    roots=[*assets,dev/"server",dev/"server"/"plugins"]
-    dest=dev/"deps";dest.mkdir(exist_ok=True)
+def collect_deps(dest,roots,needed=None):
+    dest.mkdir(parents=True,exist_ok=True)
     missing=[]
-    for d in dep_entries():
+    entries=[d for d in dep_entries() if needed is None or d["file"] in needed]
+    for d in entries:
         t=dest/d["file"]
         if t.is_file() and not t.is_symlink() and digest(t)==d["sha256"]:continue
         require(not t.exists(),"dependency target exists but hash changed: "+t.name)
         src=locate(roots,d["file"],d["sha256"],d["layout"])
         if src:shutil.copyfile(src,t)
         else:missing.append(d["file"])
-    print("BUILD_DEPENDENCIES",len(dep_entries())-len(missing),"/",len(dep_entries()))
+    print("BUILD_DEPENDENCIES",len(entries)-len(missing),"/",len(entries))
     if missing: print("Still needed for full builds:",", ".join(missing))
     return missing
+def refresh_deps(dev,assets):
+    return collect_deps(dev/"deps",[*assets,dev/"server",dev/"server"/"plugins"])
 def setup(a):
     d,names=manifest();dev=devroot(a.root,new=True);free_port(a.port)
     assets=[p.resolve() for p in a.assets]
@@ -225,7 +227,7 @@ def server(a):
 
 def invoke(n,*a):subprocess.run([sys.executable,"-B",str(ROOT/n),*map(str,a)],cwd=ROOT,check=True)
 def docs_check():
-    for n in ("README.md","CONTRIBUTING.md","docs/DEPLOY.md"):
+    for n in ("README.md","CONTRIBUTING.md","docs/DEPLOY.md","dev/README.md","fresh/README.md","dev/DEPENDENCIES.md"):
         p=ROOT/n
         for link in re.findall(r"\]\(([^)]+)\)",p.read_text(encoding="utf-8")):
             if "://" in link or link.startswith("#"):continue
@@ -240,13 +242,14 @@ def changed(base):
 def select(paths):
     checks=set()
     for p in paths:
-        if p.startswith("packs/"):checks.add("packs")
+        if p.endswith(".md"):checks.add("docs")
+        elif p.startswith("packs/"):checks.add("packs")
         elif p.startswith("fresh/"):checks.add("fresh")
-        elif p.startswith("rules/") or p=="guide/content/p3-plan.json":checks.update(("guide","fresh"))
+        elif p.startswith("rules/") or p=="guide/content/p3-plan.json":checks.update(("guide","fresh","rules"))
         elif p.startswith("guide/"):checks.add("guide")
         elif p.startswith(("plugins/tp-guard/","locale/","build/optional-")):checks.add("extras")
         elif p.startswith(("plugins/","build/","examples/")):checks.add("core")
-        elif p.startswith(("dev/","ops/","patches/")):checks.add("tools")
+        elif p.startswith(("dev/","ops/","patches/",".github/")):checks.add("tools")
         else:checks.add("docs")
     return checks
 def check(a):
@@ -266,30 +269,38 @@ def check(a):
     if "docs" in selected:docs_check()
     if "tools" in selected:
         import ast
-        for path in [* (ROOT/"ops").glob("*.py"), *(ROOT/"dev").glob("*.py")]:ast.parse(path.read_bytes(),filename=str(path))
+        for folder in ("ops","dev","fresh","build","patches"):
+            for path in (ROOT/folder).rglob("*.py"):ast.parse(path.read_bytes(),filename=str(path))
         print("TOOLS_SYNTAX_OK")
     if "fresh" in selected:invoke("fresh/profile_check.py")
+    if "pure" in selected:invoke("ops/pure_checks.py",*( ["--jdk",a.jdk] if a.jdk else []))
+    if "rules" in selected:invoke("ops/rules_check.py")
     if "guide" in selected:
         yaml_module();invoke("guide/test_demo.py")
     with tempfile.TemporaryDirectory(prefix="vmc-dev-check-") as t:
         out=Path(t)
         if "packs" in selected:invoke("packs/build_packs.py","--out",out/"packs")
         if "core" in selected or "extras" in selected:
-            require(a.root is not None,"--root required for Java checks (setup-dev)")
-            dev=devroot(a.root);missing=refresh_deps(dev,[p.resolve() for p in a.assets])
-            core_files={x["file"] for x in jsonfile(ROOT/"build/dependencies.lock.json")["dependencies"]}
-            require(not (set(missing) & core_files),"complete core pinned build dependencies first; see setup-dev report")
-            java=java_path(a.jdk,compiler=True);jdk=Path(java).resolve().parent.parent
             mods=a.extra_modules or ["tp-guard","guide-locale","mechanical-locale"]
             progression=a.progression_jar
-            if "core" in selected or ("extras" in selected and "tp-guard" in mods and progression is None):
-                invoke("build/build.py","--jdk",jdk,"--deps",dev/"deps","--out",out/"core","--verify")
+            full_core="core" in selected or ("extras" in selected and "tp-guard" in mods and progression is None)
+            need=set()
+            if full_core:need.update(x["file"] for x in jsonfile(ROOT/"build/dependencies.lock.json")["dependencies"])
+            if "extras" in selected:
+                optional=jsonfile(ROOT/"build/optional-plugins.lock.json")
+                need.update(optional["common_dependencies"])
+                for mod in mods:need.update(optional["modules"][mod]["dependencies"])
+            roots=[p.resolve() for p in a.assets]
+            if a.root:
+                dev=devroot(a.root);roots.extend([dev/"deps",dev/"server",dev/"server"/"plugins"])
+            deps=out/"deps";missing=collect_deps(deps,roots,need)
+            require(not missing,"Missing selected build inputs; see dev/DEPENDENCIES.md")
+            java=java_path(a.jdk,compiler=True);jdk=Path(java).resolve().parent.parent
+            if full_core:
+                invoke("build/build.py","--jdk",jdk,"--deps",deps,"--out",out/"core","--verify")
                 progression=out/"core"/"progression.jar"
             if "extras" in selected:
-                extra=jsonfile(ROOT/"build/optional-plugins.lock.json")["modules"]
-                needed={f for mod in mods for f in extra[mod]["dependencies"]}
-                require(not set(missing)&needed,"missing affected optional plugin dependencies")
-                args=["--jdk",jdk,"--deps",dev/"deps","--out",out/"extras","--modules",*mods,"--verify"]
+                args=["--jdk",jdk,"--deps",deps,"--out",out/"extras","--modules",*mods,"--verify"]
                 if progression:args+=["--progression-jar",progression]
                 if a.resource_jars:args+=["--resource-jars",a.resource_jars]
                 elif a.private_resources:args+=["--private-resources",a.private_resources]
@@ -311,7 +322,7 @@ def parser():
     v.add_argument("--root",type=Path,required=True);v.add_argument("--jdk",type=Path);v.add_argument("--heap-mib",type=int,default=2048)
     v.add_argument("--dry-run",action="store_true");v.set_defaults(fn=server)
     c=sub.add_parser("check",help="select checks based on source changes or explicitly")
-    c.add_argument("--type",action="append",choices=("auto","docs","guide","core","extras","packs","tools","fresh"))
+    c.add_argument("--type",action="append",choices=("auto","docs","guide","core","extras","packs","tools","fresh","pure","rules"))
     c.add_argument("--base");c.add_argument("--root",type=Path);c.add_argument("--jdk",type=Path);c.add_argument("--assets",type=Path,action="append",default=[])
     c.add_argument("--extra-modules",nargs="+",choices=("tp-guard","guide-locale","mechanical-locale"),default=None)
     c.add_argument("--progression-jar",type=Path)

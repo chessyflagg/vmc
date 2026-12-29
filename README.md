@@ -5,7 +5,8 @@ Volcano 末世服的服务端源码、配置及维护工具。基于 Minecraft J
 ## 使用文档
 
 - [安装与部署](fresh/README.md)：创建新的游戏服务器，初始进度为第一章。
-- [开发环境](dev/README.md)：本地运行、构建插件、测试与添加依赖。
+- [开发环境](dev/README.md)：本地运行、构建插件与测试。
+- [依赖获取](dev/DEPENDENCIES.md)：固定版本下载与补丁构建。
 - [贡献指南](CONTRIBUTING.md)：提交修改、代码审查及合并流程。
 - [版本发布与更新](docs/DEPLOY.md)：将审核后的变更应用到已有服务器。
 

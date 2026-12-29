@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "artifacts": [
+    {
+      "file": "xApocalypse-1.8.0.jar",
+      "sha256": "aa4c01f53a6a793d511c9feb34900e415d6665c43e5ce5bf198bec52229281f6",
+      "source": "https://modrinth.com/plugin/xapocalypse/version/1.8.0",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/kgjpQWyi/versions/qx2r37ck/xApocalypse-1.8.0.jar",
+        "size": 601927
+      }
+    },
+    {
+      "file": "SF_JustEnoughGuide2.1.78-original.jar",
+      "sha256": "4a82fc85365c140283a98ebeb89ae3ae41ad563f7f2728acffeddfb358eaed8d",
+      "source": "https://github.com/wickidcow/SF_JustEnoughGuide/releases/tag/v2.1.78",
+      "download": {
+        "url": "https://github.com/wickidcow/SF_JustEnoughGuide/releases/download/v2.1.78/SF_JustEnoughGuide2.1.78.jar",
+        "size": 5406730
+      }
+    },
+    {
+      "file": "asm-9.11.1.jar",
+      "sha256": "ae4e6e10d59d0a1500317764b21881ad883f8550e33c66e6142f7032c6fb566c",
+      "layout": "libraries/org/ow2/asm/asm/9.11.1/asm-9.11.1.jar",
+      "source": "Maven Central exact version",
+      "download": {
+        "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.11.1/asm-9.11.1.jar"
+      }
+    },
+    {
+      "file": "fastutil-8.5.19.jar",
+      "sha256": "c767a6bdcb7cb52fe1315ca1f4891389a75e63b2a15a6629865d7740dd3a8cf2",
+      "layout": "libraries/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar",
+      "source": "Maven Central exact version",
+      "download": {
+        "url": "https://repo.maven.apache.org/maven2/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar"
+      }
+    },
+    {
+      "file": "error_prone_annotations-2.52.0.jar",
+      "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+      "layout": "libraries/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar",
+      "source": "Maven Central exact version",
+      "download": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar"
+      }
+    },
+    {
+      "file": "checker-qual-3.49.5.jar",
+      "sha256": "508c83c62c344f6f7ee28f47b88a8797d6116d043bfd1ca0576c828dd1df2880",
+      "layout": "libraries/org/checkerframework/checker-qual/3.49.5/checker-qual-3.49.5.jar",
+      "source": "Maven Central exact version",
+      "download": {
+        "url": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.49.5/checker-qual-3.49.5.jar"
+      }
+    },
+    {
+      "file": "annotations-26.0.2.jar",
+      "sha256": "2037be378980d3ba9333e97955f3b2cde392aa124d04ca73ce2eee6657199297",
+      "layout": "libraries/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar",
+      "source": "Maven Central exact version",
+      "download": {
+        "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar"
+      }
+    }
+  ]
+}

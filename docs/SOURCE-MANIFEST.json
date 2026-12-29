@@ -1,6 +1,18 @@
 {
   "description": "Audited baseline imports and reviewed portable maintenance exports through 2026-12-29; excludes manifest itself.",
   "files": {
+    ".gitattributes": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "6a4d0338fc00dc51f8aa08181892deedc0231e80cf7165ab1de10399bcd2f37d",
+      "source_sha256": "6a4d0338fc00dc51f8aa08181892deedc0231e80cf7165ab1de10399bcd2f37d",
+      "transform": "no server runtime/player state or third-party binary"
+    },
+    ".github/workflows/check.yml": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "bc6bd7f49fb2ebfc1552eef4cfb21f87cd60205b3fd67e3abd36fef4bc3eb15f",
+      "source_sha256": "bc6bd7f49fb2ebfc1552eef4cfb21f87cd60205b3fd67e3abd36fef4bc3eb15f",
+      "transform": "no server runtime/player state or third-party binary"
+    },
     ".gitignore": {
       "origin": "authored maintenance baseline",
       "repo_sha256": "ba3ec99c880282b9fb6cd8eefec18c38e87ac426f3fbab041a1c3b18d450fbcc",
@@ -9,15 +21,15 @@
     },
     "CONTRIBUTING.md": {
       "origin": "authored collaboration maintenance entry",
-      "repo_sha256": "99811d2b692abd56b76fc80ce0bc07f1a061c657b0a3ab31bb98e420f838bc38",
+      "repo_sha256": "62d9720b4536003e4ce44d97735fc8756297c5378f524c7462df357a7a805826",
       "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "transform": "documentation: concise navigation and practical usage"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "187a3f0b524e4dd236b4ff5f3678c327032353d67892d63b2c94327a1249113b",
+      "repo_sha256": "505a73fbed333c08175659f75c8fd6390f310a78016ff13a9007cf276b229b15",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "documentation: concise navigation and practical usage"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
@@ -33,9 +45,9 @@
     },
     "build/build-extras.py": {
       "origin": "reviewed P1 export: build/build-extras.py",
-      "repo_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
+      "repo_sha256": "641834628019e73082a1e1eccdefab3d3f3c749f347cc24096fd8a6554363cf5",
       "source_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
-      "transform": "none"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "build/build.py": {
       "origin": "maintainer export export:build/build.py",
@@ -51,9 +63,9 @@
     },
     "build/optional-plugins.lock.json": {
       "origin": "reviewed P1 export: build/optional-plugins.lock.json",
-      "repo_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
+      "repo_sha256": "3bdaa69c16538755ef45002db85bce2a1479f46c70ecc26a4fdb2499b5c7703c",
       "source_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
-      "transform": "none"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "build/tests/ActivityPolicySmoke.java": {
       "origin": "maintainer export export:build/tests/ActivityPolicySmoke.java",
@@ -61,11 +73,23 @@
       "source_sha256": "c5dab468104979cfa0dea1893ccfca5b3b938e3371992722c823ab74443433d8",
       "transform": "none"
     },
+    "dev/DEPENDENCIES.md": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "274734a6ab9785da8e580756ea55cfe01020bbebabdad3e913aafc3728ff5145",
+      "source_sha256": "274734a6ab9785da8e580756ea55cfe01020bbebabdad3e913aafc3728ff5145",
+      "transform": "no server runtime/player state or third-party binary"
+    },
     "dev/README.md": {
       "origin": "authorized developer environment tooling/metadata",
-      "repo_sha256": "e4b54421cac17b26e002719736117c08bf44862d9891239f33cf3b0ffe2b1e18",
+      "repo_sha256": "cc493af115f5c5897a496b5cc5c7cf4b0ccac152ca9b00697dee3b6f079a62ec",
       "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
-      "transform": "documentation: concise navigation and practical usage"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
+    },
+    "dev/patch-inputs.json": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "32bffb1b6ef044ec9a9fba083d0147015b45f0d44c294e7c05128e25cbfbddf4",
+      "source_sha256": "32bffb1b6ef044ec9a9fba083d0147015b45f0d44c294e7c05128e25cbfbddf4",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "dev/requirements.txt": {
       "origin": "authorized developer environment tooling/metadata",
@@ -75,9 +99,9 @@
     },
     "dev/server-lock.json": {
       "origin": "authorized developer environment tooling/metadata",
-      "repo_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
+      "repo_sha256": "0ecdf8124f25bdf5477a378ad8f4dbfadd0feb73d7731c0d71f74f269d07fa7d",
       "source_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
-      "transform": "developer entry and current plugin dependency registry"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -111,9 +135,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "a29e6fc73f058e0c0fcde7350c3599a2352922a981e88c6f5803a70311f89990",
+      "repo_sha256": "54cb62109e91f25dfec6791fdfbe96a6e2da63f3ebbbc0169dc67a64e9710ebe",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "fresh profile compatible initialization / documentation"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -141,9 +165,9 @@
     },
     "docs/THIRD-PARTY.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
+      "repo_sha256": "16a30d9af0738321880e27fd61acbeac3e2cb072f0a5ebc4ac4fe459747a06df",
       "source_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
-      "transform": "none"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "examples/rewards-activities/ActivityReuseExample.java": {
       "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
@@ -201,9 +225,9 @@
     },
     "fresh/README.md": {
       "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "b42b807583c6ba403dae6509e02544d9efe408dc4f3560d65d3657877db4aa5f",
+      "repo_sha256": "2e3509429cf3a7997cd9ce623b5c7aabbce4397470275889e9325feadca69256",
       "source_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
-      "transform": "documentation: concise navigation and practical usage"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "fresh/VALIDATION.md": {
       "origin": "reviewed fresh-server static template/source",
@@ -763,11 +787,17 @@
       "source_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "transform": "none"
     },
+    "ops/dependencies.py": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "ca5bd4178aff374addf9f49d83367a4222d75147ef6a95ff3edae961611445e9",
+      "source_sha256": "ca5bd4178aff374addf9f49d83367a4222d75147ef6a95ff3edae961611445e9",
+      "transform": "no server runtime/player state or third-party binary"
+    },
     "ops/dev.py": {
       "origin": "authorized developer environment tooling/metadata",
-      "repo_sha256": "a70ef8188edada25687b0e5ad688875057b03523a22f97bf1f6c78f6efce5f0a",
+      "repo_sha256": "e938730ae573439ee0e5eec233aceba8df887ea73fd7f2fb52f60be570120fa9",
       "source_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
-      "transform": "fresh profile compatible initialization / documentation"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "ops/maintain.py": {
       "origin": "authored collaboration maintenance entry",
@@ -786,6 +816,12 @@
       "repo_sha256": "c6eeb31904b7d97da607c4436aebf5d2c305e8723722ee9302f18a1d5a182011",
       "source_sha256": "c6eeb31904b7d97da607c4436aebf5d2c305e8723722ee9302f18a1d5a182011",
       "transform": "none"
+    },
+    "ops/pure_checks.py": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "193957ab5b726e67e95b1dada54b3bb889229f22ffcf7f2995e1fb81020cff81",
+      "source_sha256": "193957ab5b726e67e95b1dada54b3bb889229f22ffcf7f2995e1fb81020cff81",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "ops/reference/daily-backup.py": {
       "origin": "ops/daily-backup.py",
@@ -840,6 +876,12 @@
       "repo_sha256": "51614510a472bb7d902545d9c8c5f5bb236ba7e7e90202c0fd479a628dfb9f68",
       "source_sha256": "bfa2f298199bf5e2ed4f8ba3442a695308dba12855afedc6650a8c55a4e3a2d1",
       "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/rules_check.py": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "e328152f657b554010fdf1afbd78a05d8a630fa44f6eb719461e74c73a6c95ba",
+      "source_sha256": "e328152f657b554010fdf1afbd78a05d8a630fa44f6eb719461e74c73a6c95ba",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "ops/test_backup_manifest.py": {
       "origin": "maintainer export reuse-20261229:ops/test_backup_manifest.py",
@@ -987,9 +1029,9 @@
     },
     "patches/jeg/README-zh.md": {
       "origin": "patches/jeg/README-zh.md",
-      "repo_sha256": "5e9f4d9e387d39b230a1a3c5688a3dbcb13ec98153c9489fbf24a000c1e5a2a3",
+      "repo_sha256": "2913290b8a3b6333c4159c843dd6ec2871b8b5cebd9030031da8c83dc2b1f136",
       "source_sha256": "5e9f4d9e387d39b230a1a3c5688a3dbcb13ec98153c9489fbf24a000c1e5a2a3",
-      "transform": "none"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "patches/jeg/RecipeCompletionUtils.java": {
       "origin": "patches/jeg/RecipeCompletionUtils.java",
@@ -999,15 +1041,45 @@
     },
     "patches/jeg/build-patch.py": {
       "origin": "patches/jeg/build-patch.py",
-      "repo_sha256": "fd09cccdfe69d14001a3256c770a327c784387e6aee70bc0141abfc02873d4c4",
+      "repo_sha256": "56b9a9f5f3e2dfc8c806f416018f23cbfc65587eb8a5c099a1cf1afeb63f17f4",
       "source_sha256": "91d1203583bc46db5c20b2d860a052ab05b67e5e4add03a3423a8090b16337eb",
-      "transform": "explicit dependency directory; javac on PATH or override"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "patches/jeg/manifest.json": {
       "origin": "patches/jeg/manifest.json",
-      "repo_sha256": "5c8346e4ab08175908d1819a72f03bffafa380faabd5bd535441a5c1edfb22ea",
+      "repo_sha256": "85c2b74858276f6513b6718ed510aaca9f220b889a91ffc904c431cd2f35bf64",
       "source_sha256": "5c8346e4ab08175908d1819a72f03bffafa380faabd5bd535441a5c1edfb22ea",
-      "transform": "none"
+      "transform": "external contributor dependencies, portable build, checks or documentation"
+    },
+    "patches/xapocalypse/FrostPatch.java": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "dcf52cbbbde203cb1912ee2408470c6dceef9cb8ce9f8a3419759f566b960972",
+      "source_sha256": "7edf405dc2c2bc38aa3b2ca146ba85d4b368fdee2e27d4d67fc0562fd71f84f5",
+      "transform": "no server runtime/player state or third-party binary"
+    },
+    "patches/xapocalypse/README.md": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "b0b45d7a532ea8a8829df5d1e515ac6f5de618d17a191cf86244d7784e53f845",
+      "source_sha256": "b0b45d7a532ea8a8829df5d1e515ac6f5de618d17a191cf86244d7784e53f845",
+      "transform": "no server runtime/player state or third-party binary"
+    },
+    "patches/xapocalypse/VolcanoFrostHorde.java": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "1c64c392edd9bdcffa4782c1bb7ca75c2bbe2be62a6f6f7009bed2fb9b379705",
+      "source_sha256": "ed624203fc31e0e4e1e77f091e1c54ae794c38c1ec158593e67a1622ea230cf7",
+      "transform": "no server runtime/player state or third-party binary"
+    },
+    "patches/xapocalypse/build-patch.py": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "7d5eba0697aad5b031314c82a61d7169cb48e84e7216c35ddef405c7902137e3",
+      "source_sha256": "7d5eba0697aad5b031314c82a61d7169cb48e84e7216c35ddef405c7902137e3",
+      "transform": "no server runtime/player state or third-party binary"
+    },
+    "patches/xapocalypse/manifest.json": {
+      "origin": "reviewed source / contributor tools",
+      "repo_sha256": "09c726bb070e017ba8b4199a9f8e654a7b9b35501c48b33788e0b6d826c23099",
+      "source_sha256": "09c726bb070e017ba8b4199a9f8e654a7b9b35501c48b33788e0b6d826c23099",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/resources/activity-policy-v1.properties": {
       "origin": "maintained-source-next.zip:progression/resources/activity-policy-v1.properties",

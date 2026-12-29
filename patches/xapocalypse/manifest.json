@@ -1,0 +1,11 @@
+{
+  "upstream": "https://github.com/xdele1edmc14/xApocalypse",
+  "license": "GPL-3.0-only",
+  "original_sha256": "aa4c01f53a6a793d511c9feb34900e415d6665c43e5ce5bf198bec52229281f6",
+  "candidate_sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+  "changed_class_sha256": {
+    "com/deleted/xapocalypse/HordeManager.class": "70962e16a338112806c65a30b74468becf9be2f232f3687e2b81d19dc42d5e30",
+    "com/deleted/xapocalypse/UndeadSpawner.class": "0d2e11187b6b93ffb56445e50c59d202e9f9f28473daaa779c5b579ab68b18f1",
+    "com/deleted/xapocalypse/VolcanoFrostHorde.class": "6b6114d94ff025a98802c05a054551fa372fa22ef3c6a3c5e3c6b74641ecc061"
+  }
+}
