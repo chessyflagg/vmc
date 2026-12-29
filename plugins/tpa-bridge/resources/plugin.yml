@@ -1,0 +1,15 @@
+name: P3TpaCouponDurableBridge
+version: "1.0.0-p3-candidate"
+main: io.wasteland.tpacoupon.TpaCouponDurablePlugin
+api-version: "1.21"
+depend: [TPHandler, WastelandProgression]
+description: Verified production/QA opt-in delegating wrapper binding TPHandler 2.2.0 /tpa coupons to 25 consume-only AccountEntitlementService (no grant, no extra DB).
+commands:
+  p3tpacoupon:
+    description: Console-only READ-ONLY diagnostics for P3TpaCouponDurableBridge (status/balance).
+    usage: /p3tpacoupon <status|balance> <QA_P3_Warp1|QA_P3_Warp2>
+    permission: p3tpacoupon.console
+permissions:
+  p3tpacoupon.console:
+    description: Console-only QA read-only diagnostic guard (runtime also enforces ConsoleCommandSender).
+    default: op

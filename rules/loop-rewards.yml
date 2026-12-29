@@ -1,0 +1,501 @@
+weekly:
+  transport:
+    reward: BAKED_POTATO
+    amount: 8
+    pack:
+      BAKED_POTATO: 12
+      BREAD: 8
+      TORCH: 24
+      COAL: 16
+      SADDLE: 1
+      EXPERIENCE_BOTTLE: 6
+      STRING: 6
+      BONE: 4
+      RAW_COPPER: 8
+      LEATHER: 4
+    bonus-pool:
+      IRON_INGOT: 32
+      COPPER_INGOT: 32
+      COAL: 24
+      TORCH: 32
+      STRING: 12
+      IRON_HORSE_ARMOR: 1
+      EXPERIENCE_BOTTLE: 20
+      BONE: 16
+    coupons: 12
+    display: ''
+  relief:
+    reward: GOLDEN_CARROT
+    amount: 4
+    pack:
+      GOLDEN_CARROT: 8
+      BREAD: 12
+      GLASS_BOTTLE: 12
+      HONEY_BOTTLE: 4
+      STRING: 8
+      EXPERIENCE_BOTTLE: 8
+      SPIDER_EYE: 3
+    bonus-pool:
+      BREAD: 24
+      IRON_INGOT: 32
+      COPPER_INGOT: 16
+      GLASS_BOTTLE: 24
+      SPIDER_EYE: 8
+      FERMENTED_SPIDER_EYE: 4
+      GOLDEN_APPLE: 2
+      EXPERIENCE_BOTTLE: 24
+    coupons: 12
+    display: ''
+  grid:
+    reward: REDSTONE
+    amount: 8
+    pack:
+      REDSTONE: 16
+      IRON_INGOT: 24
+      COPPER_INGOT: 24
+      LAPIS_LAZULI: 12
+      EXPERIENCE_BOTTLE: 10
+      STRING: 8
+      GUNPOWDER: 6
+      RAW_COPPER: 12
+      RAW_GOLD: 8
+    bonus-pool:
+      IRON_INGOT: 64
+      COPPER_INGOT: 64
+      REDSTONE: 40
+      LAPIS_LAZULI: 24
+      REPEATER: 4
+      EXPERIENCE_BOTTLE: 28
+      STRING: 24
+    coupons: 16
+    display: ''
+  fuel:
+    reward: TORCH
+    amount: 24
+    pack:
+      TORCH: 32
+      COAL: 24
+      CAMPFIRE: 4
+      LANTERN: 6
+      COOKED_BEEF: 12
+      EXPERIENCE_BOTTLE: 8
+      GUNPOWDER: 6
+      BONE: 6
+      RAW_GOLD: 8
+    bonus-pool:
+      COAL: 48
+      IRON_INGOT: 32
+      COPPER_INGOT: 24
+      TORCH: 32
+      BREAD: 24
+      LANTERN: 8
+      EXPERIENCE_BOTTLE: 24
+      GUNPOWDER: 16
+    coupons: 12
+    display: ''
+  research:
+    reward: IRON_INGOT
+    amount: 6
+    pack:
+      IRON_INGOT: 24
+      COPPER_INGOT: 24
+      REDSTONE: 16
+      LAPIS_LAZULI: 12
+      AMETHYST_SHARD: 8
+      EXPERIENCE_BOTTLE: 10
+      STRING: 8
+      GUNPOWDER: 4
+      RAW_COPPER: 12
+      RAW_GOLD: 8
+    bonus-pool:
+      IRON_INGOT: 64
+      COPPER_INGOT: 80
+      REDSTONE: 48
+      AMETHYST_SHARD: 12
+      DIAMOND: 4
+      IRON_PICKAXE: 1
+      EXPERIENCE_BOTTLE: 30
+      STRING: 24
+      BONE: 16
+    coupons: 16
+    display: ''
+  perimeter:
+    reward: GOLDEN_CARROT
+    amount: 6
+    pack:
+      GOLDEN_CARROT: 12
+      BONE: 16
+      GUNPOWDER: 12
+      ARROW: 32
+      STRING: 12
+      SHIELD: 1
+      EXPERIENCE_BOTTLE: 12
+      SPIDER_EYE: 4
+    bonus-pool:
+      IRON_INGOT: 48
+      GOLDEN_CARROT: 24
+      BONE: 24
+      GUNPOWDER: 20
+      ARROW: 48
+      SPIDER_EYE: 8
+      GOLDEN_APPLE: 4
+      EXPERIENCE_BOTTLE: 32
+    coupons: 18
+    display: ''
+expeditions:
+  relay:
+    reward: GOLDEN_CARROT
+    amount: 6
+    pack:
+      GOLDEN_CARROT: 12
+      COPPER_INGOT: 20
+      REDSTONE: 16
+      TORCH: 24
+      COMPASS: 1
+      EXPERIENCE_BOTTLE: 10
+      STRING: 8
+      ARROW: 8
+    bonus-pool:
+      IRON_INGOT: 48
+      REDSTONE: 32
+      COPPER_INGOT: 48
+      AMETHYST_SHARD: 8
+      EXPERIENCE_BOTTLE: 28
+      GUNPOWDER: 16
+    coupons: 16
+    display: ''
+  frozen:
+    reward: IRON_INGOT
+    amount: 8
+    pack:
+      IRON_INGOT: 24
+      COPPER_INGOT: 16
+      TORCH: 32
+      COOKED_BEEF: 16
+      IRON_HORSE_ARMOR: 1
+      GOLDEN_APPLE: 2
+      EXPERIENCE_BOTTLE: 16
+      ARROW: 16
+      GUNPOWDER: 8
+    bonus-pool:
+      IRON_INGOT: 64
+      COPPER_INGOT: 48
+      COAL: 32
+      DIAMOND: 6
+      TORCH: 48
+      GOLDEN_CARROT: 24
+      DIAMOND_PICKAXE: 1
+      EXPERIENCE_BOTTLE: 40
+      BONE: 24
+      GUNPOWDER: 24
+    coupons: 20
+    display: ''
+  laboratory:
+    reward: GOLDEN_CARROT
+    amount: 8
+    pack:
+      IRON_INGOT: 32
+      COPPER_INGOT: 32
+      REDSTONE: 24
+      LAPIS_LAZULI: 12
+      AMETHYST_SHARD: 8
+      BOOK: 12
+      GOLDEN_CARROT: 12
+      EXPERIENCE_BOTTLE: 16
+      STRING: 12
+      SPIDER_EYE: 4
+      FERMENTED_SPIDER_EYE: 2
+    bonus-pool:
+      IRON_INGOT: 80
+      COPPER_INGOT: 80
+      REDSTONE: 64
+      GOLD_INGOT: 32
+      DIAMOND: 4
+      OBSERVER: 4
+      EXPERIENCE_BOTTLE: 36
+      STRING: 24
+      FERMENTED_SPIDER_EYE: 8
+    coupons: 20
+    display: ''
+incidents:
+  sos:
+    reward: BREAD
+    amount: 5
+    pack:
+      BREAD: 8
+      TORCH: 12
+      COAL: 6
+      COOKED_BEEF: 4
+      EXPERIENCE_BOTTLE: 5
+      STRING: 2
+      BONE: 2
+      GLASS_BOTTLE: 4
+      HONEY_BOTTLE: 1
+    bonus-pool:
+      BREAD: 16
+      COAL: 12
+      COPPER_INGOT: 8
+      TORCH: 16
+      EXPERIENCE_BOTTLE: 8
+      STRING: 4
+    coupons: 6
+    display: ''
+  blackout:
+    reward: COAL
+    amount: 6
+    pack:
+      COAL: 8
+      TORCH: 12
+      COPPER_INGOT: 6
+      REDSTONE: 8
+      LANTERN: 2
+      EXPERIENCE_BOTTLE: 6
+      STRING: 4
+      GUNPOWDER: 2
+      RAW_COPPER: 6
+    bonus-pool:
+      IRON_INGOT: 24
+      COPPER_INGOT: 16
+      REDSTONE: 16
+      EXPERIENCE_BOTTLE: 9
+      STRING: 8
+    coupons: 8
+    display: ''
+  patrol:
+    reward: BAKED_POTATO
+    amount: 6
+    pack:
+      BAKED_POTATO: 12
+      ARROW: 16
+      BONE: 8
+      STRING: 8
+      EXPERIENCE_BOTTLE: 6
+      SPIDER_EYE: 2
+    bonus-pool:
+      IRON_INGOT: 24
+      GOLDEN_CARROT: 12
+      ARROW: 24
+      BONE: 16
+      GUNPOWDER: 8
+      SPIDER_EYE: 4
+      EXPERIENCE_BOTTLE: 10
+    coupons: 8
+    display: ''
+  roadwatch:
+    reward: TORCH
+    amount: 8
+    pack:
+      TORCH: 12
+      BREAD: 8
+      ARROW: 12
+      STRING: 6
+      EXPERIENCE_BOTTLE: 6
+      COOKED_BEEF: 4
+      RAW_COPPER: 4
+    bonus-pool:
+      IRON_INGOT: 16
+      COPPER_INGOT: 8
+      BONE: 12
+      GUNPOWDER: 6
+      ARROW: 16
+      EXPERIENCE_BOTTLE: 8
+    coupons: 6
+    display: ''
+  frost_alert:
+    reward: GOLDEN_CARROT
+    amount: 6
+    pack:
+      GOLDEN_CARROT: 12
+      COAL: 16
+      TORCH: 24
+      COOKED_BEEF: 12
+      GOLDEN_APPLE: 1
+      EXPERIENCE_BOTTLE: 7
+      STRING: 6
+      ARROW: 12
+    bonus-pool:
+      IRON_INGOT: 40
+      COPPER_INGOT: 24
+      TORCH: 32
+      COOKED_BEEF: 24
+      AMETHYST_SHARD: 4
+      EXPERIENCE_BOTTLE: 18
+      BONE: 16
+      GUNPOWDER: 16
+    coupons: 8
+    display: ''
+festivals:
+  christmas2026:
+    pack:
+      WHITE_BANNER: 1
+      BELL: 1
+      CAMPFIRE: 2
+      BAKED_POTATO: 12
+      COAL: 12
+      COOKED_BEEF: 6
+      EXPERIENCE_BOTTLE: 2
+    bonus-pool:
+      COAL: 12
+      IRON_INGOT: 8
+      CAMPFIRE: 2
+      BREAD: 12
+      BAKED_POTATO: 16
+      EXPERIENCE_BOTTLE: 3
+    coupons: 6
+    display: BELL
+  newyear2027:
+    pack:
+      YELLOW_BANNER: 1
+      FIREWORK_ROCKET: 48
+      LANTERN: 12
+      COPPER_INGOT: 24
+      TORCH: 32
+      EXPERIENCE_BOTTLE: 12
+      GUNPOWDER: 16
+      STRING: 16
+    bonus-pool:
+      COPPER_INGOT: 48
+      IRON_INGOT: 32
+      LANTERN: 16
+      FIREWORK_ROCKET: 32
+      GUNPOWDER: 32
+      STRING: 32
+      GOLDEN_APPLE: 2
+      EXPERIENCE_BOTTLE: 28
+    coupons: 18
+    display: YELLOW_BANNER
+  spring2027:
+    pack:
+      RED_BANNER: 1
+      LANTERN: 12
+      BREAD: 24
+      COOKED_BEEF: 16
+      GOLDEN_CARROT: 8
+      EXPERIENCE_BOTTLE: 14
+      BONE_MEAL: 12
+      STRING: 8
+    bonus-pool:
+      BREAD: 48
+      LANTERN: 24
+      COOKED_BEEF: 32
+      FIREWORK_ROCKET: 16
+      GOLDEN_CARROT: 24
+      BONE_MEAL: 32
+      EXPERIENCE_BOTTLE: 32
+    coupons: 20
+    display: RED_BANNER
+  qingming2027:
+    pack:
+      GRAY_BANNER: 1
+      LANTERN: 12
+      STONE_BRICKS: 32
+      ITEM_FRAME: 4
+      STRING: 8
+      BONE: 6
+      EXPERIENCE_BOTTLE: 10
+    bonus-pool:
+      STONE_BRICKS: 48
+      LANTERN: 24
+      ITEM_FRAME: 8
+      COPPER_INGOT: 24
+      GOLD_INGOT: 8
+      EXPERIENCE_BOTTLE: 24
+    coupons: 16
+    display: GRAY_BANNER
+  dragonboat2027:
+    pack:
+      GREEN_BANNER: 1
+      OAK_BOAT: 2
+      COPPER_INGOT: 24
+      BREAD: 16
+      FISHING_ROD: 1
+      EXPERIENCE_BOTTLE: 14
+      STRING: 12
+      ARROW: 8
+    bonus-pool:
+      COPPER_INGOT: 64
+      IRON_INGOT: 40
+      BREAD: 24
+      STRING: 16
+      GOLDEN_CARROT: 12
+      OAK_BOAT: 2
+      FISHING_ROD: 1
+      EXPERIENCE_BOTTLE: 32
+    coupons: 20
+    display: GREEN_BANNER
+  midautumn2027:
+    pack:
+      ORANGE_BANNER: 1
+      CAKE: 1
+      LANTERN: 12
+      COOKED_BEEF: 24
+      GOLDEN_CARROT: 8
+      EXPERIENCE_BOTTLE: 12
+      BONE_MEAL: 12
+      STRING: 8
+    bonus-pool:
+      COOKED_BEEF: 32
+      GOLDEN_CARROT: 24
+      LANTERN: 24
+      CAKE: 1
+      GOLD_INGOT: 12
+      EXPERIENCE_BOTTLE: 28
+      BONE_MEAL: 24
+    coupons: 18
+    display: ORANGE_BANNER
+  halloween2027:
+    pack:
+      PURPLE_BANNER: 1
+      CARVED_PUMPKIN: 12
+      TORCH: 32
+      GUNPOWDER: 12
+      PUMPKIN_PIE: 8
+      EXPERIENCE_BOTTLE: 14
+      SPIDER_EYE: 4
+    bonus-pool:
+      CARVED_PUMPKIN: 16
+      TORCH: 48
+      COAL: 24
+      GUNPOWDER: 24
+      ARROW: 32
+      GOLDEN_APPLE: 4
+      EXPERIENCE_BOTTLE: 32
+    coupons: 20
+    display: PURPLE_BANNER
+  christmas2027:
+    pack:
+      WHITE_BANNER: 1
+      GOAT_HORN: 1
+      CAMPFIRE: 4
+      COAL: 24
+      BAKED_POTATO: 24
+      LEATHER_CHESTPLATE: 1
+      EXPERIENCE_BOTTLE: 12
+      STRING: 8
+      BONE: 8
+    bonus-pool:
+      COAL: 48
+      COPPER_INGOT: 24
+      IRON_INGOT: 32
+      COOKED_BEEF: 24
+      GOLDEN_APPLE: 4
+      GOAT_HORN: 1
+      EXPERIENCE_BOTTLE: 28
+      STRING: 16
+    coupons: 18
+    display: GOAT_HORN
+defense:
+  pack:
+    GRAY_BANNER: 1
+    SHIELD: 1
+    IRON_INGOT: 12
+    ARROW: 32
+    TORCH: 24
+    BREAD: 12
+    EXPERIENCE_BOTTLE: 6
+    GOLDEN_CARROT: 6
+    STRING: 4
+    GUNPOWDER: 6
+  bonus-pool: {}
+  coupons: 8
+  display: SHIELD

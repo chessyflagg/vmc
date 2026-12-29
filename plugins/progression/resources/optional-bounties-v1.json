@@ -1,0 +1,206 @@
+{
+  "schema": "p3-optional-bounties-v1",
+  "startChapter": 3,
+  "rule": "普通目标按本人有效单位发放；零损伤防守按同次真实防守击杀权重分配固定池；完成可选目标或章节结束后领取；不计主线贡献分，不影响分档或时代榜。",
+  "bounties": [
+    {
+      "chapter": 3,
+      "goal": "c3_opt_variant_sample",
+      "title": "回收护士/喷吐者变种样本",
+      "target": 1,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 6,
+        "GOLDEN_APPLE": 2,
+        "SPIDER_EYE": 4,
+        "GLISTERING_MELON_SLICE": 4
+      },
+      "routeCoupons": 2
+    },
+    {
+      "chapter": 4,
+      "goal": "c4_opt_zero_core_damage",
+      "title": "核心零损伤守卫",
+      "target": 1,
+      "teamGoal": "c4_defense_hold",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 16,
+        "GOLDEN_APPLE": 6,
+        "IRON_INGOT": 32,
+        "SPECTRAL_ARROW": 32
+      },
+      "routeCoupons": 8
+    },
+    {
+      "chapter": 5,
+      "goal": "c5_opt_solar_panel_verify",
+      "title": "核验太阳能发电机",
+      "target": 1,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 6,
+        "COPPER_INGOT": 24,
+        "REDSTONE": 16,
+        "GOLD_INGOT": 4
+      },
+      "routeCoupons": 3
+    },
+    {
+      "chapter": 6,
+      "goal": "c6_opt_redstone_lamp_check",
+      "title": "核验红石灯",
+      "target": 1,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 6,
+        "GLOWSTONE_DUST": 16,
+        "REDSTONE": 16,
+        "LAPIS_LAZULI": 12
+      },
+      "routeCoupons": 3
+    },
+    {
+      "chapter": 7,
+      "goal": "c7_opt_variant_sample",
+      "title": "回收护士/喷吐者/霜冻变种样本（不要求血月）",
+      "target": 2,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 6,
+        "BLAZE_POWDER": 4,
+        "GOLDEN_APPLE": 2,
+        "SPIDER_EYE": 6
+      },
+      "routeCoupons": 2
+    },
+    {
+      "chapter": 8,
+      "goal": "c8_opt_zero_core_damage",
+      "title": "独立站防零核心损伤",
+      "target": 1,
+      "teamGoal": "c8_signal_station_defense",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 20,
+        "GOLDEN_APPLE": 8,
+        "ENDER_PEARL": 12,
+        "DIAMOND": 4
+      },
+      "routeCoupons": 10
+    },
+    {
+      "chapter": 9,
+      "goal": "c9_opt_oil_pump_verify",
+      "title": "只读核验油泵",
+      "target": 1,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 8,
+        "COPPER_INGOT": 32,
+        "HOPPER": 4,
+        "REDSTONE": 24
+      },
+      "routeCoupons": 4
+    },
+    {
+      "chapter": 10,
+      "goal": "c10_opt_barrel_buffer_check",
+      "title": "验收缓冲木桶",
+      "target": 1,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 8,
+        "HOPPER": 4,
+        "SHULKER_SHELL": 2,
+        "COPPER_INGOT": 24
+      },
+      "routeCoupons": 4
+    },
+    {
+      "chapter": 11,
+      "goal": "c11_opt_frost_sample_kill",
+      "title": "实际战斗击败有效感染者",
+      "target": 3,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 5,
+        "GOLDEN_APPLE": 2,
+        "PACKED_ICE": 12,
+        "BLAZE_ROD": 2
+      },
+      "routeCoupons": 2
+    },
+    {
+      "chapter": 12,
+      "goal": "c12_opt_variant_escort",
+      "title": "实际战斗击败有效感染者",
+      "target": 2,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 8,
+        "ENDER_PEARL": 4,
+        "GOLDEN_APPLE": 3,
+        "DIAMOND": 2
+      },
+      "routeCoupons": 3
+    },
+    {
+      "chapter": 13,
+      "goal": "c13_opt_zero_drill_damage",
+      "title": "防守中公共核心零损伤",
+      "target": 1,
+      "teamGoal": "c13_grid_crisis_drill",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 24,
+        "GOLDEN_APPLE": 10,
+        "DIAMOND": 8,
+        "NETHERITE_SCRAP": 2,
+        "TOTEM_OF_UNDYING": 2
+      },
+      "routeCoupons": 12
+    },
+    {
+      "chapter": 14,
+      "goal": "c14_opt_variant_specimen",
+      "title": "实际战斗击败有效感染者",
+      "target": 2,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 8,
+        "BLAZE_ROD": 3,
+        "DRAGON_BREATH": 2,
+        "GLISTERING_MELON_SLICE": 8
+      },
+      "routeCoupons": 3
+    },
+    {
+      "chapter": 15,
+      "goal": "c15_opt_overworld_escort_kill",
+      "title": "实际战斗击败有效感染者",
+      "target": 4,
+      "teamGoal": "",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 5,
+        "SHULKER_SHELL": 1,
+        "GOLDEN_APPLE": 2,
+        "DIAMOND": 1
+      },
+      "routeCoupons": 2
+    },
+    {
+      "chapter": 16,
+      "goal": "c16_opt_zero_beacon_damage",
+      "title": "防守中公共核心零损伤",
+      "target": 1,
+      "teamGoal": "c16_dawn_defense_phase",
+      "items": {
+        "RESEARCH_XP_BOTTLE": 32,
+        "GOLDEN_APPLE": 12,
+        "DIAMOND": 12,
+        "NETHERITE_SCRAP": 4,
+        "ENCHANTED_GOLDEN_APPLE": 2,
+        "TOTEM_OF_UNDYING": 2
+      },
+      "routeCoupons": 16
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "candidateVersion": "era1_p3_balance_v2",
+  "manifestVersion": "p3-balance-v2-rev1",
+  "schemaVersion": 2,
+  "status": "CANDIDATE_ONLY_NOT_ACTIVATED",
+  "activationAllowed": false,
+  "oldFrozenContentUnchanged": true,
+  "basedOnFrozenCandidate": {
+    "seasonId": "era1_p3_b1_candidate",
+    "manifestVersion": "p3-b1-rev2-survey2",
+    "rules": "未修改 resources/era1-content.json 或历史 frozen hash；新路线/预算只在新候选版本门开启后生效，旧39/42候选与已完成C1-C4/奖励回执保持原冻结绑定。"
+  },
+  "c4VanillaFurnaceRoute": {
+    "routeId": "vanilla_public_furnace",
+    "goalId": "c4_team_furnace_order",
+    "weightPct": 5,
+    "target": 1,
+    "mutuallyExclusiveWith": "ELECTRIC_FURNACE Slimefun async snapshot route (same goal, first real success only)",
+    "configGate": "qa-era1-balance-candidate-v2",
+    "registeredFurnaceConfig": "qa-era1-c4-vanilla-furnaces",
+    "siteIdPrefix": "era1_c4_public_furnace_",
+    "maxRegisteredFurnaces": 8,
+    "requiredBatches": 8,
+    "maxOutputAmount": 8,
+    "evidenceTtlMs": 1800000,
+    "allowedRecipes": [
+      {"input": "IRON_ORE", "output": "IRON_INGOT", "inputPerBatch": 1, "outputPerBatch": 1, "furnaceTicks": 200},
+      {"input": "DEEPSLATE_IRON_ORE", "output": "IRON_INGOT", "inputPerBatch": 1, "outputPerBatch": 1, "furnaceTicks": 200},
+      {"input": "COPPER_ORE", "output": "COPPER_INGOT", "inputPerBatch": 1, "outputPerBatch": 1, "furnaceTicks": 200},
+      {"input": "DEEPSLATE_COPPER_ORE", "output": "COPPER_INGOT", "inputPerBatch": 1, "outputPerBatch": 1, "furnaceTicks": 200},
+      {"input": "COBBLESTONE", "output": "STONE", "inputPerBatch": 1, "outputPerBatch": 1, "furnaceTicks": 200}
+    ],
+    "expectedTimeNote": "8批×200 tick=1600 tick≈80秒有效熔炼时间；另需1个普通炉容量、至少1个煤/木炭燃料（1煤=1600tick可支持8批，且可能在点火时已被消耗）与约8个原料。不使用电炉、电力或Slimefun研究。",
+    "evidenceBoundary": "交互链：真实授权生存成员打开已登记普通炉，或 InventoryClick/InventoryDrag 在 MONITOR 且未取消后，下一 tick 重读真实 Furnace/方块位置/区块/在线玩家位置；输入≥8、结果槽为空，燃料槽为煤/木炭≥1，或真实 Furnace.getBurnTime()>0（支持1煤已消耗的合法订单，但仍强制固定准许原料与完整8批产出配方）。只依真实未取消 FurnaceSmeltEvent(MONITOR)+真实 FurnaceExtractEvent(MONITOR)的验证玩家/材料/数量；每事件独立单调token去重，8批与8个实际取出（部分取出合计）才交给原有账本。取消旧任意延迟/post-smelt输出槽猜测检查，不误拒快速取出。任何 InventoryMoveItemEvent 源/目的触及登记炉、非成员或非生存操作、输入/输出污染、破坏/放置/爆炸/chunk unload/退出/过期均失效临时证据；事件不取消，普通炉与漏斗保持原功能。",
+    "knownInformationLimits": [
+      "FurnaceSmeltEvent在Minecraft每批熔炼只触发一次，1个源物品->1个结果；本实现逐事件累计8个独立未取消事件（只认事件源/结果与登记配方，不再用任意延迟的 post-smelt 输出槽猜测检查，避免误拒快速取出）。",
+      "FurnaceExtractEvent只可靠携带玩家、方块位置、物品类型与真实取出数量；不携带该批输入和燃料。因此必须同时依赖真实FurnaceSmeltEvent链、启动时输出槽为空与输入/输出污染失效边界；任一缺失则不计分。部分取出按数量累计到8个实际取出。",
+      "Bukkit事件无持久事务ID：每个真实回调生成独立单调token（桥实例随机命名空间+序号），策略层按会话分别对smelt/extract token去重；最终事件token用于ledger侧 c4:teamorder:vanilla_public_furnace:<token> 回执；不完整证据不跨重启恢复。",
+      "若Paper构建将FurnaceExtractEvent标记为不可取消，本实现不依赖取消；在MONITOR且未取消时读取并在完整链后计分，宁可少计也不改变原版取出。",
+      "活跃订单期间合法成员继续添入同一种登记原料不重置、不重复arm、不凭空增加批次；混入错误输入/错误或超额输出才使证据失效。真实Paper的getBurnTime()/事件顺序/快捷取出/漏斗/退出语义仍需Root实测。"
+    ]
+  },
+  "era1ChapterBudget": {
+    "note": "纯函数候选；所有值低于或等于当前时代I管理怪上限20，不修改自然刷怪上限12/5tick、伤害2、移速0.23、原生血月关闭。Root须用低装备实机与TPS/MSPT验证后才可锁定。",
+    "chapters": [
+      {"chapter": 1, "managedMobCap": 12, "controlledActivityCap": 2},
+      {"chapter": 2, "managedMobCap": 15, "controlledActivityCap": 2},
+      {"chapter": 3, "managedMobCap": 18, "controlledActivityCap": 3},
+      {"chapter": 4, "managedMobCap": 20, "controlledActivityCap": 4}
+    ],
+    "baselineUnchanged": {
+      "era1GlobalManagedCap": 20,
+      "naturalCap": 12,
+      "naturalCheckPeriodTicks": 5,
+      "hordeMax": 2,
+      "hordeBase": 1,
+      "spawnRateTicks": 4800,
+      "zombieHealth": 18,
+      "zombieDamage": 2.0,
+      "zombieSpeed": 0.23,
+      "bloodMoonEnabled": false
+    },
+    "startingPointNote": "12/15/18/20仅为起点候选；P3-38 Root初审建议保留早期低压力并按真实装备/死亡/时长校准，最终数值未锁定。",
+    "controlledActivity": "受控活动实体从同一管理预算取用，保持原生DefenseEvent的单一lease、资格与上限；当前原生站防只在C4接入，C1/C2/C3仅有安全接口，不声称已有站防。",
+    "applyRule": "仅当新版本门开启、真实章节解锁回执存在且章节顺序+1时才允许有界更新；默认不自动写入正式服。"
+  },
+  "rootVerificationRequired": [
+    "实际低装备样本(单人/多人)生存与死亡频率",
+    "TPS/MSPT与受控防守实体预算真实测量",
+    "FurnaceSmeltEvent/FurnaceExtractEvent在目标Paper构建上的真实语义与优先级实测",
+    "锁定前的用户审查"
+  ]
+}

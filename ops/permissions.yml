@@ -1,0 +1,35 @@
+wasteland.translation:
+  description: Enable Slimefun inventory localization for players
+  default: true
+  children:
+    sft.inventory: true
+wasteland.skins.player:
+  description: Allow players to set their own skin (including public http/https image
+    URLs) and generate skulls for themselves without admin wildcards, cooldown bypass,
+    or other-player permissions
+  default: true
+  children:
+    skinsrestorer.command: true
+    skinsrestorer.command.set: true
+    skinsrestorer.command.set.url: true
+    skinsrestorer.command.clear: true
+    skinsrestorer.command.update: true
+    skinsrestorer.command.undo: true
+    skinsrestorer.command.favourite: true
+    skinsrestorer.command.random: true
+    skinsrestorer.command.search: true
+    skinsrestorer.command.edit: true
+    skinsrestorer.command.gui: true
+    skinsrestorer.command.skull: true
+    skinsrestorer.admincommand.skull.get: true
+    skinsrestorer.admincommand.skull.get.url: true
+noblesteeds.revive:
+  default: false
+tphandler.bypass.cooldown:
+  default: false
+tphandler.bypass.warmup:
+  default: false
+tphandler.bypass.cost:
+  default: false
+tphandler.bypass.combat:
+  default: false

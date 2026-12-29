@@ -1,0 +1,2964 @@
+{
+  "description": "staged baseline imports and reviewed build/reuse exports; excludes manifest itself",
+  "files": {
+    ".gitignore": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
+      "source_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
+      "transform": "none"
+    },
+    "README.md": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "1ca7c489778880db81655a4673d262fb0c482be7ac99628cfe6edfcbfc407d29",
+      "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
+      "transform": "link reviewed build and support modules"
+    },
+    "build/README.md": {
+      "origin": "maintainer export export:build/README.md",
+      "repo_sha256": "dee26ed2d4e171425166ddb0e99e590a73db289587c3fbb350728253e6239217",
+      "source_sha256": "dee26ed2d4e171425166ddb0e99e590a73db289587c3fbb350728253e6239217",
+      "transform": "none"
+    },
+    "build/build.py": {
+      "origin": "maintainer export export:build/build.py",
+      "repo_sha256": "f2b1e15987cecc2e94457dba84fda2b756e7994130f7a7d475e3438ced2e69f1",
+      "source_sha256": "f2b1e15987cecc2e94457dba84fda2b756e7994130f7a7d475e3438ced2e69f1",
+      "transform": "none"
+    },
+    "build/dependencies.lock.json": {
+      "origin": "maintainer export export:build/dependencies.lock.json",
+      "repo_sha256": "f6f9c0083319c3709e4a620d7bb30b83a95c3ec084df0d956407dd4eb79fc8c3",
+      "source_sha256": "f6f9c0083319c3709e4a620d7bb30b83a95c3ec084df0d956407dd4eb79fc8c3",
+      "transform": "none"
+    },
+    "build/tests/ActivityPolicySmoke.java": {
+      "origin": "maintainer export export:build/tests/ActivityPolicySmoke.java",
+      "repo_sha256": "c5dab468104979cfa0dea1893ccfca5b3b938e3371992722c823ab74443433d8",
+      "source_sha256": "c5dab468104979cfa0dea1893ccfca5b3b938e3371992722c823ab74443433d8",
+      "transform": "none"
+    },
+    "docs/BACKUP-MANIFEST.md": {
+      "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
+      "repo_sha256": "947cded26a0b7b313b920f6aa029fcb227a66e37c6c12c00fddad5445d9f0fc5",
+      "source_sha256": "947cded26a0b7b313b920f6aa029fcb227a66e37c6c12c00fddad5445d9f0fc5",
+      "transform": "none"
+    },
+    "docs/BASELINE-IMPORT.md": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "c0b4634ff88a4e946d1917beca866ccb8cad67722bf349529fcbfcd0f237d5c2",
+      "source_sha256": "c0b4634ff88a4e946d1917beca866ccb8cad67722bf349529fcbfcd0f237d5c2",
+      "transform": "none"
+    },
+    "docs/BUILD-VALIDATION.md": {
+      "origin": "maintainer export export:docs/BUILD-VALIDATION.md",
+      "repo_sha256": "bf90eada70bc45ae280ad69002162212f9c3bd2005116f7572e841f01ce3317b",
+      "source_sha256": "4760da2464cd498d5b1facacb816bae5cbfa95262b79d9de2b0617b177483670",
+      "transform": "integrated build evidence and status"
+    },
+    "docs/MAINTENANCE-ROADMAP-20261229.md": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "97889438f4fbf62a6ca5cc26199949276e576502a46c59afe14e86ec046a57b7",
+      "source_sha256": "97889438f4fbf62a6ca5cc26199949276e576502a46c59afe14e86ec046a57b7",
+      "transform": "none"
+    },
+    "docs/MAINTENANCE-SOP.md": {
+      "origin": "maintainer export reuse-20261229:docs/MAINTENANCE-SOP.md",
+      "repo_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
+      "source_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
+      "transform": "none"
+    },
+    "docs/REUSABLE-MODULES.md": {
+      "origin": "maintainer export reuse-20261229:docs/REUSABLE-MODULES.md",
+      "repo_sha256": "e2e9559407fc0727c59781b9083021d2a0fb59b7923e250244296cf53c95dd68",
+      "source_sha256": "e2e9559407fc0727c59781b9083021d2a0fb59b7923e250244296cf53c95dd68",
+      "transform": "none"
+    },
+    "docs/THIRD-PARTY.md": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
+      "source_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
+      "transform": "none"
+    },
+    "guide/README.md": {
+      "origin": "guide/README.md",
+      "repo_sha256": "c17f6da16e860659958500580117c891d1fc4a4ab8a7ee05923c177b9ec3d661",
+      "source_sha256": "c7b62696b30c904333f52c5e63063c1723cbf2847ddc462356aa8e2da6dc98cd",
+      "transform": "neutral instance guide URL; portable documentation paths"
+    },
+    "guide/UX-MAINTENANCE.md": {
+      "origin": "guide/UX-MAINTENANCE.md",
+      "repo_sha256": "b08d289876c8262facdf43afdd5d12c89946d913d094a5651fa9e0687640e357",
+      "source_sha256": "b08d289876c8262facdf43afdd5d12c89946d913d094a5651fa9e0687640e357",
+      "transform": "none"
+    },
+    "guide/assets/app.js": {
+      "origin": "guide/assets/app.js",
+      "repo_sha256": "85365721c6f585da6516bc61cc3e652ec12f28f0d2481a2bc2de0f4602da4cd7",
+      "source_sha256": "85365721c6f585da6516bc61cc3e652ec12f28f0d2481a2bc2de0f4602da4cd7",
+      "transform": "none"
+    },
+    "guide/assets/style.css": {
+      "origin": "guide/assets/style.css",
+      "repo_sha256": "4b67f4a156dc8910cabd26899221932ca7c393ef4ed5936d6a92a3bbf5fb4db9",
+      "source_sha256": "4b67f4a156dc8910cabd26899221932ca7c393ef4ed5936d6a92a3bbf5fb4db9",
+      "transform": "none"
+    },
+    "guide/build.py": {
+      "origin": "guide/build.py",
+      "repo_sha256": "572d4e75ca908383078c8529ac35765626f24c3de216f33525c7899ce7e0ce4b",
+      "source_sha256": "572d4e75ca908383078c8529ac35765626f24c3de216f33525c7899ce7e0ce4b",
+      "transform": "none"
+    },
+    "guide/content/admin.html": {
+      "origin": "guide/content/admin.html",
+      "repo_sha256": "3c0efc3ae5734010ec59c2a58ac627cd72868a3e6afc398b629a0db64387e3fc",
+      "source_sha256": "3c0efc3ae5734010ec59c2a58ac627cd72868a3e6afc398b629a0db64387e3fc",
+      "transform": "none"
+    },
+    "guide/content/changelog.json": {
+      "origin": "guide/content/changelog.json",
+      "repo_sha256": "6fb0fe81d0389be14a19cfd57a5decd0a90ab50c96cf654c22dbd608d4f613e6",
+      "source_sha256": "6fb0fe81d0389be14a19cfd57a5decd0a90ab50c96cf654c22dbd608d4f613e6",
+      "transform": "none"
+    },
+    "guide/content/combat-salvage.json": {
+      "origin": "guide/content/combat-salvage.json",
+      "repo_sha256": "ac7811be40d1f12182b29c6041f527ff2af5f4e03000859ca3271579aaaf0731",
+      "source_sha256": "ac7811be40d1f12182b29c6041f527ff2af5f4e03000859ca3271579aaaf0731",
+      "transform": "none"
+    },
+    "guide/content/commands.json": {
+      "origin": "guide/content/commands.json",
+      "repo_sha256": "b950495f1be12348aeee8a7145ac90427cea8cddce9cf44b7ff795fa3e5986b7",
+      "source_sha256": "b950495f1be12348aeee8a7145ac90427cea8cddce9cf44b7ff795fa3e5986b7",
+      "transform": "none"
+    },
+    "guide/content/fastmachines-index.tsv": {
+      "origin": "guide/content/fastmachines-index.tsv",
+      "repo_sha256": "a1991f443e122e563f9d661719d8d5c715d1930e731383d460e39dda8624fa0f",
+      "source_sha256": "a1991f443e122e563f9d661719d8d5c715d1930e731383d460e39dda8624fa0f",
+      "transform": "none"
+    },
+    "guide/content/feedback.html": {
+      "origin": "guide/content/feedback.html",
+      "repo_sha256": "01fb7d975886e8b8c2f676b036f8b66cf0fc6ba85d861983207a20fbefe2ee6f",
+      "source_sha256": "01fb7d975886e8b8c2f676b036f8b66cf0fc6ba85d861983207a20fbefe2ee6f",
+      "transform": "none"
+    },
+    "guide/content/game-data.json": {
+      "origin": "guide/content/game-data.json",
+      "repo_sha256": "085f37da2865d2a8c750dfb3667a6b288c4037b508b3e504323bdd91ae19fe32",
+      "source_sha256": "085f37da2865d2a8c750dfb3667a6b288c4037b508b3e504323bdd91ae19fe32",
+      "transform": "public static rules projection (reference); no runtime status"
+    },
+    "guide/content/industrial-start.json": {
+      "origin": "guide/content/industrial-start.json",
+      "repo_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
+      "source_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
+      "transform": "none"
+    },
+    "guide/content/mechanical-index.tsv": {
+      "origin": "guide/content/mechanical-index.tsv",
+      "repo_sha256": "716933df74ad930392a2ad45a773fe29615e912c5ea7011fd24d196f827a6bdc",
+      "source_sha256": "716933df74ad930392a2ad45a773fe29615e912c5ea7011fd24d196f827a6bdc",
+      "transform": "none"
+    },
+    "guide/content/p3-commands.json": {
+      "origin": "deployed/guide/content/p3-commands.json",
+      "repo_sha256": "07256828bdc5921f15bb1f05d6c6a7e758c001c4772caba6080b0be3eb791d02",
+      "source_sha256": "07256828bdc5921f15bb1f05d6c6a7e758c001c4772caba6080b0be3eb791d02",
+      "transform": "none"
+    },
+    "guide/content/p3-plan.json": {
+      "origin": "guide/content/p3-plan.json",
+      "repo_sha256": "5e97f3466c332c99cebf6a21ddebd91dc5497db38739e3eed0e09c1a0f317428",
+      "source_sha256": "5e97f3466c332c99cebf6a21ddebd91dc5497db38739e3eed0e09c1a0f317428",
+      "transform": "none"
+    },
+    "guide/content/p4-supplement.json": {
+      "origin": "guide/content/p4-supplement.json",
+      "repo_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
+      "source_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
+      "transform": "none"
+    },
+    "guide/content/p4-world-reward-policy-v4.json": {
+      "origin": "guide/content/p4-world-reward-policy-v4.json",
+      "repo_sha256": "155b70bfe0cf000bbc9889457ea4bc1acf1de8aca3edbe1a8e9ea1a843c55226",
+      "source_sha256": "155b70bfe0cf000bbc9889457ea4bc1acf1de8aca3edbe1a8e9ea1a843c55226",
+      "transform": "none"
+    },
+    "guide/content/p4-world-reward-policy.json": {
+      "origin": "guide/content/p4-world-reward-policy.json",
+      "repo_sha256": "9cd5eebec2ba3323d7886a43bd7f671c6b488206d1b02d98936ca68b45df936a",
+      "source_sha256": "9cd5eebec2ba3323d7886a43bd7f671c6b488206d1b02d98936ca68b45df936a",
+      "transform": "none"
+    },
+    "guide/content/play.html": {
+      "origin": "guide/content/play.html",
+      "repo_sha256": "166547fcbe4892f6c324fb883142a6d041b5e65ec88643a7f686b0ead9d48870",
+      "source_sha256": "166547fcbe4892f6c324fb883142a6d041b5e65ec88643a7f686b0ead9d48870",
+      "transform": "none"
+    },
+    "guide/content/start.html": {
+      "origin": "guide/content/start.html",
+      "repo_sha256": "f217f2ecc64d885d98ef55385abee084c8beb038bdd94901eebddd7dcbaa08fb",
+      "source_sha256": "f217f2ecc64d885d98ef55385abee084c8beb038bdd94901eebddd7dcbaa08fb",
+      "transform": "none"
+    },
+    "guide/content/tech-intro.html": {
+      "origin": "guide/content/tech-intro.html",
+      "repo_sha256": "56080bc74a55b7cc4eef1ad97e6129ce895b21657db8574bae428e2fa54b1a1c",
+      "source_sha256": "56080bc74a55b7cc4eef1ad97e6129ce895b21657db8574bae428e2fa54b1a1c",
+      "transform": "none"
+    },
+    "guide/content/tech-sources.html": {
+      "origin": "guide/content/tech-sources.html",
+      "repo_sha256": "5cd1822b95c00252468480eb8b17aa2cdd166c14d1446801585065f564ce740a",
+      "source_sha256": "5cd1822b95c00252468480eb8b17aa2cdd166c14d1446801585065f564ce740a",
+      "transform": "none"
+    },
+    "guide/content/tech.tsv": {
+      "origin": "guide/content/tech.tsv",
+      "repo_sha256": "cc977daf379427eec72d709ebabed169d6547a72d58cb8714e7e74cef313bbc1",
+      "source_sha256": "cc977daf379427eec72d709ebabed169d6547a72d58cb8714e7e74cef313bbc1",
+      "transform": "none"
+    },
+    "guide/game_data.py": {
+      "origin": "deployed/guide/game_data.py",
+      "repo_sha256": "3c760eb4c293388372b2ed48dc9a99d234f514742f663407529aba63a640bffb",
+      "source_sha256": "3c760eb4c293388372b2ed48dc9a99d234f514742f663407529aba63a640bffb",
+      "transform": "none"
+    },
+    "guide/game_pages.py": {
+      "origin": "deployed/guide/game_pages.py",
+      "repo_sha256": "5dfcc023c7ecd45023531bb1a92238ad6001ef38601067465ce47b3078dcf1bb",
+      "source_sha256": "5dfcc023c7ecd45023531bb1a92238ad6001ef38601067465ce47b3078dcf1bb",
+      "transform": "none"
+    },
+    "guide/httpd.conf": {
+      "origin": "guide/httpd.conf",
+      "repo_sha256": "6a1b40302d84c04fbd87d84a79ac9f573968e29061dabd2816a2ab1b2dc9ab04",
+      "source_sha256": "6a1b40302d84c04fbd87d84a79ac9f573968e29061dabd2816a2ab1b2dc9ab04",
+      "transform": "none"
+    },
+    "guide/notice.py": {
+      "origin": "guide/notice.py",
+      "repo_sha256": "3c049cb5e33bac28a75277365b42e30b3e0cb0b62f10f40801a9cb9ca3bd0764",
+      "source_sha256": "3c049cb5e33bac28a75277365b42e30b3e0cb0b62f10f40801a9cb9ca3bd0764",
+      "transform": "none"
+    },
+    "guide/p3_pages.py": {
+      "origin": "deployed/guide/p3_pages.py",
+      "repo_sha256": "75d7e608d9e5a7e90c33c8b57d2cba57de66f87d8316c334884f6c65acb604e7",
+      "source_sha256": "092ed07e6b34807a8cffb94e0307815c3c1087ba56fbd1fec92a356e070bd504",
+      "transform": "neutral instance guide URL"
+    },
+    "guide/p4_policy_projection.py": {
+      "origin": "guide/p4_policy_projection.py",
+      "repo_sha256": "e129266f0ceaef822123e9381b79daefc4e5533f752f4753b9d5d7d93855cd02",
+      "source_sha256": "e129266f0ceaef822123e9381b79daefc4e5533f752f4753b9d5d7d93855cd02",
+      "transform": "none"
+    },
+    "guide/refresh_status.py": {
+      "origin": "guide/refresh_status.py",
+      "repo_sha256": "d9854a7122b7109d70aa8a43c3b48a091fab1f1c4b844a5fd62aa8c42901e91d",
+      "source_sha256": "d9854a7122b7109d70aa8a43c3b48a091fab1f1c4b844a5fd62aa8c42901e91d",
+      "transform": "none"
+    },
+    "guide/region_public_reader.py": {
+      "origin": "guide/region_public_reader.py",
+      "repo_sha256": "7ced04dedc2aa5b2ed0fc31a9fabcea84f88c762edffce51fe93b513dcd003c4",
+      "source_sha256": "7ced04dedc2aa5b2ed0fc31a9fabcea84f88c762edffce51fe93b513dcd003c4",
+      "transform": "none"
+    },
+    "guide/serve.sh": {
+      "origin": "guide/serve.sh",
+      "repo_sha256": "a84825d5f5a80166f873e1831e4da7c9710d0ee13b3fac00cc58fc1646e69a09",
+      "source_sha256": "0b2785b84d68693895c78a62a6d7a1e74389c0939bb7e0fe687853a48cbe3fd4",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "guide/tick.sh": {
+      "origin": "guide/tick.sh",
+      "repo_sha256": "fbd791d10c87e4acbe861902e90dad8df9ce36566cd29faf8d49432c253878ff",
+      "source_sha256": "fbd791d10c87e4acbe861902e90dad8df9ce36566cd29faf8d49432c253878ff",
+      "transform": "none"
+    },
+    "locale/guide/BUILD.md": {
+      "origin": "locale/guide/BUILD.md",
+      "repo_sha256": "1018d49312f6bdba5a45855d5db140da4fe626f784f17c73c559de7d02b6dc0b",
+      "source_sha256": "aed55631bff7047b9e77acf516e9630f6d1c4881edbdbf65c6bf96f02f4ba720",
+      "transform": "portable documentation paths"
+    },
+    "locale/guide/CommandHelp.java": {
+      "origin": "locale/guide/CommandHelp.java",
+      "repo_sha256": "a78ab0bcec784c0bc63ffa2991f3954aa8e988786e5a70c79ac9a557dbe41543",
+      "source_sha256": "a78ab0bcec784c0bc63ffa2991f3954aa8e988786e5a70c79ac9a557dbe41543",
+      "transform": "none"
+    },
+    "locale/guide/GuideLocale.java": {
+      "origin": "locale/guide/GuideLocale.java",
+      "repo_sha256": "58756e993eb6e8f99018f2790e023d4f4ea17e70ad373cbaa00fe5aa8d8e0c60",
+      "source_sha256": "58756e993eb6e8f99018f2790e023d4f4ea17e70ad373cbaa00fe5aa8d8e0c60",
+      "transform": "none"
+    },
+    "locale/guide/commands.json": {
+      "origin": "locale/guide/commands.json",
+      "repo_sha256": "c3820d10499f626475bc2321076fb47e66c5a6cc5ad0545ce8294ce4d7c93dda",
+      "source_sha256": "c3820d10499f626475bc2321076fb47e66c5a6cc5ad0545ce8294ce4d7c93dda",
+      "transform": "none"
+    },
+    "locale/guide/plugin.yml": {
+      "origin": "locale/guide/plugin.yml",
+      "repo_sha256": "ba2dd17c8f1152dbbce429b43ed9af8b6631e00dbba312782d2a7605446d0104",
+      "source_sha256": "ba2dd17c8f1152dbbce429b43ed9af8b6631e00dbba312782d2a7605446d0104",
+      "transform": "none"
+    },
+    "locale/mechanical/MechanicalLocale.java": {
+      "origin": "locale/mechanical/MechanicalLocale.java",
+      "repo_sha256": "9276921b9f035e7bab014ac1162cb41772bff4665db45541fe67902b30b2b09d",
+      "source_sha256": "9276921b9f035e7bab014ac1162cb41772bff4665db45541fe67902b30b2b09d",
+      "transform": "none"
+    },
+    "locale/mechanical/config.yml": {
+      "origin": "locale/mechanical/config.yml",
+      "repo_sha256": "9a1cc2fbbf30675dc2fa4c08222bbafabbeb466461c861bd41969a6c3dcfc2fc",
+      "source_sha256": "9a1cc2fbbf30675dc2fa4c08222bbafabbeb466461c861bd41969a6c3dcfc2fc",
+      "transform": "none"
+    },
+    "locale/mechanical/plugin.yml": {
+      "origin": "locale/mechanical/plugin.yml",
+      "repo_sha256": "50840295d345c2354384e14a0993fb40bf80fa4b524060715310160a1274e2b8",
+      "source_sha256": "50840295d345c2354384e14a0993fb40bf80fa4b524060715310160a1274e2b8",
+      "transform": "none"
+    },
+    "ops/backup_manifest.py": {
+      "origin": "maintainer export reuse-20261229:ops/backup_manifest.py",
+      "repo_sha256": "1755d224d4d1d0ca06daf5e005022c96529f83356bbc9ec91f6661f11c764f6b",
+      "source_sha256": "1755d224d4d1d0ca06daf5e005022c96529f83356bbc9ec91f6661f11c764f6b",
+      "transform": "none"
+    },
+    "ops/commands.yml": {
+      "origin": "ops/commands.yml",
+      "repo_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
+      "source_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
+      "transform": "none"
+    },
+    "ops/patch_daily_backup.py": {
+      "origin": "maintainer export reuse-20261229:ops/patch_daily_backup.py",
+      "repo_sha256": "e8f296b6c60748f72fd0ac6dcaffa7fa29a90c7c6d4df6e6c9d7dc7531b93ab8",
+      "source_sha256": "e8f296b6c60748f72fd0ac6dcaffa7fa29a90c7c6d4df6e6c9d7dc7531b93ab8",
+      "transform": "none"
+    },
+    "ops/permissions.yml": {
+      "origin": "ops/permissions.yml",
+      "repo_sha256": "c6eeb31904b7d97da607c4436aebf5d2c305e8723722ee9302f18a1d5a182011",
+      "source_sha256": "c6eeb31904b7d97da607c4436aebf5d2c305e8723722ee9302f18a1d5a182011",
+      "transform": "none"
+    },
+    "ops/reference/daily-backup.py": {
+      "origin": "ops/daily-backup.py",
+      "repo_sha256": "cd5ead52a4ea4548e70996fd4f886dad25a4c3aaf44c0b427c20ba0220d00816",
+      "source_sha256": "6309c1f12a1f5d5d7afe4ccb6de19cc7878f2d881170a1189f204a8fb3d5902b",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/log-maintenance.sh": {
+      "origin": "ops/log-maintenance.sh",
+      "repo_sha256": "cf45428c68dd85a4b28a0c8467d994f10428123eee3117a0275e75b1d2650f18",
+      "source_sha256": "bccc8f97e57bba092e5e33973878b985f38cfa95dd0f3761961a062051a003cb",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/logrotate.conf": {
+      "origin": "ops/logrotate.conf",
+      "repo_sha256": "0d402793d7d8a545a29e6ace21c7df8574dd0fb05ee60574f3cd921f2f6159cf",
+      "source_sha256": "4f0ab013e00d375d4ef1021b15975ad60d1101d4e5d8cfb6f944cf9ae7b211fa",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/restart.sh": {
+      "origin": "ops/restart.sh",
+      "repo_sha256": "78210ba747b41b9010b82c87364588f66ea66d60d3a9435c23475af4a299e0e9",
+      "source_sha256": "f5b483ddbeb7ad758e2b8fbff1d31cbc22978e0cc04b17bc381ccd83a8de4cb8",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/run-java.sh": {
+      "origin": "ops/run-java.sh",
+      "repo_sha256": "66d4068e9e35d4a5fa680704c19f74788ed65634076b50d22f0e738fe8759f2c",
+      "source_sha256": "27e6d60f4e75641d934952cd9feead12fbf125f3f59b811323361ece1481c169",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/start.sh": {
+      "origin": "ops/start.sh",
+      "repo_sha256": "b4527442461c69103799ac8b421e0f3e3e253c1f1872c9e570e590ed5fe00baa",
+      "source_sha256": "7d77836aeaf0144ed41b0a6d9c527bc0df0870b9a8e64325e8c164235285c2e4",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/status.py": {
+      "origin": "ops/status.py",
+      "repo_sha256": "84ab62bb71d1d4690e06c0ccbc391c5a1164f77f444462dd594ef3e38c5462c0",
+      "source_sha256": "84ab62bb71d1d4690e06c0ccbc391c5a1164f77f444462dd594ef3e38c5462c0",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/stop.sh": {
+      "origin": "ops/stop.sh",
+      "repo_sha256": "499c2b6b633d7314b48732cb74b1e9344a1866e2fba7e56349d0179106e7b8e2",
+      "source_sha256": "63a4ce4486400bdc84fccf38aaaa3f36c389a5e085b700a32d7cf773454170da",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/reference/watchdog.py": {
+      "origin": "ops/watchdog.py",
+      "repo_sha256": "51614510a472bb7d902545d9c8c5f5bb236ba7e7e90202c0fd479a628dfb9f68",
+      "source_sha256": "bfa2f298199bf5e2ed4f8ba3442a695308dba12855afedc6650a8c55a4e3a2d1",
+      "transform": "reference template, instance path/hostname disabled example; do not execute"
+    },
+    "ops/test_backup_manifest.py": {
+      "origin": "maintainer export reuse-20261229:ops/test_backup_manifest.py",
+      "repo_sha256": "7c51d4e4c394cdb753e868c59a0e3ef47f657c198f0887ac0c413458320d6ff0",
+      "source_sha256": "7c51d4e4c394cdb753e868c59a0e3ef47f657c198f0887ac0c413458320d6ff0",
+      "transform": "none"
+    },
+    "packs/SHA256SUMS-v2.txt": {
+      "origin": "packs/SHA256SUMS-v2.txt",
+      "repo_sha256": "85961f26de70f70a524116c4bb15f4c72f3f94faf314fdd9d9f4806802be9f87",
+      "source_sha256": "85961f26de70f70a524116c4bb15f4c72f3f94faf314fdd9d9f4806802be9f87",
+      "transform": "none"
+    },
+    "packs/SHA256SUMS.txt": {
+      "origin": "packs/SHA256SUMS.txt",
+      "repo_sha256": "eb689c6175f66fc39fa0660b5ae7bee2743bd1895ae15a4c966cede893c4bf51",
+      "source_sha256": "eb689c6175f66fc39fa0660b5ae7bee2743bd1895ae15a4c966cede893c4bf51",
+      "transform": "none"
+    },
+    "packs/cdn-download-manifest.json": {
+      "origin": "packs/cdn-download-manifest.json",
+      "repo_sha256": "6efa1edb42ab8aed714d9c3440cd70c5fbdede0c201685653e81279fdabadb88",
+      "source_sha256": "6efa1edb42ab8aed714d9c3440cd70c5fbdede0c201685653e81279fdabadb88",
+      "transform": "none"
+    },
+    "packs/client-packs-v2-lock.json": {
+      "origin": "packs/client-packs-v2-lock.json",
+      "repo_sha256": "44e41ced92dda25114dfc931d9234a507eec15f06a9e536320030f62892ae91b",
+      "source_sha256": "44e41ced92dda25114dfc931d9234a507eec15f06a9e536320030f62892ae91b",
+      "transform": "none"
+    },
+    "packs/tools/reference/ResolvePack.java": {
+      "origin": "packs/tools/ResolvePack.java",
+      "repo_sha256": "522a580d58464bede4eff685968313487eeae67105bc73685c5140124b8eeea8",
+      "source_sha256": "522a580d58464bede4eff685968313487eeae67105bc73685c5140124b8eeea8",
+      "transform": "none"
+    },
+    "packs/tools/reference/build-packs.ps1": {
+      "origin": "packs/tools/build-packs.ps1",
+      "repo_sha256": "77ba7f033be46434bc778e650e27c34d3a97f05dbef9129780aecc732d57cdfe",
+      "source_sha256": "77ba7f033be46434bc778e650e27c34d3a97f05dbef9129780aecc732d57cdfe",
+      "transform": "none"
+    },
+    "packs/tools/reference/render-guide.js": {
+      "origin": "packs/tools/render-guide.js",
+      "repo_sha256": "ee72167d05837504515b9706887770756614ec3b1a8bfb7ed4ab13d04692c8b8",
+      "source_sha256": "ee72167d05837504515b9706887770756614ec3b1a8bfb7ed4ab13d04692c8b8",
+      "transform": "none"
+    },
+    "packs/tools/reference/resolve.js": {
+      "origin": "packs/tools/resolve.js",
+      "repo_sha256": "9a17df1e9576b097bf5b7995fafe088b2b64193fd555e3b8c8e9733b18f11800",
+      "source_sha256": "9a17df1e9576b097bf5b7995fafe088b2b64193fd555e3b8c8e9733b18f11800",
+      "transform": "none"
+    },
+    "packs/verify_lock.py": {
+      "origin": "maintainer export reuse-20261229:packs/verify_lock.py",
+      "repo_sha256": "0c1cede5cf1c40737dad017855e9dc94dbd3091d3784c595ba34fab354ed7631",
+      "source_sha256": "0c1cede5cf1c40737dad017855e9dc94dbd3091d3784c595ba34fab354ed7631",
+      "transform": "none"
+    },
+    "patches/jeg/GPL-3.0.txt": {
+      "origin": "patches/jeg/GPL-3.0.txt",
+      "repo_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "transform": "none"
+    },
+    "patches/jeg/JEG-2.1.78-p4.patch": {
+      "origin": "patches/jeg/JEG-2.1.78-p4.patch",
+      "repo_sha256": "5d1aff9eb95217b1f69e78256a67ed10f83ea85d74c606bc67ae3522422f7cd9",
+      "source_sha256": "5d1aff9eb95217b1f69e78256a67ed10f83ea85d74c606bc67ae3522422f7cd9",
+      "transform": "none"
+    },
+    "patches/jeg/LogicTest.java": {
+      "origin": "patches/jeg/LogicTest.java",
+      "repo_sha256": "33d997c048beac1d59da30f303560f5bdd1fd9d421324db48e807fcd707237a8",
+      "source_sha256": "33d997c048beac1d59da30f303560f5bdd1fd9d421324db48e807fcd707237a8",
+      "transform": "none"
+    },
+    "patches/jeg/NOTICE.md": {
+      "origin": "patches/jeg/NOTICE.md",
+      "repo_sha256": "0acd36dfd25bd85e886e630c1cbcdb42701dd3ea7b7b8bf8fc634f5fb244bd70",
+      "source_sha256": "0acd36dfd25bd85e886e630c1cbcdb42701dd3ea7b7b8bf8fc634f5fb244bd70",
+      "transform": "none"
+    },
+    "patches/jeg/README-zh.md": {
+      "origin": "patches/jeg/README-zh.md",
+      "repo_sha256": "5e9f4d9e387d39b230a1a3c5688a3dbcb13ec98153c9489fbf24a000c1e5a2a3",
+      "source_sha256": "5e9f4d9e387d39b230a1a3c5688a3dbcb13ec98153c9489fbf24a000c1e5a2a3",
+      "transform": "none"
+    },
+    "patches/jeg/RecipeCompletionUtils.java": {
+      "origin": "patches/jeg/RecipeCompletionUtils.java",
+      "repo_sha256": "c33479ce8145ec13f12dd1a4590eb0e3977e6dce7ec237b195e43efe5b95923d",
+      "source_sha256": "c33479ce8145ec13f12dd1a4590eb0e3977e6dce7ec237b195e43efe5b95923d",
+      "transform": "none"
+    },
+    "patches/jeg/build-patch.py": {
+      "origin": "patches/jeg/build-patch.py",
+      "repo_sha256": "fd09cccdfe69d14001a3256c770a327c784387e6aee70bc0141abfc02873d4c4",
+      "source_sha256": "91d1203583bc46db5c20b2d860a052ab05b67e5e4add03a3423a8090b16337eb",
+      "transform": "explicit dependency directory; javac on PATH or override"
+    },
+    "patches/jeg/manifest.json": {
+      "origin": "patches/jeg/manifest.json",
+      "repo_sha256": "5c8346e4ab08175908d1819a72f03bffafa380faabd5bd535441a5c1edfb22ea",
+      "source_sha256": "5c8346e4ab08175908d1819a72f03bffafa380faabd5bd535441a5c1edfb22ea",
+      "transform": "none"
+    },
+    "plugins/progression/resources/activity-policy-v1.properties": {
+      "origin": "maintained-source-next.zip:progression/resources/activity-policy-v1.properties",
+      "repo_sha256": "f7aab868d2a4ac7dc0d1c25ac6c1007a3558a3b445279fa9aed84e82cf5961e5",
+      "source_sha256": "f7aab868d2a4ac7dc0d1c25ac6c1007a3558a3b445279fa9aed84e82cf5961e5",
+      "transform": "none"
+    },
+    "plugins/progression/resources/calendar.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/calendar.yml",
+      "repo_sha256": "22a10efeb3784ccba79708583ded692790e6136e9c41f606be29bdec14d1c519",
+      "source_sha256": "22a10efeb3784ccba79708583ded692790e6136e9c41f606be29bdec14d1c519",
+      "transform": "none"
+    },
+    "plugins/progression/resources/campaign.tsv": {
+      "origin": "maintained-source-next.zip:progression/resources/campaign.tsv",
+      "repo_sha256": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+      "source_sha256": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+      "transform": "none"
+    },
+    "plugins/progression/resources/chapter-decor-v1.json": {
+      "origin": "maintained-source-next.zip:progression/resources/chapter-decor-v1.json",
+      "repo_sha256": "df6026d347d492f8ff1201b04ec1ec587bba4086e6124f44e66e57f49b40fd12",
+      "source_sha256": "df6026d347d492f8ff1201b04ec1ec587bba4086e6124f44e66e57f49b40fd12",
+      "transform": "none"
+    },
+    "plugins/progression/resources/chapter-honors-v1.json": {
+      "origin": "maintained-source-next.zip:progression/resources/chapter-honors-v1.json",
+      "repo_sha256": "66da387dafb6c4f0dee4e360ae264800113d06320bd579933d0851348ddd5cc9",
+      "source_sha256": "66da387dafb6c4f0dee4e360ae264800113d06320bd579933d0851348ddd5cc9",
+      "transform": "none"
+    },
+    "plugins/progression/resources/config.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/config.yml",
+      "repo_sha256": "280ccf3d0c116c68b475fb3ff01b71cd3ef3a2ca8946ceda1314f7b4210be665",
+      "source_sha256": "16b2b7043a2b4520ff250eb565e6cbf0acb63dda7d69de7b85794f8c69497df3",
+      "transform": "clear actual NPC route sites; default-off"
+    },
+    "plugins/progression/resources/daily-coupon-policy.properties": {
+      "origin": "maintained-source-next.zip:progression/resources/daily-coupon-policy.properties",
+      "repo_sha256": "5becbcd24fde9f616753977072cd0213c19e50c8715c5601d276971c9521975d",
+      "source_sha256": "5becbcd24fde9f616753977072cd0213c19e50c8715c5601d276971c9521975d",
+      "transform": "none"
+    },
+    "plugins/progression/resources/era1-balance-v2-candidate.json": {
+      "origin": "maintained-source-next.zip:progression/resources/era1-balance-v2-candidate.json",
+      "repo_sha256": "8dd6dce5264b9fd64957c162dc48e50aaa16408f880558d9619923ecdf605ba2",
+      "source_sha256": "8dd6dce5264b9fd64957c162dc48e50aaa16408f880558d9619923ecdf605ba2",
+      "transform": "none"
+    },
+    "plugins/progression/resources/era1-content.json": {
+      "origin": "maintained-source-next.zip:progression/resources/era1-content.json",
+      "repo_sha256": "cf8d5a8a03973f5c28842eddab730ba87f4617cc62d3a49dd93bccc608484e30",
+      "source_sha256": "cf8d5a8a03973f5c28842eddab730ba87f4617cc62d3a49dd93bccc608484e30",
+      "transform": "none"
+    },
+    "plugins/progression/resources/event-rules.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/event-rules.yml",
+      "repo_sha256": "3d09180aa9fe31b3dd81e86251b6549578901e4e21e7f096778ec75804d208c7",
+      "source_sha256": "3d09180aa9fe31b3dd81e86251b6549578901e4e21e7f096778ec75804d208c7",
+      "transform": "none"
+    },
+    "plugins/progression/resources/expeditions.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/expeditions.yml",
+      "repo_sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "source_sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "transform": "none"
+    },
+    "plugins/progression/resources/handbook-actions.json": {
+      "origin": "maintained-source-next.zip:progression/resources/handbook-actions.json",
+      "repo_sha256": "30ec651612df201fc9a45899f016c3dda2620fa603b8977f80b75f6adc78aaec",
+      "source_sha256": "30ec651612df201fc9a45899f016c3dda2620fa603b8977f80b75f6adc78aaec",
+      "transform": "none"
+    },
+    "plugins/progression/resources/industrial-start.json": {
+      "origin": "maintained-source-next.zip:progression/resources/industrial-start.json",
+      "repo_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
+      "source_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
+      "transform": "none"
+    },
+    "plugins/progression/resources/loop-rewards.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/loop-rewards.yml",
+      "repo_sha256": "1104d48d4a8122e1ffb901617316033c944298e800602ef232568e325a2b7769",
+      "source_sha256": "1104d48d4a8122e1ffb901617316033c944298e800602ef232568e325a2b7769",
+      "transform": "none"
+    },
+    "plugins/progression/resources/mount-rewards-v1.json": {
+      "origin": "maintained-source-next.zip:progression/resources/mount-rewards-v1.json",
+      "repo_sha256": "98d506fd598f237c92d0d9b4b803f5c00555981a08f4270e461b82e00b0834a8",
+      "source_sha256": "98d506fd598f237c92d0d9b4b803f5c00555981a08f4270e461b82e00b0834a8",
+      "transform": "none"
+    },
+    "plugins/progression/resources/newyear-2027-v1.properties": {
+      "origin": "maintained-source-next.zip:progression/resources/newyear-2027-v1.properties",
+      "repo_sha256": "0b7ef05993e73e4588041943a9a0a40e9a565015cd1d46c713e4c690f5ceb562",
+      "source_sha256": "0b7ef05993e73e4588041943a9a0a40e9a565015cd1d46c713e4c690f5ceb562",
+      "transform": "none"
+    },
+    "plugins/progression/resources/optional-bounties-v1.json": {
+      "origin": "maintained-source-next.zip:progression/resources/optional-bounties-v1.json",
+      "repo_sha256": "05bdf21f23641972d7b510842f6564247cc9d0057b2a84322b0a77af5f57d350",
+      "source_sha256": "05bdf21f23641972d7b510842f6564247cc9d0057b2a84322b0a77af5f57d350",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p2a-choices.tsv": {
+      "origin": "maintained-source-next.zip:progression/resources/p2a-choices.tsv",
+      "repo_sha256": "e9ec44f005a86374b2090f2742259d3f2766a68d3d989fcf202e1fd7c3b8ef4f",
+      "source_sha256": "e9ec44f005a86374b2090f2742259d3f2766a68d3d989fcf202e1fd7c3b8ef4f",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p2a-pools.tsv": {
+      "origin": "maintained-source-next.zip:progression/resources/p2a-pools.tsv",
+      "repo_sha256": "4c169ab256d16a646a871a4dee06bae30babb19c7da1c09c2626b61690cd1f4c",
+      "source_sha256": "4c169ab256d16a646a871a4dee06bae30babb19c7da1c09c2626b61690cd1f4c",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p2a-weights.tsv": {
+      "origin": "maintained-source-next.zip:progression/resources/p2a-weights.tsv",
+      "repo_sha256": "5658121f8fc2820c644d6326c575179fa196ac2ed377cadbbf214c367faf4db2",
+      "source_sha256": "5658121f8fc2820c644d6326c575179fa196ac2ed377cadbbf214c367faf4db2",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p4-supplement.json": {
+      "origin": "maintained-source-next.zip:progression/resources/p4-supplement.json",
+      "repo_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
+      "source_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p4-world-reward-policy-v4.json": {
+      "origin": "maintained-source-next.zip:progression/resources/p4-world-reward-policy-v4.json",
+      "repo_sha256": "155b70bfe0cf000bbc9889457ea4bc1acf1de8aca3edbe1a8e9ea1a843c55226",
+      "source_sha256": "155b70bfe0cf000bbc9889457ea4bc1acf1de8aca3edbe1a8e9ea1a843c55226",
+      "transform": "none"
+    },
+    "plugins/progression/resources/p4-world-reward-policy.json": {
+      "origin": "maintained-source-next.zip:progression/resources/p4-world-reward-policy.json",
+      "repo_sha256": "9cd5eebec2ba3323d7886a43bd7f671c6b488206d1b02d98936ca68b45df936a",
+      "source_sha256": "9cd5eebec2ba3323d7886a43bd7f671c6b488206d1b02d98936ca68b45df936a",
+      "transform": "none"
+    },
+    "plugins/progression/resources/plugin.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/plugin.yml",
+      "repo_sha256": "9ba9d387cd3f795ae2dde40884abc543477c7f76d500c5a17a9f143f42b1c2c9",
+      "source_sha256": "9ba9d387cd3f795ae2dde40884abc543477c7f76d500c5a17a9f143f42b1c2c9",
+      "transform": "none"
+    },
+    "plugins/progression/resources/regions.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/regions.yml",
+      "repo_sha256": "c86ad9e8cc189070da971acaa2d52d83d85a006069e0b820c3c3357126107d5a",
+      "source_sha256": "c86ad9e8cc189070da971acaa2d52d83d85a006069e0b820c3c3357126107d5a",
+      "transform": "none"
+    },
+    "plugins/progression/resources/rotation.yml": {
+      "origin": "maintained-source-next.zip:progression/resources/rotation.yml",
+      "repo_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "source_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "transform": "none"
+    },
+    "plugins/progression/resources/skin-gallery-v1.json": {
+      "origin": "maintained-source-next.zip:progression/resources/skin-gallery-v1.json",
+      "repo_sha256": "c8288d0ed1414a6775877f46d618b8e67c9c0c3bc2bbdf75417569686d06fbcb",
+      "source_sha256": "c8288d0ed1414a6775877f46d618b8e67c9c0c3bc2bbdf75417569686d06fbcb",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ActionDashboard.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActionDashboard.java",
+      "repo_sha256": "3b94190011fece2c034ef0c2c7deb014a249af254c455a4b47ca8cac2c06df85",
+      "source_sha256": "3b94190011fece2c034ef0c2c7deb014a249af254c455a4b47ca8cac2c06df85",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ActivityPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActivityPolicy.java",
+      "repo_sha256": "c6a7a81d1bdbf32c7400c90168d2a2544f9713695e114a0f0438170c5e4e00f8",
+      "source_sha256": "c6a7a81d1bdbf32c7400c90168d2a2544f9713695e114a0f0438170c5e4e00f8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ActivityTracking.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActivityTracking.java",
+      "repo_sha256": "a4fc4e886b2c12c8a1e9fe3722662fce8237c75ddb29948e805770d77fa813c1",
+      "source_sha256": "a4fc4e886b2c12c8a1e9fe3722662fce8237c75ddb29948e805770d77fa813c1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/BoatRouteTracker.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/BoatRouteTracker.java",
+      "repo_sha256": "aaaff29021b67719039e11ca41c6d9c0e5d8bff3cb98c9e7b8be950a86032f0b",
+      "source_sha256": "aaaff29021b67719039e11ca41c6d9c0e5d8bff3cb98c9e7b8be950a86032f0b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/C5OperationEvidenceExtractor.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/C5OperationEvidenceExtractor.java",
+      "repo_sha256": "d05fb18aa9cc9e3e7e2aeecf7cffeed78c5d4875d71de6f87a12d10f1ef6a95f",
+      "source_sha256": "d05fb18aa9cc9e3e7e2aeecf7cffeed78c5d4875d71de6f87a12d10f1ef6a95f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CampaignLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CampaignLedger.java",
+      "repo_sha256": "ec12e5daf55d1652b32c0dacbc09274fffddb3985f249d525cf96e09919a8a61",
+      "source_sha256": "ec12e5daf55d1652b32c0dacbc09274fffddb3985f249d525cf96e09919a8a61",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CampaignMenu.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CampaignMenu.java",
+      "repo_sha256": "59282a227963d94288d023a6db17b154c30d374838b5ab898bc76fe93ac7fdb6",
+      "source_sha256": "59282a227963d94288d023a6db17b154c30d374838b5ab898bc76fe93ac7fdb6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CampaignPlan.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CampaignPlan.java",
+      "repo_sha256": "73ec47b773287ede95dc1db45856fb832de1d9a029e5c2818075b7f6ce698c78",
+      "source_sha256": "73ec47b773287ede95dc1db45856fb832de1d9a029e5c2818075b7f6ce698c78",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ChapterDecorKit.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterDecorKit.java",
+      "repo_sha256": "b0b8ca3b65e6050d7a2ca1c1db9da13ed2e099f0d4ab4b051bab3003a5902c8d",
+      "source_sha256": "b0b8ca3b65e6050d7a2ca1c1db9da13ed2e099f0d4ab4b051bab3003a5902c8d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ChapterFieldPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterFieldPolicy.java",
+      "repo_sha256": "463244192259ba8ba6f1c580eb434957719e3e371fffa6396331af33b39d930a",
+      "source_sha256": "463244192259ba8ba6f1c580eb434957719e3e371fffa6396331af33b39d930a",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ChapterHandbook.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterHandbook.java",
+      "repo_sha256": "3720747f99c83f8195032fd4164b4be122b2102670370bab77e1ff4539e9ee53",
+      "source_sha256": "3720747f99c83f8195032fd4164b4be122b2102670370bab77e1ff4539e9ee53",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ChapterPressure.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterPressure.java",
+      "repo_sha256": "6c2395245a5c8e6a1ed533d5c49ef5504570e2b4b3b4e094541e16ed43e3ce72",
+      "source_sha256": "6c2395245a5c8e6a1ed533d5c49ef5504570e2b4b3b4e094541e16ed43e3ce72",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ChoiceTier.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChoiceTier.java",
+      "repo_sha256": "894c1def0e8db74639ee79d74c7d9c594fb0161d4d8bceba3e9a63b366d38cd9",
+      "source_sha256": "894c1def0e8db74639ee79d74c7d9c594fb0161d4d8bceba3e9a63b366d38cd9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CombatLootLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CombatLootLedger.java",
+      "repo_sha256": "6183d033db7f91fcb204a1e2e44253c5a5bfa1bce3f7d74980efcad997c9b70c",
+      "source_sha256": "6183d033db7f91fcb204a1e2e44253c5a5bfa1bce3f7d74980efcad997c9b70c",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CombatLootPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CombatLootPolicy.java",
+      "repo_sha256": "f141e9594ed4fcca05164936264d3a26a80b5073bd4eeb5d5d7415f108df0352",
+      "source_sha256": "f141e9594ed4fcca05164936264d3a26a80b5073bd4eeb5d5d7415f108df0352",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/CombatLootService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CombatLootService.java",
+      "repo_sha256": "63c785b61975a684eb49711bb3dcbe2b60c28798c6ce782a3eb94c17b40f4746",
+      "source_sha256": "63c785b61975a684eb49711bb3dcbe2b60c28798c6ce782a3eb94c17b40f4746",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/DefenseEvent.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/DefenseEvent.java",
+      "repo_sha256": "634848076c87e2250f4d4eeb323c438c469b2c14140045193db53f310280ce56",
+      "source_sha256": "634848076c87e2250f4d4eeb323c438c469b2c14140045193db53f310280ce56",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/DefenseLeaseRelease.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/DefenseLeaseRelease.java",
+      "repo_sha256": "c7e3d272e2b8d15e2a49388384d340fd5d9edf965973fe6a2d75ba88c164dd59",
+      "source_sha256": "c7e3d272e2b8d15e2a49388384d340fd5d9edf965973fe6a2d75ba88c164dd59",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/DefensePlan.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/DefensePlan.java",
+      "repo_sha256": "b8e1cf2750f78643f470b145f8fd75140eec3cc8c41be4fa1f42fd97eb39e9e3",
+      "source_sha256": "b8e1cf2750f78643f470b145f8fd75140eec3cc8c41be4fa1f42fd97eb39e9e3",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/DifficultyProfiles.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/DifficultyProfiles.java",
+      "repo_sha256": "94d4913e01a82224b7d9c060c0a4aeb47b6273087429f174b02adeb4f696ec87",
+      "source_sha256": "94d4913e01a82224b7d9c060c0a4aeb47b6273087429f174b02adeb4f696ec87",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Era1FancyNpcsBridgeListener.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era1FancyNpcsBridgeListener.java",
+      "repo_sha256": "b5668641abf8a7ef567237f47cfaca32dc29c56de91518e9a8aaa36dde10ad85",
+      "source_sha256": "b5668641abf8a7ef567237f47cfaca32dc29c56de91518e9a8aaa36dde10ad85",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Era1VanillaFurnaceBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era1VanillaFurnaceBridge.java",
+      "repo_sha256": "af060f9599ce0257337fbc6f7453bd5ed4c39816e10c5b054182514618729c28",
+      "source_sha256": "af060f9599ce0257337fbc6f7453bd5ed4c39816e10c5b054182514618729c28",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Era2C8RouteBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era2C8RouteBridge.java",
+      "repo_sha256": "5dc9723a72dca3ddb238199e13a46c34811e79315a08346d4d21b4e881a4aa2e",
+      "source_sha256": "5dc9723a72dca3ddb238199e13a46c34811e79315a08346d4d21b4e881a4aa2e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/EventRewardPool.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/EventRewardPool.java",
+      "repo_sha256": "2652abe97027376ae9654389aa83c89aca07e51ffcc1484e007bf363e6b3ef80",
+      "source_sha256": "2652abe97027376ae9654389aa83c89aca07e51ffcc1484e007bf363e6b3ef80",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/EventUpgradePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/EventUpgradePolicy.java",
+      "repo_sha256": "bf438eadd5ee3a4fd0f8682ad4aab07c915239bb12ae86c6c356e30fc2c930d0",
+      "source_sha256": "bf438eadd5ee3a4fd0f8682ad4aab07c915239bb12ae86c6c356e30fc2c930d0",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Expansion.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Expansion.java",
+      "repo_sha256": "9c56db9b06e2e2dc0c0d611b329e65742f467b3819aca41ca9f70bbe5460e324",
+      "source_sha256": "9c56db9b06e2e2dc0c0d611b329e65742f467b3819aca41ca9f70bbe5460e324",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ExpansionLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ExpansionLedger.java",
+      "repo_sha256": "4ac2b045dc5e6636c3d59722f7f8949df22d3841aad6a5e28ad19d457c9757c9",
+      "source_sha256": "4ac2b045dc5e6636c3d59722f7f8949df22d3841aad6a5e28ad19d457c9757c9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/FarmBalancePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/FarmBalancePolicy.java",
+      "repo_sha256": "842cd5a12e943706ef58ddd007d3cf820c9154cd9030f8d2f4ef61c990a0c1be",
+      "source_sha256": "842cd5a12e943706ef58ddd007d3cf820c9154cd9030f8d2f4ef61c990a0c1be",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/FeedbackCommands.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/FeedbackCommands.java",
+      "repo_sha256": "8344f0d1910efb6ac910c2b23e5a265f6c35f3aff6058609943e907c15c1d935",
+      "source_sha256": "744712ba2ad51622775495afc1fdfecf0655b0deee09bd52f974dacc4fe738a3",
+      "transform": "neutral instance guide URL"
+    },
+    "plugins/progression/src/io/wasteland/progression/FeedbackStore.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/FeedbackStore.java",
+      "repo_sha256": "51a6113578a7193d6cc2f182459d760e00ef428d76ffa2a047a9e1cdbffa882f",
+      "source_sha256": "51a6113578a7193d6cc2f182459d760e00ef428d76ffa2a047a9e1cdbffa882f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/FirstEntryHint.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/FirstEntryHint.java",
+      "repo_sha256": "bc33df8918e27e8633b5aa216b5a98a7e31488d3d7710c05be1b3e4bee13719f",
+      "source_sha256": "bc33df8918e27e8633b5aa216b5a98a7e31488d3d7710c05be1b3e4bee13719f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/HandbookCollector.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/HandbookCollector.java",
+      "repo_sha256": "92bccdcb4901d081d70df8554e8336183a7d14273674706dfbcbd756674202ae",
+      "source_sha256": "92bccdcb4901d081d70df8554e8336183a7d14273674706dfbcbd756674202ae",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/HandbookController.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/HandbookController.java",
+      "repo_sha256": "d560a5986b36f297a3e3c9edab8c48dcd76839396d07dc5565a39e24c2f48de4",
+      "source_sha256": "d560a5986b36f297a3e3c9edab8c48dcd76839396d07dc5565a39e24c2f48de4",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/HandbookFeatures.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/HandbookFeatures.java",
+      "repo_sha256": "5861d9ac8ced2ca8c5c78e2caaf4d5657a89ad15756de95f87b701d9e166abe0",
+      "source_sha256": "5861d9ac8ced2ca8c5c78e2caaf4d5657a89ad15756de95f87b701d9e166abe0",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/HandbookRewardView.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/HandbookRewardView.java",
+      "repo_sha256": "d2a1a6f38a19513734c399b5992e5c4a7e7674cc093e456ddba89bfafe450dbd",
+      "source_sha256": "d2a1a6f38a19513734c399b5992e5c4a7e7674cc093e456ddba89bfafe450dbd",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/HandbookSnapshot.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/HandbookSnapshot.java",
+      "repo_sha256": "0f075f1a14cf918013b1d88b1ef3b674d6391d477313973d0030ac9425bb36e7",
+      "source_sha256": "0f075f1a14cf918013b1d88b1ef3b674d6391d477313973d0030ac9425bb36e7",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/IndustrialGuide.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/IndustrialGuide.java",
+      "repo_sha256": "bda44b6a9571ca6a959a894cca23adb465b13d80386c5470b52c2470d4946f4d",
+      "source_sha256": "bda44b6a9571ca6a959a894cca23adb465b13d80386c5470b52c2470d4946f4d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterCombatRuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterCombatRuntimeSupport.java",
+      "repo_sha256": "db5d55140e0e3dd0d34549b410c2778e2b37ae4c4ca15494eeb00b832a17d3c0",
+      "source_sha256": "db5d55140e0e3dd0d34549b410c2778e2b37ae4c4ca15494eeb00b832a17d3c0",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterEliteEvent.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterEliteEvent.java",
+      "repo_sha256": "0e00c7f2f31d081914bc52af5cdd1d80954ef0a054b6938133fd59574d5f5cb3",
+      "source_sha256": "0e00c7f2f31d081914bc52af5cdd1d80954ef0a054b6938133fd59574d5f5cb3",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterNativeC9Bridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterNativeC9Bridge.java",
+      "repo_sha256": "9380ee03d98f3f0cb3dcd16651dbbe6f0182a23d978a8fd0e714880798461ada",
+      "source_sha256": "9380ee03d98f3f0cb3dcd16651dbbe6f0182a23d978a8fd0e714880798461ada",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterNativeEnergyGridProofAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterNativeEnergyGridProofAdapter.java",
+      "repo_sha256": "3abddfc970dc43efafcd66ee57c92b47e85a618de2198cce3a2dabe007ffc07d",
+      "source_sha256": "3abddfc970dc43efafcd66ee57c92b47e85a618de2198cce3a2dabe007ffc07d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterNativeNetworkProofAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterNativeNetworkProofAdapter.java",
+      "repo_sha256": "9443e4a83201f8c05efaf9e20cfb3676d1c7858b6369b8d2b5d41382706dcc94",
+      "source_sha256": "9443e4a83201f8c05efaf9e20cfb3676d1c7858b6369b8d2b5d41382706dcc94",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterNativeSiteBinder.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterNativeSiteBinder.java",
+      "repo_sha256": "6cc6a340bad184a565af731b351205290a884f001d1cde15fc1fbd879936da73",
+      "source_sha256": "ea2b47a56d5e2fe69eeef8b93630a1e866b3fc9f058c3b80dd7300f4d9e3ade7",
+      "transform": "inert example liaison id"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterNativeWorldBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterNativeWorldBridge.java",
+      "repo_sha256": "4cb9002cf600bd94d016adbbe883629be56e98dc85109c408df12e60cdc3cc1b",
+      "source_sha256": "4cb9002cf600bd94d016adbbe883629be56e98dc85109c408df12e60cdc3cc1b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LaterSeasonRuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LaterSeasonRuntimeSupport.java",
+      "repo_sha256": "56d8c0d1a60bc2677371447717c1062157a07d7d29967a59a486c881adf9e61b",
+      "source_sha256": "56d8c0d1a60bc2677371447717c1062157a07d7d29967a59a486c881adf9e61b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Ledger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Ledger.java",
+      "repo_sha256": "3157720b39f47fc4bfd92174386b7ea44578714338870c8d0128391cf6ff9b72",
+      "source_sha256": "3157720b39f47fc4bfd92174386b7ea44578714338870c8d0128391cf6ff9b72",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LegacyCampaignCompletionAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LegacyCampaignCompletionAdapter.java",
+      "repo_sha256": "ed2773be201d1c95b4227710b1154e698f2a56373728e53918e6b4735bb3e29a",
+      "source_sha256": "ed2773be201d1c95b4227710b1154e698f2a56373728e53918e6b4735bb3e29a",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LoopRewardCoupons.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LoopRewardCoupons.java",
+      "repo_sha256": "a646206acadbc9b9d4a67fc0a7977a4b108c0c92db83626afe27ec2d963eb58a",
+      "source_sha256": "a646206acadbc9b9d4a67fc0a7977a4b108c0c92db83626afe27ec2d963eb58a",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/LoopTechBoxService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/LoopTechBoxService.java",
+      "repo_sha256": "122e0d57dd2caa4654c8ccaf8ff1fde446c265cd40bfa6b107a7f4c8c6ddc241",
+      "source_sha256": "122e0d57dd2caa4654c8ccaf8ff1fde446c265cd40bfa6b107a7f4c8c6ddc241",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/MenuPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/MenuPolicy.java",
+      "repo_sha256": "2c9a96687cdcc06b509a385f38bbc60a984791cf5598fd09adfacd68959eddb3",
+      "source_sha256": "b3afcc8026f7f74420abd28c9fb713518c895a944c99bc177356effec98810c2",
+      "transform": "neutral instance guide URL"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeDailyCouponService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeDailyCouponService.java",
+      "repo_sha256": "d7506db78049e524290aa664d0ce67cb9a0fb1bd12eb37f34c91ee32dce1f260",
+      "source_sha256": "d7506db78049e524290aa664d0ce67cb9a0fb1bd12eb37f34c91ee32dce1f260",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeEra1C1Service.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeEra1C1Service.java",
+      "repo_sha256": "f41108aba49c2f42fd7d931387ade5c1d44bcf2433866e5aa709cdf229b9f31f",
+      "source_sha256": "f41108aba49c2f42fd7d931387ade5c1d44bcf2433866e5aa709cdf229b9f31f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeLandRewardService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeLandRewardService.java",
+      "repo_sha256": "7642be7b6fa11d1c361191bc62d0ba293e1307acc68feb001e25a51c796f2278",
+      "source_sha256": "7642be7b6fa11d1c361191bc62d0ba293e1307acc68feb001e25a51c796f2278",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeMountRecovery.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeMountRecovery.java",
+      "repo_sha256": "6d10b47559bee0595aa62a5853ccde768f1feda2f7f88217dbc438fb0981756c",
+      "source_sha256": "6d10b47559bee0595aa62a5853ccde768f1feda2f7f88217dbc438fb0981756c",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeMountRewards.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeMountRewards.java",
+      "repo_sha256": "38a48648b6738d29520de52d47037940f2873ec16e1d21b627c5e8d08610f161",
+      "source_sha256": "38a48648b6738d29520de52d47037940f2873ec16e1d21b627c5e8d08610f161",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeP4Gear.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeP4Gear.java",
+      "repo_sha256": "2c255cc97f0fde0a69691eae1deac745be7557dbc0326826c5ec0df483c077b3",
+      "source_sha256": "2c255cc97f0fde0a69691eae1deac745be7557dbc0326826c5ec0df483c077b3",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativePublicRouteDirectory.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativePublicRouteDirectory.java",
+      "repo_sha256": "e469be4217e0cc5deca6ff5b090a3d9ae527f7232cebc9aeba7d2e72b6c438be",
+      "source_sha256": "e469be4217e0cc5deca6ff5b090a3d9ae527f7232cebc9aeba7d2e72b6c438be",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeQuestViews.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeQuestViews.java",
+      "repo_sha256": "10fe99860523f2803105f33ccfbc674b3393074f5e632bbff55152b4b2190953",
+      "source_sha256": "10fe99860523f2803105f33ccfbc674b3393074f5e632bbff55152b4b2190953",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeRoamingEncounter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeRoamingEncounter.java",
+      "repo_sha256": "6c2340bd18a2cd7327522c71ded4dae12172839646fc9626bc597fafd7b661e9",
+      "source_sha256": "7fce54e6237d2163b82762b3113c297e89a56913a3c2decd7f4f9713b92109b7",
+      "transform": "inert example ownership sentinel; provenance not proven"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeSeasonHonors.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeSeasonHonors.java",
+      "repo_sha256": "2ae5deee78b6ac082183dbbfb9cc68a9de5ee2e87e8938f3af930ab6d365e726",
+      "source_sha256": "2ae5deee78b6ac082183dbbfb9cc68a9de5ee2e87e8938f3af930ab6d365e726",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeSeasonRewardService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeSeasonRewardService.java",
+      "repo_sha256": "bfa5ed63634a301363b931c20189989df9a36a388d5e2e05164ec94995122d76",
+      "source_sha256": "bfa5ed63634a301363b931c20189989df9a36a388d5e2e05164ec94995122d76",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NativeTypedRewardService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeTypedRewardService.java",
+      "repo_sha256": "dd64b98dab29361c5732292dd08c35dfad5a1ae0f14618c66995d723e53a7308",
+      "source_sha256": "dd64b98dab29361c5732292dd08c35dfad5a1ae0f14618c66995d723e53a7308",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NewYear2027.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NewYear2027.java",
+      "repo_sha256": "6adad29413f5ca136aff650717a14dff7328da7b398030e694cab52a484a2ced",
+      "source_sha256": "6adad29413f5ca136aff650717a14dff7328da7b398030e694cab52a484a2ced",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NicknameDirectory.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NicknameDirectory.java",
+      "repo_sha256": "b3bbab865b5134e4b90c8a8f3d307cd06d6d900783f1c5a2b69cea6205b648bd",
+      "source_sha256": "b3bbab865b5134e4b90c8a8f3d307cd06d6d900783f1c5a2b69cea6205b648bd",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NicknameService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NicknameService.java",
+      "repo_sha256": "219f8d84c941ed75bfa24254c823a062df0af5b2751bb3b1af5b11bc23e4ce88",
+      "source_sha256": "219f8d84c941ed75bfa24254c823a062df0af5b2751bb3b1af5b11bc23e4ce88",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NonOpCommandTreeFilter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NonOpCommandTreeFilter.java",
+      "repo_sha256": "519ff549cea371cf784b7cc78ecbececfb478d36d112ec6b644c6a9d43e9d1e8",
+      "source_sha256": "519ff549cea371cf784b7cc78ecbececfb478d36d112ec6b644c6a9d43e9d1e8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/NoticeFeed.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NoticeFeed.java",
+      "repo_sha256": "55a4e30ffbbd29f3ecf8855292c5f58e6d4413eb8281f44c707a96262b821c91",
+      "source_sha256": "55a4e30ffbbd29f3ecf8855292c5f58e6d4413eb8281f44c707a96262b821c91",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P2AAllocation.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P2AAllocation.java",
+      "repo_sha256": "373ea285f5934b59c5c99e360c84f616d5066af3e2871a5be22995834c858eeb",
+      "source_sha256": "373ea285f5934b59c5c99e360c84f616d5066af3e2871a5be22995834c858eeb",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P2APlan.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P2APlan.java",
+      "repo_sha256": "8ce0c49310c7d5637d6ac86f6f5152625aa1404e3035d03c580a72e8c5574169",
+      "source_sha256": "8ce0c49310c7d5637d6ac86f6f5152625aa1404e3035d03c580a72e8c5574169",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P2AReceiptLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P2AReceiptLedger.java",
+      "repo_sha256": "260927bc635d6994de38a10b187a785a5df0b6356d96697aafdbbb58d7a681a5",
+      "source_sha256": "260927bc635d6994de38a10b187a785a5df0b6356d96697aafdbbb58d7a681a5",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P2ARewardService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P2ARewardService.java",
+      "repo_sha256": "27e630445dd3dda7f883c0713d2f41fa3d67aa3adceb92cc1a13e984360b590f",
+      "source_sha256": "27e630445dd3dda7f883c0713d2f41fa3d67aa3adceb92cc1a13e984360b590f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P3PublicStatusWriter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P3PublicStatusWriter.java",
+      "repo_sha256": "781c24498100378440ebfd41f8109067143568adce05d8b43cc9e72c8eaba673",
+      "source_sha256": "781c24498100378440ebfd41f8109067143568adce05d8b43cc9e72c8eaba673",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4CombatEnhancements.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4CombatEnhancements.java",
+      "repo_sha256": "ef3c41a47d3e1b20c1fbf175bebd3047cf643346299a0c8325ceab687901f720",
+      "source_sha256": "ef3c41a47d3e1b20c1fbf175bebd3047cf643346299a0c8325ceab687901f720",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4CombatPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4CombatPolicy.java",
+      "repo_sha256": "0692756c83606a41a1068a997e797129649fe6e1002f2696a599ad65328e0586",
+      "source_sha256": "0692756c83606a41a1068a997e797129649fe6e1002f2696a599ad65328e0586",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4IndustryLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4IndustryLedger.java",
+      "repo_sha256": "35a85e363f67fa0ae1fb0c8c76005d7492dd6760f33aa940e850e401836ee858",
+      "source_sha256": "35a85e363f67fa0ae1fb0c8c76005d7492dd6760f33aa940e850e401836ee858",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4IndustryMilestones.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4IndustryMilestones.java",
+      "repo_sha256": "1aa4f3a8a4c744408b5b64b26f0883b19423b36dfaad9bd16883eea34a153b6b",
+      "source_sha256": "1aa4f3a8a4c744408b5b64b26f0883b19423b36dfaad9bd16883eea34a153b6b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java",
+      "repo_sha256": "6c40e61dff16866e4bde79a2d47d50339f66bddb7d7b9afc7084946fe6fe78d5",
+      "source_sha256": "6c40e61dff16866e4bde79a2d47d50339f66bddb7d7b9afc7084946fe6fe78d5",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/P4SupplementData.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4SupplementData.java",
+      "repo_sha256": "4396c8e6b5ab42f51fca8b8b14a25d04f521fa1ab37ab8876f2e8ea4b49213a9",
+      "source_sha256": "4396c8e6b5ab42f51fca8b8b14a25d04f521fa1ab37ab8876f2e8ea4b49213a9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ProductionFacilityTeam.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ProductionFacilityTeam.java",
+      "repo_sha256": "5bac724769792675cd9131933af3a880599b7168a469f429b682e036007e3ea8",
+      "source_sha256": "5bac724769792675cd9131933af3a880599b7168a469f429b682e036007e3ea8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/ProductionSeasonSharedRuntime.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ProductionSeasonSharedRuntime.java",
+      "repo_sha256": "f27e43b222e8538b48fd6f2aa56e4105775560db75943f738c6cb338eb33105e",
+      "source_sha256": "f27e43b222e8538b48fd6f2aa56e4105775560db75943f738c6cb338eb33105e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/QuestMenu.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/QuestMenu.java",
+      "repo_sha256": "293d17cf056dc307795665ca403a72af98b6bdb37f6098a79a8f018c4822fc0b",
+      "source_sha256": "293d17cf056dc307795665ca403a72af98b6bdb37f6098a79a8f018c4822fc0b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionConfigValidator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionConfigValidator.java",
+      "repo_sha256": "04777b9bfafd58caddff4bca8c0390c49bb328181c711c7eb9ba24081ebdda17",
+      "source_sha256": "04777b9bfafd58caddff4bca8c0390c49bb328181c711c7eb9ba24081ebdda17",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionFacilityEngine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionFacilityEngine.java",
+      "repo_sha256": "8b2c6d3555b9cf76a57384449bb3ed250e849dea079fbb126b8a80cf7c1ba047",
+      "source_sha256": "8b2c6d3555b9cf76a57384449bb3ed250e849dea079fbb126b8a80cf7c1ba047",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionLedger.java",
+      "repo_sha256": "47836dad499c004817c3001e24bfe07ddbc59a7a1ae4c206a3961e043dd82d3a",
+      "source_sha256": "47836dad499c004817c3001e24bfe07ddbc59a7a1ae4c206a3961e043dd82d3a",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionManager.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionManager.java",
+      "repo_sha256": "2571dc2cb9a9ce847e765ec726a5f0590cba216b2d8b34291220d07f534ee4e1",
+      "source_sha256": "2571dc2cb9a9ce847e765ec726a5f0590cba216b2d8b34291220d07f534ee4e1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionPlan.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionPlan.java",
+      "repo_sha256": "ffcc4da5a9ad56685b942e39092b9cbe16fe0ed3c49ef4d09b9fa9fa3628d3e6",
+      "source_sha256": "ffcc4da5a9ad56685b942e39092b9cbe16fe0ed3c49ef4d09b9fa9fa3628d3e6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionPublicExporter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionPublicExporter.java",
+      "repo_sha256": "aec5623ad368442c7537a84f62ef805abb9d8341bbc961e4f83643932ec7e471",
+      "source_sha256": "aec5623ad368442c7537a84f62ef805abb9d8341bbc961e4f83643932ec7e471",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionVerificationTracker.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionVerificationTracker.java",
+      "repo_sha256": "a862beb3d31108876d5a9733c9cc8074ad6d4ab869da682ccdcbb39b72b1e888",
+      "source_sha256": "a862beb3d31108876d5a9733c9cc8074ad6d4ab869da682ccdcbb39b72b1e888",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/Season37AttachedTpaDataGenerator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Season37AttachedTpaDataGenerator.java",
+      "repo_sha256": "9236c3e200a92fb1c55d475e6e4663e888d696c62afa7df18252206f2ba027ad",
+      "source_sha256": "9236c3e200a92fb1c55d475e6e4663e888d696c62afa7df18252206f2ba027ad",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC4MachineBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC4MachineBridge.java",
+      "repo_sha256": "0755c5f0c116510c39843c2f8638979bc683520b33a0edba99b932a3941d4248",
+      "source_sha256": "0755c5f0c116510c39843c2f8638979bc683520b33a0edba99b932a3941d4248",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC4RuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC4RuntimeSupport.java",
+      "repo_sha256": "b2265f607c9a665426f51d1b68287dfb6b801dbfc181084c95c8c4996d3ec033",
+      "source_sha256": "b2265f607c9a665426f51d1b68287dfb6b801dbfc181084c95c8c4996d3ec033",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC5MachineBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC5MachineBridge.java",
+      "repo_sha256": "0d3cdd374fd6933b1b3d92c9a6d3ecf9bba70bb014f8d7cc7e7c533cd37201ca",
+      "source_sha256": "0d3cdd374fd6933b1b3d92c9a6d3ecf9bba70bb014f8d7cc7e7c533cd37201ca",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC5RuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC5RuntimeSupport.java",
+      "repo_sha256": "828358be2f649736091f7a5279ad36152b2df829d4bd5b4d082ff3e60598f1b1",
+      "source_sha256": "828358be2f649736091f7a5279ad36152b2df829d4bd5b4d082ff3e60598f1b1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC6MachineBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC6MachineBridge.java",
+      "repo_sha256": "ca278cd10d0f108243773c7f64bd3022be1eda68af967bdc6da2c705fd24dcaa",
+      "source_sha256": "ca278cd10d0f108243773c7f64bd3022be1eda68af967bdc6da2c705fd24dcaa",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC6RuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC6RuntimeSupport.java",
+      "repo_sha256": "3f8b90c4f08b25d28bf7be546a804eddc50862997c1d978f6478119ffe0e7f7b",
+      "source_sha256": "3f8b90c4f08b25d28bf7be546a804eddc50862997c1d978f6478119ffe0e7f7b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC7MedicalBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC7MedicalBridge.java",
+      "repo_sha256": "af9e4dd27dc62c089ed4bc690187c7ca5f07ba13ac85045e408ebec85f5bcfb6",
+      "source_sha256": "af9e4dd27dc62c089ed4bc690187c7ca5f07ba13ac85045e408ebec85f5bcfb6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC7NaturalInfectionGuard.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC7NaturalInfectionGuard.java",
+      "repo_sha256": "d8fc7a3c88c5c4f2a150adf5116f7657b189335474d3a8e21c2d59873dceef21",
+      "source_sha256": "d8fc7a3c88c5c4f2a150adf5116f7657b189335474d3a8e21c2d59873dceef21",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC7RuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC7RuntimeSupport.java",
+      "repo_sha256": "36a7958cb5e4867bd78f6349ff1312d6a97611b163a7f8a1bd452219f19b15da",
+      "source_sha256": "36a7958cb5e4867bd78f6349ff1312d6a97611b163a7f8a1bd452219f19b15da",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC8DefenseBridge.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC8DefenseBridge.java",
+      "repo_sha256": "e82d428aab82bfe9d05e8a42d5311dad212b0a73a12fff4d6db8277992893a1d",
+      "source_sha256": "e82d428aab82bfe9d05e8a42d5311dad212b0a73a12fff4d6db8277992893a1d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC8RuntimeSupport.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC8RuntimeSupport.java",
+      "repo_sha256": "3d616e17c1cd1cf7e8369e1d27fff57dfeb44b7b5dfe71a54946740872cb13d9",
+      "source_sha256": "3d616e17c1cd1cf7e8369e1d27fff57dfeb44b7b5dfe71a54946740872cb13d9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonC8SharedRuntime.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC8SharedRuntime.java",
+      "repo_sha256": "bc80191ba7bbd8a8bcc8b1caf53a27f2b387f079746da53b3ab08032d393d4ab",
+      "source_sha256": "bc80191ba7bbd8a8bcc8b1caf53a27f2b387f079746da53b3ab08032d393d4ab",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonDefenseCompletions.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonDefenseCompletions.java",
+      "repo_sha256": "b07d5ad2e5a435c59fce50871007efaabb7a98e85e5c6a817c8727883bfd23ce",
+      "source_sha256": "b07d5ad2e5a435c59fce50871007efaabb7a98e85e5c6a817c8727883bfd23ce",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonDefenseRuntime.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonDefenseRuntime.java",
+      "repo_sha256": "8aa94b27460e9250ff92ebfeec786dcf5e71bebc1ef75510682e36ecb727da62",
+      "source_sha256": "8aa94b27460e9250ff92ebfeec786dcf5e71bebc1ef75510682e36ecb727da62",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SeasonEntryMenu.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonEntryMenu.java",
+      "repo_sha256": "c7ec645db7b8284fbb13e388b6cf8effca4bda2dcabaca18ddae979fa377e18b",
+      "source_sha256": "c7ec645db7b8284fbb13e388b6cf8effca4bda2dcabaca18ddae979fa377e18b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SlimefunNativePackageGateway.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SlimefunNativePackageGateway.java",
+      "repo_sha256": "f5fa222cf8112ef25edfd0d3ffe2eb41fae8695ffe1c735b54182f7e3308f93f",
+      "source_sha256": "f5fa222cf8112ef25edfd0d3ffe2eb41fae8695ffe1c735b54182f7e3308f93f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SpawnBalance.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SpawnBalance.java",
+      "repo_sha256": "cb911e410303aacaf6bf1ea1b33b689528356c08b40caebb0fd48143d21e03fc",
+      "source_sha256": "cb911e410303aacaf6bf1ea1b33b689528356c08b40caebb0fd48143d21e03fc",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SpawnPressure.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SpawnPressure.java",
+      "repo_sha256": "2c0f732c7b33702d109619ff74d8a42964fe40c27b9b4507301838be1cedccb8",
+      "source_sha256": "2c0f732c7b33702d109619ff74d8a42964fe40c27b9b4507301838be1cedccb8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/SupplyEvents.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SupplyEvents.java",
+      "repo_sha256": "7680e8c42760079a07f4efc74eaf1c1f7392ce00d5678c31f6ea721ea0d0d37d",
+      "source_sha256": "7680e8c42760079a07f4efc74eaf1c1f7392ce00d5678c31f6ea721ea0d0d37d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/TaskExperienceBottle.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/TaskExperienceBottle.java",
+      "repo_sha256": "fd7f26c1077247430d11524825a4d186067a2ad6ba62eb5012ed1a7bc2bc2f5e",
+      "source_sha256": "fd7f26c1077247430d11524825a4d186067a2ad6ba62eb5012ed1a7bc2bc2f5e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/TechBoxNativeGateway.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/TechBoxNativeGateway.java",
+      "repo_sha256": "f60bbb30158dd7287bedfcf9178a9c96372e2eda89fedea17c11f8bc43bbea23",
+      "source_sha256": "f60bbb30158dd7287bedfcf9178a9c96372e2eda89fedea17c11f8bc43bbea23",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/WastelandProgression.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/WastelandProgression.java",
+      "repo_sha256": "c95e71bbf21fb9d0d5305770f190ea895665e3dd1236051803e9713259ab7f07",
+      "source_sha256": "c95e71bbf21fb9d0d5305770f190ea895665e3dd1236051803e9713259ab7f07",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/AccountEntitlementService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/AccountEntitlementService.java",
+      "repo_sha256": "4461bc219cab9f4bea678f6b8109f3204dd2af5852c73a4af859c6f75bd1ed2d",
+      "source_sha256": "4461bc219cab9f4bea678f6b8109f3204dd2af5852c73a4af859c6f75bd1ed2d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/CouponCombatGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/CouponCombatGate.java",
+      "repo_sha256": "02708ce96cbef3212658f79a7882eed06f8ab74880543f466b97d4ec42ebe6d0",
+      "source_sha256": "02708ce96cbef3212658f79a7882eed06f8ab74880543f466b97d4ec42ebe6d0",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionContributionService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionContributionService.java",
+      "repo_sha256": "6bb4fea72f8182b1567b68899b87e4b8d58c6ce420f1203522a8cf3d9bd300fc",
+      "source_sha256": "6bb4fea72f8182b1567b68899b87e4b8d58c6ce420f1203522a8cf3d9bd300fc",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionOperationalState.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionOperationalState.java",
+      "repo_sha256": "f0ab0716eed438be0a31b162bd2716b35513c12c6d23f9424def80284ff854dc",
+      "source_sha256": "f0ab0716eed438be0a31b162bd2716b35513c12c6d23f9424def80284ff854dc",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionQueryService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionQueryService.java",
+      "repo_sha256": "14a8a0702969795523ad5d6a3a8d20156883c62f683c85bf2cbba38a78f62300",
+      "source_sha256": "14a8a0702969795523ad5d6a3a8d20156883c62f683c85bf2cbba38a78f62300",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionSnapshot.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionSnapshot.java",
+      "repo_sha256": "6d990feab0eec6b44c3535175e81aec195d42834ea6896717450eee7764f39a1",
+      "source_sha256": "6d990feab0eec6b44c3535175e81aec195d42834ea6896717450eee7764f39a1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionSpawnBudget.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionSpawnBudget.java",
+      "repo_sha256": "fb6be33e1abd8c787c80a94962cb0e616d48aaea680f0996202c7871fc5e7391",
+      "source_sha256": "fb6be33e1abd8c787c80a94962cb0e616d48aaea680f0996202c7871fc5e7391",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionState.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionState.java",
+      "repo_sha256": "15780055a7c41543d6ec100d4c7b5918d945c03e73e09bcc72171cf033317569",
+      "source_sha256": "15780055a7c41543d6ec100d4c7b5918d945c03e73e09bcc72171cf033317569",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionStateChangeEvent.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionStateChangeEvent.java",
+      "repo_sha256": "802b0f023b1cca728582166f0e1db9d4b56b39cc89c3bae5b02afac7fce4bb94",
+      "source_sha256": "802b0f023b1cca728582166f0e1db9d4b56b39cc89c3bae5b02afac7fce4bb94",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/api/RegionVerificationState.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/api/RegionVerificationState.java",
+      "repo_sha256": "c83d90243ec0692c1b265d046fef93f467c814f2e4b9c0906814b190a188ccb5",
+      "source_sha256": "c83d90243ec0692c1b265d046fef93f467c814f2e4b9c0906814b190a188ccb5",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1BalanceCandidate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1BalanceCandidate.java",
+      "repo_sha256": "e10a98944d4549217656e21101bff15fe40faa7e9290224cddd58bbb1c8e63c8",
+      "source_sha256": "e10a98944d4549217656e21101bff15fe40faa7e9290224cddd58bbb1c8e63c8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C1Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C1Engine.java",
+      "repo_sha256": "ad807e9b4c25e582c316512283a38de629c792e6546a659197abeab25bfbf67b",
+      "source_sha256": "ad807e9b4c25e582c316512283a38de629c792e6546a659197abeab25bfbf67b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C2Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C2Engine.java",
+      "repo_sha256": "844d7b7d95658af41af5828d4b607d7a4deaa71cd17e41eba2b634bc2d286547",
+      "source_sha256": "844d7b7d95658af41af5828d4b607d7a4deaa71cd17e41eba2b634bc2d286547",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C3Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C3Engine.java",
+      "repo_sha256": "7515b997cf485d9cdb141d5f99d019fa627ae08c17de52e08edb0637963b8081",
+      "source_sha256": "7515b997cf485d9cdb141d5f99d019fa627ae08c17de52e08edb0637963b8081",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C4Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C4Engine.java",
+      "repo_sha256": "4dcbb4ac37b002d0ef4d62211d95c3f5bfe7a13621c11537366879fcc752d7ad",
+      "source_sha256": "4dcbb4ac37b002d0ef4d62211d95c3f5bfe7a13621c11537366879fcc752d7ad",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C4VanillaFurnacePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C4VanillaFurnacePolicy.java",
+      "repo_sha256": "60d9ed01a93b3c7ef7d87bd6ecf3d1ff01bbdf2e344a310325d10e72e978eb48",
+      "source_sha256": "60d9ed01a93b3c7ef7d87bd6ecf3d1ff01bbdf2e344a310325d10e72e978eb48",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1C4WiringPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1C4WiringPolicy.java",
+      "repo_sha256": "4cac30692592a4fdfa2761be8b47df0a7310d04094a9fe63c352ed1b5119f660",
+      "source_sha256": "4cac30692592a4fdfa2761be8b47df0a7310d04094a9fe63c352ed1b5119f660",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1Catalog.java",
+      "repo_sha256": "b8a21e241363045333aac2edec9714b1a70fde9f49accbffd702b3ada78ecee1",
+      "source_sha256": "b8a21e241363045333aac2edec9714b1a70fde9f49accbffd702b3ada78ecee1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1Compiler.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1Compiler.java",
+      "repo_sha256": "deb94a9b989e2eaa2264c7b063bf743e0c3b3de903a09e80dd2a598b8b33578b",
+      "source_sha256": "deb94a9b989e2eaa2264c7b063bf743e0c3b3de903a09e80dd2a598b8b33578b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1JsonLoader.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1JsonLoader.java",
+      "repo_sha256": "90f31f3265900b44fd1a8885ee4ba1115170f0395d74a21cbb76ddcc94565521",
+      "source_sha256": "90f31f3265900b44fd1a8885ee4ba1115170f0395d74a21cbb76ddcc94565521",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1Models.java",
+      "repo_sha256": "2659d9329e796e384f09c64839dd6fb14c28b63ae99aaa56f7a5e7e28a67b5ae",
+      "source_sha256": "2659d9329e796e384f09c64839dd6fb14c28b63ae99aaa56f7a5e7e28a67b5ae",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/Era1RuntimeSimulator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/Era1RuntimeSimulator.java",
+      "repo_sha256": "5a52212ce51d607464f5e0230fc2d042c83048cb5a0f9da9f7563b91af5525c3",
+      "source_sha256": "5a52212ce51d607464f5e0230fc2d042c83048cb5a0f9da9f7563b91af5525c3",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era1/QaEra1C1FixtureBuilder.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era1/QaEra1C1FixtureBuilder.java",
+      "repo_sha256": "81504b6be0c8c19da5c7715f702b1707cbed53bd1c6e97809b94d03ba560a5b6",
+      "source_sha256": "81504b6be0c8c19da5c7715f702b1707cbed53bd1c6e97809b94d03ba560a5b6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/C5RecipePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/C5RecipePolicy.java",
+      "repo_sha256": "3b459063973992b0ede4069f19885d2e83e1e2f3fc82d1e34c7342536a06202f",
+      "source_sha256": "3b459063973992b0ede4069f19885d2e83e1e2f3fc82d1e34c7342536a06202f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C5Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C5Catalog.java",
+      "repo_sha256": "472234a09ed1eda935d77edbbf08b76a3c4ec19cabe930e1eb3eb3e652c4407f",
+      "source_sha256": "472234a09ed1eda935d77edbbf08b76a3c4ec19cabe930e1eb3eb3e652c4407f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C5Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C5Engine.java",
+      "repo_sha256": "cc73aca2e86db5ad23655e4e49a391e2b9cb511211e9e3399bd55884b948d464",
+      "source_sha256": "cc73aca2e86db5ad23655e4e49a391e2b9cb511211e9e3399bd55884b948d464",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C5Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C5Models.java",
+      "repo_sha256": "15f262fe040552e7d907cfcef99032f2aa4f202ee46af42629c227a5ed081821",
+      "source_sha256": "15f262fe040552e7d907cfcef99032f2aa4f202ee46af42629c227a5ed081821",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C5OpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C5OpenGate.java",
+      "repo_sha256": "58f2adcb9fa7cb63d5d675e37dcbf8a0490fd5ff0b2cfdef509adb9b91f11819",
+      "source_sha256": "58f2adcb9fa7cb63d5d675e37dcbf8a0490fd5ff0b2cfdef509adb9b91f11819",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C5SiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C5SiteFixture.java",
+      "repo_sha256": "812cef8b1a8422717a8ef11ee563ba8ff4fceed2a9ff8e79e9f553c1b8925c37",
+      "source_sha256": "812cef8b1a8422717a8ef11ee563ba8ff4fceed2a9ff8e79e9f553c1b8925c37",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6Catalog.java",
+      "repo_sha256": "a49bcfd0b0c0a251aedff9c58ee7a23b780556fda741b8fef84402cd8c8d703c",
+      "source_sha256": "a49bcfd0b0c0a251aedff9c58ee7a23b780556fda741b8fef84402cd8c8d703c",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6Engine.java",
+      "repo_sha256": "f8febfc2cfb2cd497dee28bedc216a3d17cedbcf4c226eeef6ef35dcd74cfef9",
+      "source_sha256": "f8febfc2cfb2cd497dee28bedc216a3d17cedbcf4c226eeef6ef35dcd74cfef9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6Evidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6Evidence.java",
+      "repo_sha256": "e089194ff096636d8df4c94f8a6384f8c5c0e79a89d81291dcdab24bff4cca70",
+      "source_sha256": "e089194ff096636d8df4c94f8a6384f8c5c0e79a89d81291dcdab24bff4cca70",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6Models.java",
+      "repo_sha256": "196ed7f8abf991a0665f44dd5a8a4e7c4650e10262cbdb660d3065bb6d301598",
+      "source_sha256": "196ed7f8abf991a0665f44dd5a8a4e7c4650e10262cbdb660d3065bb6d301598",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6OpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6OpenGate.java",
+      "repo_sha256": "31298a526898f22cdda2c69ab7abd8c7cd537f3b5be216608f58605c25b723d6",
+      "source_sha256": "31298a526898f22cdda2c69ab7abd8c7cd537f3b5be216608f58605c25b723d6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C6SiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C6SiteFixture.java",
+      "repo_sha256": "5ae28be3f74b7c4768f748bbd128b7e61d7257ba907f5a7d64ac83e1a3d62765",
+      "source_sha256": "5ae28be3f74b7c4768f748bbd128b7e61d7257ba907f5a7d64ac83e1a3d62765",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7Catalog.java",
+      "repo_sha256": "3a4914416299026d6789f5b8a3d7fa5af7cd59edc7a2456f74b5a0ddfe3c7d7f",
+      "source_sha256": "3a4914416299026d6789f5b8a3d7fa5af7cd59edc7a2456f74b5a0ddfe3c7d7f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7Engine.java",
+      "repo_sha256": "ff885b4c195d05f1974dd2699d1c9920ba5c42969f366eb1aae9bd1a3ac27dfd",
+      "source_sha256": "ff885b4c195d05f1974dd2699d1c9920ba5c42969f366eb1aae9bd1a3ac27dfd",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7Evidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7Evidence.java",
+      "repo_sha256": "2ee19313e873f097d646e1b71c3859d7972718f30474ca0db8726ee3b9e84c53",
+      "source_sha256": "2ee19313e873f097d646e1b71c3859d7972718f30474ca0db8726ee3b9e84c53",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7Models.java",
+      "repo_sha256": "173c5e7fa9fc1d9fa8a75b7e1356a826398f7b503faee779eb8de1e13a6c60a0",
+      "source_sha256": "173c5e7fa9fc1d9fa8a75b7e1356a826398f7b503faee779eb8de1e13a6c60a0",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7OpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7OpenGate.java",
+      "repo_sha256": "edb620df134ef44beb690988f47e76a85261fd5246be525fe5612faadd2a3e18",
+      "source_sha256": "edb620df134ef44beb690988f47e76a85261fd5246be525fe5612faadd2a3e18",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C7SiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C7SiteFixture.java",
+      "repo_sha256": "c768aa4c2a4130a389785b24d39f8da55bb70f3653a6b09ac2d7a572e92c1662",
+      "source_sha256": "c768aa4c2a4130a389785b24d39f8da55bb70f3653a6b09ac2d7a572e92c1662",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Catalog.java",
+      "repo_sha256": "e258c9c3fa614c30111d4da862ed5b17bfdac4b954588e5fbb93755cec39cf98",
+      "source_sha256": "e258c9c3fa614c30111d4da862ed5b17bfdac4b954588e5fbb93755cec39cf98",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Engine.java",
+      "repo_sha256": "0a49bcf69749d2273bec22267d0d8922b8700645da90f8929695278f7eb310af",
+      "source_sha256": "0a49bcf69749d2273bec22267d0d8922b8700645da90f8929695278f7eb310af",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8Evidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Evidence.java",
+      "repo_sha256": "bd9cac820dd1d122a2d85602c8bc9c9a03101c8837e7bf0f5ac3cae2daca9b53",
+      "source_sha256": "bd9cac820dd1d122a2d85602c8bc9c9a03101c8837e7bf0f5ac3cae2daca9b53",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Models.java",
+      "repo_sha256": "7858034a91d6537296211a490bb5036aab470523a765f9b9d46e4801dc90c1d7",
+      "source_sha256": "7858034a91d6537296211a490bb5036aab470523a765f9b9d46e4801dc90c1d7",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8OpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8OpenGate.java",
+      "repo_sha256": "445ac927f049177121dfe53d83a4390c7303f587930293d75a9087ef0da2ec8e",
+      "source_sha256": "445ac927f049177121dfe53d83a4390c7303f587930293d75a9087ef0da2ec8e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era2/Era2C8SiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8SiteFixture.java",
+      "repo_sha256": "8a9b40500e3e03a0391ec2b9e9fde6cdf04cefe49653bef6cf831bae2cc5ec72",
+      "source_sha256": "8a9b40500e3e03a0391ec2b9e9fde6cdf04cefe49653bef6cf831bae2cc5ec72",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9Catalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9Catalog.java",
+      "repo_sha256": "e7a19061bd684351bb47a43b7c7548341a8a5e0ab00e4b348f744879a7b51efa",
+      "source_sha256": "e7a19061bd684351bb47a43b7c7548341a8a5e0ab00e4b348f744879a7b51efa",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9Engine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9Engine.java",
+      "repo_sha256": "4b80889cf9c82e9eeb89efc61e8efb937512bbc10e999526c4f61f9f86a92095",
+      "source_sha256": "4b80889cf9c82e9eeb89efc61e8efb937512bbc10e999526c4f61f9f86a92095",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9Evidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9Evidence.java",
+      "repo_sha256": "ec523e588c82d6b68e397c70882adb8a7787df096c1514a5997bac463c75f9e1",
+      "source_sha256": "ec523e588c82d6b68e397c70882adb8a7787df096c1514a5997bac463c75f9e1",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9Models.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9Models.java",
+      "repo_sha256": "3da07095ef94d26d897606f30f4ed638316a0f269f2ee96306bbf8b44300d377",
+      "source_sha256": "3da07095ef94d26d897606f30f4ed638316a0f269f2ee96306bbf8b44300d377",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9OpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9OpenGate.java",
+      "repo_sha256": "2f0987eee2b48127a4bf1254f15a695ae7754111e315a63cb086be34391b2a0d",
+      "source_sha256": "2f0987eee2b48127a4bf1254f15a695ae7754111e315a63cb086be34391b2a0d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9RecipePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9RecipePolicy.java",
+      "repo_sha256": "ab6ebac6969dbc9f382838eafd7dfed7503a2dcc3b478689eb319c07685531f2",
+      "source_sha256": "ab6ebac6969dbc9f382838eafd7dfed7503a2dcc3b478689eb319c07685531f2",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/era3/Era3C9SiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era3/Era3C9SiteFixture.java",
+      "repo_sha256": "2cd6011e138c07fa6cd23015b9b38086c32a48c09db84d0e21c5b41155384a12",
+      "source_sha256": "2cd6011e138c07fa6cd23015b9b38086c32a48c09db84d0e21c5b41155384a12",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/FullSeasonCompiler.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/FullSeasonCompiler.java",
+      "repo_sha256": "1291b85cf40773e2bd5de9fc47c4500b8b696f74e0f99df5d1f8bf358a6b5565",
+      "source_sha256": "1291b85cf40773e2bd5de9fc47c4500b8b696f74e0f99df5d1f8bf358a6b5565",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/FullSeasonJson.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/FullSeasonJson.java",
+      "repo_sha256": "512688a658ee26e076c7f12af8dc00e37f6100209e27c14afc0f279cc0ea20b2",
+      "source_sha256": "512688a658ee26e076c7f12af8dc00e37f6100209e27c14afc0f279cc0ea20b2",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/FullSeasonLoader.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/FullSeasonLoader.java",
+      "repo_sha256": "e5618b26ebfa5ec886ba7822bcf19da7bb4a1f74072ae232e8c28e1d182d6a7b",
+      "source_sha256": "e5618b26ebfa5ec886ba7822bcf19da7bb4a1f74072ae232e8c28e1d182d6a7b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/FullSeasonModels.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/FullSeasonModels.java",
+      "repo_sha256": "f6efc1fdcbbb5fc642b7ae22931858a4eb6dff1a1293d76e0bd210c247e29561",
+      "source_sha256": "f6efc1fdcbbb5fc642b7ae22931858a4eb6dff1a1293d76e0bd210c247e29561",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/FullSeasonRewardCompiler.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/FullSeasonRewardCompiler.java",
+      "repo_sha256": "c237ce64b0ce8c83b43bb9bb628e179339554c9866cf796f1d759590b44d8255",
+      "source_sha256": "c237ce64b0ce8c83b43bb9bb628e179339554c9866cf796f1d759590b44d8255",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/fullseason/RootApprovedRewardInput.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/fullseason/RootApprovedRewardInput.java",
+      "repo_sha256": "e2c0b79549855a3bf949772bad5afcae47315fbcf3fe44f76603b95a50dd5213",
+      "source_sha256": "e2c0b79549855a3bf949772bad5afcae47315fbcf3fe44f76603b95a50dd5213",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterCatalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterCatalog.java",
+      "repo_sha256": "e04f347d2b6f3d46cc9f7e5e6f6ea96b47325e40ca22147c50e76c20d318ebdb",
+      "source_sha256": "e04f347d2b6f3d46cc9f7e5e6f6ea96b47325e40ca22147c50e76c20d318ebdb",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterChapterEngine.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterChapterEngine.java",
+      "repo_sha256": "97650fc4386797c210f452739e51bed8e1ddaedbfcb5dff31c57b220ed50c4cc",
+      "source_sha256": "97650fc4386797c210f452739e51bed8e1ddaedbfcb5dff31c57b220ed50c4cc",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterChapterModels.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterChapterModels.java",
+      "repo_sha256": "9afae7f99951e499d371901246df0a568d0a54b6989b16e21c2f2a1d6b47b107",
+      "source_sha256": "9afae7f99951e499d371901246df0a568d0a54b6989b16e21c2f2a1d6b47b107",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterCombatPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterCombatPolicy.java",
+      "repo_sha256": "7ac5ceac34736ac7aefbfd9330c074063f987e92724efdc9b73cef5df2ac9724",
+      "source_sha256": "7ac5ceac34736ac7aefbfd9330c074063f987e92724efdc9b73cef5df2ac9724",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterEvidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterEvidence.java",
+      "repo_sha256": "0b1673cda7da1a892429f332cbd5014ca2a9097e60eca6dc1c2f92b8945491ee",
+      "source_sha256": "0b1673cda7da1a892429f332cbd5014ca2a9097e60eca6dc1c2f92b8945491ee",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterNativeProofPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterNativeProofPolicy.java",
+      "repo_sha256": "2fd1608b33e3f760d15a9e8e80c65c3c0a9a00ff1f3e618859fa3b00bd2450dc",
+      "source_sha256": "2fd1608b33e3f760d15a9e8e80c65c3c0a9a00ff1f3e618859fa3b00bd2450dc",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterNativeProofRegistry.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterNativeProofRegistry.java",
+      "repo_sha256": "9d4bf0c2a02473ee7f7088fb2e8f7fb81c3eecd0607f509ab6bd04aad16fbd17",
+      "source_sha256": "9d4bf0c2a02473ee7f7088fb2e8f7fb81c3eecd0607f509ab6bd04aad16fbd17",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterOpenGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterOpenGate.java",
+      "repo_sha256": "7898c329dc76e675f7e38cb303cdc40856cb07db43ca23a40460e685f1b9fb32",
+      "source_sha256": "7898c329dc76e675f7e38cb303cdc40856cb07db43ca23a40460e685f1b9fb32",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterOperationStatus.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterOperationStatus.java",
+      "repo_sha256": "21172169ef6752fb471d9f4be5dea301553837e3f14223add8b634c562fce404",
+      "source_sha256": "21172169ef6752fb471d9f4be5dea301553837e3f14223add8b634c562fce404",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterSeasonPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterSeasonPolicy.java",
+      "repo_sha256": "4bc22ce60e306f63e7a654102fc6fc9852f0649f5b4d355bc3b71be98d5a5283",
+      "source_sha256": "4bc22ce60e306f63e7a654102fc6fc9852f0649f5b4d355bc3b71be98d5a5283",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/later/LaterSiteFixture.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/later/LaterSiteFixture.java",
+      "repo_sha256": "b3a8c09925b0133f3040d7f8fc7e31449f96dbdf0ab3426ec8534c615de49144",
+      "source_sha256": "b3a8c09925b0133f3040d7f8fc7e31449f96dbdf0ab3426ec8534c615de49144",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/AccountEntitlementLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/AccountEntitlementLedger.java",
+      "repo_sha256": "18a79965d5cbf5af5185a21c7167b30e7fc83987171bca9f33d586e90dc6c603",
+      "source_sha256": "18a79965d5cbf5af5185a21c7167b30e7fc83987171bca9f33d586e90dc6c603",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/ApprovedRewardRevision.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/ApprovedRewardRevision.java",
+      "repo_sha256": "f584e3297afc452b95da9d3195389937565bb0ba9482ff76923531fe0d8e6e13",
+      "source_sha256": "f584e3297afc452b95da9d3195389937565bb0ba9482ff76923531fe0d8e6e13",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/ApprovedSeasonRewardCatalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/ApprovedSeasonRewardCatalog.java",
+      "repo_sha256": "09b823f424f41aa23c3263dadc94eb9d4d57932b1ec3586ad2709a31b74c82e6",
+      "source_sha256": "09b823f424f41aa23c3263dadc94eb9d4d57932b1ec3586ad2709a31b74c82e6",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/AttachedBonusRewardCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/AttachedBonusRewardCoordinator.java",
+      "repo_sha256": "c2fad8030fa2b597be89e9eb591c8536643d56fb170c8a2a5faa6ace3564b508",
+      "source_sha256": "c2fad8030fa2b597be89e9eb591c8536643d56fb170c8a2a5faa6ace3564b508",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/CanonicalKV.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/CanonicalKV.java",
+      "repo_sha256": "fc0100bf1818ee05a1a1df84a3c511e06c0e3be5b9259d7d018a234b4b5975eb",
+      "source_sha256": "fc0100bf1818ee05a1a1df84a3c511e06c0e3be5b9259d7d018a234b4b5975eb",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/ChapterRewardOverlay.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/ChapterRewardOverlay.java",
+      "repo_sha256": "04fc39e4a3be69d1bbfa71f41dfb78f4749a58f54083f22bcc2f64cc6a9b6446",
+      "source_sha256": "04fc39e4a3be69d1bbfa71f41dfb78f4749a58f54083f22bcc2f64cc6a9b6446",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/CompensationLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/CompensationLedger.java",
+      "repo_sha256": "fae421b4292aa66301969acc427b08ba85ba50138e052dacdc8f396a01a9b5d3",
+      "source_sha256": "fae421b4292aa66301969acc427b08ba85ba50138e052dacdc8f396a01a9b5d3",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/DurableCanonicalStore.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/DurableCanonicalStore.java",
+      "repo_sha256": "4d58b0468ac7a566246fec4162df9f11df88219f6c6487d1ee6eeff03d781660",
+      "source_sha256": "4d58b0468ac7a566246fec4162df9f11df88219f6c6487d1ee6eeff03d781660",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/EraRankRewardPlanner.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/EraRankRewardPlanner.java",
+      "repo_sha256": "4482dd68e9f5eef30ef92ac6c5fb4c08faa039f99dcd698fd482800af3b0a2ba",
+      "source_sha256": "4482dd68e9f5eef30ef92ac6c5fb4c08faa039f99dcd698fd482800af3b0a2ba",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/EraRankRewardRuntime.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/EraRankRewardRuntime.java",
+      "repo_sha256": "682af3dfa9bb4f0ea4ab5d4b9136eb08125ab4321ee8803d3e0d0ff3aebc3232",
+      "source_sha256": "682af3dfa9bb4f0ea4ab5d4b9136eb08125ab4321ee8803d3e0d0ff3aebc3232",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LandClaimPermissionAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LandClaimPermissionAdapter.java",
+      "repo_sha256": "434753dd1cfa5bb20149734e29f26d0c42e5fd7f9d1550878d8b27cdfe702758",
+      "source_sha256": "434753dd1cfa5bb20149734e29f26d0c42e5fd7f9d1550878d8b27cdfe702758",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LandRewardAllocator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LandRewardAllocator.java",
+      "repo_sha256": "ba9e07b6a56f60a083a0f30bb6cc1fc1332c73bbef5201e31399bb708bf4e04f",
+      "source_sha256": "ba9e07b6a56f60a083a0f30bb6cc1fc1332c73bbef5201e31399bb708bf4e04f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LandRewardCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LandRewardCoordinator.java",
+      "repo_sha256": "abe55cd2e5aa3b09d6b73092c7da321a9de90840341da27ccc561d5e81e19a98",
+      "source_sha256": "abe55cd2e5aa3b09d6b73092c7da321a9de90840341da27ccc561d5e81e19a98",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LandRewardRuntime.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LandRewardRuntime.java",
+      "repo_sha256": "7ee3cfb0a3548ab23d98cb8449fc4182a4ed33e3e971103b8de5d037ee7bd208",
+      "source_sha256": "7ee3cfb0a3548ab23d98cb8449fc4182a4ed33e3e971103b8de5d037ee7bd208",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LandRewardState.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LandRewardState.java",
+      "repo_sha256": "ef0b74389290ddcf1d332ea309e219afc3fea6e44f6bb8b1653ff8cb7429f42e",
+      "source_sha256": "ef0b74389290ddcf1d332ea309e219afc3fea6e44f6bb8b1653ff8cb7429f42e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LegacyClaimOverlay.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LegacyClaimOverlay.java",
+      "repo_sha256": "0efab7921e8fbb394d5a75dec0ce68966158020c8f1153aee47fda7a85427a40",
+      "source_sha256": "0efab7921e8fbb394d5a75dec0ce68966158020c8f1153aee47fda7a85427a40",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/LegacyFormatReader.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/LegacyFormatReader.java",
+      "repo_sha256": "2b5531cdc586ab8b564c4211e456640fe96c8d9900147dc7eb67e3462f306d1b",
+      "source_sha256": "2b5531cdc586ab8b564c4211e456640fe96c8d9900147dc7eb67e3462f306d1b",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/NativeLandEntitlementPort.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/NativeLandEntitlementPort.java",
+      "repo_sha256": "f28f18c6b41e7884f7279275bf70576f1e49ae178ce3585812685c2de2283551",
+      "source_sha256": "f28f18c6b41e7884f7279275bf70576f1e49ae178ce3585812685c2de2283551",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/OptionalBountyPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/OptionalBountyPolicy.java",
+      "repo_sha256": "842282a5a076c0b87e8284df8e9e85d524d43a751e14287a6269ad9fdbce8efb",
+      "source_sha256": "842282a5a076c0b87e8284df8e9e85d524d43a751e14287a6269ad9fdbce8efb",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java",
+      "repo_sha256": "30d3a75f97694b4c8c2122824f65e43c58606bf14b47a054f327cbb64a058ef9",
+      "source_sha256": "30d3a75f97694b4c8c2122824f65e43c58606bf14b47a054f327cbb64a058ef9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardState.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardState.java",
+      "repo_sha256": "3b0e6a8de6bce29119da750b56ccbd27a56e7c6e2c47d9a57dd6e2b60081d925",
+      "source_sha256": "3b0e6a8de6bce29119da750b56ccbd27a56e7c6e2c47d9a57dd6e2b60081d925",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/QaSeasonFixtureBuilder.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/QaSeasonFixtureBuilder.java",
+      "repo_sha256": "deeea7f19e9dc15cf8d08d4a4780b45230294c6082b125c43acc7155935e1ee8",
+      "source_sha256": "deeea7f19e9dc15cf8d08d4a4780b45230294c6082b125c43acc7155935e1ee8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonActivationContext.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonActivationContext.java",
+      "repo_sha256": "ca3026ccf06e34f4e0736e472c105a197f35473b846fd26e9be5de934c281583",
+      "source_sha256": "ca3026ccf06e34f4e0736e472c105a197f35473b846fd26e9be5de934c281583",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonActivationOrigin.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonActivationOrigin.java",
+      "repo_sha256": "4e916e46e163738e6b51f299c2294a622a13bc831c55af590fcc4331083782c9",
+      "source_sha256": "4e916e46e163738e6b51f299c2294a622a13bc831c55af590fcc4331083782c9",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonActorPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonActorPolicy.java",
+      "repo_sha256": "98d82b7bee7c04603e506ff7101c19227dbe52692d278b32bd439f0e0365a072",
+      "source_sha256": "98d82b7bee7c04603e506ff7101c19227dbe52692d278b32bd439f0e0365a072",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonCompletionSource.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonCompletionSource.java",
+      "repo_sha256": "a10e2d5e2d11712de50203e8f042fd18a32ee3cf553b90f83fa162c72c519c4a",
+      "source_sha256": "a10e2d5e2d11712de50203e8f042fd18a32ee3cf553b90f83fa162c72c519c4a",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonDefensePolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonDefensePolicy.java",
+      "repo_sha256": "0b6c95b3bf4a12ea635060b7a51d12cf5a6f26027d3c90fed45acbe1f8083df7",
+      "source_sha256": "0b6c95b3bf4a12ea635060b7a51d12cf5a6f26027d3c90fed45acbe1f8083df7",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonDefenseReceipt.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonDefenseReceipt.java",
+      "repo_sha256": "493fc2dd951f56f9ac2785638c9c2cae85ddc273c239becb2942cf372d6184a4",
+      "source_sha256": "493fc2dd951f56f9ac2785638c9c2cae85ddc273c239becb2942cf372d6184a4",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonDefenseReceiptDispatcher.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonDefenseReceiptDispatcher.java",
+      "repo_sha256": "908b31f9d8fe8d9d9f39e3fa693d1150dfc4dd451e34612fd15dc4e9ef69acd7",
+      "source_sha256": "908b31f9d8fe8d9d9f39e3fa693d1150dfc4dd451e34612fd15dc4e9ef69acd7",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonDefenseReceiptPort.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonDefenseReceiptPort.java",
+      "repo_sha256": "62cb228315c180a021a7549d17bb1809bc8116154639b497748fff34778a290e",
+      "source_sha256": "62cb228315c180a021a7549d17bb1809bc8116154639b497748fff34778a290e",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonEraTransitionAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonEraTransitionAdapter.java",
+      "repo_sha256": "28614625228a1f65e2bead5bd749f2e6b66ea33dfc3a43bf817973b0c8a2db61",
+      "source_sha256": "28614625228a1f65e2bead5bd749f2e6b66ea33dfc3a43bf817973b0c8a2db61",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonLedger.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonLedger.java",
+      "repo_sha256": "816e43b99e5717f406e5932bc4141a668dbe5cdf992e12b363548a6de0467911",
+      "source_sha256": "816e43b99e5717f406e5932bc4141a668dbe5cdf992e12b363548a6de0467911",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonMigrationService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonMigrationService.java",
+      "repo_sha256": "edca403f5d3ae9161ddde390e05171d36cc0b86d8492cfe0e82e3acde8f8b207",
+      "source_sha256": "edca403f5d3ae9161ddde390e05171d36cc0b86d8492cfe0e82e3acde8f8b207",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonMode.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonMode.java",
+      "repo_sha256": "2f92eb1d99e9d37d6ca495253958ec394ce97203f03e2bc74c1eae0f59a5f8c5",
+      "source_sha256": "2f92eb1d99e9d37d6ca495253958ec394ce97203f03e2bc74c1eae0f59a5f8c5",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonModels.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonModels.java",
+      "repo_sha256": "a8724401fa10e49f0115add8e0845a7fdf092ccab4cfb984d27d3194a19ec9cd",
+      "source_sha256": "a8724401fa10e49f0115add8e0845a7fdf092ccab4cfb984d27d3194a19ec9cd",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonPluginGate.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonPluginGate.java",
+      "repo_sha256": "aa98b9e41e89eb6cfb49b68ad8412712f6da4714d4b653667a7e273e51b879c4",
+      "source_sha256": "aa98b9e41e89eb6cfb49b68ad8412712f6da4714d4b653667a7e273e51b879c4",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SeasonRuntimeFacade.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonRuntimeFacade.java",
+      "repo_sha256": "550b6c00e2ca6899a5554a69e166ed98c21d146fdffb366ed0aadd8cd16bc21f",
+      "source_sha256": "550b6c00e2ca6899a5554a69e166ed98c21d146fdffb366ed0aadd8cd16bc21f",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SimulatedRewardDeliveryCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SimulatedRewardDeliveryCoordinator.java",
+      "repo_sha256": "8dc7489664db6213c3b84c0a68b4e11e7603455c84e4b7d9d01236a5679f9620",
+      "source_sha256": "8dc7489664db6213c3b84c0a68b4e11e7603455c84e4b7d9d01236a5679f9620",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/SlimefunChoiceDeliveryCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SlimefunChoiceDeliveryCoordinator.java",
+      "repo_sha256": "5ecd6b2c7797fc5c1b7ae64146b3c83946944271abfee86ef47eb05e2bb69013",
+      "source_sha256": "5ecd6b2c7797fc5c1b7ae64146b3c83946944271abfee86ef47eb05e2bb69013",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/TechBoxClaimCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/TechBoxClaimCoordinator.java",
+      "repo_sha256": "a605e992d75699d681a40651db9aa0d892e453bda7fbd3ac0a31131c67773b75",
+      "source_sha256": "a605e992d75699d681a40651db9aa0d892e453bda7fbd3ac0a31131c67773b75",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/TechBoxRewardModels.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/TechBoxRewardModels.java",
+      "repo_sha256": "d1d965cc021b6cf3fc66f417dd6bd0494d14066f6cdd579f7481628a8f597483",
+      "source_sha256": "d1d965cc021b6cf3fc66f417dd6bd0494d14066f6cdd579f7481628a8f597483",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/TypedChapterRewardModels.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/TypedChapterRewardModels.java",
+      "repo_sha256": "f77412a8f254a3195b8e572c75dda70abe814de02a969aaebd8cd932a661f1d7",
+      "source_sha256": "f77412a8f254a3195b8e572c75dda70abe814de02a969aaebd8cd932a661f1d7",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/TypedMementoCatalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/TypedMementoCatalog.java",
+      "repo_sha256": "d0e7446267b1ad5514a42bc167d8e1a7022acdb1910965e8810583b3417a5a81",
+      "source_sha256": "d0e7446267b1ad5514a42bc167d8e1a7022acdb1910965e8810583b3417a5a81",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/TypedRewardCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/TypedRewardCoordinator.java",
+      "repo_sha256": "a0c95c2dbe5619bd2cac8a4599719cf5fded1abac67f3146e2e712dfe041d063",
+      "source_sha256": "a0c95c2dbe5619bd2cac8a4599719cf5fded1abac67f3146e2e712dfe041d063",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/UnifiedRewardCatalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/UnifiedRewardCatalog.java",
+      "repo_sha256": "7cacb5df2c86803ee9c84c6fe494522bdf4c348a18f13d87f268403a8591d80c",
+      "source_sha256": "7cacb5df2c86803ee9c84c6fe494522bdf4c348a18f13d87f268403a8591d80c",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunFrozenChoiceEvidence.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunFrozenChoiceEvidence.java",
+      "repo_sha256": "f0ceb3f6282a3e676abe06d0df076117e763b41147107b738092a36425b34105",
+      "source_sha256": "f0ceb3f6282a3e676abe06d0df076117e763b41147107b738092a36425b34105",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunFrozenRewardCatalog.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunFrozenRewardCatalog.java",
+      "repo_sha256": "7f6ad9c71777fbce774ec8516f7c50d678a4a77f70888abdc930fe92b5a23753",
+      "source_sha256": "7f6ad9c71777fbce774ec8516f7c50d678a4a77f70888abdc930fe92b5a23753",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunReadOnlyAdapter.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunReadOnlyAdapter.java",
+      "repo_sha256": "451554ebc28732d6edbc9e57b335f825323b78b763c84fe82b63785c55834e32",
+      "source_sha256": "451554ebc28732d6edbc9e57b335f825323b78b763c84fe82b63785c55834e32",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardApproval.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardApproval.java",
+      "repo_sha256": "3fcbbe4773f1b4efa65022a054a554e345db0ba489bf39282ebfa17644f17905",
+      "source_sha256": "3fcbbe4773f1b4efa65022a054a554e345db0ba489bf39282ebfa17644f17905",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardEligibility.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardEligibility.java",
+      "repo_sha256": "e5c1b232cd3b92604adb6aa94ebff2382f4ae86848ab6a4baa3f46c2b816c5b8",
+      "source_sha256": "e5c1b232cd3b92604adb6aa94ebff2382f4ae86848ab6a4baa3f46c2b816c5b8",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardEligibilityResolver.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardEligibilityResolver.java",
+      "repo_sha256": "dc662bdb3b5558e6c4c30a3353a86e00cb973f70bcadc8e44b1b5ed8ea4e89fd",
+      "source_sha256": "dc662bdb3b5558e6c4c30a3353a86e00cb973f70bcadc8e44b1b5ed8ea4e89fd",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardFailure.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/slimefun/SlimefunRewardFailure.java",
+      "repo_sha256": "4cd0431fd244cb46d34c0c29cd0967a7d8953357353e4fc46ac5cea3f7730304",
+      "source_sha256": "4cd0431fd244cb46d34c0c29cd0967a7d8953357353e4fc46ac5cea3f7730304",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/travel/ChunkLoadCoordinator.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/ChunkLoadCoordinator.java",
+      "repo_sha256": "477097d1576006e25045f84bb2c1f5b0aef579df04c893d605b2b0e5c60f586d",
+      "source_sha256": "477097d1576006e25045f84bb2c1f5b0aef579df04c893d605b2b0e5c60f586d",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/travel/NativeTravelCouponService.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/NativeTravelCouponService.java",
+      "repo_sha256": "1b222c1d957d93c427cabcc8652a1c018a32cc331e13d12781e1284caf030ebf",
+      "source_sha256": "1b222c1d957d93c427cabcc8652a1c018a32cc331e13d12781e1284caf030ebf",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/travel/PublicRouteDirectory.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/PublicRouteDirectory.java",
+      "repo_sha256": "71edcb2850f08de2bc941fedabfcea11e3cad85d848bc0d42b12fd4fd802fe53",
+      "source_sha256": "71edcb2850f08de2bc941fedabfcea11e3cad85d848bc0d42b12fd4fd802fe53",
+      "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/travel/TravelCouponPolicy.java": {
+      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/TravelCouponPolicy.java",
+      "repo_sha256": "516b9285167ee06d288261f4cd269d93487554a7fb5d72d33178a9004f7a877e",
+      "source_sha256": "516b9285167ee06d288261f4cd269d93487554a7fb5d72d33178a9004f7a877e",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ActionDashboardActivityUiTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ActionDashboardActivityUiTest.java",
+      "repo_sha256": "b6b00623453bfe09d06d440f6235760c0790ac874b8583c236a8dbca06a1e60d",
+      "source_sha256": "b6b00623453bfe09d06d440f6235760c0790ac874b8583c236a8dbca06a1e60d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ActionDashboardRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ActionDashboardRegression.java",
+      "repo_sha256": "91d7057b5fffa53589dc00887e75ef390da3f797288f56651f36e4642ca133f7",
+      "source_sha256": "91d7057b5fffa53589dc00887e75ef390da3f797288f56651f36e4642ca133f7",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ActivityTemplateQA.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ActivityTemplateQA.java",
+      "repo_sha256": "175f91e1f3bc1b3cee6d57941ba16b78d3380d2e18f57d70e71b29da7aabb906",
+      "source_sha256": "175f91e1f3bc1b3cee6d57941ba16b78d3380d2e18f57d70e71b29da7aabb906",
+      "transform": "none"
+    },
+    "plugins/progression/tests/CampaignTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/CampaignTest.java",
+      "repo_sha256": "09653f7792f61de04f9ca48fc693a2225860114fa694dcb9b7a132040a68af68",
+      "source_sha256": "09653f7792f61de04f9ca48fc693a2225860114fa694dcb9b7a132040a68af68",
+      "transform": "none"
+    },
+    "plugins/progression/tests/CatchupRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/CatchupRev4Test.java",
+      "repo_sha256": "b4789b54eb350fb1ee1a0d0207f96afffe2c759332ffaf289dd8e0f9e8ba661b",
+      "source_sha256": "b4789b54eb350fb1ee1a0d0207f96afffe2c759332ffaf289dd8e0f9e8ba661b",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ChapterPressureTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ChapterPressureTest.java",
+      "repo_sha256": "f9cd6488833ef03550b320a71c6c69918299a3b5c2ff0b45bcf4ca2d2d49c550",
+      "source_sha256": "f9cd6488833ef03550b320a71c6c69918299a3b5c2ff0b45bcf4ca2d2d49c550",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ChapterRankRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ChapterRankRegression.java",
+      "repo_sha256": "0f7d6320e5cdf610bef0e3520834e5fc45fb8041f099a76ed34b111e3868bf87",
+      "source_sha256": "0f7d6320e5cdf610bef0e3520834e5fc45fb8041f099a76ed34b111e3868bf87",
+      "transform": "none"
+    },
+    "plugins/progression/tests/CombatLootPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/CombatLootPolicyTest.java",
+      "repo_sha256": "f39d09d1c193418a908c1393c38682c841a407f711275da1557b4f0827e3530e",
+      "source_sha256": "f39d09d1c193418a908c1393c38682c841a407f711275da1557b4f0827e3530e",
+      "transform": "none"
+    },
+    "plugins/progression/tests/CombatLootSalvageV3Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/CombatLootSalvageV3Test.java",
+      "repo_sha256": "f2254bbe96bae4076d0e9f0f525d168a5884d3e17f4190d6a002497a79aad5f6",
+      "source_sha256": "f2254bbe96bae4076d0e9f0f525d168a5884d3e17f4190d6a002497a79aad5f6",
+      "transform": "none"
+    },
+    "plugins/progression/tests/DailyCouponPolicyRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/DailyCouponPolicyRegression.java",
+      "repo_sha256": "51be7d2d9560eadca11e82040efec12393ed276e9dea33f5c6b5f0483bca9ee8",
+      "source_sha256": "51be7d2d9560eadca11e82040efec12393ed276e9dea33f5c6b5f0483bca9ee8",
+      "transform": "none"
+    },
+    "plugins/progression/tests/DefenseTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/DefenseTest.java",
+      "repo_sha256": "8c2f4e639af0b07533f48db8773f7c51bfb708b402c5905732b575419a5ab507",
+      "source_sha256": "8c2f4e639af0b07533f48db8773f7c51bfb708b402c5905732b575419a5ab507",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EraRankTransportPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EraRankTransportPolicyTest.java",
+      "repo_sha256": "15b6741813b1800b8b3e73973c143815bf2aa60d8b9bbef0bdcb51419c818523",
+      "source_sha256": "15b6741813b1800b8b3e73973c143815bf2aa60d8b9bbef0bdcb51419c818523",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EventRewardLedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EventRewardLedgerTest.java",
+      "repo_sha256": "a6872f09945cef240efddb021dad9ab02104d3166dcdc3041e22aa0dd921dfae",
+      "source_sha256": "a6872f09945cef240efddb021dad9ab02104d3166dcdc3041e22aa0dd921dfae",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EventRewardPoolTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EventRewardPoolTest.java",
+      "repo_sha256": "237b690f0309ce6ad5fae9b4b3f2d4ff2ef0832a8f5964d5efa49e3a261a8b5e",
+      "source_sha256": "237b690f0309ce6ad5fae9b4b3f2d4ff2ef0832a8f5964d5efa49e3a261a8b5e",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EventUpgradeBaselineReadTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EventUpgradeBaselineReadTest.java",
+      "repo_sha256": "3707694e94817a61f18a4fd70770b431d8a80d9d3052f6f4d6d446e0c561b06c",
+      "source_sha256": "3707694e94817a61f18a4fd70770b431d8a80d9d3052f6f4d6d446e0c561b06c",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EventUpgradeCandidateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EventUpgradeCandidateTest.java",
+      "repo_sha256": "a27abf4924604c5f9c833284603f698b44c26205b478ccb4a522da383edb90ab",
+      "source_sha256": "a27abf4924604c5f9c833284603f698b44c26205b478ccb4a522da383edb90ab",
+      "transform": "none"
+    },
+    "plugins/progression/tests/EventUpgradeCompatibilityTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/EventUpgradeCompatibilityTest.java",
+      "repo_sha256": "447682aebc71415d53f6855c08f1e56a521d9f85e8b7693508d5db8401ee9796",
+      "source_sha256": "447682aebc71415d53f6855c08f1e56a521d9f85e8b7693508d5db8401ee9796",
+      "transform": "none"
+    },
+    "plugins/progression/tests/ExpansionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/ExpansionTest.java",
+      "repo_sha256": "e65f3a0bcdead83fba489c19e69373978dac8fca15ea6838bfa58710d1b69084",
+      "source_sha256": "e65f3a0bcdead83fba489c19e69373978dac8fca15ea6838bfa58710d1b69084",
+      "transform": "none"
+    },
+    "plugins/progression/tests/FarmBalancePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/FarmBalancePolicyTest.java",
+      "repo_sha256": "53ed34aaa61525531868e0972326f6a53b45ac38c492324a3cee224dc89415e9",
+      "source_sha256": "53ed34aaa61525531868e0972326f6a53b45ac38c492324a3cee224dc89415e9",
+      "transform": "none"
+    },
+    "plugins/progression/tests/HandbookPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/HandbookPolicyTest.java",
+      "repo_sha256": "ee88c57a42c3dca0f4e7e3ba2568ba84daa7288ab10b8b2d8a2e15f8193e0e84",
+      "source_sha256": "fa14ad39bf320d1f29a4859a4d43fca4911d77ac2993e354f79a07dbb162abc8",
+      "transform": "neutral instance guide URL"
+    },
+    "plugins/progression/tests/HandbookRuntimeSimTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/HandbookRuntimeSimTest.java",
+      "repo_sha256": "6f2de1e3ac17808add64d98eddd65f9d16b2f7e62c9ca8b06caf41e3f7a07e20",
+      "source_sha256": "6f2de1e3ac17808add64d98eddd65f9d16b2f7e62c9ca8b06caf41e3f7a07e20",
+      "transform": "none"
+    },
+    "plugins/progression/tests/LedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/LedgerTest.java",
+      "repo_sha256": "2aed1934dd6d6e892fe494ec3723c13da9ee10241314eb29c6aae659574077cd",
+      "source_sha256": "2aed1934dd6d6e892fe494ec3723c13da9ee10241314eb29c6aae659574077cd",
+      "transform": "none"
+    },
+    "plugins/progression/tests/LoopRewardV2Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/LoopRewardV2Test.java",
+      "repo_sha256": "af299a3edf0dd3d8e176d29f1acb1b7d90c1aa1e20bf84399031ef842b044d05",
+      "source_sha256": "af299a3edf0dd3d8e176d29f1acb1b7d90c1aa1e20bf84399031ef842b044d05",
+      "transform": "none"
+    },
+    "plugins/progression/tests/LoopTechRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/LoopTechRev4Test.java",
+      "repo_sha256": "d52c38e1a50897e9a20925c09d9bfd5a3c163eabf0716f43cbce3db7e4c4704a",
+      "source_sha256": "d52c38e1a50897e9a20925c09d9bfd5a3c163eabf0716f43cbce3db7e4c4704a",
+      "transform": "none"
+    },
+    "plugins/progression/tests/LostConvoyEndToEndSimTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/LostConvoyEndToEndSimTest.java",
+      "repo_sha256": "a3b69030dd95c8b9365edeb1ce42993c0329b3f6a91a18668b5e160b3cc3ad58",
+      "source_sha256": "a3b69030dd95c8b9365edeb1ce42993c0329b3f6a91a18668b5e160b3cc3ad58",
+      "transform": "none"
+    },
+    "plugins/progression/tests/MenuProductionViewsRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/MenuProductionViewsRegression.java",
+      "repo_sha256": "d4a58d8a781a4f392c9364467e2baa104d1d4eb0abaef641d95b3b708f1167f0",
+      "source_sha256": "d4a58d8a781a4f392c9364467e2baa104d1d4eb0abaef641d95b3b708f1167f0",
+      "transform": "none"
+    },
+    "plugins/progression/tests/NativeQuestViewsRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/NativeQuestViewsRegression.java",
+      "repo_sha256": "d69545d6903ea3e8d8850a656b341c71f8c5dafd5ae4bab7e4e3274b268d7501",
+      "source_sha256": "d69545d6903ea3e8d8850a656b341c71f8c5dafd5ae4bab7e4e3274b268d7501",
+      "transform": "none"
+    },
+    "plugins/progression/tests/NicknameCommandRouteTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/NicknameCommandRouteTest.java",
+      "repo_sha256": "21decf2835aba5b9483dfbcfe4c8d1005dc05e62ea6b0f84e855e6312b5168b8",
+      "source_sha256": "21decf2835aba5b9483dfbcfe4c8d1005dc05e62ea6b0f84e855e6312b5168b8",
+      "transform": "none"
+    },
+    "plugins/progression/tests/NicknameDirectoryTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/NicknameDirectoryTest.java",
+      "repo_sha256": "a8e5d3eb54428393df790a0c308c0b38e707a3738c4eb9ea1acd10a58ba6aed7",
+      "source_sha256": "a8e5d3eb54428393df790a0c308c0b38e707a3738c4eb9ea1acd10a58ba6aed7",
+      "transform": "none"
+    },
+    "plugins/progression/tests/NoticeFeedbackTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/NoticeFeedbackTest.java",
+      "repo_sha256": "20ef6a8453fba983cb8a654853635f21c0f4a21b1cee6cf438c4e5b59dfc5790",
+      "source_sha256": "20ef6a8453fba983cb8a654853635f21c0f4a21b1cee6cf438c4e5b59dfc5790",
+      "transform": "none"
+    },
+    "plugins/progression/tests/OptionalBountyRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/OptionalBountyRegression.java",
+      "repo_sha256": "fc392830f5de7c3ccb183aa7dbc537f38f56742258f0daf55ab2c3441bc43d9e",
+      "source_sha256": "fc392830f5de7c3ccb183aa7dbc537f38f56742258f0daf55ab2c3441bc43d9e",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P1BBoundaryAndMergeRegressionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P1BBoundaryAndMergeRegressionTest.java",
+      "repo_sha256": "13baf8a94f3035867ed15324295c5e1de0cce6b696efd256fd736da77afdf962",
+      "source_sha256": "13baf8a94f3035867ed15324295c5e1de0cce6b696efd256fd736da77afdf962",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P1BRev2ReviewRegressionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P1BRev2ReviewRegressionTest.java",
+      "repo_sha256": "1eccf0605118d1d69e4f5daf26ad2ab1be70d4ed1e311702dc051cc7ef4d4083",
+      "source_sha256": "1eccf0605118d1d69e4f5daf26ad2ab1be70d4ed1e311702dc051cc7ef4d4083",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P2AAllocationTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P2AAllocationTest.java",
+      "repo_sha256": "e46572346e0008c1bbf78c0cfc3dfb118b941724671476255dba5c60f5e5f9f1",
+      "source_sha256": "e46572346e0008c1bbf78c0cfc3dfb118b941724671476255dba5c60f5e5f9f1",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P2ACampaignBridgeTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P2ACampaignBridgeTest.java",
+      "repo_sha256": "74c127177232d3e397f5722983cd009af72136b8b50971f3501e2fd4785687e0",
+      "source_sha256": "74c127177232d3e397f5722983cd009af72136b8b50971f3501e2fd4785687e0",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P2AReceiptLedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P2AReceiptLedgerTest.java",
+      "repo_sha256": "ff8e76f2a50f5579e64680f6a3fa692e5eeffcae176cb796a92d65cfac27766a",
+      "source_sha256": "ff8e76f2a50f5579e64680f6a3fa692e5eeffcae176cb796a92d65cfac27766a",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P3SecurityRegressionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P3SecurityRegressionTest.java",
+      "repo_sha256": "1130c1d6812abc47806c70916ae4b810f62c62595cf4cb495f306ed9aed6c697",
+      "source_sha256": "1130c1d6812abc47806c70916ae4b810f62c62595cf4cb495f306ed9aed6c697",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4CombatPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4CombatPolicyTest.java",
+      "repo_sha256": "89e34d30bcfe8c31e946eab4fea07a180c515d39c754365b2f26921c0f709342",
+      "source_sha256": "89e34d30bcfe8c31e946eab4fea07a180c515d39c754365b2f26921c0f709342",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4GuideLoreTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4GuideLoreTest.java",
+      "repo_sha256": "2f96b96c841c35148a90a192fea2db8772d7fd71e58f7d91ec11d159ac37cd57",
+      "source_sha256": "2f96b96c841c35148a90a192fea2db8772d7fd71e58f7d91ec11d159ac37cd57",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4GuideProjectionTest.py": {
+      "origin": "maintained-source-next.zip:progression/tests/P4GuideProjectionTest.py",
+      "repo_sha256": "5b5ecd598ecda2091750f17ebdea38892cc2c4502fe214734580ecebc5a92c27",
+      "source_sha256": "5b5ecd598ecda2091750f17ebdea38892cc2c4502fe214734580ecebc5a92c27",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4IndustryInternalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4IndustryInternalTest.java",
+      "repo_sha256": "93f92b8d50d443a02f9a608f1aa9c196d5ac912892773e17ca77b01d55e038cb",
+      "source_sha256": "93f92b8d50d443a02f9a608f1aa9c196d5ac912892773e17ca77b01d55e038cb",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4ScarcityBoostTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4ScarcityBoostTest.java",
+      "repo_sha256": "5ce38d75dd1d48af66531dcd3bbf44f0a1be3847bbb7c0b8000858cd32b8939d",
+      "source_sha256": "5ce38d75dd1d48af66531dcd3bbf44f0a1be3847bbb7c0b8000858cd32b8939d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4SupplementDataTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4SupplementDataTest.java",
+      "repo_sha256": "6b4f3d337216ed9701f0cea52e62fa2d75adef5487864238f5eea86601d7be7c",
+      "source_sha256": "6b4f3d337216ed9701f0cea52e62fa2d75adef5487864238f5eea86601d7be7c",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4WorldRevisionStateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4WorldRevisionStateTest.java",
+      "repo_sha256": "1e4d88e748d1367bcff5d9525a46b6d49a34b33e01f46c71e8706c9dc33ce3c9",
+      "source_sha256": "1e4d88e748d1367bcff5d9525a46b6d49a34b33e01f46c71e8706c9dc33ce3c9",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4WorldRewardPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4WorldRewardPolicyTest.java",
+      "repo_sha256": "58fb4cdd8436744908ccebe4b2a836153a572a0249fe133027d48be85662e71f",
+      "source_sha256": "58fb4cdd8436744908ccebe4b2a836153a572a0249fe133027d48be85662e71f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/P4WorldRewardStateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/P4WorldRewardStateTest.java",
+      "repo_sha256": "d5a45a44674fa7ca562cd5a434b9e065946efc44df1b95b29abf532cdd0e93d0",
+      "source_sha256": "d5a45a44674fa7ca562cd5a434b9e065946efc44df1b95b29abf532cdd0e93d0",
+      "transform": "none"
+    },
+    "plugins/progression/tests/PartialContributionRegression.java": {
+      "origin": "maintained-source-next.zip:progression/tests/PartialContributionRegression.java",
+      "repo_sha256": "b1db11f9dda592bd7c63f3e0f2fd9e5aa4dfbc4126826d1203bb4b74fc11e01b",
+      "source_sha256": "b1db11f9dda592bd7c63f3e0f2fd9e5aa4dfbc4126826d1203bb4b74fc11e01b",
+      "transform": "none"
+    },
+    "plugins/progression/tests/PersonalLootRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/PersonalLootRev4Test.java",
+      "repo_sha256": "dc120430b6558e54d71d94e44d39f0e2f9bb379a0fc98c18eec66edd7344c169",
+      "source_sha256": "dc120430b6558e54d71d94e44d39f0e2f9bb379a0fc98c18eec66edd7344c169",
+      "transform": "none"
+    },
+    "plugins/progression/tests/PersonalLootSixDropTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/PersonalLootSixDropTest.java",
+      "repo_sha256": "8d21dc52dff74868ddde3811f951e1674f7ca593b406b26f8552770444e75cbb",
+      "source_sha256": "8d21dc52dff74868ddde3811f951e1674f7ca593b406b26f8552770444e75cbb",
+      "transform": "none"
+    },
+    "plugins/progression/tests/PlayerEntryGovernanceTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/PlayerEntryGovernanceTest.java",
+      "repo_sha256": "bf191fd619ff18eb7b8e8a2507f29996df6a40af4d177c7663ccca7926f0631f",
+      "source_sha256": "bf191fd619ff18eb7b8e8a2507f29996df6a40af4d177c7663ccca7926f0631f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/QaLoopRescueLedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/QaLoopRescueLedgerTest.java",
+      "repo_sha256": "5232f08f135787cf49cf97b431838056013a58e83a97a64e39a3eca5b284ea60",
+      "source_sha256": "5232f08f135787cf49cf97b431838056013a58e83a97a64e39a3eca5b284ea60",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RegionConfigAndPublicExportTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RegionConfigAndPublicExportTest.java",
+      "repo_sha256": "e3c48b2f887cce4de25c34164a1f7d46e4f29c6f9d98e9498472302bf46e8235",
+      "source_sha256": "e3c48b2f887cce4de25c34164a1f7d46e4f29c6f9d98e9498472302bf46e8235",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RegionFacilityAndBoatTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RegionFacilityAndBoatTest.java",
+      "repo_sha256": "c2a8c1a9b5a419438d63d156a356b6392b25246cef50a66c1822ed12b6e5e7a7",
+      "source_sha256": "c2a8c1a9b5a419438d63d156a356b6392b25246cef50a66c1822ed12b6e5e7a7",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RegionLedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RegionLedgerTest.java",
+      "repo_sha256": "3593a1c875d926be05217179586b92a10b245e91820aa2c8d8a6aad563b39b16",
+      "source_sha256": "3593a1c875d926be05217179586b92a10b245e91820aa2c8d8a6aad563b39b16",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RegionMenuRuntimeSimTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RegionMenuRuntimeSimTest.java",
+      "repo_sha256": "c275c798f2db915fd5dc97591e60a37e3a81d20be81e81e9f6fbedcc6ad51cc4",
+      "source_sha256": "c275c798f2db915fd5dc97591e60a37e3a81d20be81e81e9f6fbedcc6ad51cc4",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RegionPausePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RegionPausePolicyTest.java",
+      "repo_sha256": "a8b99ab76d7495b8cde9f216120f933d072476246d254664e6c5409313ac2c0c",
+      "source_sha256": "a8b99ab76d7495b8cde9f216120f933d072476246d254664e6c5409313ac2c0c",
+      "transform": "none"
+    },
+    "plugins/progression/tests/Rev4ActivitySceneTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/Rev4ActivitySceneTest.java",
+      "repo_sha256": "7076f6ac01c7b9ee132fbe9fb4880a81aed0c36cf5731764d6f3c0e84084c808",
+      "source_sha256": "7076f6ac01c7b9ee132fbe9fb4880a81aed0c36cf5731764d6f3c0e84084c808",
+      "transform": "none"
+    },
+    "plugins/progression/tests/Rev4BalanceAttachmentTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/Rev4BalanceAttachmentTest.java",
+      "repo_sha256": "512cb8f378aab67a7e86833b067c2094dc4b5603c668678b251d7f54e1bf48a2",
+      "source_sha256": "512cb8f378aab67a7e86833b067c2094dc4b5603c668678b251d7f54e1bf48a2",
+      "transform": "none"
+    },
+    "plugins/progression/tests/RoamRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/RoamRev4Test.java",
+      "repo_sha256": "40fbd269b392edd1da194c4f4adbf4d5ecadebbfb79406ffb9a554ecc31a4579",
+      "source_sha256": "40fbd269b392edd1da194c4f4adbf4d5ecadebbfb79406ffb9a554ecc31a4579",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonBatch2RuntimeTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonBatch2RuntimeTest.java",
+      "repo_sha256": "3275609c8d48c8f4368fa522c7188d6d9e3aa7dfcabe6489f1b90cdf2467276c",
+      "source_sha256": "3275609c8d48c8f4368fa522c7188d6d9e3aa7dfcabe6489f1b90cdf2467276c",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonBatch3TransactionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonBatch3TransactionTest.java",
+      "repo_sha256": "e786f5cd99945f97ec196f6d2807ed92779e47f6b0983b7c143e6f91a5ddcb4d",
+      "source_sha256": "e786f5cd99945f97ec196f6d2807ed92779e47f6b0983b7c143e6f91a5ddcb4d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonBatch4NativeTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonBatch4NativeTest.java",
+      "repo_sha256": "2b16252b9b1797f7cbfbbf16d0962e69784a9ca48ac7ecb4637c96395558c087",
+      "source_sha256": "2b16252b9b1797f7cbfbbf16d0962e69784a9ca48ac7ecb4637c96395558c087",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonDefenseRuntimePureTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonDefenseRuntimePureTest.java",
+      "repo_sha256": "1ea34c8c4f7098a9a1ca1b976758161ace20f6c9c2b3d0a406227173a18c94f3",
+      "source_sha256": "1ea34c8c4f7098a9a1ca1b976758161ace20f6c9c2b3d0a406227173a18c94f3",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonEra1BridgeTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonEra1BridgeTest.java",
+      "repo_sha256": "6eeab3dc11851248a716a6aa7c48ac0fb498b7da4b4b197c52f1f7e2edb2a8fd",
+      "source_sha256": "6eeab3dc11851248a716a6aa7c48ac0fb498b7da4b4b197c52f1f7e2edb2a8fd",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonP3C1TypedRewardAccountTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonP3C1TypedRewardAccountTest.java",
+      "repo_sha256": "a68ae33f0ecf5e834385f17caf61f0481a96a426e2c6b7faeee6d2fff1c69166",
+      "source_sha256": "a68ae33f0ecf5e834385f17caf61f0481a96a426e2c6b7faeee6d2fff1c69166",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonP3C3TypedNativeRewardTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonP3C3TypedNativeRewardTest.java",
+      "repo_sha256": "a73e880cda506995f3baca423044d029d733ce7b3361d76f3f2335e2796a7044",
+      "source_sha256": "a73e880cda506995f3baca423044d029d733ce7b3361d76f3f2335e2796a7044",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeasonP3CTpaAttachedBonusTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeasonP3CTpaAttachedBonusTest.java",
+      "repo_sha256": "0523deaca489963e3f21f94b37bb66c3c1864be25a8fc17c9f3e318ef9e5b43f",
+      "source_sha256": "0523deaca489963e3f21f94b37bb66c3c1864be25a8fc17c9f3e318ef9e5b43f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeedQaCampaign.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeedQaCampaign.java",
+      "repo_sha256": "4e3e6ff0be2069ccfeefb14a10ed98568f33b94674f49ffd5957c35a027938df",
+      "source_sha256": "4e3e6ff0be2069ccfeefb14a10ed98568f33b94674f49ffd5957c35a027938df",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SeedV3QA.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SeedV3QA.java",
+      "repo_sha256": "5e2593ee2756d0b2d8abcdc22eeb91867dea5c37ec34d25bcb7fef4a9f5fa28b",
+      "source_sha256": "5e2593ee2756d0b2d8abcdc22eeb91867dea5c37ec34d25bcb7fef4a9f5fa28b",
+      "transform": "none"
+    },
+    "plugins/progression/tests/SpawnPressureTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/SpawnPressureTest.java",
+      "repo_sha256": "1493de7b31448e2c56f807369783f8f3a38b414133cca6a0a132aa05f1b9ef7d",
+      "source_sha256": "1493de7b31448e2c56f807369783f8f3a38b414133cca6a0a132aa05f1b9ef7d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/TransactionFaultRegressionTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/TransactionFaultRegressionTest.java",
+      "repo_sha256": "6aece31bb899c0a0d319b50f5c3891e0797318161f8df5d6da813f5607b7759f",
+      "source_sha256": "6aece31bb899c0a0d319b50f5c3891e0797318161f8df5d6da813f5607b7759f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/TravelChunkLoadPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/TravelChunkLoadPolicyTest.java",
+      "repo_sha256": "65d147a0c289d8bc9b9a2831d0146e22451077528380e53d5a360d5125bb1053",
+      "source_sha256": "65d147a0c289d8bc9b9a2831d0146e22451077528380e53d5a360d5125bb1053",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/DefenseDamageRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/DefenseDamageRev4Test.java",
+      "repo_sha256": "67793cc6263adb5c042a4b2af228ddcf47795ee0c7592d643a9d763fd56894b3",
+      "source_sha256": "67793cc6263adb5c042a4b2af228ddcf47795ee0c7592d643a9d763fd56894b3",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/Era2C6NativeBridgePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/Era2C6NativeBridgePolicyTest.java",
+      "repo_sha256": "a98296341078b057584831ecad12cf6a617a791eda56a4da7b4d05ebffba1b8f",
+      "source_sha256": "a98296341078b057584831ecad12cf6a617a791eda56a4da7b4d05ebffba1b8f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/Era2C7NativeBridgePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/Era2C7NativeBridgePolicyTest.java",
+      "repo_sha256": "e3748291d3a6bbcde01440711bc997066215a21f47c4478d57dbb168b148ffc1",
+      "source_sha256": "e3748291d3a6bbcde01440711bc997066215a21f47c4478d57dbb168b148ffc1",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/Era2C8NativeBridgePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/Era2C8NativeBridgePolicyTest.java",
+      "repo_sha256": "4c48e1be126b1643b98bf8c2b6b4fa4b69a21b6db7cf2c3a29d0f13de3e89bf8",
+      "source_sha256": "4c48e1be126b1643b98bf8c2b6b4fa4b69a21b6db7cf2c3a29d0f13de3e89bf8",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/SeasonC7NaturalInfectionGuardPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/SeasonC7NaturalInfectionGuardPolicyTest.java",
+      "repo_sha256": "bed8d2097475f4e68f35a355729b874b2355d9b64b515c689a0b6dc3c03de665",
+      "source_sha256": "bed8d2097475f4e68f35a355729b874b2355d9b64b515c689a0b6dc3c03de665",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/SlimefunNativePackageGatewayTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/SlimefunNativePackageGatewayTest.java",
+      "repo_sha256": "a8c72095ebc7aa353535a0ce5a8b980e93bccdc0feea032e9bfdcd6ad60c7bf9",
+      "source_sha256": "a8c72095ebc7aa353535a0ce5a8b980e93bccdc0feea032e9bfdcd6ad60c7bf9",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1AdapterTestSuite.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1AdapterTestSuite.java",
+      "repo_sha256": "23a70a7d7cb7832a9ccfd26e89523073ff743fc92ebbbc1b18f9698fe3d92073",
+      "source_sha256": "23a70a7d7cb7832a9ccfd26e89523073ff743fc92ebbbc1b18f9698fe3d92073",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1BalanceCandidateV2Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1BalanceCandidateV2Test.java",
+      "repo_sha256": "cd736303eb1a2e974c9f477e0a5dd3927c48ffe460653d1fb4a5dc8df49d14e7",
+      "source_sha256": "cd736303eb1a2e974c9f477e0a5dd3927c48ffe460653d1fb4a5dc8df49d14e7",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1C4VanillaFurnaceEventChainTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1C4VanillaFurnaceEventChainTest.java",
+      "repo_sha256": "39403f52be4f1272424a518712f363fb947018c797eea5839fae70106193cf9a",
+      "source_sha256": "39403f52be4f1272424a518712f363fb947018c797eea5839fae70106193cf9a",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1LedgerBindingIntegrationTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1LedgerBindingIntegrationTest.java",
+      "repo_sha256": "b257c08c8af330b4cab726ccd1149b5d9344ca28265d8e9ec03570ce4535527a",
+      "source_sha256": "b257c08c8af330b4cab726ccd1149b5d9344ca28265d8e9ec03570ce4535527a",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1NativeC1VerticalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1NativeC1VerticalTest.java",
+      "repo_sha256": "b554bb65d677942f03d5a7a14c4d88b2339e55bbf2c3e46ccbf72e354f0f81fc",
+      "source_sha256": "b554bb65d677942f03d5a7a14c4d88b2339e55bbf2c3e46ccbf72e354f0f81fc",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1NativeC2VerticalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1NativeC2VerticalTest.java",
+      "repo_sha256": "d84a99b0a404b8559a4d8304ceb4d9cf281e1ab1902cd79780fe40985822daa3",
+      "source_sha256": "d84a99b0a404b8559a4d8304ceb4d9cf281e1ab1902cd79780fe40985822daa3",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1NativeC3VerticalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1NativeC3VerticalTest.java",
+      "repo_sha256": "d15b1be0f776a6bc79674d0e2dd22d1eec0637724b5d6c576d4b7e202783958d",
+      "source_sha256": "d15b1be0f776a6bc79674d0e2dd22d1eec0637724b5d6c576d4b7e202783958d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1NativeC4VerticalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1NativeC4VerticalTest.java",
+      "repo_sha256": "ebe2a3399646439313c75ecf98de25faf169a120cb48ceb37cff5e981e0adab6",
+      "source_sha256": "ebe2a3399646439313c75ecf98de25faf169a120cb48ceb37cff5e981e0adab6",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era1/Era1NativeC4WiringTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1NativeC4WiringTest.java",
+      "repo_sha256": "3c53dc7bd495179367cff48e0ec66c2ad5339230cddc338138ff68d8aee2a401",
+      "source_sha256": "3c53dc7bd495179367cff48e0ec66c2ad5339230cddc338138ff68d8aee2a401",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C6CatalogGateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C6CatalogGateTest.java",
+      "repo_sha256": "a0e84879abcc7410e4a339367a3d2071b5ee070761c4189226afdd722a07a5c2",
+      "source_sha256": "a0e84879abcc7410e4a339367a3d2071b5ee070761c4189226afdd722a07a5c2",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C6EngineTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C6EngineTest.java",
+      "repo_sha256": "ec3a2c465c688706359bbfa8563f7ca0816e1e5676cad1bafd56912e4c2b6eb8",
+      "source_sha256": "ec3a2c465c688706359bbfa8563f7ca0816e1e5676cad1bafd56912e4c2b6eb8",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C7CatalogGateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C7CatalogGateTest.java",
+      "repo_sha256": "1030c2c6aa71d810a6dbd23a679b410449ecc61e59c2260b1d896b27bebde525",
+      "source_sha256": "1030c2c6aa71d810a6dbd23a679b410449ecc61e59c2260b1d896b27bebde525",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C7EngineTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C7EngineTest.java",
+      "repo_sha256": "6e410b5bae84fbd19532cc7b9c1334edfaaed62d9316b8111a5355536cec5019",
+      "source_sha256": "6e410b5bae84fbd19532cc7b9c1334edfaaed62d9316b8111a5355536cec5019",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C8CatalogGateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C8CatalogGateTest.java",
+      "repo_sha256": "aacb9b549c0408edb30ea7799531fd4acbbe2ab9cc4914d62ed32d3ea862d3f6",
+      "source_sha256": "aacb9b549c0408edb30ea7799531fd4acbbe2ab9cc4914d62ed32d3ea862d3f6",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C8EngineTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C8EngineTest.java",
+      "repo_sha256": "fdbd091d41d8d28e994509a1e7a330a1cc2aadba5f670ef79e32ab975f96a725",
+      "source_sha256": "fdbd091d41d8d28e994509a1e7a330a1cc2aadba5f670ef79e32ab975f96a725",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2C8TestSupport.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2C8TestSupport.java",
+      "repo_sha256": "7796f175411d55860c559e527fb2d378f1d5261c8562eb1a8c94907e05781a60",
+      "source_sha256": "7796f175411d55860c559e527fb2d378f1d5261c8562eb1a8c94907e05781a60",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/era2/Era2NativeC5VerticalTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era2/Era2NativeC5VerticalTest.java",
+      "repo_sha256": "c84ff283a17a8aa5d44e3ac53154aaff6242b1fb2975b89febe2a2d06796791f",
+      "source_sha256": "c84ff283a17a8aa5d44e3ac53154aaff6242b1fb2975b89febe2a2d06796791f",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/fullseason/FullSeasonCompilerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/fullseason/FullSeasonCompilerTest.java",
+      "repo_sha256": "df392d61e4adf23c0d01b64f7f93266614f7f9bed40291d2c80cc9517e473dc3",
+      "source_sha256": "df392d61e4adf23c0d01b64f7f93266614f7f9bed40291d2c80cc9517e473dc3",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/fullseason/FullSeasonRewardCompiler123Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/fullseason/FullSeasonRewardCompiler123Test.java",
+      "repo_sha256": "120057ab9ea76e1c80f61b8fe35046daaf714dfead0b1a0794679d09f78d397d",
+      "source_sha256": "120057ab9ea76e1c80f61b8fe35046daaf714dfead0b1a0794679d09f78d397d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/later/LaterChaptersDataDrivenTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/later/LaterChaptersDataDrivenTest.java",
+      "repo_sha256": "78390c4c6165aaad893b760247c84de00326c516c9fc4a5b49cb395f2bc771ae",
+      "source_sha256": "78390c4c6165aaad893b760247c84de00326c516c9fc4a5b49cb395f2bc771ae",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/later/LaterNativeProofPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/later/LaterNativeProofPolicyTest.java",
+      "repo_sha256": "707495daedb1c67f761a10bb30093546782c3a33a7accd6888d45af7fbba23a6",
+      "source_sha256": "707495daedb1c67f761a10bb30093546782c3a33a7accd6888d45af7fbba23a6",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/later/LaterProductionPlayabilityPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/later/LaterProductionPlayabilityPolicyTest.java",
+      "repo_sha256": "87f964d618c10c111ee3ac9b4b448f47295e932ff8654e3fcd0fa8acd7c22a4a",
+      "source_sha256": "c558417cb53ebda61779c7002330ef9cc2ae0a63969676c8fb66f31052ab8ad2",
+      "transform": "synthetic non-QA test identities"
+    },
+    "plugins/progression/tests/io/wasteland/progression/later/LaterSeasonPolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/later/LaterSeasonPolicyTest.java",
+      "repo_sha256": "5ec119abd4b0b0d4c00f878eba4f64aa33db3ab57f1c9558eab3ec48e85453c6",
+      "source_sha256": "ea770267150aa9596661325950dbbcecf6fe6971afd7f2982b187f3b3cb95f88",
+      "transform": "synthetic non-QA test identities"
+    },
+    "plugins/progression/tests/io/wasteland/progression/later/LaterSharedCombatLedgerTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/later/LaterSharedCombatLedgerTest.java",
+      "repo_sha256": "7a331fe28a5182cf2623aeb97750c12ca4deaaad52b869c5bf6dad3324f0c650",
+      "source_sha256": "7a331fe28a5182cf2623aeb97750c12ca4deaaad52b869c5bf6dad3324f0c650",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/ApprovedSeasonRewardCatalogTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/ApprovedSeasonRewardCatalogTest.java",
+      "repo_sha256": "7dfcb08eeae5582cc68081b4b8f936a0bf1f45494ca28bb4e2e202bbf06b5ba4",
+      "source_sha256": "7dfcb08eeae5582cc68081b4b8f936a0bf1f45494ca28bb4e2e202bbf06b5ba4",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/LandQaFixtureBuilder.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/LandQaFixtureBuilder.java",
+      "repo_sha256": "dc57a3afe9ae717a924691de35a373dc3295856661e94e1e94e0da9ec73fe4f2",
+      "source_sha256": "dc57a3afe9ae717a924691de35a373dc3295856661e94e1e94e0da9ec73fe4f2",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/LandRewardCoreTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/LandRewardCoreTest.java",
+      "repo_sha256": "431ee3c38f22cf5cf4e0d1d2aa881d6c0ea0cf58d9c9b12b5f6f143c1a01bf94",
+      "source_sha256": "431ee3c38f22cf5cf4e0d1d2aa881d6c0ea0cf58d9c9b12b5f6f143c1a01bf94",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/LandRewardRev4Test.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/LandRewardRev4Test.java",
+      "repo_sha256": "a2ed1a4e794eb2955932b5fbdf47017d6371c00f626becc187b901e0e2a971c2",
+      "source_sha256": "a2ed1a4e794eb2955932b5fbdf47017d6371c00f626becc187b901e0e2a971c2",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/LandRewardRuntimeTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/LandRewardRuntimeTest.java",
+      "repo_sha256": "3cef69e617ade215b880a4afa57614b59594e0d9e913544d1d453ad7ed1ab13e",
+      "source_sha256": "3cef69e617ade215b880a4afa57614b59594e0d9e913544d1d453ad7ed1ab13e",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java",
+      "repo_sha256": "55170ebfadffc882231288e39f5ec4f569ffb6b986601156e12b8c049a27ea1a",
+      "source_sha256": "55170ebfadffc882231288e39f5ec4f569ffb6b986601156e12b8c049a27ea1a",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonIntegrationTestSuite.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonIntegrationTestSuite.java",
+      "repo_sha256": "8d09a1dfe195c2baf17e2a04400d5716988ba946578477f0afd1cc2b7fab913d",
+      "source_sha256": "8d09a1dfe195c2baf17e2a04400d5716988ba946578477f0afd1cc2b7fab913d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonPluginGateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonPluginGateTest.java",
+      "repo_sha256": "11032875e8c37f332d19157b2d8321c7b9ea68da8828021feef6e660bd21ed28",
+      "source_sha256": "11032875e8c37f332d19157b2d8321c7b9ea68da8828021feef6e660bd21ed28",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonProductionGateTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonProductionGateTest.java",
+      "repo_sha256": "213abe1816c48c4d7d2219d35496e3d99585101a7deb44ae8d5137f4b5d64387",
+      "source_sha256": "4bb503bee278c4c6b43a93505e850f4ba998174cb05bf35c5d5585bfe7d8eb4b",
+      "transform": "synthetic non-QA test identities"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonProductionTaskRuntimePolicyTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonProductionTaskRuntimePolicyTest.java",
+      "repo_sha256": "ac26b242964ddcf1530ba32fa310852752bcfe2ee9755dc9d777c0f1aafe3624",
+      "source_sha256": "f3917e67f3f91d292a71b476deef79d66f94ada414aa21750af9cf02b3f976ae",
+      "transform": "synthetic non-QA test identities"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SeasonSlimefunChoiceReceiptTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonSlimefunChoiceReceiptTest.java",
+      "repo_sha256": "4d295566b7f9715ca3a2c3fc4a65cc8a4787352aa465a6a053d59ce1c6180d6b",
+      "source_sha256": "4d295566b7f9715ca3a2c3fc4a65cc8a4787352aa465a6a053d59ce1c6180d6b",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/SlimefunChoiceDeliveryCoordinatorTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SlimefunChoiceDeliveryCoordinatorTest.java",
+      "repo_sha256": "9098fdf0456dffc822dd89d0cf28507dc2e3516b8078beb0a8f980213d18a85b",
+      "source_sha256": "9098fdf0456dffc822dd89d0cf28507dc2e3516b8078beb0a8f980213d18a85b",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/TechBoxClaimCoordinatorTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/TechBoxClaimCoordinatorTest.java",
+      "repo_sha256": "7a4bf669231a783387be412a3b067f26c87d478073f2dd0dc2739a85e516b3aa",
+      "source_sha256": "7a4bf669231a783387be412a3b067f26c87d478073f2dd0dc2739a85e516b3aa",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/slimefun/SlimefunFrozenChoiceEvidenceTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/slimefun/SlimefunFrozenChoiceEvidenceTest.java",
+      "repo_sha256": "80ff62755c248061ab5ad746ad3765b5cc2e39e76cd2033a347fcfb8b2a18886",
+      "source_sha256": "80ff62755c248061ab5ad746ad3765b5cc2e39e76cd2033a347fcfb8b2a18886",
+      "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/slimefun/SlimefunRewardEligibilityTest.java": {
+      "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/slimefun/SlimefunRewardEligibilityTest.java",
+      "repo_sha256": "a1a8c516ca56697ae7a5d0a6c6f470a580238fd6d020870b8c2b5dd4759d0cec",
+      "source_sha256": "a1a8c516ca56697ae7a5d0a6c6f470a580238fd6d020870b8c2b5dd4759d0cec",
+      "transform": "none"
+    },
+    "plugins/progression/tests/qa/LandPermissionFixture.java": {
+      "origin": "maintained-source-next.zip:progression/tests/qa/LandPermissionFixture.java",
+      "repo_sha256": "caa76ca3d58f1178d6476c6b8ef89c9fda8722f563e03337ac4909c964faa67d",
+      "source_sha256": "caa76ca3d58f1178d6476c6b8ef89c9fda8722f563e03337ac4909c964faa67d",
+      "transform": "none"
+    },
+    "plugins/progression/tests/qa/SpawnQA.java": {
+      "origin": "maintained-source-next.zip:progression/tests/qa/SpawnQA.java",
+      "repo_sha256": "2d0874515711607b55ba671a674e0cacf9cac72345cf4fec1ab0a04b3444f4e9",
+      "source_sha256": "2d0874515711607b55ba671a674e0cacf9cac72345cf4fec1ab0a04b3444f4e9",
+      "transform": "none"
+    },
+    "plugins/progression/tests/qa/plugin.yml": {
+      "origin": "maintained-source-next.zip:progression/tests/qa/plugin.yml",
+      "repo_sha256": "c12877e3efa94d793f5ec2871cb9dbb5d9e2089d2ed336b133868d64722c36e6",
+      "source_sha256": "c12877e3efa94d793f5ec2871cb9dbb5d9e2089d2ed336b133868d64722c36e6",
+      "transform": "none"
+    },
+    "plugins/tp-guard/Camp.java": {
+      "origin": "plugins/tp-guard/Camp.java",
+      "repo_sha256": "90b819a61e6dc6cc983c7ec71782c7043353aff6b7e52e2d02b615b482704d35",
+      "source_sha256": "90b819a61e6dc6cc983c7ec71782c7043353aff6b7e52e2d02b615b482704d35",
+      "transform": "none"
+    },
+    "plugins/tp-guard/CampState.java": {
+      "origin": "plugins/tp-guard/CampState.java",
+      "repo_sha256": "3dfbaa03685596d8e24432340154be9f732784221b930b2baefd9c38592373b5",
+      "source_sha256": "3dfbaa03685596d8e24432340154be9f732784221b930b2baefd9c38592373b5",
+      "transform": "none"
+    },
+    "plugins/tp-guard/CampStateTest.java": {
+      "origin": "plugins/tp-guard/CampStateTest.java",
+      "repo_sha256": "16f62ef37be4ed357364dd3aee6fc902d28fc7555b804fab258e9a5cdb441a5e",
+      "source_sha256": "16f62ef37be4ed357364dd3aee6fc902d28fc7555b804fab258e9a5cdb441a5e",
+      "transform": "none"
+    },
+    "plugins/tp-guard/Guard.java": {
+      "origin": "plugins/tp-guard/Guard.java",
+      "repo_sha256": "29121086122d5caed4b92038afe9dc17aed696c2693232a8140ff68c78b5aab1",
+      "source_sha256": "29121086122d5caed4b92038afe9dc17aed696c2693232a8140ff68c78b5aab1",
+      "transform": "none"
+    },
+    "plugins/tp-guard/plugin.yml": {
+      "origin": "plugins/tp-guard/plugin.yml",
+      "repo_sha256": "ed3df6d34a8da3aaa6885ce292c8e3d31dcaf5870a5af0baa5b5a31dabc1b6aa",
+      "source_sha256": "ed3df6d34a8da3aaa6885ce292c8e3d31dcaf5870a5af0baa5b5a31dabc1b6aa",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/resources/plugin.yml": {
+      "origin": "maintained-source-next.zip:tpa-bridge/resources/plugin.yml",
+      "repo_sha256": "60fb0e38a7f7e7a610c80da6e75ca63cef85787ea7deefbe2c7257e0200fddc0",
+      "source_sha256": "60fb0e38a7f7e7a610c80da6e75ca63cef85787ea7deefbe2c7257e0200fddc0",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/src/io/wasteland/tpacoupon/DurableAccountEntitlementBridge.java": {
+      "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/DurableAccountEntitlementBridge.java",
+      "repo_sha256": "c98fefe5b7cf136607672293a96f30a1ad9a3dcc515519314f6d9fb53e4d6d5f",
+      "source_sha256": "c98fefe5b7cf136607672293a96f30a1ad9a3dcc515519314f6d9fb53e4d6d5f",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponCore.java": {
+      "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponCore.java",
+      "repo_sha256": "fc911a6c0a29b6966fc17377bae055511bcb9760f85e59e4116ca2f5e218a149",
+      "source_sha256": "fc911a6c0a29b6966fc17377bae055511bcb9760f85e59e4116ca2f5e218a149",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponDurablePlugin.java": {
+      "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponDurablePlugin.java",
+      "repo_sha256": "fe56cb25cad194ca6d48507a3af596c56e6e5e9592d6328595cd32a90a861165",
+      "source_sha256": "fe56cb25cad194ca6d48507a3af596c56e6e5e9592d6328595cd32a90a861165",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponEntitlementPort.java": {
+      "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponEntitlementPort.java",
+      "repo_sha256": "298c9160234a8b0f61bf0ffeab469767350a5d48faefdd6c179d52124ddb8807",
+      "source_sha256": "298c9160234a8b0f61bf0ffeab469767350a5d48faefdd6c179d52124ddb8807",
+      "transform": "none"
+    },
+    "plugins/tpa-bridge/tests/DurableTpaCouponBridgeTest.java": {
+      "origin": "maintained-source-next.zip:tpa-bridge/tests/DurableTpaCouponBridgeTest.java",
+      "repo_sha256": "fd3e622c30f954159d39cb53f45e4cc67e81799d1f1a30bc2101c6d97f75b8db",
+      "source_sha256": "fd3e622c30f954159d39cb53f45e4cc67e81799d1f1a30bc2101c6d97f75b8db",
+      "transform": "none"
+    },
+    "release/baseline.json": {
+      "origin": "authored maintenance baseline",
+      "repo_sha256": "9feb342f5eb0f27e235c210d0ed720883fa329bd11ad1ee3afa88c36267677e0",
+      "source_sha256": "9feb342f5eb0f27e235c210d0ed720883fa329bd11ad1ee3afa88c36267677e0",
+      "transform": "none"
+    },
+    "rules/calendar.yml": {
+      "origin": "rules/calendar.yml",
+      "repo_sha256": "2c76cad1454b0179c3cdc5c60d0a658de7327b32f1a874de11001fdd62db21fe",
+      "source_sha256": "2c76cad1454b0179c3cdc5c60d0a658de7327b32f1a874de11001fdd62db21fe",
+      "transform": "none"
+    },
+    "rules/campaign.tsv": {
+      "origin": "rules/campaign.tsv",
+      "repo_sha256": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+      "source_sha256": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+      "transform": "none"
+    },
+    "rules/difficulty-profiles.yml": {
+      "origin": "rules/difficulty-profiles.yml",
+      "repo_sha256": "541601685bbfd56a8fbdfccff12bf3263e0661ac6d97fb5de866050deaba581b",
+      "source_sha256": "541601685bbfd56a8fbdfccff12bf3263e0661ac6d97fb5de866050deaba581b",
+      "transform": "none"
+    },
+    "rules/event-rules.yml": {
+      "origin": "rules/event-rules.yml",
+      "repo_sha256": "4cef839d4c257e9cfd29508c48ba2280db5e6869459b92cbba0221c51cc3d54e",
+      "source_sha256": "4cef839d4c257e9cfd29508c48ba2280db5e6869459b92cbba0221c51cc3d54e",
+      "transform": "none"
+    },
+    "rules/expeditions.yml": {
+      "origin": "rules/expeditions.yml",
+      "repo_sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "source_sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "transform": "none"
+    },
+    "rules/loop-rewards.yml": {
+      "origin": "rules/loop-rewards.yml",
+      "repo_sha256": "6383767e0d73d94f824d4388ffc58e2b0b91362bfd40b4bf76760617295f5b3e",
+      "source_sha256": "6383767e0d73d94f824d4388ffc58e2b0b91362bfd40b4bf76760617295f5b3e",
+      "transform": "none"
+    },
+    "rules/regions.yml": {
+      "origin": "rules/regions.yml",
+      "repo_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "source_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "transform": "none"
+    },
+    "rules/rotation.yml": {
+      "origin": "rules/rotation.yml",
+      "repo_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "source_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "transform": "none"
+    },
+    "tools/activity_summary.py": {
+      "origin": "maintainer export reuse-20261229:tools/activity_summary.py",
+      "repo_sha256": "6c790cbe90b434b31c6b067440a8fa8ef1f796644fb1686a3000c0d1597539b0",
+      "source_sha256": "6c790cbe90b434b31c6b067440a8fa8ef1f796644fb1686a3000c0d1597539b0",
+      "transform": "none"
+    },
+    "docs/IMPLEMENTATION-STATUS.md": {
+      "origin": "maintenance integration status",
+      "repo_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
+      "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
+      "transform": "none"
+    }
+  },
+  "schema": 1
+}

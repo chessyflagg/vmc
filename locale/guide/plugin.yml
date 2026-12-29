@@ -1,0 +1,16 @@
+name: WastelandGuideLocale
+main: io.wasteland.guide.GuideLocale
+version: 1.1.7-p2-defense-commands-candidate
+api-version: '1.21'
+depend: [Slimefun, JustEnoughGuide, SlimefunLegacyTranslation, SlimeTinker]
+commands:
+  sfzh:
+    description: 搜索科技中文名、英文名或物品ID
+    usage: /sfzh <关键词>
+    permission: slimefun.command.search
+  wglstatus:
+    description: Guide locale status
+    permission: wasteland.guide.admin
+permissions:
+  wasteland.guide.admin:
+    default: op

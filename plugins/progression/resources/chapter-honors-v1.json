@@ -1,0 +1,16 @@
+{
+  "schema":"p3-chapter-honors-v1",
+  "rule":"本人保底纪念品回执 DONE 即获得，原时代前三和推动者称号保持。",
+  "rewards":[
+    {"chapter":1,"titleId":5,"title":"营地开拓者","color":"GOLD","particle":"FLAME"},
+    {"chapter":2,"titleId":6,"title":"粮仓守望者","petId":"pats.pets.head.8667","petName":"营地小狗","color":"GREEN","particle":"HAPPY_VILLAGER"},
+    {"chapter":3,"titleId":7,"title":"战地救援者","color":"RED","particle":"HEART"},
+    {"chapter":4,"titleId":8,"title":"信号守望者","petId":"pats.pets.head.18575","petName":"信使鸽","color":"AQUA","particle":"ELECTRIC_SPARK"},
+    {"chapter":5,"titleId":9,"title":"工坊巧匠","color":"GOLD","particle":"CRIT"},
+    {"chapter":7,"titleId":10,"title":"工医协作者","petId":"pats.pets.head.22579","petName":"工坊小蜜蜂","color":"GREEN","particle":"HAPPY_VILLAGER"},
+    {"chapter":8,"titleId":11,"title":"航线先驱","color":"AQUA","particle":"CLOUD"},
+    {"chapter":11,"titleId":12,"title":"寒霜探索者","petId":"pats.pets.head.21130","petName":"寒霜雪狐","color":"AQUA","particle":"SNOWFLAKE"},
+    {"chapter":15,"titleId":13,"title":"荒原远征者","petId":"pats.pets.head.5277","petName":"远征小熊","color":"GOLD","particle":"CRIT"},
+    {"chapter":16,"titleId":14,"title":"黎明建设者","color":"YELLOW","particle":"END_ROD"}
+  ]
+}

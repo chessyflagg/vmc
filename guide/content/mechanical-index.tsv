@@ -1,0 +1,214 @@
+插件	中文名称	英文名称	物品 ID
+动力机械	传动轴	Shaft	mech:shaft
+动力机械	齿轮	Gear	mech:gear
+动力机械	橡木齿轮箱	Oak Gearbox	mech:gearbox_oak
+动力机械	金合欢木齿轮箱	Acacia Gearbox	mech:gearbox_acacia
+动力机械	竹齿轮箱	Bamboo Gearbox	mech:gearbox_bamboo
+动力机械	白桦木齿轮箱	Birch Gearbox	mech:gearbox_birch
+动力机械	樱花木齿轮箱	Cherry Gearbox	mech:gearbox_cherry
+动力机械	绯红木齿轮箱	Crimson Gearbox	mech:gearbox_crimson
+动力机械	深色橡木齿轮箱	Dark Oak Gearbox	mech:gearbox_dark_oak
+动力机械	丛林木齿轮箱	Jungle Gearbox	mech:gearbox_jungle
+动力机械	红树木齿轮箱	Mangrove Gearbox	mech:gearbox_mangrove
+动力机械	苍白橡木齿轮箱	Pale Oak Gearbox	mech:gearbox_pale_oak
+动力机械	云杉木齿轮箱	Spruce Gearbox	mech:gearbox_spruce
+动力机械	诡异木齿轮箱	Warped Gearbox	mech:gearbox_warped
+动力机械	链式滑轮	Chain Pulley	mech:chain_pulley
+动力机械	链式起重机	Chain Hoist	mech:chain_hoist
+动力机械	离合器	Clutch	mech:clutch
+动力机械	反转器	Reverser	mech:reverser
+动力机械	棘轮	Ratchet	mech:ratchet
+动力机械	旋转器	Rotator	mech:rotator
+动力机械	水车	Water Wheel	mech:water_wheel
+动力机械	发动机	Engine	mech:engine
+动力机械	红石电机	Redstone Motor	mech:redstone_motor
+动力机械	红石发电机	Redstone Dynamo	mech:redstone_dynamo
+动力机械	动力调节杆	Throttle Lever	mech:throttle_lever
+动力机械	橡木机械外壳	Oak Mechanical Casing	mech:casing_oak
+动力机械	金合欢木机械外壳	Acacia Mechanical Casing	mech:casing_acacia
+动力机械	竹机械外壳	Bamboo Mechanical Casing	mech:casing_bamboo
+动力机械	白桦木机械外壳	Birch Mechanical Casing	mech:casing_birch
+动力机械	樱花木机械外壳	Cherry Mechanical Casing	mech:casing_cherry
+动力机械	绯红木机械外壳	Crimson Mechanical Casing	mech:casing_crimson
+动力机械	深色橡木机械外壳	Dark Oak Mechanical Casing	mech:casing_dark_oak
+动力机械	丛林木机械外壳	Jungle Mechanical Casing	mech:casing_jungle
+动力机械	红树木机械外壳	Mangrove Mechanical Casing	mech:casing_mangrove
+动力机械	苍白橡木机械外壳	Pale Oak Mechanical Casing	mech:casing_pale_oak
+动力机械	云杉木机械外壳	Spruce Mechanical Casing	mech:casing_spruce
+动力机械	诡异木机械外壳	Warped Mechanical Casing	mech:casing_warped
+动力机械	橡木机械底盘	Oak Mechanical Chassis	mech:chassis_oak
+动力机械	金合欢木机械底盘	Acacia Mechanical Chassis	mech:chassis_acacia
+动力机械	竹机械底盘	Bamboo Mechanical Chassis	mech:chassis_bamboo
+动力机械	白桦木机械底盘	Birch Mechanical Chassis	mech:chassis_birch
+动力机械	樱花木机械底盘	Cherry Mechanical Chassis	mech:chassis_cherry
+动力机械	绯红木机械底盘	Crimson Mechanical Chassis	mech:chassis_crimson
+动力机械	深色橡木机械底盘	Dark Oak Mechanical Chassis	mech:chassis_dark_oak
+动力机械	丛林木机械底盘	Jungle Mechanical Chassis	mech:chassis_jungle
+动力机械	红树木机械底盘	Mangrove Mechanical Chassis	mech:chassis_mangrove
+动力机械	苍白橡木机械底盘	Pale Oak Mechanical Chassis	mech:chassis_pale_oak
+动力机械	云杉木机械底盘	Spruce Mechanical Chassis	mech:chassis_spruce
+动力机械	诡异木机械底盘	Warped Mechanical Chassis	mech:chassis_warped
+动力机械	磨石	Millstone	mech:millstone
+动力机械	提取压榨机	Extractor Press	mech:press
+动力机械	筛分机	Sieve	mech:sieve
+动力机械	铜制水泵	Copper Water Pump	mech:pump
+动力机械	燃烧器	Burner	mech:burner
+动力机械	锅炉	Boiler	mech:boiler
+动力机械	蒸汽活塞	Steam Piston	mech:steam_piston
+动力机械	方块放置器	Block Placer	mech:placer
+动力机械	机械发射器	Mechanical Dispenser	mech:mechanical_dispenser
+动力机械	钻机	Drill	mech:drill
+动力机械	风车	Windmill	mech:windmill
+动力机械	大型风车	Large Windmill	mech:large_windmill
+动力机械	巨型风车	Huge Windmill	mech:huge_windmill
+动力机械	风扇	Fan	mech:fan
+动力机械	吸附漏斗	Suction Hopper	mech:suction_hopper
+动力机械	机械矿车	Mechanical Minecart	mech:mechanism_minecart
+动力机械	机械活塞核心	Piston Core	mech:piston_core
+动力机械	机械活塞杆	Piston Pole	mech:piston_pole
+动力机械	机械活塞头	Piston Head	mech:piston_head
+动力机械	螺旋桨	Propeller	mech:propeller
+动力机械	大型螺旋桨	Large Propeller	mech:large_propeller
+动力机械	巨型螺旋桨	Huge Propeller	mech:huge_propeller
+动力机械	推进器	Thruster	mech:thruster
+动力机械	反作用飞轮	Reaction Wheel	mech:reaction_wheel
+动力机械	橡木车轮	Oak Wheel	mech:wheel_oak
+动力机械	金合欢木车轮	Acacia Wheel	mech:wheel_acacia
+动力机械	竹车轮	Bamboo Wheel	mech:wheel_bamboo
+动力机械	白桦木车轮	Birch Wheel	mech:wheel_birch
+动力机械	樱花木车轮	Cherry Wheel	mech:wheel_cherry
+动力机械	绯红木车轮	Crimson Wheel	mech:wheel_crimson
+动力机械	深色橡木车轮	Dark Oak Wheel	mech:wheel_dark_oak
+动力机械	丛林木车轮	Jungle Wheel	mech:wheel_jungle
+动力机械	红树木车轮	Mangrove Wheel	mech:wheel_mangrove
+动力机械	苍白橡木车轮	Pale Oak Wheel	mech:wheel_pale_oak
+动力机械	云杉木车轮	Spruce Wheel	mech:wheel_spruce
+动力机械	诡异木车轮	Warped Wheel	mech:wheel_warped
+动力机械	大型橡木车轮	Large Oak Wheel	mech:large_wheel_oak
+动力机械	大型金合欢木车轮	Large Acacia Wheel	mech:large_wheel_acacia
+动力机械	大型竹车轮	Large Bamboo Wheel	mech:large_wheel_bamboo
+动力机械	大型白桦木车轮	Large Birch Wheel	mech:large_wheel_birch
+动力机械	大型樱花木车轮	Large Cherry Wheel	mech:large_wheel_cherry
+动力机械	大型绯红木车轮	Large Crimson Wheel	mech:large_wheel_crimson
+动力机械	大型深色橡木车轮	Large Dark Oak Wheel	mech:large_wheel_dark_oak
+动力机械	大型丛林木车轮	Large Jungle Wheel	mech:large_wheel_jungle
+动力机械	大型红树木车轮	Large Mangrove Wheel	mech:large_wheel_mangrove
+动力机械	大型苍白橡木车轮	Large Pale Oak Wheel	mech:large_wheel_pale_oak
+动力机械	大型云杉木车轮	Large Spruce Wheel	mech:large_wheel_spruce
+动力机械	大型诡异木车轮	Large Warped Wheel	mech:large_wheel_warped
+动力机械	巨型橡木车轮	Huge Oak Wheel	mech:huge_wheel_oak
+动力机械	巨型金合欢木车轮	Huge Acacia Wheel	mech:huge_wheel_acacia
+动力机械	巨型竹车轮	Huge Bamboo Wheel	mech:huge_wheel_bamboo
+动力机械	巨型白桦木车轮	Huge Birch Wheel	mech:huge_wheel_birch
+动力机械	巨型樱花木车轮	Huge Cherry Wheel	mech:huge_wheel_cherry
+动力机械	巨型绯红木车轮	Huge Crimson Wheel	mech:huge_wheel_crimson
+动力机械	巨型深色橡木车轮	Huge Dark Oak Wheel	mech:huge_wheel_dark_oak
+动力机械	巨型丛林木车轮	Huge Jungle Wheel	mech:huge_wheel_jungle
+动力机械	巨型红树木车轮	Huge Mangrove Wheel	mech:huge_wheel_mangrove
+动力机械	巨型苍白橡木车轮	Huge Pale Oak Wheel	mech:huge_wheel_pale_oak
+动力机械	巨型云杉木车轮	Huge Spruce Wheel	mech:huge_wheel_spruce
+动力机械	巨型诡异木车轮	Huge Warped Wheel	mech:huge_wheel_warped
+方块船	云杉木大型船只套件	Spruce 大型船只套件	blockships:bigship_kit
+方块船	云杉木小型飞船套件	Spruce 小型飞船套件	blockships:smallairship_kit
+方块船	云杉木小型船只套件	Spruce 小型船只套件	blockships:smallship_kit
+方块船	船舵	Ship Wheel	blockships:ship_wheel
+演示示例	警报器	Alarm	demo:alarm
+演示示例	祭坛	Altar	demo:altar
+演示示例	二态指示灯	Binary Indicator	demo:binary_indicator
+演示示例	方块展示测试	Block Display Test	demo:block_display_test
+演示示例	蜡烛	Candle	demo:candle
+演示示例	迷你工作台	Mini Crafting Table	demo:crafting_table
+演示示例	门控制器	Door Controller	demo:door_controller
+演示示例	投掷器盒	Dropper Box	demo:dropper_box
+演示示例	附魔基座	Enchanting Pedestal	demo:enchant_pedestal
+演示示例	漏斗箱	Hopper Crate	demo:hopper_crate
+演示示例	南瓜灯	Jack O'Lantern	demo:jack_o_lantern
+演示示例	锁定工作台	Locked Workbench	demo:locked_workbench
+演示示例	战利品箱	Loot Crate	demo:loot_crate
+演示示例	水晶柱	Crystal Pillar	demo:pillar
+演示示例	脉动宝珠	Pulsing Orb	demo:pulsing_orb
+演示示例	红石蜡烛	Redstone Candle	demo:redstone_candle
+演示示例	红石显示器	Redstone Display	demo:redstone_display
+演示示例	信号计	Signal Meter	demo:signal_meter
+演示示例	旋转水晶	Spinning Crystal	demo:spinning_crystal
+演示示例	储物桶	Storage Barrel	demo:storage_barrel
+演示示例	壁灯	Wall Lamp	demo:wall_lamp
+动力机械	轴承	Bearing	mech:bearing
+动力机械	面团	Dough	mech:dough
+动力机械	面粉	Flour	mech:flour
+动力机械	发光浆果汁	Glow Berry Juice	mech:glow_berry_juice
+动力机械	胶刷	Glue Brush	mech:glue_item
+动力机械	种子油	Seed Oil	mech:seed_oil
+动力机械	甘蔗汁	Sugarcane Juice	mech:sugarcane_juice
+动力机械	甜浆果汁	Sweet Berry Juice	mech:sweet_berry_juice
+动力机械	旋转机械扳手	Rotation Wrench	mech:wrench
+轨道运输	高炉矿车	Blast Furnace Minecart	railbound:blast_furnace_cart
+轨道运输	运煤矿车	Coal Minecart	railbound:coal_cart
+轨道运输	速度控制铁轨	Controller Rail	railbound:controller_rail
+轨道运输	拆除铁轨	Destructor Rail	railbound:destructor_rail
+轨道运输	发射器矿车	Dispenser Minecart	railbound:dispenser_cart
+轨道运输	矿车交叉轨	Minecart Junction	railbound:junction
+红石显示	红石二态指示灯	Redstone Binary Indicator	redstonedisplays:binary_indicator
+红石显示	红石数字指示器	Redstone Digital Indicator	redstonedisplays:digital_indicator
+红石显示	红石面板指示器	Redstone Panel Indicator	redstonedisplays:panel_indicator
+竖直台阶	金合欢木竖直台阶	Acacia Vertical Slab	verticalslabs:acacia
+竖直台阶	安山岩竖直台阶	Andesite Vertical Slab	verticalslabs:andesite
+竖直台阶	竹竖直台阶	Bamboo Vertical Slab	verticalslabs:bamboo
+竖直台阶	竹马赛克竖直台阶	Bamboo Mosaic Vertical Slab	verticalslabs:bamboo_mosaic
+竖直台阶	白桦木竖直台阶	Birch Vertical Slab	verticalslabs:birch
+竖直台阶	黑石竖直台阶	Blackstone Vertical Slab	verticalslabs:blackstone
+竖直台阶	红砖竖直台阶	Brick Vertical Slab	verticalslabs:brick
+竖直台阶	樱花木竖直台阶	Cherry Vertical Slab	verticalslabs:cherry
+竖直台阶	深板岩圆石竖直台阶	Cobbled Deepslate Vertical Slab	verticalslabs:cobbled_deepslate
+竖直台阶	圆石竖直台阶	Cobblestone Vertical Slab	verticalslabs:cobblestone
+竖直台阶	绯红木竖直台阶	Crimson Vertical Slab	verticalslabs:crimson
+竖直台阶	切制铜块竖直台阶	Cut Copper Vertical Slab	verticalslabs:cut_copper
+竖直台阶	切制红砂岩竖直台阶	Cut Red Sandstone Vertical Slab	verticalslabs:cut_red_sandstone
+竖直台阶	切制砂岩竖直台阶	Cut Sandstone Vertical Slab	verticalslabs:cut_sandstone
+竖直台阶	深色橡木竖直台阶	Dark Oak Vertical Slab	verticalslabs:dark_oak
+竖直台阶	暗海晶石竖直台阶	Dark Prismarine Vertical Slab	verticalslabs:dark_prismarine
+竖直台阶	深板岩砖竖直台阶	Deepslate Brick Vertical Slab	verticalslabs:deepslate_brick
+竖直台阶	深板岩瓦竖直台阶	Deepslate Tile Vertical Slab	verticalslabs:deepslate_tile
+竖直台阶	闪长岩竖直台阶	Diorite Vertical Slab	verticalslabs:diorite
+竖直台阶	末地石砖竖直台阶	End Stone Brick Vertical Slab	verticalslabs:end_stone_brick
+竖直台阶	斑驳的切制铜块竖直台阶	Exposed Cut Copper Vertical Slab	verticalslabs:exposed_cut_copper
+竖直台阶	花岗岩竖直台阶	Granite Vertical Slab	verticalslabs:granite
+竖直台阶	丛林木竖直台阶	Jungle Vertical Slab	verticalslabs:jungle
+竖直台阶	红树木竖直台阶	Mangrove Vertical Slab	verticalslabs:mangrove
+竖直台阶	苔石竖直台阶	Mossy Cobblestone Vertical Slab	verticalslabs:mossy_cobblestone
+竖直台阶	苔石砖竖直台阶	Mossy Stone Brick Vertical Slab	verticalslabs:mossy_stone_brick
+竖直台阶	泥砖竖直台阶	Mud Brick Vertical Slab	verticalslabs:mud_brick
+竖直台阶	下界砖竖直台阶	Nether Brick Vertical Slab	verticalslabs:nether_brick
+竖直台阶	橡木竖直台阶	Oak Vertical Slab	verticalslabs:oak
+竖直台阶	氧化的切制铜块竖直台阶	Oxidized Cut Copper Vertical Slab	verticalslabs:oxidized_cut_copper
+竖直台阶	苍白橡木竖直台阶	Pale Oak Vertical Slab	verticalslabs:pale_oak
+竖直台阶	磨制安山岩竖直台阶	Polished Andesite Vertical Slab	verticalslabs:polished_andesite
+竖直台阶	磨制黑石竖直台阶	Polished Blackstone Vertical Slab	verticalslabs:polished_blackstone
+竖直台阶	磨制黑石砖竖直台阶	Polished Blackstone Brick Vertical Slab	verticalslabs:polished_blackstone_brick
+竖直台阶	磨制深板岩竖直台阶	Polished Deepslate Vertical Slab	verticalslabs:polished_deepslate
+竖直台阶	磨制闪长岩竖直台阶	Polished Diorite Vertical Slab	verticalslabs:polished_diorite
+竖直台阶	磨制花岗岩竖直台阶	Polished Granite Vertical Slab	verticalslabs:polished_granite
+竖直台阶	磨制凝灰岩竖直台阶	Polished Tuff Vertical Slab	verticalslabs:polished_tuff
+竖直台阶	海晶石竖直台阶	Prismarine Vertical Slab	verticalslabs:prismarine
+竖直台阶	海晶石砖竖直台阶	Prismarine Brick Vertical Slab	verticalslabs:prismarine_brick
+竖直台阶	紫珀竖直台阶	Purpur Vertical Slab	verticalslabs:purpur
+竖直台阶	石英竖直台阶	Quartz Vertical Slab	verticalslabs:quartz
+竖直台阶	红色下界砖竖直台阶	Red Nether Brick Vertical Slab	verticalslabs:red_nether_brick
+竖直台阶	红砂岩竖直台阶	Red Sandstone Vertical Slab	verticalslabs:red_sandstone
+竖直台阶	树脂砖竖直台阶	Resin Brick Vertical Slab	verticalslabs:resin_brick
+竖直台阶	砂岩竖直台阶	Sandstone Vertical Slab	verticalslabs:sandstone
+竖直台阶	平滑石英竖直台阶	Smooth Quartz Vertical Slab	verticalslabs:smooth_quartz
+竖直台阶	平滑红砂岩竖直台阶	Smooth Red Sandstone Vertical Slab	verticalslabs:smooth_red_sandstone
+竖直台阶	平滑砂岩竖直台阶	Smooth Sandstone Vertical Slab	verticalslabs:smooth_sandstone
+竖直台阶	平滑石头竖直台阶	Smooth Stone Vertical Slab	verticalslabs:smooth_stone
+竖直台阶	云杉木竖直台阶	Spruce Vertical Slab	verticalslabs:spruce
+竖直台阶	石头竖直台阶	Stone Vertical Slab	verticalslabs:stone
+竖直台阶	石砖竖直台阶	Stone Brick Vertical Slab	verticalslabs:stone_brick
+竖直台阶	凝灰岩竖直台阶	Tuff Vertical Slab	verticalslabs:tuff
+竖直台阶	凝灰岩砖竖直台阶	Tuff Brick Vertical Slab	verticalslabs:tuff_brick
+竖直台阶	诡异木竖直台阶	Warped Vertical Slab	verticalslabs:warped
+竖直台阶	涂蜡切制铜块竖直台阶	Waxed Cut Copper Vertical Slab	verticalslabs:waxed_cut_copper
+竖直台阶	涂蜡斑驳的切制铜块竖直台阶	Waxed Exposed Cut Copper Vertical Slab	verticalslabs:waxed_exposed_cut_copper
+竖直台阶	涂蜡氧化的切制铜块竖直台阶	Waxed Oxidized Cut Copper Vertical Slab	verticalslabs:waxed_oxidized_cut_copper
+竖直台阶	涂蜡锈蚀的切制铜块竖直台阶	Waxed Weathered Cut Copper Vertical Slab	verticalslabs:waxed_weathered_cut_copper
+竖直台阶	锈蚀的切制铜块竖直台阶	Weathered Cut Copper Vertical Slab	verticalslabs:weathered_cut_copper

@@ -1,0 +1,45 @@
+{
+  "upstream": "SF_JustEnoughGuide v2.1.78 (https://github.com/wickidcow/SF_JustEnoughGuide)",
+  "license": "GPL-3.0-only",
+  "original_sha256": "4a82fc85365c140283a98ebeb89ae3ae41ad563f7f2728acffeddfb358eaed8d",
+  "official_source_sha256": "c33479ce8145ec13f12dd1a4590eb0e3977e6dce7ec237b195e43efe5b95923d",
+  "patch_sha256": "5d1aff9eb95217b1f69e78256a67ed10f83ea85d74c606bc67ae3522422f7cd9",
+  "candidate_sha256": "9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9",
+  "changed_entries": [
+    "com/balugaq/jeg/utils/RecipeCompletionUtils.class",
+    "plugin.yml"
+  ],
+  "compile_dependencies": {
+    "fastutil-8.5.19.jar": "c767a6bdcb7cb52fe1315ca1f4891389a75e63b2a15a6629865d7740dd3a8cf2",
+    "error_prone_annotations-2.52.0.jar": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+    "checker-qual-3.49.5.jar": "508c83c62c344f6f7ee28f47b88a8797d6116d043bfd1ca0576c828dd1df2880"
+  },
+  "compile_classpath_sha256": {
+    "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+    "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+    "adventure-text-minimessage-5.2.0.jar": "e1871aba1511dbe49cff211c10f85682886014161e5d629318aa69583c31a2c0",
+    "adventure-text-serializer-legacy-5.2.0.jar": "1231a0de417de66c59e2f2a3892ecca6b8d48621df6f1d9a2f81b01f57e328b7",
+    "adventure-text-serializer-plain-5.2.0.jar": "f6424cc038a631b79cc4b74b6b353d5d007c99b38f9be482e0c2448a00eecd21",
+    "AirdropPro-2.2.0.jar": "9aaaad58ffaeab265925543231c436d84e37199fb8e64bcb5cdb65b0fdbfab45",
+    "annotations-26.0.2.jar": "2037be378980d3ba9333e97955f3b2cde392aa124d04ca73ce2eee6657199297",
+    "bluemap-5.31.jar": "161b6001aa746a047bc42f4938c7f54d55bec43f380114002a6ce46522e8cc9a",
+    "brigadier-1.3.11.jar": "9d09cf4819de83dfcd38bcb212d5f2227131791cef3abbfca3321d6fb2b9a64d",
+    "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar": "ce930b3ee048520a0ab538eb8d1627b301367fc1b300837235387aded6d89ba1",
+    "FancyNpcs-2.13.0.jar": "37625a6415a111ad2e1025054cfa7e2cd0888fa27d3e09c1ec5b5a5e3297c18e",
+    "gson-2.15.0.jar": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+    "guava-33.8.0-jre.jar": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+    "LandClaimPlugin-4.0.2.jar": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+    "NobleSteeds-2.0.0.jar": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8",
+    "paper-api-26.4.1.build.81-alpha.jar": "9bbf1432be798c635eca17b52490748692eec05f345acd43471e5a565a193354",
+    "Quests-5.3.2.jar": "d969b77c5beb8f08d54538e43cdb4765507d7faf3bf08e5ffb03d1ebe39140c0",
+    "SF_JustEnoughGuide2.1.78.jar": "4a82fc85365c140283a98ebeb89ae3ae41ad563f7f2728acffeddfb358eaed8d",
+    "SF_Networks1.0.73.jar": "807c87e90884cfd1875ac2a485042c7cb5836e0290ba94b4fd4dbccf909316a9",
+    "Slimefun-Legacy4.1.86.jar": "8134042aa0bca68cef9446ac6d397787799874d033f1fe92ab0da7521dd1fe54",
+    "snakeyaml-2.2.jar": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+    "TPHandler-2.2.0.jar": "0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535",
+    "ViaBackwards-5.13.1.jar": "09d269a673d0d02c3e7ba07092a5f83e73e3c09d34d89632d5dc0e4406650326",
+    "ViaVersion-5.13.1.jar": "8c3ddd053a536b77f1a7fedb2846b08c216000f9dd6f40e3f2980ef28938a29f",
+    "voicechat-bukkit-2.6.28.jar": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
+    "xApocalypse-1.8.0-volcano.jar": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a"
+  }
+}

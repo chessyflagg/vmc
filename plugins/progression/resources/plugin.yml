@@ -1,0 +1,57 @@
+name: WastelandProgression
+version: 1.0.0-p3-final-candidate
+main: io.wasteland.progression.WastelandProgression
+api-version: '1.21.11'
+depend: [xApocalypse, Quests, Slimefun]
+softdepend: [AirdropPro, LandClaimPlugin, TPHandler, JustEnoughGuide, FancyNpcs, BlueMap, BlockShips, PatsPets, NobleSteeds]
+commands:
+  nick:
+    description: 设置或查询玩家显示昵称
+    usage: /nick help
+    permission: wasteland.nick
+  menu:
+    description: 幸存者手册统一入口
+    aliases: [handbook]
+    usage: /menu [start|rewards|land|guide|help]
+    permission: wasteland.menu
+  worldquest:
+    description: 废土复兴共同世界任务
+    aliases: [wq]
+    usage: /worldquest
+  feedback:
+    description: 提交匿名公开反馈
+    usage: /feedback <内容>
+  feedbackadmin:
+    description: 更新反馈处理状态（仅控制台）
+    usage: feedbackadmin
+    permission: wasteland.feedback.admin
+permissions:
+  wasteland.nick:
+    description: 设置本人昵称和查询昵称
+    default: true
+  wasteland.nick.admin:
+    description: 管理员纠正昵称
+    default: op
+  wasteland.menu:
+    description: 允许使用 /menu 打开幸存者手册
+    default: true
+  wasteland.feedback.admin:
+    default: op
+  wasteland.era1.c4:
+    description: 隔离 QA 第 4 章原生接线操作权限（仍须固定 QA 白名单与全部 QA 开关；默认不限制普通玩家，非白名单恒拒）
+    default: true
+  wasteland.era2.c5:
+    description: 第 5 章原生接线操作权限（QA 仍受白名单/开关约束；正式模式另需非OP/在线/生存/世界/策略）
+    default: true
+  wasteland.era2.c6:
+    description: 第 6 章原生接线操作权限（正式模式与非OP/在线/生存/世界/策略共同生效）
+    default: true
+  wasteland.era2.c7:
+    description: 第 7 章原生接线操作权限（正式模式与非OP/在线/生存/世界/策略共同生效）
+    default: true
+  wasteland.era2.c8:
+    description: 第 8 章原生接线操作权限（正式模式与非OP/在线/生存/世界/策略共同生效）
+    default: true
+
+  wasteland.later:
+    default: true

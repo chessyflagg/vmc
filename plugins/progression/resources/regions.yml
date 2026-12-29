@@ -1,0 +1,10 @@
+# WastelandProgression P1-A Regional Restoration Framework
+# Default disabled: does NOT modify the existing world or auto-generate any regions.
+# Populate regions via P1-B content configuration and validate with RegionConfigValidator
+# and console `worldquest region audit` before setting enabled: true.
+schema: 1
+enabled: false
+world: wasteland
+discovery_scan_ticks: 100
+daily_supply_retention_days: 14
+regions: {}

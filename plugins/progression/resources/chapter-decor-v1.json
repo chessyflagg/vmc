@@ -1,0 +1,12 @@
+{"schema":"p3-chapter-decor-v1","kits":[
+{"chapter":1,"name":"营地纪念篝火座","items":{"CAMPFIRE":1,"SPRUCE_TRAPDOOR":4,"LANTERN":2},"layout":"中心营火，四周云杉活板门，角落挂两盏灯。"},
+{"chapter":2,"name":"粮仓守望粮垛","items":{"HAY_BLOCK":2,"BARREL":1,"OAK_SLAB":4},"layout":"干草叠在木桶两侧，以橡木台阶收边。"},
+{"chapter":3,"name":"战地救援纪念旗","items":{"WHITE_BANNER":1,"RED_DYE":2,"GLOW_ITEM_FRAME":1},"layout":"白底红十字主题旗，救援勋章可放在发光展示框。"},
+{"chapter":4,"name":"信号守望灯柱","items":{"SEA_LANTERN":1,"DARK_OAK_FENCE":3,"IRON_TRAPDOOR":2},"layout":"深橡木栅栏立柱，海晶灯为核心，铁活板门遮檐。"},
+{"chapter":5,"name":"工坊纪念工作角","items":{"SMITHING_TABLE":1,"GRINDSTONE":1,"IRON_TRAPDOOR":2},"layout":"锻造台和砂轮并列，铁活板门作工坊挂板。"},
+{"chapter":7,"name":"工医协作蜂巢挂饰","items":{"HONEYCOMB_BLOCK":2,"OAK_FENCE":2,"LANTERN":1},"layout":"蜜脾作主体，橡木栅栏支撑，暖色灯点缀。"},
+{"chapter":8,"name":"航线先驱风向旗","items":{"WHITE_BANNER":1,"LIGHT_BLUE_DYE":2,"GRAY_DYE":2},"layout":"以灰蓝条纹组合制作航海风帆。"},
+{"chapter":11,"name":"寒霜纪念冰灯","items":{"BLUE_ICE":2,"SEA_LANTERN":1,"IRON_BARS":4},"layout":"蓝冰作底，海晶灯居中，铁栏杆作冰晶罩。"},
+{"chapter":15,"name":"荒原远征纪念营旗","items":{"WHITE_BANNER":1,"BROWN_DYE":2,"GRAY_DYE":2},"layout":"棕灰配色，作远征营地路标。"},
+{"chapter":16,"name":"黎明建设纪念塔灯","items":{"QUARTZ_PILLAR":3,"SEA_LANTERN":1,"YELLOW_STAINED_GLASS":4},"layout":"石英柱为塔身，以黄玻璃包围海晶灯。"}
+]}

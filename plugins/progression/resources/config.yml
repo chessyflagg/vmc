@@ -1,0 +1,262 @@
+# false = do not accept progress or change difficulty until console runs setup
+armed: false
+world: wasteland
+
+supply:
+  enabled: true
+p2a-rewards-enabled: false
+p2a-rewards-initialized: false
+chapter-pressure-enabled: false
+spawn-farm-balance-enabled: false
+activity-bonus-enabled: false
+defense-events-enabled: false
+# ---------------------------------------------------------------------------
+# P3-103 production new-season activation context (default OFF; independent from every qa-* flag).
+# QA and production are mutually exclusive: any .P3-QA-ONLY marker/qa-season-active here is refused.
+# Activation requires ALL of: explicit production server root containing the plugin data folder,
+# port 25565, season-production-active=true, canonical approved data-folder/production-season.release
+# (status=APPROVED, confirmation=P3-PRODUCTION-SEASON-GO, approvedBy/approvedAt, manifest.sha256),
+# matching migration-<id>.manifest, RESUMED active-season.pointer with identical freeze hashes, clean
+# season/compensation/overlay ledgers and zero unreconciled pending/in-flight/fault state. Keep false
+# until ROOT audit, real-machine verification and final user approval; never enable QA flags on production.
+season-production-active: false
+# Apply once only to unopened chapters; persisted pin protects historical rewards.
+season-optional-bounties-v1-enabled: false
+# Optional explicit registered public region id for the production C4 shared defense goal
+# (empty = production C4 defense stays disabled; even when set it starts only while chapter 4 and the
+# real frozen c4_defense_hold goal are open, using the same single SpawnBalance/RegionManager/lease).
+season-production-c4-defense-site: ''
+# ---------------------------------------------------------------------------
+# P3-109 production C1-C8 real task runtime configuration (ALL default empty/off; never reuse qa-* flags
+# as production switches). Required when season-production-active=true; missing/invalid values fail closed
+# with a readable startup error and disable the production season. No QA grant/admin command is exposed.
+# ---------------------------------------------------------------------------
+# Finalized PRODUCTION_CANDIDATE C1-C4 canonical JSON (absolute path or relative to plugin data folder).
+# Must pass production activationAllowed=true, no TEST_ONLY/TBD/CANDIDATE_NOT_AUTHORIZED/synthetic sites.
+season-production-era1-content-json: ''
+# Exact registered FancyNpcs IDs for the real fixed C1 liaison NPC and C3 medic NPC.
+season-production-c1-npc-id: ''
+season-production-c3-medic-npc-id: ''
+# C3 real medicine lane opt-in (default false = medical lane fail-closed; kill lane still works).
+season-production-c3-medical-native: false
+# Optional legacy C2 coordinate keys (real production uses frozen canonical site coordinates).
+season-production-c2-dock: ''
+season-production-c2-granary: ''
+season-production-c3-medic: ''
+season-production-c3-recon: ''
+season-production-c3-triage: ''
+# Exact registered FancyNpcs C4 signal terminal ID + loaded real physical anchors MATERIAL,X,Y,Z.
+season-production-c4-terminal-npc-id: ''
+season-production-c4-anchor-dock: ''
+season-production-c4-anchor-east-camp-a: ''
+season-production-c4-anchor-east-camp-b: ''
+# Frozen relay facility anchor X,Y,Z; must equal the frozen canonical relay site coordinates.
+season-production-c4-relay-anchor: ''
+# Real configured C4 team facility (world,x,y,z,machineId,teamId) + explicit real player UUIDs.
+season-production-c4-team-facility: ''
+season-production-c4-team-representative: ''
+season-production-c4-team-members: ''
+# C5-C7 production canonical source/fixture config (same semantics as QA keys but explicit production namespace).
+season-production-c5-candidate-json: ''
+season-production-c5-engineer-npc-id: ''
+season-production-c5-engineer-location: ''
+season-production-c5-workshop-site: ''
+season-production-c5-team-furnace: ''
+season-production-c5-team-grinder: ''
+season-production-c5-team-representative: ''
+season-production-c5-team-members: ''
+season-production-c5-furnace-recipes: ''
+season-production-c5-grinder-recipes: ''
+season-production-c6-candidate-json: ''
+season-production-c6-engineer-npc-id: ''
+season-production-c6-engineer-location: ''
+season-production-c6-hub-site: ''
+season-production-c6-terminal-site: ''
+season-production-c6-coal-generator: ''
+season-production-c6-energy-regulator: ''
+season-production-c6-team-representative: ''
+season-production-c6-team-members: ''
+season-production-c6-lantern-zone: ''
+season-production-c7-source-json: ''
+season-production-c7-full-season-json: ''
+season-production-c7-medic-npc-id: ''
+season-production-c7-medic-npc-uuid: ''
+season-production-c7-medic-location: ''
+season-production-c7-hub-site: ''
+season-production-c7-east-camp-a-site: ''
+# C8 production canonical source/full-season config (terminal NPC ID reuses season-production-c4-terminal-npc-id;
+# terminal canonical UUID is read live from the registered FancyNpcs NPC, never configured as a synthetic UUID).
+season-production-c8-source-json: ''
+season-production-c8-full-season-json: ''
+# Isolated QA read-only season activation switch (MUST stay false in production; also requires .P3-QA-ONLY + port 25579 + RESUMED pointer)
+qa-season-active: false
+qa-season-mutations: false
+qa-typed-rewards-enabled: false
+# P3-57: isolated QA ONLY; additionally requires full typed gate, cache-only LandClaim 4.0.2.
+# No in-game enable/grant command. Keep false in production.
+qa-land-native-enabled: false
+# Era1 native vertical slice opt-in (C1-C3, already verified; keep as-is in QA).
+qa-era1-c1-native: false
+# ---------------------------------------------------------------------------
+# Task 36 C4 native wiring (ALL default-off; every item below is REQUIRED for
+# the C4 route to activate; missing/invalid values fail closed, never guessed):
+# ---------------------------------------------------------------------------
+# Explicit C4 opt-in; requires the isolated QA gate (P3-QA-ONLY marker + port 25579
+# + loopback bind + qa-season-active + qa-season-mutations) AND qa-era1-c1-native=true.
+qa-era1-c4-native: false
+# Exact registered FancyNpcs terminal ID. The NPC must live in the frozen world at
+# 36.5,72,36.5; wrong NPC id / world / coordinates / permissions are refused.
+qa-era1-c4-terminal-npc-id: ''
+# Concrete loaded physical anchors per frozen landmark (MATERIAL,X,Y,Z). The dock
+# MUST be BARREL; camp anchors accept ONLY the configured material at the exact
+# block (no arbitrary block acts as a historical marker). Root places these blocks.
+qa-era1-c4-anchor-dock: ''
+qa-era1-c4-anchor-east-camp-a: ''
+qa-era1-c4-anchor-east-camp-b: ''
+# Frozen relay facility anchor X,Y,Z. Must equal TEST_ONLY_C4_RELAY_FACILITY (1050,70,1050)
+# in the same frozen world; a mismatched value is refused (no frozen-content rewrite).
+qa-era1-c4-relay-anchor: ''
+# QA-pinned team facility for the real Electric Furnace success event:
+# world,x,y,z,machineId,teamId. The representative UUID and member UUID list are
+# fixed QA identities; actual same-claim ownership is re-verified on the main thread.
+qa-era1-c4-team-facility: ''
+qa-era1-c4-team-representative: ''
+qa-era1-c4-team-members: ''
+
+# P3-45 independent candidate (default OFF; also requires qa-era1-c4-native + qa-era1-c1-native
+# + full isolated QA mutation gate). Enables ONLY the new candidate version's C4 vanilla public
+# furnace route and chapter-budget interface; old frozen era1-content.json is never rewritten.
+qa-era1-balance-candidate-v2: false
+# Explicitly registered public vanilla furnaces for the C4 equivalent route. One entry per line:
+#   siteId|world,x,y,z|teamId|representativeUuid|memberUuid,memberUuid...|INPUT|OUTPUT
+# siteId must start with era1_c4_public_furnace_; INPUT/OUTPUT must be one of the five bounded
+# 8-batch recipes (IRON_ORE/DEEPSLATE_IRON_ORE->IRON_INGOT, COPPER_ORE/DEEPSLATE_COPPER_ORE->COPPER_INGOT,
+# COBBLESTONE->STONE). Every member must be a QA whitelist identity. Output slot must be empty when armed;
+# input>=8 and legal fuel COAL/CHARCOAL>=1 OR real Furnace.getBurnTime()>0 (supports one coal already burned)
+# are re-read on the tick after a survival member opens/clicks/drags the registered furnace. Hoppers touching
+# a registered furnace invalidate temporary evidence; normal vanilla furnace/hopper behavior is never cancelled.
+qa-era1-c4-vanilla-furnaces: []
+
+# Root C4 isolated-only runtime. Never enabled outside exact QA gate, no legacy ledger.
+qa-season-defense-enabled: false
+qa-season-initialize-difficulty: false
+qa-season-era-apply-enabled: false
+# ---------------------------------------------------------------------------
+# Era II C5 native vertical slice (ALL default-off; no TBD/candidate coordinate
+# or recipe ID is treated as real. Root must inject explicit isolated QA values):
+# ---------------------------------------------------------------------------
+# Explicit C5 opt-in; requires the same isolated QA mutation gate AND native C4 runtime.
+# Enabling this never auto-opens C5 and never writes contribution; console must run
+# `wq season c5-open` only after era=1/C4 complete/native difficulty verification.
+qa-era2-c5-native: false
+# Path to the normalized full-season candidate JSON used only to compile/freeze C5 rules.
+qa-era2-c5-candidate-json: ''
+# Exact registered FancyNpcs id and explicit synthetic fixture coordinates X,Y,Z.
+qa-era2-c5-engineer-npc-id: ''
+qa-era2-c5-engineer-location: ''
+qa-era2-c5-workshop-site: ''
+# QA-pinned team machines: world,x,y,z,machineId,teamId. Both must be real Slimefun
+# blocks in the same owned claim as all explicit team members on the main thread.
+qa-era2-c5-team-furnace: ''
+qa-era2-c5-team-grinder: ''
+qa-era2-c5-team-representative: ''
+qa-era2-c5-team-members: ''
+# Root-verified concrete recipe allow-lists: ITEM[*amount]+ITEM>OUTPUT[*amount]; ...
+# Empty = explicit fail-closed (no guessed recipe IDs, no output-only credit).
+qa-era2-c5-furnace-recipes: ''
+qa-era2-c5-grinder-recipes: ''
+
+# ---------------------------------------------------------------------------
+# P3-93/97 Era II C8 native support (ALL default-off; isolated QA ONLY).
+# Requires the full isolated QA mutation gate (qa-season-active + qa-season-mutations +
+# .P3-QA-ONLY marker + port 25579 + loopback), genuine completed C7 with frozen content
+# binding, the live registered qa-era1-c4-terminal-npc-id, real old_signal_station in
+# world=wasteland, and the shared C4 native Era II runtime (same regions/spawn/difficulty/
+# transition instances). Keep qa-season-defense-enabled=true for the shared defense tick;
+# Root explicitly closes only C4's own defense runtime via closeDefenseForC8() and never
+# rebuilds it. Enabling C8 never auto-opens C8/C9 and never writes progress by itself.
+# ---------------------------------------------------------------------------
+qa-era2-c8-native: false
+# Explicit canonical source/full-season JSON paths used only to compile pending C8
+# rules until Root runs `wq season c8-open`. Empty = fail-closed pending compile.
+qa-era2-c8-source-json: ''
+qa-era2-c8-full-season-json: ''
+
+# P3 isolated native chapter pressure: explicit gate, no formal/default application.
+qa-season-chapter-pressure-enabled: false
+
+# Production native LandClaim reward mapping (requires approved active season and frozen policy)
+season-production-land-rewards: false
+
+# C4 alternative plain furnace order; templates site|world,x,y,z|teamId|INPUT|OUTPUT, player registers onsite
+season-production-c4-vanilla-route: false
+season-production-c4-vanilla-furnaces: []
+
+season-production-later-native: false
+season-production-later-combat-native: false
+season-production-later-auto-progress: false
+season-production-later-medical-enabled: false
+season-production-later-canonical-source-dir: ''
+season-production-later-full-season-json: ''
+season-production-later-site-bindings: []
+season-production-later-node-markers: []
+season-production-later-team-facilities: []
+season-production-later-washer-recipes: ''
+season-production-later-ingot-factory-recipes: ''
+season-production-later-route-geometry: []
+season-production-later-c10-network-window: ''
+season-production-later-c13-energy-window: ''
+qa-era3-later-native: false
+qa-later-auto-progress: true
+qa-later-canonical-source-dir: ''
+qa-later-full-season-json: ''
+qa-later-site-bindings: []
+qa-later-node-markers: []
+qa-later-team-facilities: []
+qa-later-washer-recipes: ''
+qa-later-ingot-factory-recipes: ''
+qa-later-route-geometry: []
+qa-later-c10-network-window: ''
+qa-later-c13-energy-window: ''
+qa-later-medical-enabled: false
+
+# P3 era ranking and travel coupons; default off
+season-production-era-rank-rewards: false
+season-production-travel-coupons: false
+qa-era-rank-rewards-enabled: false
+qa-travel-coupons-enabled: false
+
+# Real preflight NPC bindings; opened/restored + personally registered, no arbitrary coordinates.
+season-production-public-route-sites: []
+
+season-production-tpa-coupon-enabled: false
+season-production-roaming-enabled: false
+season-production-honors-enabled: false
+season-production-honor-pet-enabled: false
+# Optional verified native NobleSteeds release; explicit deployment gates only.
+season-production-mount-rewards: false
+qa-mount-rewards-enabled: false
+season-production-mount-recovery: false
+qa-mount-recovery-enabled: false
+qa-honors-enabled: false
+season-production-daily-coupons-enabled: false
+season-production-daily-coupons-start-ms: 0
+loop-rewards-enabled: false
+loop-reward-coupons-enabled: false
+combat-loot-enabled: false
+combat-loot-daily-cap: 40
+combat-loot-elite-daily-cap: 12
+
+# P4 first-batch optional extensions; production only, original campaign remains independent.
+p4-supplement:
+  landclaim-bridge: true
+  enabled: true
+  industry: true
+  vampire-blade: true
+  slime-steel: true
+
+# Approved immutable revision for unopened chapters only (operator explicitly enables rollout).
+p4-world-reward-v4-enabled: false
+p4-world-reward-v4-base-for-future: false
+qa-p4-world-reward-v4-enabled: false
+qa-p4-world-reward-v4-base-for-future: false

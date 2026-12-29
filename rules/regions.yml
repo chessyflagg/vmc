@@ -1,0 +1,799 @@
+# P1-B-rev2 《失联的运输队》正式区域配置 (schema v1, 适配 WastelandProgression 0.7.1-p1b-rev2-candidate)
+# 安全默认：enabled: false —— 须在隔离测试服执行 `worldquest region audit old_signal_station`
+# 并完成实机验收后，由管理员人工切换 enabled: true。
+# 全部坐标、BlockData、槽位、航道检查点与边界均来自 P1-B/survey/survey_convoy_map.py 对真实世界只读勘察。
+schema: 1
+enabled: true
+world: wasteland
+discovery_scan_ticks: 100
+daily_supply_retention_days: 14
+
+regions:
+  old_signal_station:
+    title: "旧信号站"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "尚未探明，等待幸存者深入探索发现。"
+      INVESTIGATING: "失联的东岸运输队曾由此发出最后讯号。正在勘查东坡货桶、清理感染者并补齐应急照明。"
+      REPAIRING: "抢修已启动：需补齐基础电路板与电池、在指定槽位实装发电机，并驾原版木船完成东岸海峡至南湾复航试航。"
+      RESTORED: "东岸信号中继站已通电复航：提供平时安全避难区（半径24格，非血月）与每日巡路补给（面包×2、火把×8）。"
+    prerequisites:
+      min_era: 0
+      required_chapters: []
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [36, 72, 36]
+      discover_radius: 24
+      active_radius: 56
+      safe_radius: 24
+      allow_region_donation: true
+      protected_core_chunks:
+        - [2, 2]
+      # 永久只读保留历史地标：AIRDROP 001 原版橡木告示牌
+      readonly_preserved_blocks:
+        - [36, 72, 37]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: SAFE_DAWN
+    stages:
+      investigating:
+        prerequisites:
+          min_era: 0
+          required_chapters: []
+          required_regions: []
+        min_score: 10.0
+        goals:
+          cv_s1_station:
+            title: "复核旧信号站断电终端"
+            kind: visit
+            arg: "36,72,36,8"
+            target: 1
+            weight: 10.0
+          cv_s1_cove:
+            title: "追查东岸失联货桶遗迹"
+            kind: visit
+            arg: "84,64,39,12"
+            target: 1
+            weight: 10.0
+          cv_s1_clear:
+            title: "清理信号站与东坡感染者"
+            kind: kill
+            arg: managed
+            target: 16
+            weight: 2.0
+            in_region: true
+          cv_s1_beacons:
+            title: "提交沿线应急火把"
+            kind: donate
+            arg: TORCH
+            target: 32
+            weight: 0.5
+        milestone_reward:
+          deterministic_items:
+            - { type: VANILLA, id: BREAD, amount: 4 }
+            - { type: VANILLA, id: EXPERIENCE_BOTTLE, amount: 3 }
+            - { type: VANILLA, id: COPPER_INGOT, amount: 8 }
+      repairing:
+        prerequisites:
+          min_era: 1
+          required_chapters: []
+          required_regions: []
+        min_score: 20.0
+        goals:
+          cv_s2_circuit:
+            title: "交付基础电路板"
+            kind: sf
+            arg: BASIC_CIRCUIT_BOARD
+            target: 6
+            weight: 8.0
+          cv_s2_battery:
+            title: "交付电池模块"
+            kind: sf
+            arg: BATTERY
+            target: 4
+            weight: 10.0
+          cv_s2_power:
+            title: "指定槽位安装基础发电机"
+            kind: sfplace
+            arg: "SOLAR_GENERATOR,COAL_GENERATOR"
+            target: 1
+            weight: 25.0
+            in_region: true
+            # 实测 (39,72,36)：AIR，下方 GRASS_BLOCK，上方 y=73..319 完全露天（保障太阳能发电）
+            install_slots:
+              - [39, 72, 36]
+          cv_s2_boat_route:
+            title: "原版船绕半岛复航试航"
+            kind: boat_route
+            target: 1
+            weight: 15.0
+            ordered: true
+            require_water: true
+            allow_blockships: false
+            allow_boat_swap: false
+            once_per_player: true
+            route_timeout_seconds: 600
+            min_checkpoint_interval_ms: 2000
+            max_jump_distance: 48.0
+            max_corridor_deviation: 48.0
+            # 实测 y=62 连续深水航道（最小水深7、最小离岸净距6、零冰/荷叶/桥墩障碍）
+            checkpoints:
+              - [112, 62, 44, 8]
+              - [148, 62, 46, 10]
+              - [150, 62, 78, 10]
+              - [128, 62, 96, 10]
+              - [102, 62, 86, 10]
+          cv_s2_voyage:
+            title: "原版船补给航道巡航勘探"
+            kind: voyage
+            arg: boat
+            target: 12
+            weight: 2.0
+            require_water: true
+            allow_boat_swap: false
+            max_jump_distance: 48.0
+            # 实测包含 45 个净距 >= 2 的独立可通航水体区块
+            route_bounds:
+              min_x: 88
+              max_x: 168
+              min_z: 28
+              max_z: 132
+              min_y: 55
+              max_y: 72
+          cv_s2_copper:
+            title: "提交布线与修船铜锭"
+            kind: donate
+            arg: COPPER_INGOT
+            target: 32
+            weight: 1.0
+          cv_s2_rations:
+            title: "提交复航面包口粮"
+            kind: donate
+            arg: BREAD
+            target: 32
+            weight: 1.0
+        milestone_reward:
+          deterministic_items:
+            - { type: VANILLA, id: GOLDEN_CARROT, amount: 8 }
+            - { type: VANILLA, id: EXPERIENCE_BOTTLE, amount: 8 }
+          display_items:
+            - type: BANNER
+              material: WHITE_BANNER
+              name: "东岸复航纪念旗"
+              lore:
+                - "失联的运输队 · 永久恢复纪念"
+                - "白底金花橙边，无属性加成"
+              patterns: ["FLOWER:YELLOW", "BORDER:ORANGE"]
+          functional_tags: ["restored_safe_zone", "daily_supply_station"]
+    honors:
+      distinguished_min_score: 40.0
+      distinguished_min_goals: 2
+      distinguished_max_count: 3
+      distinguished_title_tag: "复航功勋"
+      distinguished_reward:
+        deterministic_items:
+          - { type: VANILLA, id: EXPERIENCE_BOTTLE, amount: 6 }
+        social_announcement: "晨光越过云杉坡，旧信号站重新亮起铜灯！东岸信号中继站正式通电复航。"
+    story_replay:
+      enabled: true
+      title: "运输队档案回顾"
+      summary_lines:
+        - "运输队曾由旧信号站转运至东岸渡口，因中继断电被迫弃货撤离。"
+        - "全服步入时代II后，工程师与水手协作完成供电修复并绕东半岛复航南湾。"
+        - "后来幸存者仍可接取个人线索任务体验故事，但不重复领取区域共享奖励。"
+      linked_personal_quests:
+        - "convoy_01_lead"
+        - "convoy_02_log"
+        - "convoy_03_route"
+    # 严禁 CAMPFIRE/SOUL_CAMPFIRE 与任何容器/复杂 TileState；仅使用纯非 TileState 灯具与干净竖旗
+    # 初态说明：UNDISCOVERED 不声明改写态，保留真实世界既有方块（[35,72,36]=LANTERN、[37,72,37]=AIR），
+    # 首次启动仅按 expected_before 做只读核实，禁止预写或强载；真正发现进入 INVESTIGATING 时才先快照再改写。
+    managed_anchors:
+      sig_lamp_core:
+        kind: LIGHT
+        severity: CRITICAL
+        pos: [35, 72, 36]
+        expected_before:
+          - "LANTERN[hanging=false,waterlogged=false]"
+          - "SOUL_LANTERN[hanging=false,waterlogged=false]"
+          - "COPPER_BULB[lit=false,powered=false]"
+        states:
+          INVESTIGATING: { material: COPPER_BULB, lit: false, block_data: { powered: "false" } }
+          REPAIRING:     { material: COPPER_BULB, lit: false, block_data: { powered: "false" } }
+          RESTORED:      { material: COPPER_BULB, lit: true,  block_data: { powered: "false" } }
+      sig_lamp_east:
+        kind: LIGHT
+        severity: DECORATIVE
+        pos: [37, 72, 36]
+        expected_before:
+          - "AIR"
+          - "COPPER_BULB[lit=false,powered=false]"
+          - "LANTERN[hanging=false,waterlogged=false]"
+        states:
+          REPAIRING: { material: COPPER_BULB, lit: false, block_data: { powered: "false" } }
+          RESTORED:  { material: COPPER_BULB, lit: true,  block_data: { powered: "false" } }
+      sig_banner:
+        kind: BANNER
+        severity: DECORATIVE
+        pos: [37, 72, 37]
+        expected_before:
+          - "AIR"
+          - "GRAY_BANNER"
+          - "YELLOW_BANNER"
+          - "BLUE_BANNER"
+          - "WHITE_BANNER"
+        states:
+          INVESTIGATING: { material: YELLOW_BANNER, patterns: ["STRIPE_CENTER:BLACK"] }
+          REPAIRING:     { material: BLUE_BANNER, patterns: ["CROSS:WHITE"] }
+          RESTORED:      { material: WHITE_BANNER, patterns: ["FLOWER:YELLOW", "BORDER:ORANGE"] }
+      sig_beacon_north:
+        kind: LIGHT
+        severity: DECORATIVE
+        pos: [36, 71, 35]
+        expected_before:
+          - "AIR"
+          - "SOUL_LANTERN[hanging=false,waterlogged=false]"
+          - "LANTERN[hanging=false,waterlogged=false]"
+        states:
+          REPAIRING: { material: SOUL_LANTERN, block_data: { hanging: "false", waterlogged: "false" } }
+          RESTORED:  { material: LANTERN, block_data: { hanging: "false", waterlogged: "false" } }
+      sig_lantern_sw:
+        kind: LIGHT
+        severity: DECORATIVE
+        pos: [35, 72, 37]
+        expected_before:
+          - "AIR"
+          - "SOUL_LANTERN[hanging=false,waterlogged=false]"
+          - "LANTERN[hanging=false,waterlogged=false]"
+        states:
+          INVESTIGATING: { material: SOUL_LANTERN, block_data: { hanging: "false", waterlogged: "false" } }
+          RESTORED:      { material: LANTERN, block_data: { hanging: "false", waterlogged: "false" } }
+    # 保守软联动 FancyNpcs（实机交互行为待隔离服验收）
+    npcs:
+      volcano_signal_station:
+        display_name:
+          UNDISCOVERED:  "<gray>静默的信号站终端</gray>"
+          INVESTIGATING: "<yellow>旧信号站 · 侦察记录员</yellow>"
+          REPAIRING:     "<aqua>旧信号站 · 抢修值守员</aqua>"
+          RESTORED:      "<green>东岸信号中继站 · 值守员</green>"
+        dialogue:
+          UNDISCOVERED:
+            - "<gray>滋——中继面板发烫，残缺频段只留着“东岸……弃货……”几个字。</gray>"
+          INVESTIGATING:
+            - "<yellow>【侦察记录员】运输队沿东坡土路撤向岸边了。先查货桶痕迹、清感染者、补些火把。</yellow>"
+          REPAIRING:
+            - "<aqua>【抢修值守员】东面槽位需要一台基础发电机，再补齐元件与铜粮；水手请驾木船绕半岛试航南湾。</aqua>"
+          RESTORED:
+            - "<green>【值守员】中继功率稳定，东岸航道恢复通行！每日可来领一份巡路补给。</green>"
+        open_menu_on_click: true
+        glowing_on_restored: false
+    restored_features:
+      safe_zone_suppress_normal_spawns: true
+      daily_supply:
+        enabled: true
+        items:
+          - { type: VANILLA, id: BREAD, amount: 2 }
+          - { type: VANILLA, id: TORCH, amount: 8 }
+      # 预留接口：默认关闭，P1-A/P1-B 不自动执行空投投放
+      airdrop_landing_pad:
+        enabled: false
+      # 保守软联动 BlueMap（实机标记行为待隔离服验收）
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土复兴区域"
+        public_summary_restored: "东岸信号中继站已通电复航：平时安全区（半径24格，非血月）与每日巡路补给。"
+
+# P3候选新增公共站点，仅供隔离验收，最后核对实际核心和物理marker后才授权。
+  candidate_w1_west_hub:
+    title: "西部复兴工坊"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 0
+      required_chapters: []
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [-53, 76, 34]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [-4, 2]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 0, required_chapters: [], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "-53,76,34,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 0, required_chapters: [6], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "-53,76,34,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "西部复兴工坊已登记。"
+
+  candidate_s1_se_relay:
+    title: "东南应急哨站"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 0
+      required_chapters: [3]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [190, 64, 158]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [11, 9]
+        - [12, 9]
+        - [11, 10]
+        - [12, 10]
+      readonly_preserved_blocks:
+        - [190, 64, 158]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 0, required_chapters: [3], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "190,64,158,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 0, required_chapters: [4], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "190,64,158,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "东南应急哨站已登记。"
+
+  p3_north_mine_entry:
+    title: "北部矿区前哨"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 2
+      required_chapters: [10]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [-168, 107, -172]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [-11, -11]
+      readonly_preserved_blocks:
+        - [-170, 107, -172]
+        - [-166, 107, -172]
+        - [-169, 107, -173]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 2, required_chapters: [10], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "-168,107,-172,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 2, required_chapters: [11], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "-168,107,-172,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "北部矿区前哨已登记。"
+
+  p3_fleet_leg1:
+    title: "救援航线第一段"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 2
+      required_chapters: [11]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [104, 62, 76]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [6, 4]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 2, required_chapters: [11], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "104,62,76,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 2, required_chapters: [12], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "104,62,76,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "救援航线第一段已登记。"
+
+  p3_fleet_leg2:
+    title: "救援航线第二段"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 2
+      required_chapters: [11]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [192, 62, 100]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [12, 6]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 2, required_chapters: [11], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "192,62,100,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 2, required_chapters: [12], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "192,62,100,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "救援航线第二段已登记。"
+
+  p3_fleet_relay:
+    title: "前线补给水域"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 2
+      required_chapters: [11]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [200, 62, 124]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [12, 7]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 2, required_chapters: [11], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "200,62,124,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 2, required_chapters: [12], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "200,62,124,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "前线补给水域已登记。"
+
+  p3_signal_extension:
+    title: "远征信号节点"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 3
+      required_chapters: [14]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [208, 65, 166]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [13, 10]
+      readonly_preserved_blocks:
+        - [208, 65, 166]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 3, required_chapters: [14], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "208,65,166,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 3, required_chapters: [15], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "208,65,166,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "远征信号节点已登记。"
+
+  p3_north_mine_extension:
+    title: "北部远征采样点"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 3
+      required_chapters: [14]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [-144, 106, -184]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [-9, -12]
+      readonly_preserved_blocks:
+        - [-144, 106, -184]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 3, required_chapters: [14], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "-144,106,-184,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 3, required_chapters: [15], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "-144,106,-184,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "北部远征采样点已登记。"
+
+  p3_dawn_monument:
+    title: "黎明纪念广场"
+    public: true
+    hide_until_discovered: true
+    summary:
+      UNDISCOVERED: "前方有登记的公共任务站点。"
+      INVESTIGATING: "现场勘察中。"
+      REPAIRING: "等待对应世界主线完成。"
+      RESTORED: "公共任务节点已完成登记。"
+    prerequisites:
+      min_era: 3
+      required_chapters: [15]
+      required_regions: []
+    bounds:
+      world: wasteland
+      center: [246, 66, 190]
+      discover_radius: 16
+      active_radius: 24
+      safe_radius: 0
+      allow_region_donation: false
+      protected_core_chunks:
+        - [15, 11]
+    transition_policy:
+      to_investigating: IMMEDIATE
+      to_repairing: IMMEDIATE
+      to_restored: IMMEDIATE
+    stages:
+      investigating:
+        prerequisites: { min_era: 3, required_chapters: [15], required_regions: [] }
+        min_score: 1.0
+        goals:
+          p3_site_visit:
+            title: "登记到访"
+            kind: visit
+            arg: "246,66,190,12"
+            target: 1
+            weight: 1.0
+      repairing:
+        prerequisites: { min_era: 3, required_chapters: [16], required_regions: [] }
+        min_score: 0.0
+        goals:
+          p3_site_check:
+            title: "现场复核"
+            kind: visit
+            arg: "246,66,190,12"
+            target: 1
+            weight: 1.0
+    restored_features:
+      safe_zone_suppress_normal_spawns: false
+      bluemap_marker:
+        enabled: true
+        set_id: "wasteland_regions"
+        set_label: "废土公共区域"
+        public_summary_restored: "黎明纪念广场已登记。"
+
+

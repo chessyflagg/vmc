@@ -1,0 +1,8 @@
+name: SpawnBalanceQA
+version: 1
+main: qa.SpawnQA
+api-version: '1.21.11'
+depend: [WastelandProgression, xApocalypse]
+commands:
+  sbqa:
+    description: isolated spawn test

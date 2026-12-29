@@ -1,0 +1,139 @@
+# Start inclusive, end exclusive; explicit Beijing dates, no 365-day repeat.
+festivals:
+  christmas2026:
+    title: "圣诞 · 冰原救援行动"
+    start: "2026-12-24"
+    end: "2026-12-28"
+    era: 0
+    reward: WHITE_BANNER
+    amount: 1
+    goals:
+      signal: {type: visit, arg: "36,72,36,8", target: 1}
+      food: {type: donate, arg: BAKED_POTATO, target: 16}
+      coal: {type: donate, arg: COAL, target: 12}
+  newyear2027:
+    title: "元旦 · 废土第一束光"
+    start: "2026-12-31"
+    end: "2027-01-04"
+    era: 0
+    reward: YELLOW_BANNER
+    amount: 1
+    bonus-pool:
+      COPPER_INGOT: 16
+      IRON_INGOT: 12
+      LANTERN: 8
+      FIREWORK_ROCKET: 6
+    goals:
+      ny27_v1_liaison: {type: visit, arg: "11,72,13,4", target: 1}
+      ny27_v1_lantern: {type: donate, arg: LANTERN, target: 6}
+      ny27_v1_patrol: {type: kill, arg: managed, target: 8}
+      ny27_v1_dawn: {type: visit, arg: "10,73,12,4", target: 1}
+
+  spring2027:
+    title: "春节 · 团圆营地"
+    start: "2027-02-05"
+    end: "2027-02-14"
+    era: 0
+    reward: RED_BANNER
+    amount: 1
+    bonus-pool:
+      BREAD: 24
+      LANTERN: 12
+      COOKED_BEEF: 12
+      FIREWORK_ROCKET: 8
+    goals:
+      wheat: {type: harvest, arg: WHEAT, target: 32}
+      carrots: {type: harvest, arg: CARROTS, target: 16}
+      feast: {type: donate, arg: BREAD, target: 16}
+      home: {type: visit, arg: "11,72,13,8", target: 1}
+
+  qingming2027:
+    title: "清明 · 幸存者纪念"
+    start: "2027-04-03"
+    end: "2027-04-06"
+    era: 0
+    reward: GRAY_BANNER
+    amount: 1
+    bonus-pool:
+      STONE_BRICKS: 24
+      LANTERN: 8
+      ITEM_FRAME: 4
+      EXPERIENCE_BOTTLE: 4
+    goals:
+      memorial: {type: visit, arg: "36,72,36,8", target: 1}
+      survivors: {type: visit, arg: "11,72,13,8", target: 1}
+      candle: {type: donate, arg: CANDLE, target: 8}
+      flowers: {type: donate, arg: POPPY, target: 8}
+
+  dragonboat2027:
+    title: "端午 · 救援航线"
+    start: "2027-06-08"
+    end: "2027-06-12"
+    era: 0
+    reward: GREEN_BANNER
+    amount: 1
+    bonus-pool:
+      OAK_BOAT: 4
+      COPPER_INGOT: 16
+      IRON_INGOT: 12
+      BREAD: 12
+    goals:
+      voyage: {type: boat, arg: water_chunks, target: 8}
+      rescue: {type: kill, arg: managed, target: 8}
+      supplies: {type: donate, arg: BAKED_POTATO, target: 12}
+
+  midautumn2027:
+    title: "中秋 · 团圆守夜"
+    start: "2027-09-14"
+    end: "2027-09-18"
+    era: 0
+    reward: ORANGE_BANNER
+    amount: 1
+    bonus-pool:
+      COOKED_BEEF: 16
+      GOLDEN_CARROT: 12
+      LANTERN: 8
+      EXPERIENCE_BOTTLE: 6
+    goals:
+      potatoes: {type: harvest, arg: POTATOES, target: 24}
+      cake: {type: donate, arg: CAKE, target: 2}
+      lanterns: {type: donate, arg: LANTERN, target: 6}
+      gathering: {type: visit, arg: "11,72,13,8", target: 1}
+
+  halloween2027:
+    title: "万圣 · 南瓜信标"
+    start: "2027-10-29"
+    end: "2027-11-03"
+    era: 0
+    reward: PURPLE_BANNER
+    amount: 1
+    bonus-pool:
+      CARVED_PUMPKIN: 8
+      TORCH: 24
+      COAL: 12
+      EXPERIENCE_BOTTLE: 6
+      GUNPOWDER: 6
+    goals:
+      sweep: {type: kill, arg: managed, target: 24}
+      pumpkin: {type: donate, arg: CARVED_PUMPKIN, target: 6}
+      return: {type: visit, arg: "36,72,36,8", target: 1}
+
+  christmas2027:
+    title: "圣诞 · 冬季求救"
+    start: "2027-12-24"
+    end: "2027-12-28"
+    era: 0
+    reward: WHITE_BANNER
+    amount: 1
+    bonus-pool:
+      COAL: 16
+      CAMPFIRE: 4
+      LEATHER_CHESTPLATE: 2
+      BREAD: 16
+      EXPERIENCE_BOTTLE: 6
+    goals:
+      rescue: {type: kill, arg: managed, target: 12}
+      provisions: {type: donate, arg: COOKED_BEEF, target: 12}
+      warm: {type: donate, arg: CAMPFIRE, target: 3}
+      gathering: {type: visit, arg: "11,72,13,8", target: 1}
+

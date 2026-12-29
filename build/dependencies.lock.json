@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "toolchain": {
+    "major": 25,
+    "verified": "Microsoft OpenJDK 25.0.3+9-LTS"
+  },
+  "dependencies": [
+    {
+      "file": "adventure-api-5.2.0.jar",
+      "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/kyori/adventure-api/5.2.0/adventure-api-5.2.0.jar"
+    },
+    {
+      "file": "adventure-key-5.2.0.jar",
+      "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/kyori/adventure-key/5.2.0/adventure-key-5.2.0.jar"
+    },
+    {
+      "file": "adventure-text-minimessage-5.2.0.jar",
+      "sha256": "e1871aba1511dbe49cff211c10f85682886014161e5d629318aa69583c31a2c0",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/kyori/adventure-text-minimessage/5.2.0/adventure-text-minimessage-5.2.0.jar"
+    },
+    {
+      "file": "adventure-text-serializer-legacy-5.2.0.jar",
+      "sha256": "1231a0de417de66c59e2f2a3892ecca6b8d48621df6f1d9a2f81b01f57e328b7",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/kyori/adventure-text-serializer-legacy/5.2.0/adventure-text-serializer-legacy-5.2.0.jar"
+    },
+    {
+      "file": "adventure-text-serializer-plain-5.2.0.jar",
+      "sha256": "f6424cc038a631b79cc4b74b6b353d5d007c99b38f9be482e0c2448a00eecd21",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/kyori/adventure-text-serializer-plain/5.2.0/adventure-text-serializer-plain-5.2.0.jar"
+    },
+    {
+      "file": "AirdropPro-2.2.0.jar",
+      "sha256": "9aaaad58ffaeab265925543231c436d84e37199fb8e64bcb5cdb65b0fdbfab45",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/AirdropPro-2.2.0.jar"
+    },
+    {
+      "file": "bluemap-5.31.jar",
+      "sha256": "161b6001aa746a047bc42f4938c7f54d55bec43f380114002a6ce46522e8cc9a",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/bluemap-5.31.jar"
+    },
+    {
+      "file": "brigadier-1.3.11.jar",
+      "sha256": "9d09cf4819de83dfcd38bcb212d5f2227131791cef3abbfca3321d6fb2b9a64d",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar"
+    },
+    {
+      "file": "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar",
+      "sha256": "ce930b3ee048520a0ab538eb8d1627b301367fc1b300837235387aded6d89ba1",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/net/md-5/bungeecord-chat/1.21-R0.2-deprecated+build.21/bungeecord-chat-1.21-R0.2-deprecated+build.21.jar"
+    },
+    {
+      "file": "FancyNpcs-2.13.0.jar",
+      "sha256": "37625a6415a111ad2e1025054cfa7e2cd0888fa27d3e09c1ec5b5a5e3297c18e",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/FancyNpcs-2.13.0.jar"
+    },
+    {
+      "file": "gson-2.15.0.jar",
+      "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
+    },
+    {
+      "file": "guava-33.8.0-jre.jar",
+      "sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
+    },
+    {
+      "file": "LandClaimPlugin-4.0.2.jar",
+      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/LandClaimPlugin-4.0.2.jar"
+    },
+    {
+      "file": "NobleSteeds-2.0.0.jar",
+      "sha256": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/NobleSteeds-2.0.0.jar"
+    },
+    {
+      "file": "paper-api-26.4.1.build.81-alpha.jar",
+      "sha256": "9bbf1432be798c635eca17b52490748692eec05f345acd43471e5a565a193354",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/io/papermc/paper/paper-api/26.4.1.build.81-alpha/paper-api-26.4.1.build.81-alpha.jar"
+    },
+    {
+      "file": "Quests-5.3.2.jar",
+      "sha256": "d969b77c5beb8f08d54538e43cdb4765507d7faf3bf08e5ffb03d1ebe39140c0",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/Quests-5.3.2.jar"
+    },
+    {
+      "file": "SF_Networks1.0.73.jar",
+      "sha256": "807c87e90884cfd1875ac2a485042c7cb5836e0290ba94b4fd4dbccf909316a9",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/SF_Networks1.0.73.jar"
+    },
+    {
+      "file": "Slimefun-Legacy4.1.86.jar",
+      "sha256": "8134042aa0bca68cef9446ac6d397787799874d033f1fe92ab0da7521dd1fe54",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/Slimefun-Legacy4.1.86.jar"
+    },
+    {
+      "file": "snakeyaml-2.2.jar",
+      "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+      "source": "Paper 26.4.1 build.81 runtime library",
+      "layout": "libraries/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar"
+    },
+    {
+      "file": "TPHandler-2.2.0.jar",
+      "sha256": "0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/TPHandler-2.2.0.jar"
+    },
+    {
+      "file": "xApocalypse-1.8.0-volcano.jar",
+      "sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "layout": "plugins/xApocalypse-1.8.0-volcano.jar"
+    }
+  ]
+}

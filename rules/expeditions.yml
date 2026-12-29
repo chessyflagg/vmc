@@ -1,0 +1,50 @@
+# All initial locations were already used by existing Quests, no new terrain edits.
+expeditions:
+  relay:
+    title: "远征 · 失联信号站"
+    era: 1
+    reward: GOLDEN_CARROT
+    amount: 6
+    bonus-pool:
+      IRON_INGOT: 16
+      REDSTONE: 12
+      COPPER_INGOT: 12
+      TORCH: 16
+      EXPERIENCE_BOTTLE: 6
+    goals:
+      investigate: {type: visit, arg: "36,72,36,8", target: 1}
+      circuit: {type: donate, arg: REDSTONE, target: 12}
+      copper: {type: donate, arg: COPPER_INGOT, target: 8}
+  frozen:
+    title: "远征 · 冰封矿井"
+    era: 1
+    reward: IRON_INGOT
+    amount: 8
+    bonus-pool:
+      IRON_INGOT: 18
+      TORCH: 24
+      COOKED_BEEF: 12
+      EXPERIENCE_BOTTLE: 8
+      LEATHER_CHESTPLATE: 2
+    goals:
+      locate: {type: visit, arg: "544,-5,-1168,30", target: 1}
+      sample: {type: kill, arg: frost, target: 3}
+      provisions: {type: donate, arg: TORCH, target: 16}
+  laboratory:
+    title: "远征 · 废弃研究站复原"
+    era: 2
+    reward: GOLDEN_CARROT
+    amount: 8
+    bonus-pool:
+      IRON_INGOT: 24
+      REDSTONE: 16
+      COPPER_INGOT: 24
+      EXPERIENCE_BOTTLE: 12
+      GOLDEN_CARROT: 8
+    goals:
+      survey: {type: visit, arg: "36,72,36,8", target: 1}
+      power: {type: research, arg: power, target: 1}
+      repair: {type: donate, arg: IRON_INGOT, target: 24}
+      wiring: {type: donate, arg: REDSTONE, target: 16}
+      component: {type: donate, arg: "sf:BASIC_CIRCUIT_BOARD", target: 2}
+

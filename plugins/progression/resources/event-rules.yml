@@ -1,0 +1,71 @@
+# Low-impact incidents, reuse regular apocalypse spawns; no extra monster spawning.
+incidents:
+  sos:
+    title: "无线电求救 · 失联补给"
+    era: 0
+    reward: BREAD
+    amount: 5
+    bonus-pool:
+      BREAD: 12
+      COAL: 8
+      TORCH: 12
+    goals:
+      visit: {type: visit, arg: "36,72,36,8", target: 1}
+      food: {type: donate, arg: BAKED_POTATO, target: 8}
+  blackout:
+    title: "断电事故 · 应急修复"
+    era: 1
+    reward: COAL
+    amount: 6
+    bonus-pool:
+      IRON_INGOT: 10
+      COPPER_INGOT: 8
+      TORCH: 12
+      EXPERIENCE_BOTTLE: 4
+    goals:
+      wire: {type: donate, arg: REDSTONE, target: 6}
+      copper: {type: donate, arg: COPPER_INGOT, target: 4}
+  patrol:
+    title: "前哨警报 · 联合巡逻"
+    era: 2
+    reward: BAKED_POTATO
+    amount: 6
+    bonus-pool:
+      IRON_INGOT: 10
+      GOLDEN_CARROT: 8
+      EXPERIENCE_BOTTLE: 6
+      ARROW: 16
+      BONE: 8
+      STRING: 8
+    goals:
+      inspect: {type: visit, arg: "36,72,36,8", target: 1}
+      defense: {type: kill, arg: managed, target: 6}
+  roadwatch:
+    title: "营地巡查 · 失联路标"
+    era: 0
+    reward: TORCH
+    amount: 8
+    bonus-pool:
+      IRON_INGOT: 8
+      BREAD: 12
+      TORCH: 16
+      ARROW: 8
+      STRING: 4
+    goals:
+      memorial: {type: visit, arg: "10,73,12,6", target: 1}
+      signal: {type: visit, arg: "36,72,36,8", target: 1}
+      infected: {type: kill, arg: managed, target: 3}
+  frost_alert:
+    title: "冰原告警 · 紧急调查"
+    era: 2
+    reward: GOLDEN_CARROT
+    amount: 6
+    bonus-pool:
+      IRON_INGOT: 16
+      TORCH: 16
+      COOKED_BEEF: 8
+      EXPERIENCE_BOTTLE: 8
+    goals:
+      inspect: {type: visit, arg: "544,-5,-1168,30", target: 1}
+      infected: {type: kill, arg: frost, target: 2}
+      fuel: {type: donate, arg: COAL, target: 12}

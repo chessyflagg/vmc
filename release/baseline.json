@@ -1,0 +1,46 @@
+{
+  "label": "20261229-1040-live-baseline",
+  "note": "private archived production artifact hashes only; sanitized source defaults differ; do not deploy directly or roll back ledgers",
+  "artifacts": [
+    {
+      "artifact": "P3TpaCouponDurableBridge-1.0.0-p3-candidate.jar",
+      "sha256": "6f76426da366d9db911d153e78318b0c6f56eadf99b6ee3d29701242bf1c56ac",
+      "size": 41969
+    },
+    {
+      "artifact": "SF_JustEnoughGuide2.1.78.jar",
+      "sha256": "9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9",
+      "size": 5379522
+    },
+    {
+      "artifact": "SlimefunLegacyTranslation-1.0.0.jar",
+      "sha256": "8fdda9e8ca073228326478075e37ae8222cd5778349ba45fa9bba31c060cf25a",
+      "size": 27432
+    },
+    {
+      "artifact": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
+      "sha256": "f4a038b26a8eeb3c151c29d5629bdd6311aef2ca2173cd877ddd61fa34f14682",
+      "size": 68716
+    },
+    {
+      "artifact": "WastelandMechanicalLocale-1.0.3.jar",
+      "sha256": "c99b0ab3b3cd259b3ea31187f1ef9a9d5cebc49377ca46cd361c7bac6cf65eaf",
+      "size": 20627
+    },
+    {
+      "artifact": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+      "sha256": "5d72625c4ecf6f8f281d860135aca154948e6f4c390c5cac574459d716f461a8",
+      "size": 3174294
+    },
+    {
+      "artifact": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
+      "sha256": "fb29615082dd01f2e0eb8aaf64f69d4c773a7888f80c6c51ba9e26079a202d57",
+      "size": 21438
+    },
+    {
+      "artifact": "xApocalypse-1.8.0-volcano.jar",
+      "sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+      "size": 597476
+    }
+  ]
+}

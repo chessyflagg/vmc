@@ -1,0 +1,15 @@
+# VMC | Volcano 末世服维护源码
+本仓库是独立私有维护基线，不是运行中的服务器或冷备。当前对应 2026-12-29 10:40 的 Paper 26.4.1 / Java 25 版。
+**禁止直接部署本脱敏基线。** 占位指南域名、NPC 绑定等安全默认值，须由实例管理员重新配置；实际正式制品 SHA 见 release/baseline.json。不得回退旧账本覆盖玩家新进度；不自动部署。
+- plugins/progression、tpa-bridge、tp-guard：自有插件源码、资源和合成测试。
+- rules：规则模板与任务、活动、奖励参数。
+- guide：生成器、文本、规则投影。真正实例的配置、图片与整合包制品由管理员本地提供。
+- locale：自定义桥、命令说明。未确认第三方来源的衍生词表留在原私有归档。
+- patches/jeg：保留 GPL-3.0-only 上游窄补丁、NOTICE、原许可。
+- packs：官方下载锁、SHA；历史脚本仅参考，第三方二进制不入库。
+- ops/reference：不执行的脱敏历史运维参考；新实例须重新配置、审查。
+- docs/MAINTENANCE-ROADMAP-20261229.md、BASELINE-IMPORT.md、THIRD-PARTY.md：计划、导入边界、授权说明。
+- docs/SOURCE-MANIFEST.json：首批导入文件来源、SHA256、变换，后续修改以 Git 历史管理。
+
+## 本地维护入口
+统一 Java25 构建和最小回归见 build/README.md；具体测试证据见 docs/BUILD-VALIDATION.md。运维流程见 docs/MAINTENANCE-SOP.md、备份清单见 docs/BACKUP-MANIFEST.md、复用索引见 docs/REUSABLE-MODULES.md。

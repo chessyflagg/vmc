@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "original": true,
+  "usage": "Freely shareable optional style assets; not exclusive unlocks. Existing arbitrary URL skins remain allowed.",
+  "skins": [
+    {
+      "filename": "wasteland-scout.png",
+      "name": "荒原斥候",
+      "description": "橄榄帆布外套、沙色围巾与斜挎装备带。",
+      "skinType": "classic",
+      "width": 64,
+      "height": 64,
+      "bytes": 566,
+      "sha256": "af24a2e99da1f09ff08e5e0be43c10f4702f315908fd8ad7d2e16c4be41f1c64"
+    },
+    {
+      "filename": "workshop-engineer.png",
+      "name": "工坊工程师",
+      "description": "暖锈色工装夹克、炭灰护片与黄铜工具扣。",
+      "skinType": "classic",
+      "width": 64,
+      "height": 64,
+      "bytes": 526,
+      "sha256": "b44b55751a89eb3300a869764095e7292844011d392861b74e0d3582008b0a2d"
+    },
+    {
+      "filename": "field-researcher.png",
+      "name": "野外研究员",
+      "description": "浅石板色实用服、青绿护片与野外采样腰包。",
+      "skinType": "classic",
+      "width": 64,
+      "height": 64,
+      "bytes": 548,
+      "sha256": "4f13e7b72baa5bad99b0d7ef1a7bfe7e2de1a4365962f9474866ff1bfabe946c"
+    },
+    {
+      "filename": "dawn-vanguard.png",
+      "name": "黎明先锋",
+      "description": "海军蓝长外套、琥珀滚边与双排扣细节。",
+      "skinType": "classic",
+      "width": 64,
+      "height": 64,
+      "bytes": 544,
+      "sha256": "4da293820e1a9d31c053d34e678f7da2a51a41c5b168926e3dec2e7a7d31fc76"
+    }
+  ],
+  "preview": {
+    "filename": "preview-contact-sheet.png",
+    "sha256": "c98626138525afaf829f5e99d1988ab2a3eac3180630f3b6aa19def0fb4aef99"
+  }
+}

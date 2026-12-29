@@ -1,0 +1,16 @@
+name: WastelandTPGuard
+version: 1.1.0-camp-candidate
+main: io.wasteland.tpguard.Guard
+api-version: "26.4"
+depend: [TPHandler, LandClaimPlugin]
+description: Restrict only active TPHandler cross-dimension requests and LandClaim banned arrivals.
+
+commands:
+  camp:
+    description: 查看个人营地
+    usage: /camp status
+    permission: wasteland.camp
+permissions:
+  wasteland.camp:
+    default: true
+    description: 使用个人营地（不提供管理权限）

@@ -1,0 +1,113 @@
+--- a/src/main/java/com/balugaq/jeg/utils/RecipeCompletionUtils.java
++++ b/src/main/java/com/balugaq/jeg/utils/RecipeCompletionUtils.java
+@@ -167,6 +167,14 @@
+         };
+     }
+ 
++    private static @Nullable ItemStack firstTemplate(@Nullable RecipeChoice choice) {
++        var stacks = toItemStacks(choice);
++        if (stacks.isEmpty()) return null;
++        ItemStack template = stacks.getFirst();
++        if (template == null || template.getType() == Material.AIR || template.getAmount() <= 0) return null;
++        return template;
++    }
++
+     /**
+      * 计算最多能存入多少份 stacks
+      *
+@@ -195,7 +203,7 @@
+         // 2. 二分找最大可行份数
+         long hi = maxTimes;
+         long lo = 1;
+-        long best = 1;
++        long best = 0;
+         while (lo <= hi) {
+             long mid = lo + (hi - lo) / 2;
+             if (canCraftWithSlots(mid, perCraft, leftCapacity, freeSlots)) {
+@@ -232,6 +240,7 @@
+     }
+ 
+     public static IntObjectPair<Map<ItemStack, IntSet>> maxCraftable(int maxTimes, boolean unordered, int[] ingredientSlots, ContainerInteractor interactor, List<@Nullable RecipeChoice> choices) {
++        if (ingredientSlots == null || choices == null) return IntObjectPair.of(0, Map.of());
+         if (unordered) {
+             int freeSlots = 0;
+             // 这里存入每个物品可以在原有位置上再放多少
+@@ -252,29 +261,28 @@
+             }
+             Map<ItemStack, Integer> batchMap = new HashMap<>();
+             for (var choice : choices) {
+-                if (choice == null) continue;
+-                var stack = toItemStacks(choice).getFirst();
+-                batchMap.compute(StackUtils.getAsQuantity(stack, 1), (k, v) -> v == null ? stack.getAmount() : v + stack.getAmount());
++                var template = firstTemplate(choice);
++                if (template == null) continue;
++                batchMap.compute(StackUtils.getAsQuantity(template, 1), (k, v) -> v == null ? template.getAmount() : v + template.getAmount());
+             }
+             List<ItemStack> batch = batchMap.entrySet().stream().map(e -> StackUtils.getAsQuantity(e.getKey(), e.getValue())).toList();
+             maxTimes = Math.min(maxTimes, maxCraftableUnordered(batch, leftCapacity, freeSlots, maxTimes));
+             return IntObjectPair.of(maxTimes, leftCapacitySlots);
+         } else {
+-            // ordered recipe
+-            for (var slot : ingredientSlots) {
+-                ItemStack stack = interactor.getExistingStack(slot);
+-                for (var choice : choices) {
+-                    var template = toItemStacks(choice).getFirst();
+-                    if (stack != null && stack.getType() != Material.AIR) {
+-                        if (!StackUtils.itemsMatch(stack, template) || stack.getAmount() >= template.getMaxStackSize()) {
+-                            // 无法放置
+-                            return IntObjectPair.of(0, Map.of());
+-                        }
+-
+-                        // stack maybe overstacked
+-                        maxTimes = Math.min(maxTimes, Math.max(0, template.getMaxStackSize() - stack.getAmount()) / template.getAmount());
+-                    }
++            // ordered recipe: align ingredientSlots[i] with choices[i], skipping blank/unsupported choices
++            int count = Math.min(ingredientSlots.length, choices.size());
++            for (int i = 0; i < count; i++) {
++                var template = firstTemplate(choices.get(i));
++                if (template == null) continue;
++                ItemStack stack = interactor.getExistingStack(ingredientSlots[i]);
++                if (stack == null || stack.getType() == Material.AIR) continue;
++                if (!StackUtils.itemsMatch(stack, template) || stack.getAmount() >= template.getMaxStackSize()) {
++                    // 无法放置
++                    return IntObjectPair.of(0, Map.of());
+                 }
++
++                // stack maybe overstacked
++                maxTimes = Math.min(maxTimes, Math.max(0, template.getMaxStackSize() - stack.getAmount()) / template.getAmount());
+             }
+             // ItemSource reads this map before pushing ingredients, including ordered recipes.
+             return IntObjectPair.of(maxTimes, Map.of());
+@@ -507,9 +515,31 @@
+ 
+     @CanIgnoreReturnValue
+     public static boolean completeRecipeWithGuide(RecipeCompleteSession session) {
++        if (session == null || session.getPlayer() == null || session.getEvent() == null
++                || session.isExpired() || !session.getPlayer().isOnline()
++                || !org.bukkit.Bukkit.isPrimaryThread()) return false;
++        var player = session.getPlayer();
++        var block = session.getBlock();
++        if (block == null || !block.getWorld().equals(player.getWorld())
++                || !block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
++                || !Slimefun.getProtectionManager().hasPermission(player, block.getLocation(), Interaction.INTERACT_BLOCK)) return false;
++        var item = session.getSlimefunItem();
++        if (item != null && !item.canUse(player, false)) return false;
+         BlockMenu blockMenu = session.getMenu();
+         boolean unordered = session.isUnordered();
+         int[] ingredientSlots = session.getIngredientSlots();
+-        return ItemSource.completeRecipeWithGuide(session, ContainerInteractor.slimefun(blockMenu, unordered, ingredientSlots));
++        if (ingredientSlots == null || ingredientSlots.length == 0) return false;
++        if (blockMenu != null) {
++            if (StorageCacheUtils.getMenu(block.getLocation()) != blockMenu) return false;
++            for (int slot : ingredientSlots) if (slot < 0 || slot >= blockMenu.getSize()) return false;
++            return ItemSource.completeRecipeWithGuide(session, ContainerInteractor.slimefun(blockMenu, unordered, ingredientSlots));
++        }
++        var inventory = session.getInventory();
++        if (inventory == null || !(block.getState() instanceof Container container)
++                || StorageCacheUtils.getMenu(block.getLocation()) != null) return false;
++        var current = container.getInventory();
++        if (!current.equals(inventory)) return false;
++        for (int slot : ingredientSlots) if (slot < 0 || slot >= current.getSize()) return false;
++        return ItemSource.completeRecipeWithGuide(session, ContainerInteractor.vanilla(current, unordered, ingredientSlots));
+     }
+ }
