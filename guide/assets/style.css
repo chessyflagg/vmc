@@ -429,3 +429,63 @@ body[data-page="rewards"] .focus-fold-body>section{border-top:0}
  .event-detail-card{padding:12px}
  .region-reason{font-size:12px}
 }
+
+/* Interaction affordances and join flow */
+:root{--control-border:#56616a;--control-fill:#252c31}
+/* Button-like and row-like controls retain different visual weight. */
+button:not(:disabled),.action-link:not(.primary-action){border-color:var(--control-border);background:var(--control-fill);color:var(--ink)}
+button:not(:disabled):hover,.action-link:not(.primary-action):hover{background:var(--hover-surface);border-color:var(--accent);color:var(--ink)}
+button:disabled{opacity:.5}
+button:active:not(:disabled),.action-link:active{filter:brightness(.91)}
+a[href]:not([class]){text-decoration-color:var(--control-border)}
+a[href]:not([class]):hover{color:var(--accent);text-decoration-color:currentColor}
+.action-link.primary-action:hover,.focus-goal .primary-action:hover{background:var(--primary-hover);color:var(--on-primary)}
+.page-jumps a:not(.action-link),.subnav a,.context-links a{border:1px solid var(--hairline);border-radius:5px;background:transparent;padding:7px 11px;color:var(--ink);line-height:1.35}
+.page-jumps a:not(.action-link):hover,.subnav a:hover,.context-links a:hover{background:var(--hover-surface);border-color:var(--control-border);color:var(--accent)}
+.page-jumps a[aria-current],.subnav a[aria-current]{background:var(--control-fill);border-color:var(--accent);color:var(--accent)}
+.focus-global-nav .repo-link,.focus-menu>summary,.server-meta>summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:7px 11px;border:1px solid var(--control-border);border-radius:6px;background:var(--control-fill);color:var(--ink);font-size:13px;text-decoration:none;white-space:nowrap}
+.focus-global-nav .repo-link span{color:var(--quiet);font-size:14px}
+.focus-global-nav .repo-link:hover,.focus-menu>summary:hover,.server-meta>summary:hover{background:var(--hover-surface);border-color:var(--accent);color:var(--accent)}
+.focus-menu>summary::after,.server-meta>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 3px;color:var(--quiet);flex:none}
+.focus-menu[open]>summary::after,.server-meta[open]>summary::after{content:"";transform:rotate(225deg);margin:3px 1px 0 3px}
+.server-meta>summary{list-style:none;min-height:33px;padding:5px 9px;font-size:12px}.server-meta>summary::-webkit-details-marker{display:none}
+.focus-menu-links a{min-height:40px}.focus-menu-links a:hover{background:var(--hover-surface);color:var(--accent)}
+/* Native disclosure: readable markers, clear hover and keyboard focus. */
+details>summary{cursor:pointer;min-height:36px;padding:7px 8px;border-radius:5px;line-height:1.45;color:var(--ink)}
+details>summary::marker{color:var(--accent);font-size:1em}
+details>summary:hover{background:var(--hover-surface);color:var(--accent)}
+.focus-fold>summary,.focus-updates>summary{min-height:42px;padding:8px 10px;border:1px solid transparent;gap:9px}
+.focus-fold>summary:hover,.focus-updates>summary:hover{border-color:var(--control-border)}
+.focus-fold>summary::after{display:inline-grid;place-content:center;width:24px;height:24px;flex:none;border:1px solid var(--control-border);border-radius:4px;color:var(--ink);background:var(--control-fill);font-size:16px;line-height:1}
+.focus-fold[open]>summary::after{color:var(--accent)}
+.focus-progress>summary,.focus-era>summary,.list-group>summary,.rank-disclosure>summary{color:var(--ink);min-height:36px;padding:7px 8px}
+.focus-progress>summary:hover,.focus-era>summary:hover,.list-group>summary:hover,.rank-disclosure>summary:hover{color:var(--accent)}
+.focus-common-link,.focus-more-link,.focus-reward-links a{padding-left:8px;padding-right:8px;border-radius:5px}
+.focus-common-link:hover,.focus-more-link:hover,.focus-reward-links a:hover{background:var(--hover-surface);color:var(--accent)}
+.focus-common-link:hover .link-arrow,.focus-more-link:hover .link-arrow,.focus-reward-links a:hover .link-arrow{color:var(--accent)}
+.home-activity-heading a{padding:6px 9px;border:1px solid var(--control-border);border-radius:5px;color:var(--ink);text-decoration:none}
+.home-activity-heading a:hover{background:var(--hover-surface);color:var(--accent);border-color:var(--accent);text-decoration:none}
+/* Entry page: connection, download, installation, first-day play. */
+body[data-page="start"] .section{padding:20px 0;margin:0}
+body[data-page="start"] .start-jumps{margin-bottom:0;border-bottom:0;padding-bottom:12px}
+body[data-page="start"] .join-section{padding-top:15px;padding-bottom:16px}
+.join-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin-top:6px}
+.join-version{background:var(--surface);border:1px solid var(--hairline);border-radius:7px;padding:12px 16px}.join-version>strong{font-size:18px}.join-version p{margin:4px 0 0}.join-layout ol{margin:5px 0 0;padding-left:23px}.join-layout li{margin:4px 0}
+.pack-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pack-heading h2{margin:0 0 3px}.pack-heading p{margin:0;color:var(--quiet);font-size:14px}.pack-release{font-size:12px;color:var(--quiet);border:1px solid var(--hairline);padding:4px 8px;border-radius:5px;white-space:nowrap}
+.client-pack-grid .pack-card{border:1px solid var(--hairline);padding:15px 16px}.client-pack-grid .recommended-pack{border-top:2px solid var(--accent)}
+.client-pack-grid .pack-card h3{font-size:17px;margin:0 0 9px}.client-pack-grid .pack-card>p:first-of-type{line-height:1.5;margin:0 0 7px}
+.client-pack-grid .pack-meta{min-height:0;margin:5px 0 8px;color:var(--quiet);font-size:13px}.client-pack-grid .pack-download{margin:2px 0 6px}.client-pack-grid .pack-download .action-link{min-height:44px;font-size:14px}
+.client-pack-grid .pack-card details>summary{font-size:13px;color:var(--ink);margin-top:4px}.pack-note{margin:6px 0 12px;font-size:12px;color:var(--quiet)}
+.import-card{padding:14px 16px;margin:12px 0}.import-card h3{margin-top:0}.import-card li{margin:4px 0}.client-extras,.client-compat{margin:6px 0}.skin-note{margin:10px 0;padding:10px 0 0;border-top:1px solid var(--hairline);font-size:13px;color:var(--quiet)}.skin-note p{margin:4px 0}
+body[data-page="start"] .nickname-help{margin:6px 0 14px}
+body[data-page="start"] .split .notice{background:var(--surface);border:1px solid var(--hairline);border-left:3px solid var(--accent);color:var(--ink)}
+body[data-page="start"] .split .notice strong{color:var(--accent)}
+@media(min-width:900px){.client-pack-grid .pack-card>p:first-of-type{min-height:3.2em}.client-pack-grid .pack-meta{min-height:1.7em}}
+@media(max-width:680px){
+ .focus-global-nav .repo-link,.focus-menu>summary{min-height:40px;padding:7px 9px;font-size:12px}.server-meta>summary{min-height:36px}
+ .page-jumps a:not(.action-link),.subnav a,.context-links a{min-height:40px;padding:10px 9px}
+ .focus-fold>summary,.focus-updates>summary{padding:8px 6px;min-height:44px}.focus-common-link,.focus-more-link,.focus-reward-links a{min-height:44px}
+ .join-layout{grid-template-columns:1fr;gap:9px}.join-version{padding:11px 13px}.pack-heading{gap:6px}
+ .today-quest-card .cmdline button,.focus-command-grid .cmdline button,.cmdline button{min-height:44px} body[data-page="start"] .section{padding:16px 0}.client-pack-grid .pack-card{padding:13px}.client-pack-grid .pack-card>p:first-of-type{min-height:0}
+}
+@media(max-width:480px){.focus-global-nav>a[href="/guide-zh.html"]{display:none}.site-header>div{gap:7px}.site-header .focus-global-nav{gap:5px}.focus-global-nav .repo-link{font-size:12px;padding:7px 8px}.focus-menu>summary{padding:7px 8px}}

@@ -21,7 +21,7 @@ def asset_version(name):return hashlib.sha256((ROOT/'assets'/name).read_bytes())
 def page(title,kind,content,demo=False):
     links=''.join(f'<a href="{url}"'+(' aria-current="page"' if key==kind else '')+f'>{label}</a>' for label,url,key in NAV)
     back='<a href="/guide-zh.html">← 返回手册</a>' if kind!='home' else ''
-    navigation='<nav class="focus-global-nav" aria-label="主导航">'+back+'<details class="focus-menu"><summary>指南目录</summary><div class="focus-menu-links">'+links+'</div></details></nav>'
+    navigation='<nav class="focus-global-nav" aria-label="主导航">'+back+'<a class="repo-link" href="https://github.com/chessyflagg/vmc" target="_blank" rel="noopener noreferrer" aria-label="VMC GitHub 开源仓库（新标签页）">GitHub<span aria-hidden="true">↗</span></a><details class="focus-menu"><summary>指南目录</summary><div class="focus-menu-links">'+links+'</div></details></nav>'
     demo_attr=' data-demo="true"' if demo else ''
     demo_banner='<aside class="notice" role="note"><strong>离线演示 · 归档公开规则参考</strong><p>不是正式服实时页面：章节、活动、反馈与服务器状态不接入；示例规则不代表当前开放或已结算资格。地图、整合包及皮肤文件未随演示提供。</p></aside>' if demo else ''
     return f'''<!doctype html>
@@ -296,7 +296,7 @@ def generate(instance_root=None,demo=False):
     tech_jumps+='</nav>'
     pages={
       'guide-zh.html':render_page('玩家手册','home',home),
-      'guide/start.html':render_page('入服与整合包','start',title('入服与整合包','服务器连接、整合包下载与首日引导')+'<nav class="page-jumps" aria-label="入服与整合包跳转"><a href="#client">整合包下载</a><a href="#join">加入服务器</a><a href="#start">第一天指南</a></nav>'+p3_start.replace('{{DEATH_RULES}}',E(game_data.death_text(game['death_rules'])))),
+      'guide/start.html':render_page('入服与整合包','start',title('入服与整合包','服务器连接、整合包下载与首日引导')+'<nav class="page-jumps start-jumps" aria-label="入服与整合包跳转"><a href="#join">加入服务器</a><a href="#client">整合包下载</a><a href="#start">第一天指南</a></nav>'+p3_start.replace('{{DEATH_RULES}}',E(game_data.death_text(game['death_rules'])))),
       'guide/play.html':render_page('任务与活动','play',title('任务与活动','世界主线、个人任务、区域、活动')+game_pages.overview()+p3_play),
       'guide/commands.html':render_page('命令速查','tools',title('命令速查','玩家可用指令')+command_list(cmds,'玩家')),
       'guide/admin.html':render_page('管理员指南','admin',title('管理员指南','维护、诊断与事件管理')+admin+command_list(cmds,'管理员')),

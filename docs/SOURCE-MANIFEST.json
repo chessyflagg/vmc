@@ -543,15 +543,15 @@
     },
     "guide/assets/style.css": {
       "origin": "guide/assets/style.css",
-      "repo_sha256": "4b67f4a156dc8910cabd26899221932ca7c393ef4ed5936d6a92a3bbf5fb4db9",
+      "repo_sha256": "05d1adf122241548f6e24ad5730c5b8ff57e238a8421e413f6ecdaf55c3a7c51",
       "source_sha256": "4b67f4a156dc8910cabd26899221932ca7c393ef4ed5936d6a92a3bbf5fb4db9",
-      "transform": "none"
+      "transform": "shared guide action affordance and start-page flow"
     },
     "guide/build.py": {
       "origin": "reviewed P1 export: guide/build.py",
-      "repo_sha256": "ccc20387cf4ab2c879c6e1ef42c23fe408df695d7734f453fc98e3d8e1fe6557",
+      "repo_sha256": "a17a79aae16bc1f124fe61d4b8ffa094e8113c22a7b82c74f129423bf192207b",
       "source_sha256": "ccc20387cf4ab2c879c6e1ef42c23fe408df695d7734f453fc98e3d8e1fe6557",
-      "transform": "none"
+      "transform": "shared guide action affordance and start-page flow"
     },
     "guide/content/admin.html": {
       "origin": "guide/content/admin.html",
@@ -645,9 +645,9 @@
     },
     "guide/content/start.html": {
       "origin": "guide/content/start.html",
-      "repo_sha256": "f217f2ecc64d885d98ef55385abee084c8beb038bdd94901eebddd7dcbaa08fb",
+      "repo_sha256": "3e037adb20a7e2d5193438be8ec6e06b3292d0990fc99a4788df660d63394352",
       "source_sha256": "f217f2ecc64d885d98ef55385abee084c8beb038bdd94901eebddd7dcbaa08fb",
-      "transform": "none"
+      "transform": "shared guide action affordance and start-page flow"
     },
     "guide/content/tech-intro.html": {
       "origin": "guide/content/tech-intro.html",
