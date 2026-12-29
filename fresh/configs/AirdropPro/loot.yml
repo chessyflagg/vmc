@@ -1,0 +1,273 @@
+tiers:
+  COMMON:
+    items:
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:iron_ingot
+      count: 16
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:gold_ingot
+      count: 12
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:diamond
+      count: 3
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:golden_apple
+      count: 3
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:ender_pearl
+      count: 6
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:experience_bottle
+      count: 6
+      components:
+        minecraft:lore: '[{color:"gray",italic:0b,text:"任务奖励专属 · 开启后固定获得 21 点经验"},{color:"dark_gray",italic:0b,text:"仅限任务奖励 · 同款可堆叠"}]'
+        minecraft:custom_name: '{color:"gold",italic:0b,text:"研究经验瓶"}'
+        minecraft:custom_data: '{PublicBukkitValues:{"wasteland:task_xp_bottle":"research"}}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:cooked_beef
+      count: 24
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:arrow
+      count: 32
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:emerald
+      count: 8
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:copper_ingot
+      count: 24
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:string
+      count: 16
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:spider_eye
+      count: 6
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:gunpowder
+      count: 8
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:bone
+      count: 12
+      schema_version: 1
+  RARE:
+    items:
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:diamond
+      count: 8
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_scrap
+      count: 3
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:golden_apple
+      count: 6
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:totem_of_undying
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:ender_pearl
+      count: 12
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:experience_bottle
+      count: 12
+      components:
+        minecraft:lore: '[{color:"gray",italic:0b,text:"任务奖励专属 · 开启后固定获得 21 点经验"},{color:"dark_gray",italic:0b,text:"仅限任务奖励 · 同款可堆叠"}]'
+        minecraft:custom_name: '{color:"gold",italic:0b,text:"研究经验瓶"}'
+        minecraft:custom_data: '{PublicBukkitValues:{"wasteland:task_xp_bottle":"research"}}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:firework_rocket
+      count: 16
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:diamond_sword
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Supply Blade",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:sharpness":4,"minecraft:unbreaking":3}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:diamond_pickaxe
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Supply Pickaxe",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:efficiency":4,"minecraft:unbreaking":3}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:copper_ingot
+      count: 48
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:blaze_powder
+      count: 6
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:string
+      count: 24
+      schema_version: 1
+  MYTHIC:
+    items:
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_ingot
+      count: 2
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:enchanted_golden_apple
+      count: 2
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:totem_of_undying
+      count: 2
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:diamond_block
+      count: 4
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_upgrade_smithing_template
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:beacon
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:shulker_box
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_sword
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:1b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Mythic Edge",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:sharpness":5}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_chestplate
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:1b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Mythic Aegis",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:protection":4,"minecraft:unbreaking":3}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:experience_bottle
+      count: 64
+      schema_version: 1
+  LEGENDARY:
+    items:
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_ingot
+      count: 4
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:enchanted_golden_apple
+      count: 4
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:totem_of_undying
+      count: 3
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:beacon
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:elytra
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:heavy_core
+      count: 1
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:mace
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:1b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Skybreaker",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:sharpness":5,"minecraft:unbreaking":3}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_sword
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:1b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Solaris Blade",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:looting":3,"minecraft:sharpness":5}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:netherite_helmet
+      count: 1
+      components:
+        minecraft:custom_name: '{extra:[{bold:1b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Crown of the Sky",underlined:0b}],text:""}'
+        minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":4}'
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:shulker_box
+      count: 2
+      schema_version: 1
+    - ==: org.bukkit.inventory.ItemStack
+      DataVersion: 5141
+      id: minecraft:experience_bottle
+      count: 64
+      schema_version: 1

@@ -1,0 +1,173 @@
+config-version: 3
+api:
+  rewards:
+    max-pending-per-player: 100
+placeholderapi:
+  parse-configured-text: false
+locale:
+  default: zh_cn
+  auto-detect-player-locale: true
+  command-syntax:
+    default: en
+    auto-detect-player-locale: true
+storage:
+  type: SQLITE
+breeding-quality:
+  enabled: false
+  generated-range:
+    min: 0.0
+    max: 100.0
+  offspring:
+    random-source: PARENT_AVERAGE
+    random-variation: 10.0
+    inheritance-weight: 70.0
+    high-quality-bonus-min-parent-quality: 60.0
+    high-quality-bonus-chance: 10.0
+    high-quality-bonus-amount: 10.0
+  outcome-boost:
+    enabled: true
+    unclaimed-parent-quality: 0.0
+    max-stat-boost-percent: 20.0
+    stat-multipliers:
+      speed: 1.0
+      jump: 1.0
+      health: 1.0
+random-mount-names:
+  enabled: false
+  names:
+  - Aurelius
+  - Silvermane
+  - Stormcrest
+  - Emberhoof
+  - Starfall
+  - Ironstride
+  - Moonwhisper
+  - Goldenvalor
+  - Shadowglen
+  - Nobleheart
+claim-limits:
+  default: 3
+horse-storage:
+  enabled: true
+  command-enabled: true
+  npc:
+    enabled: false
+  slots: 12
+mount-auto-save:
+  enabled: true
+  interval-minutes: 5
+market:
+  enabled: false
+  require-economy: true
+  command-enabled: false
+  vault-currency:
+    enabled: true
+    display-format-mode: PROVIDER
+    custom-format: $%amount%
+    amount-format: '#,##0.00'
+  npc:
+    enabled: false
+  listing-expiration-hours: 0
+  min-price: 1.0
+  max-price: 100000000.0
+  default-price: 1000.0
+  send-mailboxgui-money:
+    enabled: false
+    from: '&a&lNobleSteeds Market Payout'
+    message:
+    - <reset><gradient:#FF7A7A:#FFC07A><bold>Sale:</bold></gradient> <#FFAD91>%mount_name%
+    - <reset><gradient:#55B7FF:#83E8FF><bold>Buyer:</bold></gradient> <#A9DBFF>%buyer%
+    - <reset><gradient:#F2B84B:#FFE28A><bold>Payment:</bold></gradient> <#FFD76A>%payment%
+    - <reset><gradient:#B49BEF:#DCC8FF><bold>Receipt:</bold></gradient> <#C4CAD4>%transaction_id%
+    delay: 0
+item-currency:
+  enabled: false
+  item-amount: 5
+  custom-items: {}
+  send-mailboxgui-package: false
+  mailboxgui-package:
+    from: '&a&lNobleSteeds Market Payout'
+    message:
+    - <reset><gradient:#FF7A7A:#FFC07A><bold>Sale:</bold></gradient> <#FFAD91>%mount_name%
+    - <reset><gradient:#55B7FF:#83E8FF><bold>Buyer:</bold></gradient> <#A9DBFF>%buyer%
+    - <reset><gradient:#57C997:#B5ED82><bold>Payment:</bold></gradient> <#8AE0AA>%payment%
+    - <reset><gradient:#B49BEF:#DCC8FF><bold>Receipt:</bold></gradient> <#C4CAD4>%transaction_id%
+    delay: 0
+shop:
+  enabled: false
+  command-enabled: false
+  npc:
+    enabled: false
+  require-economy: true
+  min-price: 1.0
+  max-price: 100000000.0
+  default-price: 1000.0
+horse-management:
+  history-limit: 50
+  protection:
+    player-damage: false
+    allow-shared-player-damage: false
+    environmental-damage: false
+    stranger-interactions: true
+  summon-cooldown-seconds: 15
+  auto-stable:
+    enabled: false
+    queue-delay-ticks: 20
+  rename:
+    max-length: 32
+  revive:
+    enabled: true
+    cost:
+      enabled: false
+      base-price: 1000.0
+      score-scale: 1.0
+      min-price: 1.0
+      max-price: 100000000.0
+      rarity-multipliers:
+        common: 1.0
+        uncommon: 1.15
+        rare: 1.35
+        epic: 1.75
+        legendary: 2.25
+        mythic: 3.0
+rarity:
+  enabled: true
+  stat-ranges:
+    speed:
+      min: 0.1125
+      max: 0.3375
+    jump:
+      min: 0.4
+      max: 1.0
+    health:
+      min: 15.0
+      max: 60.0
+  weights:
+    speed: 40.0
+    jump: 35.0
+    health: 25.0
+  tiers:
+    common:
+      display-name: '&7Common'
+      min-score: 0.0
+    uncommon:
+      display-name: '&aUncommon'
+      min-score: 21.0
+    rare:
+      display-name: '&9Rare'
+      min-score: 41.0
+    epic:
+      display-name: '&5Epic'
+      min-score: 61.0
+    legendary:
+      display-name: '&6Legendary'
+      min-score: 81.0
+    mythic:
+      display-name: '&dMythic'
+      min-score: 95.0
+updates:
+  enabled: false
+  check-on-startup: false
+  notify-admins-on-join: false
+  notify-permission: noblesteeds.admin
+  channel: release

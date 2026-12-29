@@ -1,0 +1,39 @@
+_version: 32
+chunk-loading-advanced:
+  auto-config-send-distance: true
+  player-max-concurrent-chunk-generates: 0
+  player-max-concurrent-chunk-loads: 0
+chunk-loading-basic:
+  player-max-chunk-generate-rate: -1.0
+  player-max-chunk-load-rate: 100.0
+  player-max-chunk-send-rate: 75.0
+chunk-system:
+  io-threads: -1
+  plugin-loaded-chunk-timeout: 600
+  worker-threads: -1
+collisions:
+  enable-player-collisions: true
+packet-limiter:
+  all-packets:
+    action: KICK
+    interval: 7.0
+    max-packet-rate: 500.0
+  kick-message: <red><lang:disconnect.exceeded_packet_rate>
+  overrides:
+    minecraft:place_recipe:
+      action: DROP
+      interval: 4.0
+      max-packet-rate: 5.0
+spam-limiter:
+  commands:
+    enabled: false
+    exclusions:
+    - /skill
+  incoming-packet-threshold: 300
+  recipe-spam-increment: 1
+  recipe-spam-limit: 20
+  tab-spam-increment: 1
+  tab-spam-limit: 500
+spark:
+  enable-immediately: false
+  enabled: true

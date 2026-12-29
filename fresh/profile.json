@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "status": "static-template-candidate",
+  "profile": "fresh-c1",
+  "season_id": "p3_revival_20261227",
+  "reward_sha256": "fea2999ca8eb04a3863386b2c542f9a3f261cffc438c2fb76d4e1c0ce8e4b504",
+  "world": "wasteland",
+  "scene_npc_ids": [
+    "4945149a-c788-4cb8-81d3-602d89aaa304",
+    "4ddd9584-09b1-51b1-b45a-860890bdd993",
+    "720e74d0-5827-4bd2-881c-ed7154d3674b",
+    "73b3284e-f8f1-41fc-80c9-3c19124cc461",
+    "adccef53-bdf9-49e4-a16f-e5cf72993a4e"
+  ],
+  "activation_flags": {
+    "armed": true,
+    "p2a-rewards-enabled": true,
+    "p2a-rewards-initialized": false,
+    "season-production-active": true
+  },
+  "files": [
+    {
+      "source": "fresh/catalog/era1-production-candidate.json",
+      "target": "plugins/WastelandProgression/p3-season/era1-production-candidate.json",
+      "sha256": "1258112bb7187678df6aa7dfbe2a1c55c238d898c560aa8af7de23551564f22d",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/full-season-candidate.json",
+      "target": "plugins/WastelandProgression/p3-season/full-season-candidate.json",
+      "sha256": "5b1ec5753aecdd6e21bca9c5c9678959d3c3d2e98975bfbe3cacbda36f7a3c97",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C10-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C10-CANONICAL-SOURCE.json",
+      "sha256": "f90cd785238e18c3df912464ea6b66cf140c872b486938a3e7f347af96b74813",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C11-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C11-CANONICAL-SOURCE.json",
+      "sha256": "3a88e74f04f2171eb0dc35d5c69764e12564b9745b46ddd882fe6e12e077d889",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C12-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C12-CANONICAL-SOURCE.json",
+      "sha256": "4cc6d93cf8bc3d721eddb62bd34f60fcb698650bc61ad67f258d74fe4f44356b",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C13-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C13-CANONICAL-SOURCE.json",
+      "sha256": "e2516793baf9e73c723119de9a090745705f075c3248d9ff3d770dd8c625c666",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C14-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C14-CANONICAL-SOURCE.json",
+      "sha256": "589375757bc4c0eedb70aa331516b2aa03f90cae866b008bb1173073a67f12a0",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C15-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C15-CANONICAL-SOURCE.json",
+      "sha256": "164bfcab899daf5fd3b0b03fa149d2b02b79a6f2e0322db57ec95ee3d5e7702f",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C16-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C16-CANONICAL-SOURCE.json",
+      "sha256": "961f77acbdf4451cab399455f0d697fc55685a2c13b5da1b86eabca9b2fd1b66",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C7-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C7-CANONICAL-SOURCE.json",
+      "sha256": "d0097525ec282131f97d87be0c877f887a8aca28ff2aae7d21a332e658e8465f",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C8-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C8-CANONICAL-SOURCE.json",
+      "sha256": "ff3027b66bfa60253bd02e8a8c0600502c31be4353f698e194fe6d3ed0cf53ac",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/packets/C9-CANONICAL-SOURCE.json",
+      "target": "plugins/WastelandProgression/p3-season/packets/C9-CANONICAL-SOURCE.json",
+      "sha256": "bbd14282e393cb09476e2bd1d08aded4599f17670467822be8b024e1a091d381",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/site-bindings.lines",
+      "target": "plugins/WastelandProgression/p3-season/site-bindings.lines",
+      "sha256": "2e42391231429d2fcdb9956d98f3ed6a5954406019761eb6e018f6a98a27e59a",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/routes.lines",
+      "target": "plugins/WastelandProgression/p3-season/routes.lines",
+      "sha256": "336db8ad4bd7b9e51e4e1fd580238c03b71884ac6eb59bda93d05d2fc120d4da",
+      "kind": "static-catalog",
+      "origin": "approved static gameplay catalog"
+    },
+    {
+      "source": "fresh/catalog/approved-rewards.json",
+      "target": "plugins/WastelandProgression/p3-season/approved-rewards.json",
+      "sha256": "fea2999ca8eb04a3863386b2c542f9a3f261cffc438c2fb76d4e1c0ce8e4b504",
+      "kind": "fresh-base-catalog",
+      "origin": "effective approved reward catalog, no historical compensation"
+    },
+    {
+      "source": "rules/calendar.yml",
+      "target": "plugins/WastelandProgression/calendar.yml",
+      "sha256": "2c76cad1454b0179c3cdc5c60d0a658de7327b32f1a874de11001fdd62db21fe",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/campaign.tsv",
+      "target": "plugins/WastelandProgression/campaign.tsv",
+      "sha256": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/difficulty-profiles.yml",
+      "target": "plugins/WastelandProgression/difficulty-profiles.yml",
+      "sha256": "541601685bbfd56a8fbdfccff12bf3263e0661ac6d97fb5de866050deaba581b",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/event-rules.yml",
+      "target": "plugins/WastelandProgression/event-rules.yml",
+      "sha256": "4cef839d4c257e9cfd29508c48ba2280db5e6869459b92cbba0221c51cc3d54e",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/expeditions.yml",
+      "target": "plugins/WastelandProgression/expeditions.yml",
+      "sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/loop-rewards.yml",
+      "target": "plugins/WastelandProgression/loop-rewards.yml",
+      "sha256": "6383767e0d73d94f824d4388ffc58e2b0b91362bfd40b4bf76760617295f5b3e",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/regions.yml",
+      "target": "plugins/WastelandProgression/regions.yml",
+      "sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "rules/rotation.yml",
+      "target": "plugins/WastelandProgression/rotation.yml",
+      "sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "kind": "shared-rule",
+      "origin": "existing canonical repository rule"
+    },
+    {
+      "source": "guide/content/p3-plan.json",
+      "target": "plugins/WastelandProgression/p3-season/public-plan.json",
+      "sha256": "5e97f3466c332c99cebf6a21ddebd91dc5497db38739e3eed0e09c1a0f317428",
+      "kind": "shared-public-rule",
+      "origin": "existing guide catalog"
+    },
+    {
+      "source": "fresh/configs/WastelandProgression/config.yml",
+      "target": "plugins/WastelandProgression/config.yml",
+      "sha256": "eae876809634527923762a9a0be6cd8459b88f54486df0308edf9911645767fb",
+      "kind": "staged-config",
+      "origin": "live gameplay settings, activation off, dates reset"
+    },
+    {
+      "source": "fresh/configs/Quests/storage/quests.yml",
+      "target": "plugins/Quests/storage/quests.yml",
+      "sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Quests/config.yml",
+      "target": "plugins/Quests/config.yml",
+      "sha256": "f056dabbeb0e61c1e652719e7b6da1a9be12c9d96983437c0de43aa376dd2851",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/xApocalypse/config.yml",
+      "target": "plugins/xApocalypse/config.yml",
+      "sha256": "04f2f5bac4bb6ddd8bb0b6f3e18c3ef6f73da3c0f032e8199859421f15597e46",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/xApocalypse/infection.yml",
+      "target": "plugins/xApocalypse/infection.yml",
+      "sha256": "a078efe37e51b2d2f83720121939aa94b0581922246c293346cb4542143a66f8",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Slimefun/Researches.yml",
+      "target": "plugins/Slimefun/Researches.yml",
+      "sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Slimefun/Items.yml",
+      "target": "plugins/Slimefun/Items.yml",
+      "sha256": "3d6bbc21fdc2caea426ff41082e74b2bfb12ab9abf63370b2997713ce8d6ad07",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Slimefun/config.yml",
+      "target": "plugins/Slimefun/config.yml",
+      "sha256": "23b77b90ddf709ecefef1c4590d8d2abb3b209c8dd17a7bb83a725d349a53359",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Slimefun/CraftingRestrictions.yml",
+      "target": "plugins/Slimefun/CraftingRestrictions.yml",
+      "sha256": "75b036777a31fc529ea8575d16fc7c7ef9d4b06a99baed882b582d00e7395753",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/Slimefun/enhanced-guide.yml",
+      "target": "plugins/Slimefun/enhanced-guide.yml",
+      "sha256": "edcc712b18f60aa39605e8e27f576e1e464ce7f502ec906d166eef5658cf2f5a",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/LandClaimPlugin/config.yml",
+      "target": "plugins/LandClaimPlugin/config.yml",
+      "sha256": "a779793a138dd19cb635f4455f5e266d57ab0589bab2c7eb57ebbf416c1ae434",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/TPHandler/config.yml",
+      "target": "plugins/TPHandler/config.yml",
+      "sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/AirdropPro/config.yml",
+      "target": "plugins/AirdropPro/config.yml",
+      "sha256": "3e7fc2ba354c37c56523a9a37bb27236553c6cd916916b60692d05fa1eee3080",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/AirdropPro/loot.yml",
+      "target": "plugins/AirdropPro/loot.yml",
+      "sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/PatsPets/config.yml",
+      "target": "plugins/PatsPets/config.yml",
+      "sha256": "8bdb8a50c4c915fc270882cb9f001a18fa203031bf39cf30d0f77ca46985e2ec",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/NobleSteeds/config.yml",
+      "target": "plugins/NobleSteeds/config.yml",
+      "sha256": "7c5fd083bd28dcacadd0072f9c31861d1f9d0f00acf1b774124b334c83a2eb0b",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/configs/DefCoreLib/config.yml",
+      "target": "plugins/DefCoreLib/config.yml",
+      "sha256": "7daa33d1dcfb71ffcf72e9e9c621f312f5328010ed7ba9ad9110438cbf626412",
+      "kind": "static-config",
+      "origin": "gameplay configuration; external storage/credentials excluded"
+    },
+    {
+      "source": "fresh/scene/npcs.yml",
+      "target": "plugins/FancyNpcs/npcs.yml",
+      "sha256": "0657a8c903a7f563dc619f0005ff03559703f5ca71721d56c5460693881b815e",
+      "kind": "scene-template",
+      "origin": "fixed named NPC scene identities; skin omitted, console creator"
+    },
+    {
+      "source": "fresh/configs/Paper/paper-world-defaults.yml",
+      "target": "config/paper-world-defaults.yml",
+      "sha256": "4b38cd5c9613c50e7200678054bdeef889e0869db23e37e5248266a68c977be4",
+      "kind": "platform-template",
+      "origin": "safe gameplay and performance settings only"
+    },
+    {
+      "source": "fresh/configs/Paper/paper-global.yml",
+      "target": "config/paper-global.yml",
+      "sha256": "8ecc957ee935c66e33ea45feb4bd417fdde99d4aa88a2435a8c782796b895bfa",
+      "kind": "platform-template",
+      "origin": "safe gameplay and performance settings only"
+    },
+    {
+      "source": "fresh/configs/server.properties",
+      "target": "server.properties",
+      "sha256": "1ca928de339b87c8a305d71b3f56257a01a3ce71d84cb8f4889b31764b3ce1d6",
+      "kind": "platform-template",
+      "origin": "approved parameters, new independent seed, no live connection settings"
+    },
+    {
+      "source": "ops/permissions.yml",
+      "target": "permissions.yml",
+      "sha256": "c6eeb31904b7d97da607c4436aebf5d2c305e8723722ee9302f18a1d5a182011",
+      "kind": "shared-config",
+      "origin": "repository permission/command conventions"
+    },
+    {
+      "source": "ops/commands.yml",
+      "target": "commands.yml",
+      "sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
+      "kind": "shared-config",
+      "origin": "repository permission/command conventions"
+    },
+    {
+      "source": "fresh/configs/BlueMap/core.conf",
+      "target": "plugins/BlueMap/core.conf",
+      "sha256": "d1c5fdfa472d0de6b46e891a6bfcf8ea5ad2b247c4767c4a0140c018e6e3115f",
+      "kind": "safe-service-default",
+      "origin": "new instance local network default; owner explicitly configures public service"
+    },
+    {
+      "source": "fresh/configs/BlueMap/webserver.conf",
+      "target": "plugins/BlueMap/webserver.conf",
+      "sha256": "380cd8b89b33bf3adf46afe5b0886c3e35e7289bd7c866c7ef89f9931cddaf73",
+      "kind": "safe-service-default",
+      "origin": "new instance local network default; owner explicitly configures public service"
+    },
+    {
+      "source": "fresh/configs/voicechat/voicechat-server.properties",
+      "target": "plugins/voicechat/voicechat-server.properties",
+      "sha256": "802ca4f94cbd8f45b7d47830651e14283a890ff7e3740adf922d23d5d145ec6b",
+      "kind": "safe-service-default",
+      "origin": "new instance local network default; owner explicitly configures public service"
+    }
+  ],
+  "requires_runtime_validation": [
+    "fresh world site geometry and NPC placement",
+    "empty legacy + season activation",
+    "authorized translation resources, third-party dependencies",
+    "non-OP first chapter representative path"
+  ],
+  "authorized_locale_resources": {
+    "locales/zh_cn.json": "69aaf9e1ad34febf3523c70e1c49f129e4f9017b7f248df3e9019ec932298c4d",
+    "english.generated.json": "01fdd4243aa5781e9846d77c8d738f4fa4143eb245ec12312fdb6c502e08b6c2",
+    "reference.json": "da53615d038919caacb24cc785c1d0041b99dd6b2419a4af3149c09ae7578240"
+  }
+}

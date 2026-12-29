@@ -1,0 +1,61 @@
+locale: zh_CN
+economy:
+  mode: AUTO
+  priority:
+  - MULTIBANK
+  - VAULT
+  multibank:
+    required: false
+  vault:
+    required: false
+teleport:
+  warmup-seconds: 5
+  cancel-on-move: true
+  cancel-on-damage: true
+  cancel-on-combat: true
+  movement-strict: EXACT
+  feedback:
+    mode: BOSSBAR
+    bossbar:
+      color: BLUE
+      style: SOLID
+bypass:
+  enabled: true
+home:
+  enabled: false
+  sethome:
+    free-sets: 5
+    cost-after-free: 250.0
+tpa:
+  enabled: true
+  cost: 0
+  request-timeout-seconds: 60
+  cooldown-seconds: 180
+  charge-on-request: false
+  refund-on-deny: true
+  accept-countdown-seconds: 0
+  warmup-seconds: 5
+  show-bossbar-both: true
+combatlog:
+  deny-if-in-combat: true
+  cancel-if-enters-combat-during-warmup: true
+  deny-tpaccept-if-target-in-combat: true
+  cancel-if-target-enters-combat-during-warmup: true
+deathchestTeleport:
+  enabled: false
+  cost: 2000.0
+  offerExpiryMinutes: 20
+  postDeathWaitSeconds: 60
+  notifyNoChest: false
+  command:
+    preferDeathchestTp: true
+    fallbackCommand: /tph dc
+  bossbar:
+    enabled: true
+    color: BLUE
+    updateTicks: 20
+    title: '&eDeathChest TP available in &b{time}s'
+  restrictions:
+    requireNotInCombat: true
+    warmupSeconds: 0
+    cancelOnMove: false

@@ -1,0 +1,15 @@
+npc_survivor_liaison|wasteland,11.5,72,13.5|read_only_liaison|4945149a-c788-4cb8-81d3-602d89aaa304|4945149a-c788-4cb8-81d3-602d89aaa304
+npc_signal_terminal|wasteland,36.5,72,36.5|old_signal_station|4ddd9584-09b1-51b1-b45a-860890bdd993|4ddd9584-09b1-51b1-b45a-860890bdd993
+candidate_w1_west_hub|wasteland,-53,76,34|candidate_w1_west_hub|-|-
+TBD_FIELD_SURVEY_ENGINEER_NPC|wasteland,-52.5,76,33.5|candidate_w1_west_hub|73b3284e-f8f1-41fc-80c9-3c19124cc461|73b3284e-f8f1-41fc-80c9-3c19124cc461
+TBD_FIELD_SURVEY_MEDIC_NPC|wasteland,-53.5,76,34.5|candidate_w1_west_hub|adccef53-bdf9-49e4-a16f-e5cf72993a4e|adccef53-bdf9-49e4-a16f-e5cf72993a4e
+TBD_FIELD_SURVEY_C10_NETWORK_HUB|wasteland,-53,76,34|candidate_w1_west_hub|-|-
+TBD_FIELD_SURVEY_MINE_GUIDE_NPC|wasteland,-167.5,107,-172.5|p3_north_mine_entry|720e74d0-5827-4bd2-881c-ed7154d3674b|720e74d0-5827-4bd2-881c-ed7154d3674b
+TBD_FIELD_SURVEY_FROZEN_MINE_SITE|wasteland,-168,107,-172|p3_north_mine_entry|-|-
+TBD_FIELD_SURVEY_FROZEN_MINE_NODES|wasteland,-168,107,-172|p3_north_mine_entry|-|-
+TBD_FIELD_SURVEY_C12_LEG1_NODE|wasteland,104,62,76|p3_fleet_leg1|-|-
+TBD_FIELD_SURVEY_C12_LEG2_NODE|wasteland,192,62,100|p3_fleet_leg2|-|-
+TBD_FIELD_SURVEY_C12_RELAY_ROUTE|wasteland,200,62,124|p3_fleet_relay|-|-
+TBD_FIELD_SURVEY_C15_SIGNAL_EXT|wasteland,208,65,166|p3_signal_extension|-|-
+TBD_FIELD_SURVEY_C15_MINE_EXT|wasteland,-144,106,-184|p3_north_mine_extension|-|-
+TBD_FIELD_SURVEY_C16_DAWN_MONUMENT|wasteland,246,66,190|p3_dawn_monument|-|-

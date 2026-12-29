@@ -1,0 +1,140 @@
+armed: false
+world: wasteland
+supply:
+  enabled: true
+monument:
+  enabled: true
+  x: 10
+  y: 73
+  z: 12
+p2a-rewards-enabled: false
+p2a-rewards-initialized: false
+chapter-pressure-enabled: true
+spawn-farm-balance-enabled: true
+activity-bonus-enabled: true
+defense-events-enabled: true
+season-production-active: false
+season-production-c4-defense-site: candidate_s1_se_relay
+season-production-era1-content-json: p3-season/era1-production-candidate.json
+season-production-c1-npc-id: 4945149a-c788-4cb8-81d3-602d89aaa304
+season-production-c3-medic-npc-id: adccef53-bdf9-49e4-a16f-e5cf72993a4e
+season-production-c3-medical-native: true
+season-production-c2-dock: 84,64,39
+season-production-c2-granary: -53,76,34
+season-production-c3-medic: -53,76,34
+season-production-c3-recon: 77,64,39
+season-production-c3-triage: -53,76,34
+season-production-c4-terminal-npc-id: 4ddd9584-09b1-51b1-b45a-860890bdd993
+season-production-c4-anchor-dock: BARREL,84,64,39
+season-production-c4-anchor-east-camp-a: CAMPFIRE,59,62,43
+season-production-c4-anchor-east-camp-b: CAMPFIRE,77,64,39
+season-production-c4-relay-anchor: 190,64,158
+season-production-c4-team-facility: ''
+season-production-c4-team-representative: ''
+season-production-c4-team-members: ''
+season-production-c5-candidate-json: plugins/WastelandProgression/p3-season/full-season-candidate.json
+season-production-c5-engineer-npc-id: 73b3284e-f8f1-41fc-80c9-3c19124cc461
+season-production-c5-engineer-location: -52.5,76,33.5
+season-production-c5-workshop-site: -53,76,34
+season-production-c5-team-furnace: wasteland,-58,76,33,ELECTRIC_FURNACE,p3_industry
+season-production-c5-team-grinder: wasteland,-57,76,33,ELECTRIC_ORE_GRINDER,p3_industry
+season-production-c5-team-representative: ''
+season-production-c5-team-members: ''
+season-production-c5-furnace-recipes: RAW_IRON>IRON_INGOT;RAW_COPPER>COPPER_INGOT;RAW_GOLD>GOLD_INGOT
+season-production-c5-grinder-recipes: RAW_IRON>SF:IRON_DUST;RAW_COPPER>SF:COPPER_DUST;RAW_GOLD>SF:GOLD_DUST
+season-production-c6-candidate-json: plugins/WastelandProgression/p3-season/full-season-candidate.json
+season-production-c6-engineer-npc-id: 73b3284e-f8f1-41fc-80c9-3c19124cc461
+season-production-c6-engineer-location: -52.5,76,33.5
+season-production-c6-hub-site: -53,76,34
+season-production-c6-terminal-site: 36.5,72,36.5
+season-production-c6-coal-generator: wasteland,-58,76,34,COAL_GENERATOR,p3_power
+season-production-c6-energy-regulator: wasteland,-57,76,34,ENERGY_REGULATOR,p3_power
+season-production-c6-team-representative: ''
+season-production-c6-team-members: ''
+season-production-c6-lantern-zone: -56,76,35,-50,79,39
+season-production-c7-source-json: plugins/WastelandProgression/p3-season/packets/C7-CANONICAL-SOURCE.json
+season-production-c7-full-season-json: plugins/WastelandProgression/p3-season/full-season-candidate.json
+season-production-c7-medic-npc-id: adccef53-bdf9-49e4-a16f-e5cf72993a4e
+season-production-c7-medic-npc-uuid: adccef53-bdf9-49e4-a16f-e5cf72993a4e
+season-production-c7-medic-location: -53.5,76,34.5
+season-production-c7-hub-site: -53,76,34
+season-production-c7-east-camp-a-site: 59,62,43
+season-production-c8-source-json: plugins/WastelandProgression/p3-season/packets/C8-CANONICAL-SOURCE.json
+season-production-c8-full-season-json: plugins/WastelandProgression/p3-season/full-season-candidate.json
+season-production-land-rewards: true
+season-production-c4-vanilla-route: true
+season-production-c4-vanilla-furnaces:
+- era1_c4_public_furnace_s1|wasteland,188,64,157|p3_relay_order|RAW_IRON|IRON_INGOT
+season-production-later-native: true
+season-production-later-combat-native: true
+season-production-later-auto-progress: true
+season-production-later-medical-enabled: true
+season-production-later-canonical-source-dir: plugins/WastelandProgression/p3-season/packets
+season-production-later-full-season-json: plugins/WastelandProgression/p3-season/full-season-candidate.json
+season-production-later-site-bindings:
+- npc_survivor_liaison|wasteland,11.5,72,13.5|read_only_liaison|4945149a-c788-4cb8-81d3-602d89aaa304|4945149a-c788-4cb8-81d3-602d89aaa304
+- npc_signal_terminal|wasteland,36.5,72,36.5|old_signal_station|4ddd9584-09b1-51b1-b45a-860890bdd993|4ddd9584-09b1-51b1-b45a-860890bdd993
+- candidate_w1_west_hub|wasteland,-53,76,34|candidate_w1_west_hub|-|-
+- TBD_FIELD_SURVEY_ENGINEER_NPC|wasteland,-52.5,76,33.5|candidate_w1_west_hub|73b3284e-f8f1-41fc-80c9-3c19124cc461|73b3284e-f8f1-41fc-80c9-3c19124cc461
+- TBD_FIELD_SURVEY_MEDIC_NPC|wasteland,-53.5,76,34.5|candidate_w1_west_hub|adccef53-bdf9-49e4-a16f-e5cf72993a4e|adccef53-bdf9-49e4-a16f-e5cf72993a4e
+- TBD_FIELD_SURVEY_C10_NETWORK_HUB|wasteland,-53,76,34|candidate_w1_west_hub|-|-
+- TBD_FIELD_SURVEY_MINE_GUIDE_NPC|wasteland,-167.5,107,-172.5|p3_north_mine_entry|720e74d0-5827-4bd2-881c-ed7154d3674b|720e74d0-5827-4bd2-881c-ed7154d3674b
+- TBD_FIELD_SURVEY_FROZEN_MINE_SITE|wasteland,-168,107,-172|p3_north_mine_entry|-|-
+- TBD_FIELD_SURVEY_FROZEN_MINE_NODES|wasteland,-168,107,-172|p3_north_mine_entry|-|-
+- TBD_FIELD_SURVEY_C12_LEG1_NODE|wasteland,104,62,76|p3_fleet_leg1|-|-
+- TBD_FIELD_SURVEY_C12_LEG2_NODE|wasteland,192,62,100|p3_fleet_leg2|-|-
+- TBD_FIELD_SURVEY_C12_RELAY_ROUTE|wasteland,200,62,124|p3_fleet_relay|-|-
+- TBD_FIELD_SURVEY_C15_SIGNAL_EXT|wasteland,208,65,166|p3_signal_extension|-|-
+- TBD_FIELD_SURVEY_C15_MINE_EXT|wasteland,-144,106,-184|p3_north_mine_extension|-|-
+- TBD_FIELD_SURVEY_C16_DAWN_MONUMENT|wasteland,246,66,190|p3_dawn_monument|-|-
+season-production-later-node-markers:
+- TBD_FIELD_SURVEY_FROZEN_MINE_NODES|n1|BLOCK|LODESTONE|-|wasteland,-170,107,-172
+- TBD_FIELD_SURVEY_FROZEN_MINE_NODES|n2|BLOCK|CHISELED_STONE_BRICKS|-|wasteland,-166,107,-172
+- TBD_FIELD_SURVEY_FROZEN_MINE_NODES|n3|BLOCK|CRACKED_STONE_BRICKS|-|wasteland,-169,107,-173
+- TBD_FIELD_SURVEY_C15_SIGNAL_EXT|signal1|BLOCK|CHISELED_STONE_BRICKS|-|wasteland,208,65,166
+- TBD_FIELD_SURVEY_C15_MINE_EXT|mine1|BLOCK|LODESTONE|-|wasteland,-144,106,-184
+season-production-later-team-facilities:
+- c9_team_washer_order|wasteland,-60,76,34|ELECTRIC_DUST_WASHER|p3_supply|SELF|-
+- c9_team_ingot_factory_order|wasteland,-60,76,35|ELECTRIC_INGOT_FACTORY|p3_supply|SELF|-
+season-production-later-washer-recipes: SAND>SF:SALT;SF:PULVERIZED_ORE>SF:PURE_ORE_CLUSTER
+season-production-later-ingot-factory-recipes: SF:IRON_DUST>IRON_INGOT;SF:COPPER_DUST>SF:COPPER_INGOT;SF:GOLD_DUST>SF:GOLD_4K
+season-production-later-route-geometry:
+- c12_boat_route_fleet_leg|104,62,76,8;136,62,84,10;176,62,84,10;192,62,100,10;200,62,124,10|88,204,60,140,55,72|152,62,96|24,96,1
+- c12_voyage_patrol|104,62,76,8;136,62,84,10;176,62,84,10;192,62,100,10;200,62,124,10|88,204,60,140,55,72|152,62,96|24,96,1
+season-production-later-c10-network-window: wasteland|TBD_FIELD_SURVEY_C10_NETWORK_HUB|c10_auto_craft_batch_proof|SELF|CONTROLLER:NTW_CONTROLLER:-55,76,37;AUTO_CRAFTER:NTW_AUTO_CRAFTER:-54,76,37;CELL:NTW_CELL:-53,76,37;VIEWER:NTW_EXPANSION_ITEM_FLOW_VIEWER:-52,76,37
+season-production-later-c13-energy-window: wasteland|candidate_w1_west_hub|c13_grid_sustained_load_proof|SELF|COAL_GENERATOR:COAL_GENERATOR:-58,75,44;SOLAR_GENERATOR:SOLAR_GENERATOR:-56,75,44;ENERGY_REGULATOR:ENERGY_REGULATOR:-57,75,44;CONSUMER:ELECTRIC_FURNACE:-58,75,43;CAPACITOR:NTW_CAPACITOR_1:-56,75,43
+season-production-era-rank-rewards: true
+season-production-travel-coupons: true
+season-production-public-route-sites:
+- signal|old_signal_station|旧信号站|4ddd9584-09b1-51b1-b45a-860890bdd993|36.5|72|36.5
+- west_hub|candidate_w1_west_hub|西部复兴工坊|73b3284e-f8f1-41fc-80c9-3c19124cc461|-52.5|76|33.5
+- north_mine|p3_north_mine_entry|北部矿区前哨|720e74d0-5827-4bd2-881c-ed7154d3674b|-167.5|107|-172.5
+- se_relay|candidate_s1_se_relay|东南应急哨站|-|190|64|158
+- signal_extension|p3_signal_extension|远征信号节点|-|208|65|166
+- mine_extension|p3_north_mine_extension|北部远征采样点|-|-144|106|-184
+- dawn|p3_dawn_monument|黎明纪念广场|-|246|66|190
+season-production-tpa-coupon-enabled: true
+season-production-roaming-enabled: true
+season-production-honors-enabled: true
+season-production-honor-pet-enabled: true
+season-production-daily-coupons-enabled: true
+season-production-daily-coupons-start-ms: 0
+loop-rewards-enabled: true
+loop-reward-coupons-enabled: true
+combat-loot-enabled: true
+combat-loot-daily-cap: 40
+combat-loot-elite-daily-cap: 12
+season-production-mount-rewards: true
+season-production-mount-recovery: true
+season-honor-cosmetic-particles-enabled: true
+player-nickname-enabled: true
+player-nickname-cooldown-hours: 72
+season-optional-bounties-v1-enabled: true
+p4-world-rewards-enabled: true
+p4-world-reward-v4-enabled: true
+p4-world-reward-v4-base-for-future: false
+qa-p4-world-reward-v4-enabled: false
+qa-p4-world-reward-v4-base-for-future: false
+activity-policy-v1-enabled: true
+instant-tpa-coupon-enabled: true
+instant-route-coupon-enabled: true

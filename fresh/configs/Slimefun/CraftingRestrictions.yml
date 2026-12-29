@@ -1,0 +1,6 @@
+enabled: true
+default-message: '&cCrafting is disabled for %item%!'
+items:
+  FLIGHT_GEM:
+    crafting-enabled: false
+    message: '&6Flight Gems can only be earned through server rewards!'

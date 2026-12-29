@@ -100,6 +100,14 @@ public final class P4WorldRewardPolicy {
     public String seasonId(){return root.get("seasonId").getAsString();}
     public String chapterJson(int ch){return chapter(ch).toString();}
     public Map<String,Integer> ordinaryPack(int ch){return asXp(items(chapter(ch),"ordinaryIfAbsent"),21);}
+    /** Earliest chapter whose frozen policy has a full prospective tier table (not just historic compensation). */
+    public int firstFullTierChapter() {
+        for(int ch=1;ch<=16;ch++){
+            JsonElement tier=chapter(ch).get("tierCombined");
+            if(tier!=null&&tier.isJsonObject())return ch;
+        }
+        return 17;
+    }
     private JsonObject chapter(int ch) {
         if(ch<1||ch>16)throw new IllegalArgumentException("bad chapter");
         JsonObject o=root.getAsJsonArray("chapters").get(ch-1).getAsJsonObject();

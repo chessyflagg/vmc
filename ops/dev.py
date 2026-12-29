@@ -241,7 +241,9 @@ def select(paths):
     checks=set()
     for p in paths:
         if p.startswith("packs/"):checks.add("packs")
-        elif p.startswith(("rules/","guide/")):checks.add("guide")
+        elif p.startswith("fresh/"):checks.add("fresh")
+        elif p.startswith("rules/") or p=="guide/content/p3-plan.json":checks.update(("guide","fresh"))
+        elif p.startswith("guide/"):checks.add("guide")
         elif p.startswith(("plugins/tp-guard/","locale/","build/optional-")):checks.add("extras")
         elif p.startswith(("plugins/","build/","examples/")):checks.add("core")
         elif p.startswith(("dev/","ops/","patches/")):checks.add("tools")
@@ -266,6 +268,7 @@ def check(a):
         import ast
         for path in [* (ROOT/"ops").glob("*.py"), *(ROOT/"dev").glob("*.py")]:ast.parse(path.read_bytes(),filename=str(path))
         print("TOOLS_SYNTAX_OK")
+    if "fresh" in selected:invoke("fresh/profile_check.py")
     if "guide" in selected:
         yaml_module();invoke("guide/test_demo.py")
     with tempfile.TemporaryDirectory(prefix="vmc-dev-check-") as t:
@@ -308,7 +311,7 @@ def parser():
     v.add_argument("--root",type=Path,required=True);v.add_argument("--jdk",type=Path);v.add_argument("--heap-mib",type=int,default=2048)
     v.add_argument("--dry-run",action="store_true");v.set_defaults(fn=server)
     c=sub.add_parser("check",help="select checks based on source changes or explicitly")
-    c.add_argument("--type",action="append",choices=("auto","docs","guide","core","extras","packs","tools"))
+    c.add_argument("--type",action="append",choices=("auto","docs","guide","core","extras","packs","tools","fresh"))
     c.add_argument("--base");c.add_argument("--root",type=Path);c.add_argument("--jdk",type=Path);c.add_argument("--assets",type=Path,action="append",default=[])
     c.add_argument("--extra-modules",nargs="+",choices=("tp-guard","guide-locale","mechanical-locale"),default=None)
     c.add_argument("--progression-jar",type=Path)

@@ -1,0 +1,65 @@
+enabled: false
+titles:
+  survival: '&2&lSlimefun Legacy Guide'
+  cheat: '&c&lSlimefun Guide &4(Cheat Mode)'
+  search: '&2&lSearch &8- &f%query%'
+  bookmarks: '&6&lBookmarked Items'
+features:
+  bookmarks: true
+  smart-search: true
+  display-item-id: true
+  display-addon: true
+  recipe-usages:
+    enabled: true
+    index-items-per-tick: 6
+    index-budget-micros: 1500
+  machine-recipes:
+    enabled: true
+  machine-input-fill:
+    enabled: true
+    target-range: 6
+    maximum-sets: 64
+    close-guide-on-success: true
+  recipe-fill:
+    enabled: true
+    target-range: 6
+    maximum-sets: 64
+    session-seconds: 120
+    close-guide-on-success: true
+    unordered-machines: true
+    ancient-altar:
+      enabled: true
+      prepare-catalyst-in-hand: true
+      activation-lock-seconds: 15
+    missing-report:
+      maximum-lore-lines: 4
+      show-sub-recipe-hints: true
+format:
+  main:
+  - BTBBBBRSB
+  - GGGGGGGGG
+  - GGGGGGGGG
+  - GGGGGGGGG
+  - GGGGGGGGG
+  - BPBBCBBNB
+  group:
+  - BbBBBBRSB
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - BPBBCBBNB
+  search:
+  - BbBBBBRSB
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - BPBBCBBNB
+  bookmarks:
+  - BbBBBBRSB
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - iiiiiiiii
+  - BPBBBBBNB

@@ -7,16 +7,34 @@
       "source_sha256": "979ba69c23b9f7ec1ef4d4c3a992e6d1ca9706c443c50ba9bc1e4ed072ccb5c3",
       "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     },
+    "CONTRIBUTING.md": {
+      "origin": "authored collaboration maintenance entry",
+      "repo_sha256": "22e8931d75644d2e0bb2bbb521997be0d56681be0602abf8da3e18553e2b9154",
+      "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
+      "transform": "fresh profile compatible initialization / documentation"
+    },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "ad984c8bae3d2576c01480cb962d6a01647cefeddf576588681a55e80073706b",
+      "repo_sha256": "3e618bfaeef394f089dc743370610bec6051fd5a176c4b7baeb3eeff261e8b80",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
+      "transform": "fresh profile compatible initialization / documentation"
+    },
+    "build/OPTIONAL-PLUGINS.md": {
+      "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
+      "repo_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
+      "source_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
+      "transform": "none"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
       "repo_sha256": "dee26ed2d4e171425166ddb0e99e590a73db289587c3fbb350728253e6239217",
       "source_sha256": "dee26ed2d4e171425166ddb0e99e590a73db289587c3fbb350728253e6239217",
+      "transform": "none"
+    },
+    "build/build-extras.py": {
+      "origin": "reviewed P1 export: build/build-extras.py",
+      "repo_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
+      "source_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
       "transform": "none"
     },
     "build/build.py": {
@@ -31,11 +49,35 @@
       "source_sha256": "f6f9c0083319c3709e4a620d7bb30b83a95c3ec084df0d956407dd4eb79fc8c3",
       "transform": "none"
     },
+    "build/optional-plugins.lock.json": {
+      "origin": "reviewed P1 export: build/optional-plugins.lock.json",
+      "repo_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
+      "source_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
+      "transform": "none"
+    },
     "build/tests/ActivityPolicySmoke.java": {
       "origin": "maintainer export export:build/tests/ActivityPolicySmoke.java",
       "repo_sha256": "c5dab468104979cfa0dea1893ccfca5b3b938e3371992722c823ab74443433d8",
       "source_sha256": "c5dab468104979cfa0dea1893ccfca5b3b938e3371992722c823ab74443433d8",
       "transform": "none"
+    },
+    "dev/README.md": {
+      "origin": "authorized developer environment tooling/metadata",
+      "repo_sha256": "dec6602f8b429d73f53b11f72a84f400694a029134c92a2420c57c4c8a23dfa4",
+      "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
+      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
+    },
+    "dev/requirements.txt": {
+      "origin": "authorized developer environment tooling/metadata",
+      "repo_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
+      "source_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "dev/server-lock.json": {
+      "origin": "authorized developer environment tooling/metadata",
+      "repo_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
+      "source_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
+      "transform": "developer entry and current plugin dependency registry"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -55,6 +97,24 @@
       "source_sha256": "4760da2464cd498d5b1facacb816bae5cbfa95262b79d9de2b0617b177483670",
       "transform": "integrated build evidence and status"
     },
+    "docs/DEPLOY.md": {
+      "origin": "authored collaboration maintenance entry",
+      "repo_sha256": "4b0d0ad4796b45bf70568e2c59d7ddcd0d87cd34d0c99d6741394aa592277be6",
+      "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
+      "transform": "developer entry and current plugin dependency registry"
+    },
+    "docs/FRESH-SERVER-ROADMAP.md": {
+      "origin": "maintenance portability and state exclusion",
+      "repo_sha256": "04cb5ec3a4198906dba42c5c7e37c0e1ded0a3382f95bf65fb81f280cc62ad19",
+      "source_sha256": "86af819aa3b3722b9964bfbe773f8bf546a9aa5485b7e479123530e983890fae",
+      "transform": "fresh profile compatible initialization / documentation"
+    },
+    "docs/IMPLEMENTATION-STATUS.md": {
+      "origin": "maintenance integration status",
+      "repo_sha256": "a29e6fc73f058e0c0fcde7350c3599a2352922a981e88c6f5803a70311f89990",
+      "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
+      "transform": "fresh profile compatible initialization / documentation"
+    },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
       "repo_sha256": "97889438f4fbf62a6ca5cc26199949276e576502a46c59afe14e86ec046a57b7",
@@ -65,6 +125,12 @@
       "origin": "maintainer export reuse-20261229:docs/MAINTENANCE-SOP.md",
       "repo_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
       "source_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
+      "transform": "none"
+    },
+    "docs/OPTIONAL-BUILD-VALIDATION.md": {
+      "origin": "reviewed P1 export: docs/OPTIONAL-BUILD-VALIDATION.md",
+      "repo_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
+      "source_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
       "transform": "none"
     },
     "docs/REUSABLE-MODULES.md": {
@@ -78,6 +144,354 @@
       "repo_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
       "source_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
       "transform": "none"
+    },
+    "examples/rewards-activities/ActivityReuseExample.java": {
+      "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
+      "repo_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
+      "source_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
+      "transform": "none"
+    },
+    "examples/rewards-activities/README.md": {
+      "origin": "reviewed P1 export: examples/rewards-activities/README.md",
+      "repo_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
+      "source_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
+      "transform": "none"
+    },
+    "examples/rewards-activities/run.py": {
+      "origin": "reviewed P1 export: examples/rewards-activities/run.py",
+      "repo_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
+      "source_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
+      "transform": "none"
+    },
+    "examples/rewards-activities/scenarios.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/scenarios.properties",
+      "repo_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
+      "source_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/calendar.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/calendar.yml",
+      "repo_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
+      "source_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/desired-weights.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/desired-weights.properties",
+      "repo_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
+      "source_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/loop-rewards.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/loop-rewards.yml",
+      "repo_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
+      "source_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/roam-example.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/roam-example.properties",
+      "repo_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
+      "source_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/rotation.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/rotation.yml",
+      "repo_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
+      "source_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
+      "transform": "none"
+    },
+    "fresh/README.md": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
+      "source_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/VALIDATION.md": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "763c8f89940aa475afa95d6076cdc85dfcf1ab1461f6bc0fb08af04e817df204",
+      "source_sha256": "763c8f89940aa475afa95d6076cdc85dfcf1ab1461f6bc0fb08af04e817df204",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/approved-rewards.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "fea2999ca8eb04a3863386b2c542f9a3f261cffc438c2fb76d4e1c0ce8e4b504",
+      "source_sha256": "fea2999ca8eb04a3863386b2c542f9a3f261cffc438c2fb76d4e1c0ce8e4b504",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/era1-production-candidate.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "1258112bb7187678df6aa7dfbe2a1c55c238d898c560aa8af7de23551564f22d",
+      "source_sha256": "1258112bb7187678df6aa7dfbe2a1c55c238d898c560aa8af7de23551564f22d",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/full-season-candidate.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "5b1ec5753aecdd6e21bca9c5c9678959d3c3d2e98975bfbe3cacbda36f7a3c97",
+      "source_sha256": "5b1ec5753aecdd6e21bca9c5c9678959d3c3d2e98975bfbe3cacbda36f7a3c97",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C10-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "f90cd785238e18c3df912464ea6b66cf140c872b486938a3e7f347af96b74813",
+      "source_sha256": "f90cd785238e18c3df912464ea6b66cf140c872b486938a3e7f347af96b74813",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C11-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "3a88e74f04f2171eb0dc35d5c69764e12564b9745b46ddd882fe6e12e077d889",
+      "source_sha256": "3a88e74f04f2171eb0dc35d5c69764e12564b9745b46ddd882fe6e12e077d889",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C12-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "4cc6d93cf8bc3d721eddb62bd34f60fcb698650bc61ad67f258d74fe4f44356b",
+      "source_sha256": "4cc6d93cf8bc3d721eddb62bd34f60fcb698650bc61ad67f258d74fe4f44356b",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C13-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "e2516793baf9e73c723119de9a090745705f075c3248d9ff3d770dd8c625c666",
+      "source_sha256": "e2516793baf9e73c723119de9a090745705f075c3248d9ff3d770dd8c625c666",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C14-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "589375757bc4c0eedb70aa331516b2aa03f90cae866b008bb1173073a67f12a0",
+      "source_sha256": "589375757bc4c0eedb70aa331516b2aa03f90cae866b008bb1173073a67f12a0",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C15-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "164bfcab899daf5fd3b0b03fa149d2b02b79a6f2e0322db57ec95ee3d5e7702f",
+      "source_sha256": "164bfcab899daf5fd3b0b03fa149d2b02b79a6f2e0322db57ec95ee3d5e7702f",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C16-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "961f77acbdf4451cab399455f0d697fc55685a2c13b5da1b86eabca9b2fd1b66",
+      "source_sha256": "961f77acbdf4451cab399455f0d697fc55685a2c13b5da1b86eabca9b2fd1b66",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C7-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "d0097525ec282131f97d87be0c877f887a8aca28ff2aae7d21a332e658e8465f",
+      "source_sha256": "d0097525ec282131f97d87be0c877f887a8aca28ff2aae7d21a332e658e8465f",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C8-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "ff3027b66bfa60253bd02e8a8c0600502c31be4353f698e194fe6d3ed0cf53ac",
+      "source_sha256": "ff3027b66bfa60253bd02e8a8c0600502c31be4353f698e194fe6d3ed0cf53ac",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/packets/C9-CANONICAL-SOURCE.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "bbd14282e393cb09476e2bd1d08aded4599f17670467822be8b024e1a091d381",
+      "source_sha256": "bbd14282e393cb09476e2bd1d08aded4599f17670467822be8b024e1a091d381",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/routes.lines": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "336db8ad4bd7b9e51e4e1fd580238c03b71884ac6eb59bda93d05d2fc120d4da",
+      "source_sha256": "336db8ad4bd7b9e51e4e1fd580238c03b71884ac6eb59bda93d05d2fc120d4da",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/catalog/site-bindings.lines": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "2e42391231429d2fcdb9956d98f3ed6a5954406019761eb6e018f6a98a27e59a",
+      "source_sha256": "2e42391231429d2fcdb9956d98f3ed6a5954406019761eb6e018f6a98a27e59a",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/AirdropPro/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "3e7fc2ba354c37c56523a9a37bb27236553c6cd916916b60692d05fa1eee3080",
+      "source_sha256": "3e7fc2ba354c37c56523a9a37bb27236553c6cd916916b60692d05fa1eee3080",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/AirdropPro/loot.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
+      "source_sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/BlueMap/core.conf": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "d1c5fdfa472d0de6b46e891a6bfcf8ea5ad2b247c4767c4a0140c018e6e3115f",
+      "source_sha256": "d1c5fdfa472d0de6b46e891a6bfcf8ea5ad2b247c4767c4a0140c018e6e3115f",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/BlueMap/webserver.conf": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "380cd8b89b33bf3adf46afe5b0886c3e35e7289bd7c866c7ef89f9931cddaf73",
+      "source_sha256": "380cd8b89b33bf3adf46afe5b0886c3e35e7289bd7c866c7ef89f9931cddaf73",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/DefCoreLib/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "7daa33d1dcfb71ffcf72e9e9c621f312f5328010ed7ba9ad9110438cbf626412",
+      "source_sha256": "7daa33d1dcfb71ffcf72e9e9c621f312f5328010ed7ba9ad9110438cbf626412",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/LandClaimPlugin/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "a779793a138dd19cb635f4455f5e266d57ab0589bab2c7eb57ebbf416c1ae434",
+      "source_sha256": "a779793a138dd19cb635f4455f5e266d57ab0589bab2c7eb57ebbf416c1ae434",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/NobleSteeds/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "7c5fd083bd28dcacadd0072f9c31861d1f9d0f00acf1b774124b334c83a2eb0b",
+      "source_sha256": "7c5fd083bd28dcacadd0072f9c31861d1f9d0f00acf1b774124b334c83a2eb0b",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Paper/paper-global.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "8ecc957ee935c66e33ea45feb4bd417fdde99d4aa88a2435a8c782796b895bfa",
+      "source_sha256": "8ecc957ee935c66e33ea45feb4bd417fdde99d4aa88a2435a8c782796b895bfa",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Paper/paper-world-defaults.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "4b38cd5c9613c50e7200678054bdeef889e0869db23e37e5248266a68c977be4",
+      "source_sha256": "4b38cd5c9613c50e7200678054bdeef889e0869db23e37e5248266a68c977be4",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/PatsPets/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "8bdb8a50c4c915fc270882cb9f001a18fa203031bf39cf30d0f77ca46985e2ec",
+      "source_sha256": "8bdb8a50c4c915fc270882cb9f001a18fa203031bf39cf30d0f77ca46985e2ec",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Quests/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "f056dabbeb0e61c1e652719e7b6da1a9be12c9d96983437c0de43aa376dd2851",
+      "source_sha256": "f056dabbeb0e61c1e652719e7b6da1a9be12c9d96983437c0de43aa376dd2851",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Quests/storage/quests.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
+      "source_sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Slimefun/CraftingRestrictions.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "75b036777a31fc529ea8575d16fc7c7ef9d4b06a99baed882b582d00e7395753",
+      "source_sha256": "75b036777a31fc529ea8575d16fc7c7ef9d4b06a99baed882b582d00e7395753",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Slimefun/Items.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "3d6bbc21fdc2caea426ff41082e74b2bfb12ab9abf63370b2997713ce8d6ad07",
+      "source_sha256": "3d6bbc21fdc2caea426ff41082e74b2bfb12ab9abf63370b2997713ce8d6ad07",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Slimefun/Researches.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
+      "source_sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Slimefun/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "23b77b90ddf709ecefef1c4590d8d2abb3b209c8dd17a7bb83a725d349a53359",
+      "source_sha256": "23b77b90ddf709ecefef1c4590d8d2abb3b209c8dd17a7bb83a725d349a53359",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/Slimefun/enhanced-guide.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "edcc712b18f60aa39605e8e27f576e1e464ce7f502ec906d166eef5658cf2f5a",
+      "source_sha256": "edcc712b18f60aa39605e8e27f576e1e464ce7f502ec906d166eef5658cf2f5a",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/TPHandler/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
+      "source_sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/WastelandProgression/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "eae876809634527923762a9a0be6cd8459b88f54486df0308edf9911645767fb",
+      "source_sha256": "eae876809634527923762a9a0be6cd8459b88f54486df0308edf9911645767fb",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/server.properties": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "1ca928de339b87c8a305d71b3f56257a01a3ce71d84cb8f4889b31764b3ce1d6",
+      "source_sha256": "1ca928de339b87c8a305d71b3f56257a01a3ce71d84cb8f4889b31764b3ce1d6",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/voicechat/voicechat-server.properties": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "802ca4f94cbd8f45b7d47830651e14283a890ff7e3740adf922d23d5d145ec6b",
+      "source_sha256": "802ca4f94cbd8f45b7d47830651e14283a890ff7e3740adf922d23d5d145ec6b",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/xApocalypse/config.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "04f2f5bac4bb6ddd8bb0b6f3e18c3ef6f73da3c0f032e8199859421f15597e46",
+      "source_sha256": "04f2f5bac4bb6ddd8bb0b6f3e18c3ef6f73da3c0f032e8199859421f15597e46",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/configs/xApocalypse/infection.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "a078efe37e51b2d2f83720121939aa94b0581922246c293346cb4542143a66f8",
+      "source_sha256": "a078efe37e51b2d2f83720121939aa94b0581922246c293346cb4542143a66f8",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/initialize.py": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "02d63bcf6a8b038dfe00adbc92c66e6c1bbd49f38366e99f5071f03d11ff8b7d",
+      "source_sha256": "02d63bcf6a8b038dfe00adbc92c66e6c1bbd49f38366e99f5071f03d11ff8b7d",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/prepare.py": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "e667e631b9982e8b0078822a4c9bec892494cb647a81b215e9154499a225f904",
+      "source_sha256": "e667e631b9982e8b0078822a4c9bec892494cb647a81b215e9154499a225f904",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/profile.json": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "7201f6e91ee7562df55480bab5c0f108f907e65d502eee065365a963ed6ffb2c",
+      "source_sha256": "7201f6e91ee7562df55480bab5c0f108f907e65d502eee065365a963ed6ffb2c",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/profile_check.py": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "94aaf6a383e0f144f87692f2049437e7f8a51ea14bf5b57252a26aca27ec7529",
+      "source_sha256": "94aaf6a383e0f144f87692f2049437e7f8a51ea14bf5b57252a26aca27ec7529",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/scene.py": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "5cfce0d090b6d3d6fc706e7e03002a293ea3c733673f604628691731e7f7bf62",
+      "source_sha256": "5cfce0d090b6d3d6fc706e7e03002a293ea3c733673f604628691731e7f7bf62",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/scene/npcs.yml": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "0657a8c903a7f563dc619f0005ff03559703f5ca71721d56c5460693881b815e",
+      "source_sha256": "0657a8c903a7f563dc619f0005ff03559703f5ca71721d56c5460693881b815e",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/setup.py": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "931ac02cafb8a0287c05a3d7b08c62cf2b87f4264c9ad45ed8c6275680d287cb",
+      "source_sha256": "931ac02cafb8a0287c05a3d7b08c62cf2b87f4264c9ad45ed8c6275680d287cb",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/tools/FreshSeasonBootstrap.java": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "b27ab90916b421b937970195f28ff8101352c66c470f01aac8f957e267f25176",
+      "source_sha256": "b27ab90916b421b937970195f28ff8101352c66c470f01aac8f957e267f25176",
+      "transform": "fresh instance only; no runtime player state"
+    },
+    "fresh/tools/P3PhysicalCatalogPreflight.java": {
+      "origin": "reviewed fresh-server static template/source",
+      "repo_sha256": "a1ddc4423e7bc3ccf07d47bd6ff12f451ab81aed76992a234df2bb5183ce0ef7",
+      "source_sha256": "a1ddc4423e7bc3ccf07d47bd6ff12f451ab81aed76992a234df2bb5183ce0ef7",
+      "transform": "fresh instance only; no runtime player state"
     },
     "guide/README.md": {
       "origin": "reviewed P1 export: guide/README.md",
@@ -277,6 +691,12 @@
       "source_sha256": "0b2785b84d68693895c78a62a6d7a1e74389c0939bb7e0fe687853a48cbe3fd4",
       "transform": "reference template, instance path/hostname disabled example; do not execute"
     },
+    "guide/test_demo.py": {
+      "origin": "reviewed P1 export: guide/test_demo.py",
+      "repo_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
+      "source_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
+      "transform": "none"
+    },
     "guide/tick.sh": {
       "origin": "guide/tick.sh",
       "repo_sha256": "fbd791d10c87e4acbe861902e90dad8df9ce36566cd29faf8d49432c253878ff",
@@ -342,6 +762,18 @@
       "repo_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "source_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "transform": "none"
+    },
+    "ops/dev.py": {
+      "origin": "authorized developer environment tooling/metadata",
+      "repo_sha256": "a70ef8188edada25687b0e5ad688875057b03523a22f97bf1f6c78f6efce5f0a",
+      "source_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
+      "transform": "fresh profile compatible initialization / documentation"
+    },
+    "ops/maintain.py": {
+      "origin": "authored collaboration maintenance entry",
+      "repo_sha256": "4c8354474bff37c3cfa084af5bc5a4f294092f57554cb48bc06895d10c50e94c",
+      "source_sha256": "249e124d33ac29a48a9927d3281ce0170c0495c5afe9fd1e778869a8ac2979f4",
+      "transform": "collaboration workflow verified; approval recheck and evidence"
     },
     "ops/patch_daily_backup.py": {
       "origin": "maintainer export reuse-20261229:ops/patch_daily_backup.py",
@@ -415,6 +847,18 @@
       "source_sha256": "7c51d4e4c394cdb753e868c59a0e3ef47f657c198f0887ac0c413458320d6ff0",
       "transform": "none"
     },
+    "packs/BUILD-PACKS-VALIDATION.json": {
+      "origin": "reviewed R07 export: packs/BUILD-PACKS-VALIDATION.json",
+      "repo_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
+      "source_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
+      "transform": "none"
+    },
+    "packs/README-REBUILD.md": {
+      "origin": "reviewed R07 export: packs/README-REBUILD.md",
+      "repo_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
+      "source_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
+      "transform": "none"
+    },
     "packs/SHA256SUMS-v2.txt": {
       "origin": "packs/SHA256SUMS-v2.txt",
       "repo_sha256": "85961f26de70f70a524116c4bb15f4c72f3f94faf314fdd9d9f4806802be9f87",
@@ -427,6 +871,12 @@
       "source_sha256": "eb689c6175f66fc39fa0660b5ae7bee2743bd1895ae15a4c966cede893c4bf51",
       "transform": "none"
     },
+    "packs/build_packs.py": {
+      "origin": "reviewed R07 export: packs/build_packs.py",
+      "repo_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
+      "source_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
+      "transform": "none"
+    },
     "packs/cdn-download-manifest.json": {
       "origin": "packs/cdn-download-manifest.json",
       "repo_sha256": "6efa1edb42ab8aed714d9c3440cd70c5fbdede0c201685653e81279fdabadb88",
@@ -437,6 +887,48 @@
       "origin": "packs/client-packs-v2-lock.json",
       "repo_sha256": "44e41ced92dda25114dfc931d9234a507eec15f06a9e536320030f62892ae91b",
       "source_sha256": "44e41ced92dda25114dfc931d9234a507eec15f06a9e536320030f62892ae91b",
+      "transform": "none"
+    },
+    "packs/overrides-templates/README-WASTELAND.txt.tpl": {
+      "origin": "reviewed R07 export: packs/overrides-templates/README-WASTELAND.txt.tpl",
+      "repo_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
+      "source_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
+      "transform": "none"
+    },
+    "packs/overrides-templates/iris.properties": {
+      "origin": "reviewed R07 export: packs/overrides-templates/iris.properties",
+      "repo_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
+      "source_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
+      "transform": "none"
+    },
+    "packs/overrides-templates/lambdynlights.toml.tpl": {
+      "origin": "reviewed R07 export: packs/overrides-templates/lambdynlights.toml.tpl",
+      "repo_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
+      "source_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
+      "transform": "none"
+    },
+    "packs/overrides-templates/options.txt": {
+      "origin": "reviewed R07 export: packs/overrides-templates/options.txt",
+      "repo_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
+      "source_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
+      "transform": "none"
+    },
+    "packs/overrides-templates/xaero-minimap.cfg": {
+      "origin": "reviewed R07 export: packs/overrides-templates/xaero-minimap.cfg",
+      "repo_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+      "source_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
+      "transform": "none"
+    },
+    "packs/overrides-templates/xaero-world-map.cfg": {
+      "origin": "reviewed R07 export: packs/overrides-templates/xaero-world-map.cfg",
+      "repo_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
+      "source_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
+      "transform": "none"
+    },
+    "packs/rebuild-release-v2.json": {
+      "origin": "reviewed R07 export: packs/rebuild-release-v2.json",
+      "repo_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
+      "source_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
       "transform": "none"
     },
     "packs/tools/reference/ResolvePack.java": {
@@ -1887,9 +2379,9 @@
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java",
-      "repo_sha256": "30d3a75f97694b4c8c2122824f65e43c58606bf14b47a054f327cbb64a058ef9",
+      "repo_sha256": "118fe5b54c27474885d973cffd48bed8e131459e3077d10dc07bd080e4a76691",
       "source_sha256": "30d3a75f97694b4c8c2122824f65e43c58606bf14b47a054f327cbb64a058ef9",
-      "transform": "none"
+      "transform": "fresh profile compatible initialization / documentation"
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardState.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardState.java",
@@ -1959,9 +2451,9 @@
     },
     "plugins/progression/src/io/wasteland/progression/season/SeasonLedger.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonLedger.java",
-      "repo_sha256": "816e43b99e5717f406e5932bc4141a668dbe5cdf992e12b363548a6de0467911",
+      "repo_sha256": "6ff4c20ce61d6763f6d626f55015fd6221b5a5832898318935a581058fec0453",
       "source_sha256": "816e43b99e5717f406e5932bc4141a668dbe5cdf992e12b363548a6de0467911",
-      "transform": "none"
+      "transform": "fresh profile compatible initialization / documentation"
     },
     "plugins/progression/src/io/wasteland/progression/season/SeasonMigrationService.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonMigrationService.java",
@@ -1983,9 +2475,9 @@
     },
     "plugins/progression/src/io/wasteland/progression/season/SeasonPluginGate.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonPluginGate.java",
-      "repo_sha256": "aa98b9e41e89eb6cfb49b68ad8412712f6da4714d4b653667a7e273e51b879c4",
+      "repo_sha256": "4b669d57afac6bbd3e169bb4d360001db9877c75ac70912674e4775fe0ebebd4",
       "source_sha256": "aa98b9e41e89eb6cfb49b68ad8412712f6da4714d4b653667a7e273e51b879c4",
-      "transform": "none"
+      "transform": "fresh profile compatible initialization / documentation"
     },
     "plugins/progression/src/io/wasteland/progression/season/SeasonRuntimeFacade.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/SeasonRuntimeFacade.java",
@@ -2373,9 +2865,9 @@
     },
     "plugins/progression/tests/P4WorldRewardPolicyTest.java": {
       "origin": "maintained-source-next.zip:progression/tests/P4WorldRewardPolicyTest.java",
-      "repo_sha256": "58fb4cdd8436744908ccebe4b2a836153a572a0249fe133027d48be85662e71f",
+      "repo_sha256": "090a08185aeea3f89723015bd4648585f71a6bc1b697cd692b660f2dd5d77f43",
       "source_sha256": "58fb4cdd8436744908ccebe4b2a836153a572a0249fe133027d48be85662e71f",
-      "transform": "none"
+      "transform": "fresh profile compatible initialization / documentation"
     },
     "plugins/progression/tests/P4WorldRewardStateTest.java": {
       "origin": "maintained-source-next.zip:progression/tests/P4WorldRewardStateTest.java",
@@ -2833,6 +3325,12 @@
       "source_sha256": "3ea5b6e1b66c9651b703c262fa4bb20b4abe70cd1ac3043d45507653e7fa05f1",
       "transform": "none"
     },
+    "plugins/tp-guard/CampCouponBridge.java": {
+      "origin": "reviewed P1 export: plugins/tp-guard/CampCouponBridge.java",
+      "repo_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
+      "source_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
+      "transform": "none"
+    },
     "plugins/tp-guard/CampState.java": {
       "origin": "plugins/tp-guard/CampState.java",
       "repo_sha256": "3dfbaa03685596d8e24432340154be9f732784221b930b2baefd9c38592373b5",
@@ -2877,9 +3375,9 @@
     },
     "plugins/tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponDurablePlugin.java": {
       "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponDurablePlugin.java",
-      "repo_sha256": "fe56cb25cad194ca6d48507a3af596c56e6e5e9592d6328595cd32a90a861165",
+      "repo_sha256": "622f161bdcab533227edfb4ea447a3c8aca795bc227b86aa04663448241b3f63",
       "source_sha256": "fe56cb25cad194ca6d48507a3af596c56e6e5e9592d6328595cd32a90a861165",
-      "transform": "none"
+      "transform": "fresh profile compatible initialization / documentation"
     },
     "plugins/tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponEntitlementPort.java": {
       "origin": "maintained-source-next.zip:tpa-bridge/src/io/wasteland/tpacoupon/TpaCouponEntitlementPort.java",
@@ -2952,210 +3450,6 @@
       "repo_sha256": "6c790cbe90b434b31c6b067440a8fa8ef1f796644fb1686a3000c0d1597539b0",
       "source_sha256": "6c790cbe90b434b31c6b067440a8fa8ef1f796644fb1686a3000c0d1597539b0",
       "transform": "none"
-    },
-    "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "maintenance integration status",
-      "repo_sha256": "6be2ba886cbd5d81ed772d3cfad7e2886e428edbb0936025bdb7e3df02fcbc37",
-      "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
-    },
-    "guide/test_demo.py": {
-      "origin": "reviewed P1 export: guide/test_demo.py",
-      "repo_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
-      "source_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
-      "transform": "none"
-    },
-    "build/build-extras.py": {
-      "origin": "reviewed P1 export: build/build-extras.py",
-      "repo_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
-      "source_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
-      "transform": "none"
-    },
-    "build/optional-plugins.lock.json": {
-      "origin": "reviewed P1 export: build/optional-plugins.lock.json",
-      "repo_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
-      "source_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
-      "transform": "none"
-    },
-    "build/OPTIONAL-PLUGINS.md": {
-      "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
-      "repo_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
-      "source_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
-      "transform": "none"
-    },
-    "docs/OPTIONAL-BUILD-VALIDATION.md": {
-      "origin": "reviewed P1 export: docs/OPTIONAL-BUILD-VALIDATION.md",
-      "repo_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
-      "source_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
-      "transform": "none"
-    },
-    "plugins/tp-guard/CampCouponBridge.java": {
-      "origin": "reviewed P1 export: plugins/tp-guard/CampCouponBridge.java",
-      "repo_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
-      "source_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
-      "transform": "none"
-    },
-    "examples/rewards-activities/README.md": {
-      "origin": "reviewed P1 export: examples/rewards-activities/README.md",
-      "repo_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
-      "source_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
-      "transform": "none"
-    },
-    "examples/rewards-activities/run.py": {
-      "origin": "reviewed P1 export: examples/rewards-activities/run.py",
-      "repo_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
-      "source_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
-      "transform": "none"
-    },
-    "examples/rewards-activities/ActivityReuseExample.java": {
-      "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
-      "repo_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
-      "source_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
-      "transform": "none"
-    },
-    "examples/rewards-activities/scenarios.properties": {
-      "origin": "reviewed P1 export: examples/rewards-activities/scenarios.properties",
-      "repo_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
-      "source_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
-      "transform": "none"
-    },
-    "examples/rewards-activities/templates/rotation.yml": {
-      "origin": "reviewed P1 export: examples/rewards-activities/templates/rotation.yml",
-      "repo_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
-      "source_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
-      "transform": "none"
-    },
-    "examples/rewards-activities/templates/calendar.yml": {
-      "origin": "reviewed P1 export: examples/rewards-activities/templates/calendar.yml",
-      "repo_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
-      "source_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
-      "transform": "none"
-    },
-    "examples/rewards-activities/templates/loop-rewards.yml": {
-      "origin": "reviewed P1 export: examples/rewards-activities/templates/loop-rewards.yml",
-      "repo_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
-      "source_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
-      "transform": "none"
-    },
-    "examples/rewards-activities/templates/desired-weights.properties": {
-      "origin": "reviewed P1 export: examples/rewards-activities/templates/desired-weights.properties",
-      "repo_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
-      "source_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
-      "transform": "none"
-    },
-    "examples/rewards-activities/templates/roam-example.properties": {
-      "origin": "reviewed P1 export: examples/rewards-activities/templates/roam-example.properties",
-      "repo_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
-      "source_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
-      "transform": "none"
-    },
-    "packs/BUILD-PACKS-VALIDATION.json": {
-      "origin": "reviewed R07 export: packs/BUILD-PACKS-VALIDATION.json",
-      "repo_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
-      "source_sha256": "b90bf1bc7f2477f02d98c72a272aaf21d24761e3a6c3ab2c85a4c194d64f5c6f",
-      "transform": "none"
-    },
-    "packs/README-REBUILD.md": {
-      "origin": "reviewed R07 export: packs/README-REBUILD.md",
-      "repo_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
-      "source_sha256": "ffba5bb795fda7b2a011cfd4a70717199b9a418a3b99a2f3ec6acbab1cae2c9b",
-      "transform": "none"
-    },
-    "packs/build_packs.py": {
-      "origin": "reviewed R07 export: packs/build_packs.py",
-      "repo_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
-      "source_sha256": "2ad04629ac05312bbdfe3a48ac34ba6695d10e426d2601d8e61b2443af5b2c3c",
-      "transform": "none"
-    },
-    "packs/rebuild-release-v2.json": {
-      "origin": "reviewed R07 export: packs/rebuild-release-v2.json",
-      "repo_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
-      "source_sha256": "1a2233c54cd7103a3eb5b911bed28ef455cc022fd2d2d5917a42257fb923bcad",
-      "transform": "none"
-    },
-    "packs/overrides-templates/README-WASTELAND.txt.tpl": {
-      "origin": "reviewed R07 export: packs/overrides-templates/README-WASTELAND.txt.tpl",
-      "repo_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
-      "source_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
-      "transform": "none"
-    },
-    "packs/overrides-templates/iris.properties": {
-      "origin": "reviewed R07 export: packs/overrides-templates/iris.properties",
-      "repo_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
-      "source_sha256": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
-      "transform": "none"
-    },
-    "packs/overrides-templates/lambdynlights.toml.tpl": {
-      "origin": "reviewed R07 export: packs/overrides-templates/lambdynlights.toml.tpl",
-      "repo_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
-      "source_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
-      "transform": "none"
-    },
-    "packs/overrides-templates/options.txt": {
-      "origin": "reviewed R07 export: packs/overrides-templates/options.txt",
-      "repo_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
-      "source_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
-      "transform": "none"
-    },
-    "packs/overrides-templates/xaero-minimap.cfg": {
-      "origin": "reviewed R07 export: packs/overrides-templates/xaero-minimap.cfg",
-      "repo_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
-      "source_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
-      "transform": "none"
-    },
-    "packs/overrides-templates/xaero-world-map.cfg": {
-      "origin": "reviewed R07 export: packs/overrides-templates/xaero-world-map.cfg",
-      "repo_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
-      "source_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
-      "transform": "none"
-    },
-    "ops/maintain.py": {
-      "origin": "authored collaboration maintenance entry",
-      "source_sha256": "249e124d33ac29a48a9927d3281ce0170c0495c5afe9fd1e778869a8ac2979f4",
-      "repo_sha256": "4c8354474bff37c3cfa084af5bc5a4f294092f57554cb48bc06895d10c50e94c",
-      "transform": "collaboration workflow verified; approval recheck and evidence"
-    },
-    "CONTRIBUTING.md": {
-      "origin": "authored collaboration maintenance entry",
-      "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "repo_sha256": "824c0a7ce951557d84f88aa4397c7850f2c59f429b4062c57dca04d42a31c855",
-      "transform": "developer entry and current plugin dependency registry"
-    },
-    "docs/DEPLOY.md": {
-      "origin": "authored collaboration maintenance entry",
-      "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
-      "repo_sha256": "4b0d0ad4796b45bf70568e2c59d7ddcd0d87cd34d0c99d6741394aa592277be6",
-      "transform": "developer entry and current plugin dependency registry"
-    },
-    "ops/dev.py": {
-      "origin": "authorized developer environment tooling/metadata",
-      "source_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
-      "repo_sha256": "95ecf07106adca16e60416122827bd711b9d0a5d3179345cf5e3b2496c431b02",
-      "transform": "developer entry and current plugin dependency registry"
-    },
-    "dev/README.md": {
-      "origin": "authorized developer environment tooling/metadata",
-      "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
-      "repo_sha256": "dec6602f8b429d73f53b11f72a84f400694a029134c92a2420c57c4c8a23dfa4",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
-    },
-    "dev/requirements.txt": {
-      "origin": "authorized developer environment tooling/metadata",
-      "source_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
-      "repo_sha256": "095ef08e044c999e0d34ec242b102fc15cf958d81d8d37a90f31c94ce8de968e",
-      "transform": "developer entry and current plugin dependency registry"
-    },
-    "dev/server-lock.json": {
-      "origin": "authorized developer environment tooling/metadata",
-      "source_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
-      "repo_sha256": "f13e17b2d6de44ec12fdaa23b836849b5f3aef6f107491c2580edb625ce51623",
-      "transform": "developer entry and current plugin dependency registry"
-    },
-    "docs/FRESH-SERVER-ROADMAP.md": {
-      "origin": "maintenance portability and state exclusion",
-      "source_sha256": "86af819aa3b3722b9964bfbe773f8bf546a9aa5485b7e479123530e983890fae",
-      "repo_sha256": "86af819aa3b3722b9964bfbe773f8bf546a9aa5485b7e479123530e983890fae",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
     }
   },
   "schema": 1

@@ -1,0 +1,144 @@
+enabled: true
+enabled-worlds: []
+bite-chances:
+  ZOMBIE: 0.03
+  HUSK: 0.05
+  DROWNED: 0.04
+  RUNNER: 0.06
+  MUTANT: 0.08
+  FROSTBITE: 0.04
+armor-reduction-per-piece: 0.03
+shield-blocks-infection: true
+total-duration-seconds: 480
+silent-seconds: 60
+feedback:
+  bite-message: '&c你被感染了！尽快准备医疗用品。'
+  bite-sound: entity.zombie.infect
+  bossbar: true
+  cave-ambience: true
+  bandage: '&a感染速度减缓：{time}'
+  antibiotics: '&e抗生素：退回发热阶段'
+  cured: '&a感染已治愈'
+milk-behavior: PAUSE
+milk-pause-seconds: 45
+golden-apple-pause-seconds: 60
+milk-message: '&7牛奶暂时减轻发热，但感染尚未消失。'
+stages:
+  incubation:
+    start-at-seconds-remaining: 480
+    potion-effects: []
+    hunger-multiplier: 1.5
+    nausea-interval: 45
+    action-bar: '&a伤口正在发热……'
+    heartbeat-sound: entity.warden.heartbeat
+    max-health-cap: 0
+  fever:
+    start-at-seconds-remaining: 330
+    potion-effects:
+    - SLOWNESS:0
+    - WEAKNESS:0
+    restrict-sprint-jump: true
+    spores: true
+    action-bar: '&e你感到双腿沉重……'
+    title: '&e发热'
+    transition-sound: entity.zombie.infect
+    heartbeat-sound: entity.player.breath
+    max-health-cap: 0
+  delirium:
+    start-at-seconds-remaining: 180
+    potion-effects:
+    - SLOWNESS:1
+    - MINING_FATIGUE:0
+    damage-interval: 15
+    damage-hp: 1.0
+    blindness-interval: 20
+    footsteps: true
+    action-bar: '&5你听见身后的脚步声……'
+    title: '&5谵妄'
+    transition-sound: entity.warden.agitated
+    heartbeat-sound: entity.warden.heartbeat
+    max-health-cap: 0
+  terminal:
+    start-at-seconds-remaining: 60
+    potion-effects:
+    - DARKNESS:0
+    - NAUSEA:0
+    action-bar: '&c快寻找解药，否则你将变成僵尸！'
+    transition-sound: entity.wither.spawn
+    title: '&4&l危重感染'
+    subtitle: '&c寻找解药'
+    heartbeat-sound: entity.warden.heartbeat
+    max-health-cap: 12
+turned-zombie:
+  spawn-player-zombie: true
+  keep-armor-and-weapon: true
+  zombie-health-multiplier: 1.0
+  nametag: '&4感染者 &c{0}'
+  nametag-always-visible: true
+  drop-player-head: false
+  lightning: true
+  broadcast-message: '&c{player} 已变成感染者！'
+items:
+  bandage:
+    material: PAPER
+    custom-model-data: 1001
+    display-name: '&f无菌绷带'
+    lore:
+    - '&7两分钟内感染进展减半。'
+    effect:
+      type: SLOW_PROGRESSION
+      duration-seconds: 120
+    recipe:
+      enabled: true
+      shapeless: true
+      shape:
+      - 'PP '
+      - ' S '
+      - '   '
+      ingredients:
+        P: PAPER
+        S: STRING
+  antibiotics:
+    material: GLISTERING_MELON_SLICE
+    custom-model-data: 1002
+    display-name: '&e抗生素'
+    lore:
+    - '&7治愈前两个阶段。'
+    - '&7后期感染退回发热阶段。'
+    effect:
+      type: CURE_EARLY_STAGES
+      max-stage: 2
+    recipe:
+      enabled: true
+      shapeless: true
+      shape:
+      - ' FC'
+      - ' B '
+      - '   '
+      ingredients:
+        F: FERMENTED_SPIDER_EYE
+        C: GOLDEN_CARROT
+        B: GLASS_BOTTLE
+  z_antidote:
+    material: HONEY_BOTTLE
+    custom-model-data: 1003
+    display-name: '&a&lZ型解毒剂'
+    lore:
+    - '&7治愈任何阶段的感染。'
+    - '&7获得五分钟咬伤免疫。'
+    effect:
+      type: FULL_CURE
+      immunity-seconds: 300
+      nausea-seconds: 5
+    recipe:
+      enabled: true
+      shapeless: false
+      shape:
+      - ' G '
+      - BHB
+      - ' D '
+      ingredients:
+        G: GOLDEN_APPLE
+        B: BLAZE_POWDER
+        H: HONEY_BOTTLE
+        D: DIAMOND

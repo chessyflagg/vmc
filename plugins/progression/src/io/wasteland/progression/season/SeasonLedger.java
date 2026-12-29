@@ -1969,7 +1969,7 @@ public final class SeasonLedger implements SeasonCompletionSource, AutoCloseable
         else if(activeApprovedCatalog==null||!policy.baseCatalogHash().equals(activeApprovedCatalog.catalogSha256()))
             throw new IllegalStateException("P4 baseline reward catalog mismatch");
         TreeMap<String,String> next=new TreeMap<>(state);
-        int first=frozenRules.keySet().stream().mapToInt(Integer::intValue).max().orElse(0)+1;
+        int first=Math.max(policy.firstFullTierChapter(),frozenRules.keySet().stream().mapToInt(Integer::intValue).max().orElse(0)+1);
         P4WorldRewardState.activate(next,policy,first,seasonId);
         for(int c=1;c<first;c++)if("COMPLETED".equals(next.get("chapter."+c+".state")))P4WorldRewardState.freezeSettlement(next,c,Set.of());
         P4WorldRewardState.validate(next,seasonId);

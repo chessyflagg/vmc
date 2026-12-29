@@ -1,8 +1,12 @@
 # VMC | Volcano 末世服维护源码
 
-Minecraft Paper 26.4.1 / Java 25 的小型亲友服维护仓库。长期目标是可重建从第1章开始的同玩法新服（尚未完成初始化包）。这里保存游戏规则、自有插件、指南、汉化工具、三档客户端包构建与维护文档。
+Minecraft Paper 26.4.1 / Java 25 的小型亲友服维护仓库。支持按新服模板重建从第1章开始的同玩法候选实例。这里保存游戏规则、自有插件、指南、汉化工具、三档客户端包构建与维护文档。
 
-**这不是正在运行的服务器。** 源码基线已脱敏，实际实例需单独配置；未授权词库、第三方二进制、世界、玩家账本、秘密和冷备不入库。不能直接部署本仓库，也不能用旧账本覆盖玩家新进度。
+**这不是正在运行的服务器。** 源码基线已脱敏，实际实例需单独配置；未授权词库、第三方二进制、世界、玩家账本、秘密和冷备不入库。新服需按快速部署指南提供授权依赖；禁止用仓库覆盖已有玩家进度。
+
+## 从第1章快速开服
+
+先看 [快速部署](fresh/README.md)，准备 JDK 25、授权插件及汉化输入，在仓库根目录执行 `python fresh/setup.py --out /path/new --assets /path/authorized-jars --jdk /path/jdk25 --locale-dir /path/authorized-translation --accept-eula`。默认仅监听本机，初始化全新世界和空账本。实际核心首次启动已验收，完整玩家通关未验收；详见 [验收边界](fresh/VALIDATION.md)。
 
 ## 我要做什么？
 
@@ -16,7 +20,7 @@ Minecraft Paper 26.4.1 / Java 25 的小型亲友服维护仓库。长期目标�
 | 更新客户端整合包 | [packs](packs/) · [三档包重建](packs/README-REBUILD.md) |
 | 同步服务器、候选构建、发布/回退 | [发布流程](docs/DEPLOY.md) · [ops](ops/) |
 | 新维护者了解原有系统 | [可复用模块索引](docs/REUSABLE-MODULES.md) · [维护 SOP](docs/MAINTENANCE-SOP.md) |
-| 更换服务器、从第1章新开同玩法服 | [同玩法新服发行源纲要](docs/FRESH-SERVER-ROADMAP.md) |
+| 更换服务器、从第1章新开同玩法服 | [新服快速部署](fresh/README.md) · [发行源纲要](docs/FRESH-SERVER-ROADMAP.md) |
 | 核对当前成果和待办 | [实施状态](docs/IMPLEMENTATION-STATUS.md) · [长期纲要](docs/MAINTENANCE-ROADMAP-20261229.md) |
 
 ## 快速验证（无需连接正式服）

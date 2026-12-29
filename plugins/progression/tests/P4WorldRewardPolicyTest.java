@@ -8,6 +8,7 @@ public final class P4WorldRewardPolicyTest {
   static UUID u(int n){return new UUID(0,n);}
   public static void main(String[]a)throws Exception{
     var p=P4WorldRewardPolicy.load();
+    ck(p.firstFullTierChapter()==4,"fresh profile first full tier; early chapters use historical branch");
     var scores=Map.of(u(1),s(45),u(2),s(35),u(3),s(20));
     for(int c=4;c<=16;c++){
       var q=p.plan(c,scores,Set.of(u(4)),false);

@@ -111,11 +111,11 @@ public final class TpaCouponDurablePlugin extends JavaPlugin implements Listener
 
         Plugin rawWp = Bukkit.getPluginManager().getPlugin("WastelandProgression");
         if(rawWp instanceof io.wasteland.progression.WastelandProgression wp)progression=wp;
-        productionMode=Bukkit.getPort()==25565&&!Files.exists(marker,LinkOption.NOFOLLOW_LINKS)&&progression!=null&&progression.isEnabled()&&progression.isProductionCouponBridgeAllowed()
+        productionMode=!Files.exists(marker,LinkOption.NOFOLLOW_LINKS)&&progression!=null&&progression.isEnabled()&&progression.isProductionCouponBridgeAllowed()
                 &&TpaCouponCore.REQUIRED_TPHANDLER_VERSION.equals(tpVer)&&TpaCouponCore.EXPECTED_TPA_EXECUTOR_CLASS.equals(execClass);
         if (!(rawTp instanceof TPHandler tph) || !tph.isEnabled()
                 || !(productionMode||TpaCouponCore.isEnvAllowed(isRegularNoFollow, isSymlink, content, Bukkit.getIp(), Bukkit.getPort(), tpVer, execClass))) {
-            getLogger().severe("P3_TPA_DURABLE_REFUSED: requires non-symlink .P3-QA-ONLY, 127.0.0.1:25579, TPHandler 2.2.0, exact TpaCommand");
+            getLogger().severe("P3_TPA_DURABLE_REFUSED: requires active approved progression or isolated QA, TPHandler 2.2.0, exact TpaCommand");
             Bukkit.getPluginManager().disablePlugin(this);
             return;
         }

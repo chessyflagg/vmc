@@ -1,0 +1,33 @@
+accept-timeout: 20
+allow-command-questing: true
+allow-command-quests-with-npcs: false
+allow-pranks: false
+clickable-prompts: true
+condition-interval: 10
+confirm-abandon: true
+confirm-accept: true
+console-logging: 2
+disable-command-feedback: false
+generate-files-on-join: false
+give-journal-item: false
+ignore-locked-quests: false
+kill-delay: 600
+language: zh-CN
+language-override-client: true
+max-quests: 3
+npc-effects:
+  enabled: false
+  new-quest: note
+  redo-quest: heart
+prevent-exploit: true
+show-completed-objectives: true
+show-requirements: true
+show-titles: true
+storage-method:
+  player-data: yaml
+strict-player-movement: 0
+top-limit: 150
+trial-save: false
+translate-names: true
+translate-subcommands: false
+update-check: false

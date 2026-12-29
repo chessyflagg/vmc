@@ -1,0 +1,129 @@
+general:
+  configVersion: 4.0.0
+  language: zh-CN
+  bannedClaimNamesFile: banned-claim-name.txt
+  cooldownUnstuck: 30
+  geyserForms: false
+claiming:
+  requireConnectedClaims: true
+  allowDiagonalConnections: false
+  minClaimGap: 0
+  worldguardGap: 0
+  multiProfilesEnabled: false
+  maxProfilesPerPlayer: 2
+  blockWorld:
+  - wasteland_nether
+  - wasteland_the_end
+  blockCmd:
+  - setwarp
+  - warp
+  - sethome
+  blockCmdEveryone: []
+limits:
+  chunkClaimLimit: 9
+  maxBonusClaimBlocks: 0
+  maxTotalClaimLimit: 16
+  maxMemberships: 1
+  maxClaimMembers: 10
+  maxWarps: 2
+permissions:
+  useSeparatePermission: false
+pvp:
+  forceEnabled: false
+  combatTagBypass: true
+visitorSettings:
+  locked: false
+  defaultFlags:
+  - DAMAGE_MONSTERS
+wildernessProtection:
+  enabled: false
+  exceptionWorlds: []
+  deniedFlags:
+  - BLOCK_BREAK
+  - BLOCK_PLACE
+  - BLOCK_IGNITE
+  - USE_BUCKETS
+  - USE_FERTILIZER
+  - MODIFY_SIGNS
+  - USE_DOORS
+  - USE_TRAPDOORS
+  - USE_FENCE_GATES
+  - USE_CONTAINERS
+  - USE_WORKSTATIONS
+  - USE_BEDS
+  - USE_REDSTONE
+  - USE_LECTERNS
+  - USE_BELLS
+  - TRAMPLE_CROPS
+  - MODIFY_ARMOR_STANDS
+  - MODIFY_ITEM_FRAMES
+protection:
+  preventCrossBorderFluidFlow: true
+  preventCrossBorderDispensers: true
+raid:
+  enabled: false
+  openFlags:
+  - USE_CONTAINERS
+  - USE_DOORS
+  - USE_TRAPDOORS
+  - USE_FENCE_GATES
+  - USE_REDSTONE
+  forcePvp: false
+  allowExplosions: false
+decay:
+  enabled: false
+  inactiveDays: 14
+  checkIntervalHours: 12
+  exemptPermission: landclaim.decay.exempt
+  onlyCheckOwner: true
+display:
+  actionbarEnabled: true
+  actionbarPersistent: false
+  actionbarUpdateInterval: 20
+  claimChatNotifications: false
+  titleFadeInMs: 500
+  titleStayMs: 1500
+  titleFadeOutMs: 500
+locatorBar:
+  enabled: true
+  colorTinting: true
+minimap:
+  enabled: true
+  mapId: 0
+  itemName: <color:#00E262><b>Territory Map</b></color>
+  itemLore:
+  - <color:#A0A0A0>Hold in hand or off-hand to view nearby claims.
+  - <color:#E2B700>Right-click to switch zoom level.
+maps:
+  dynmap:
+    enabled: false
+    fillColor: 3366FF
+    fillOpacity: 0.3
+    borderColor: 3366FF
+    borderOpacity: 0.8
+  bluemap:
+    enabled: true
+    fillColor: 3366FF
+    fillOpacity: 0.3
+    borderColor: 3366FF
+    borderOpacity: 0.8
+  squaremap:
+    enabled: false
+    fillColor: 3366FF
+    fillOpacity: 0.3
+    borderColor: 3366FF
+    borderOpacity: 0.8
+  pl3xmap:
+    enabled: false
+    fillColor: 3366FF
+    fillOpacity: 0.3
+    borderColor: 3366FF
+    borderOpacity: 0.8
+database:
+  type: SQLITE
+redis:
+  enabled: false
+updateChecker:
+  enabled: false
+  modrinthProjectId: PAlDTriF
+  notifyPermission: landclaim.admin

@@ -162,16 +162,29 @@ public final class SeasonPluginGate {
 
     /** True only for an explicit production root (existing dir containing dataDir) on the production port. */
     public static boolean isProductionEnvironment(Path serverRootDir, Path dataDir, int serverPort) {
-        if (serverRootDir == null || dataDir == null || serverPort != PRODUCTION_PORT) return false;
+        if (serverRootDir == null || dataDir == null || serverPort < 1024 || serverPort > 65535 || serverPort == ISOLATED_QA_PORT) return false;
         try {
             Path root = serverRootDir.toAbsolutePath().normalize();
             Path data = dataDir.toAbsolutePath().normalize();
             if (!Files.isDirectory(root) || !Files.isDirectory(data)) return false;
+            // Legacy instances retain the original production port rule. Fresh instances use the
+            // same strict approved release/manifest and real-player checks on their chosen port.
+            if (serverPort != PRODUCTION_PORT && !isProvisionedFreshRoot(root)) return false;
             if (hasQaMarker(serverRootDir)) return false; // QA and production are mutually exclusive
             return !data.equals(root) && data.startsWith(root);
         } catch (RuntimeException ex) {
             return false;
         }
+    }
+
+    private static boolean isProvisionedFreshRoot(Path root) {
+        try {
+            Path marker=root.resolve(".VMC-FRESH-ONLY"), ready=root.resolve("fresh-scene.ready");
+            return Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)
+                    && Files.isRegularFile(ready,LinkOption.NOFOLLOW_LINKS)
+                    && Files.readString(marker).strip().equals("VMC-FRESH-C1-STATIC")
+                    && Files.readString(ready).strip().equals("VMC-FRESH-SCENE-READY");
+        } catch(IOException | RuntimeException ex){ return false; }
     }
 
     private static boolean hasQaMarker(Path serverRootDir) {
@@ -220,7 +233,7 @@ public final class SeasonPluginGate {
                 return prodFail("production season activation refused: QA marker/flag present (QA and production are mutually exclusive)", traces);
             }
             if (!isProductionEnvironment(serverRootDir, dataDir, serverPort)) {
-                return prodFail("production season activation requires explicit production root containing dataDir and port " + PRODUCTION_PORT, traces);
+                return prodFail("production season activation requires explicit instance root and approved production or provisioned fresh port " + serverPort, traces);
             }
             Path normDir = dataDir.toAbsolutePath().normalize();
             Path releasePath = normDir.resolve(PRODUCTION_RELEASE_FILE).normalize();
@@ -338,7 +351,7 @@ public final class SeasonPluginGate {
                     return prodFail("unreconciled in-flight receipt present", traces);
                 }
                 return new BootResult(new StartupDecision(SeasonMode.SEASON_ACTIVE,
-                        "production season active (approved release, port " + PRODUCTION_PORT + "): " + seasonId,
+                        "production season active (approved release, port " + serverPort + "): " + seasonId,
                         traces, SeasonActivationOrigin.PRODUCTION), facade);
             } catch (Exception ex) {
                 if (facade != null) try { facade.close(); } catch (Exception ignored) {}
