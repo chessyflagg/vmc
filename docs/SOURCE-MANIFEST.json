@@ -9,15 +9,15 @@
     },
     "CONTRIBUTING.md": {
       "origin": "authored collaboration maintenance entry",
-      "repo_sha256": "22e8931d75644d2e0bb2bbb521997be0d56681be0602abf8da3e18553e2b9154",
+      "repo_sha256": "99811d2b692abd56b76fc80ce0bc07f1a061c657b0a3ab31bb98e420f838bc38",
       "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "transform": "fresh profile compatible initialization / documentation"
+      "transform": "documentation: concise navigation and practical usage"
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "3e618bfaeef394f089dc743370610bec6051fd5a176c4b7baeb3eeff261e8b80",
+      "repo_sha256": "187a3f0b524e4dd236b4ff5f3678c327032353d67892d63b2c94327a1249113b",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "fresh profile compatible initialization / documentation"
+      "transform": "documentation: concise navigation and practical usage"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
@@ -63,9 +63,9 @@
     },
     "dev/README.md": {
       "origin": "authorized developer environment tooling/metadata",
-      "repo_sha256": "dec6602f8b429d73f53b11f72a84f400694a029134c92a2420c57c4c8a23dfa4",
+      "repo_sha256": "e4b54421cac17b26e002719736117c08bf44862d9891239f33cf3b0ffe2b1e18",
       "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
-      "transform": "fresh profile direction / runtime-state exclusion / verified local dev"
+      "transform": "documentation: concise navigation and practical usage"
     },
     "dev/requirements.txt": {
       "origin": "authorized developer environment tooling/metadata",
@@ -99,9 +99,9 @@
     },
     "docs/DEPLOY.md": {
       "origin": "authored collaboration maintenance entry",
-      "repo_sha256": "4b0d0ad4796b45bf70568e2c59d7ddcd0d87cd34d0c99d6741394aa592277be6",
+      "repo_sha256": "3c1999c89dc185aa4011352577a41fc35256894de34f9ecc85ed354b86b3012f",
       "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
-      "transform": "developer entry and current plugin dependency registry"
+      "transform": "documentation: concise navigation and practical usage"
     },
     "docs/FRESH-SERVER-ROADMAP.md": {
       "origin": "maintenance portability and state exclusion",
@@ -201,9 +201,9 @@
     },
     "fresh/README.md": {
       "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
+      "repo_sha256": "b42b807583c6ba403dae6509e02544d9efe408dc4f3560d65d3657877db4aa5f",
       "source_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
-      "transform": "fresh instance only; no runtime player state"
+      "transform": "documentation: concise navigation and practical usage"
     },
     "fresh/VALIDATION.md": {
       "origin": "reviewed fresh-server static template/source",

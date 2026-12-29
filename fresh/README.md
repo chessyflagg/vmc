@@ -1,45 +1,76 @@
-# VMC 同玩法新服：服主快速部署
+# 安装与部署
 
-当前目标：从全新世界、零玩家、零贡献、第1章开始，使用与末世服一致的自有玩法、16章静态目录、规则及已批准的奖励体系，而不是恢复正式服历史。现行正式服的世界、真实进度、账号、账本、私有反馈和凭据永远不从 GitHub 初始化。
+[返回项目首页](../README.md) · [开发文档](../dev/README.md) · [已有服务器更新](../docs/DEPLOY.md)
 
-**当前验收状态**：静态50项配置/目录、无玩家场景生成、16章规则指纹、空态首章初始化、实际隔离 Paper 首启均有证据；第1章开放、后15章锁定、P4完整档位从第4章生效、即时TPA初始化。未重新逐项验收16章或实际非OP客户端完成任务，不承诺所有后期场景已真实通关。此为可开局的发行候选，不是当前正式服的新上线版本。
+本文用于安装全新的 VMC 服务器。初始化后，新世界从第一时代、第一章开始，任务进度及玩家数据为空。迁移已有服务器请使用独立备份，而不是本安装流程。
 
-## 服主准备
+## 1. 环境与依赖
 
-1. 克隆 [vmc](https://github.com/chessyflagg/vmc) 仓库，安装 Java **JDK 25**、Python 3.11/3.12 和 Git。
-2. `python -m pip install -r dev/requirements.txt`（建议在自己的虚拟环境中）。
-3. 准备 [服务端依赖锁](../dev/server-lock.json) 列出的第三方插件的精确版本、SHA。这些是授权本地 JAR，不在 Git 中。来源未验证或许可限制的插件必须由服主从合法渠道提供，不自动用其他版本替换。Paper 26.4.1 build81 官方 URL/SHA 已锁定，可自动下载，已有相同 Paper.jar 则直接使用。
-4. 若有自有插件维护候选（以前由构建入口生成的 candidate-manifest.json），可以用它，否则缺少的 5 个自有插件会从仓库构建（核心强制使用当前修复版）。译文和第三方资源不捆绑：完整 Slimefun 中文词库需授权 `--locale-dir`，Guide/Mechanical 自有插件缺失时，提供已授权 `--private-resources` 或 `--resource-jars`（参见 [可选插件构建](../build/OPTIONAL-PLUGINS.md)）。没有许可输入不会伪装为全量汉化。
-5. 阅读 [Minecraft EULA](https://aka.ms/MinecraftEULA)，同意才执行 --accept-eula。
+| 项目 | 版本 |
+| --- | --- |
+| Minecraft / Paper | 26.4.1（Paper build 81 Alpha） |
+| Java | JDK 25 |
+| Python | 3.11 或 3.12 |
+| Git | 用于获取源码 |
 
-## 一次初始化 / 启动
-
-在仓库根目录运行（替换路径）：
+取得仓库访问权限后克隆源码，并安装 Python 依赖：
 
 ```sh
-python fresh/setup.py --out /path/to/new-vmc-instance --assets /path/to/authorized-jars --jdk /path/to/jdk25 --locale-dir /path/to/authorized-translation --accept-eula
+git clone git@github.com:chessyflagg/vmc.git
+cd vmc
+python -m pip install -r dev/requirements.txt
 ```
 
-如果前面已经构建了自有插件，增加 `--candidate-manifest /path/to/candidate/candidate-manifest.json`；`--assets` 可重复给出平铺 JAR 目录或已授权的 Paper 依赖布局。如果用新目录来源构建汉化桥，再加 `--private-resources` 或 `--resource-jars`。
+根据[服务端依赖清单](../dev/server-lock.json)准备相应版本的第三方插件。安装器会校验文件哈希，并在需要时从官方渠道下载锁定版本的 Paper。其他第三方 JAR 从各插件的合法来源获取，不随本仓库分发。
 
-自动化顺序：静态模板 → 获取/验证 Paper 和依赖 → 在临时本机端口生成固定新种子场景（不载入玩法插件）→ 从源码构建所缺自有插件 → 原生迁移机制生成零历史C1账本 → 验证激活 → 提示启动。输入不足会指出缺项，不写入真实实例、不自动打开网络。失败请看报错并从新目录重试，现有目录不会覆盖。
+提供授权的 Slimefun 中文词库目录。若还需从源码构建 GuideLocale 或 MechanicalLocale，请准备相应授权资源，详见[插件构建](../build/OPTIONAL-PLUGINS.md)。
 
-启动（在生成的实例目录）：
+## 2. 初始化服务器
+
+在仓库根目录运行以下命令，将路径替换为本机实际路径。阅读并同意 [Minecraft EULA](https://aka.ms/MinecraftEULA) 后使用 `--accept-eula`。
+
+```sh
+python fresh/setup.py --out /path/to/vmc-server --assets /path/to/authorized-jars --jdk /path/to/jdk25 --locale-dir /path/to/authorized-translation --accept-eula
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `--out` | 新建的服务器目录，不覆盖已有实例 |
+| `--assets` | 授权依赖 JAR 目录，可重复指定 |
+| `--jdk` | JDK 25 安装路径 |
+| `--locale-dir` | 授权中文词库目录 |
+| `--port` | 游戏端口，默认 25565；25579 为预留测试端口 |
+| `--candidate-manifest` | 已构建的自有插件清单，可选 |
+| `--private-resources` / `--resource-jars` | 构建汉化插件所需的授权资源，可选 |
+| `--offline-auth` | 显式关闭正版验证，可选 |
+
+安装器会准备服务端配置、生成固定种子的初始世界和营地、构建所需的自有插件，并初始化第一章任务。若缺少依赖，按提示补齐后在新目录重试。
+
+## 3. 启动与联网
+
+进入生成的服务器目录，使用 JDK 25 启动：
 
 ```sh
 java -Xms2G -Xmx4G -jar paper.jar --nogui
 ```
 
-用用户已安装的 JDK25 java，默认绑定 127.0.0.1:25565，玩家连本机；需要其它新服端口时，初始化使用 `--port 25593` 等（不可用QA端口25579）。服务端默认正版验证，如果确需离线亲友服必须明确使用 `--offline-auth`，另配置身份安全/访问限制。本地验证成功后按自己的网络环境设置服务器监听地址、防火墙、授权、语音和地图入口；地图默认不自动启用外部下载/Web服务，语音默认 loopback，按实际需求配置。不要复制原服网络配置或接入原有FRP规则。服务器不随 Git 更新自行重启。
+默认监听 `127.0.0.1:25565`，仅供本机测试，正版验证开启。控制台执行 `stop` 可正常停止服务器。
 
-首启在控制台输入 `wq status`，确认时代1、0/16章完成、第1章开放，后续章节锁定，检查日志 SEASON_ACTIVE 和 TPA_COUPON_INSTANT_READY。使用未给OP的新玩家自己验证手册、NPC、领取任务、完成目标和奖励；遇问题保留新服日志和具体复现，不能把首启日志等同于所有玩法全链路验收。任意新服的随机世界不保证坐标成立：当前初始化用固定新种子、地标平台、最小营地、固定 NPC 模板、区域标识与可通航水域，**不复制玩家地图，也不承诺复现旧地图建筑外观**。
+对外开放前，按部署环境设置监听地址、防火墙与访问权限。离线认证需另外做好身份和访问保护。语音聊天及 BlueMap 网页服务默认不对外开放，地图资源也不自动下载；如需使用，请按各插件配置调整。
 
-## 开发/协作与持续同步
+## 4. 首次运行检查
 
-- 平时开发者使用 [dev](../dev/README.md) 轻量测试环境；修改首启场景或依赖才跑完整的新世界初始化。
-- `python ops/dev.py check --type auto --base origin/main` 选测变更；`python fresh/profile_check.py` 核对新服静态文件清单、批准奖池与网页对应关系。规则内容经过审查后运行 `python fresh/profile_check.py --refresh` 更新静态文件 SHA（新奖励目录/版本绑定须显式审查，不自动改批准 pin）。改动现有规则和源码时，同一个 PR 更新本 profile 的共享输入及新增静态模板。
-- 现行服务器使用同一套获批机制和合并源码；上线需按 [DEPLOY](../docs/DEPLOY.md) 开已审核的增量版本，保留已开启章节/活动的冻结快照、已到账本和贡献分。新服使用更新后的默认模板，老服只应用允许变更的部分；禁止重新执行 setup 或覆盖世界。当前为新服专属适配候选，现行正式服并未切换新构建。
-- 3个客户端整合包由 [packs](../packs/README-REBUILD.md) 重建；玩家原版可进服。独立指南 [guide](../guide/README.md) 可按真实实例生成，需合法主题皮肤等可选展示资产和必要第三方资源，缺省可访问离线演示，不伪造下载。
-- 要迁移现有服而非开新服，使用维护者独立加密备份，保留玩家账本/世界并按 [备份与回退](../docs/BACKUP-MANIFEST.md) 核对。
+在控制台执行 `wq status`，确认第一章开放、其他章节锁定，已完成章节数为 0/16。检查日志中 `SEASON_ACTIVE` 和 `TPA_COUPON_INSTANT_READY`，随后使用普通玩家测试任务、NPC、领奖及传送。
 
-验证限制见 [fresh 验收记录](VALIDATION.md) 与 [新服纲要](../docs/FRESH-SERVER-ROADMAP.md)。目前支持固定新种子场景首启；任意随机地图自动布点和全新图形联测不作为此阶段的必需工作。
+目前已在独立 Paper 实例完成核心启动验证；没有逐章实测通关，普通玩家完整任务流程仍待实测。详细结果见[验证记录](VALIDATION.md)。
+
+初始世界使用固定新种子、基础营地、NPC 及任务地标，不复用原服务器建筑和玩家存档。换用其他地图需重新配置相关任务坐标。
+
+## 5. 后续维护
+
+- [更新已有服务器](../docs/DEPLOY.md)：按版本发布增量修改，保留当前世界及玩家进度。
+- [本地开发](../dev/README.md)：开发者按需创建测试实例，不必每次初始化完整世界。
+- [玩家指南](../guide/README.md)及[客户端整合包](../packs/README-REBUILD.md)：根据实际实例单独生成。
+- [备份与恢复](../docs/BACKUP-MANIFEST.md)：迁移原服务器时需保留世界、玩家与任务数据。
+
+新服配置位于 `fresh/`。修改玩法时，应同时更新适用的新服配置，并运行 `python fresh/profile_check.py`；确认规则变更后，可用 `--refresh` 更新静态文件哈希。奖励目录的版本绑定需要单独核对。参见[初始化设计](../docs/FRESH-SERVER-ROADMAP.md)。
