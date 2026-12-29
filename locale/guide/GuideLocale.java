@@ -147,7 +147,7 @@ public final class GuideLocale extends JavaPlugin implements Listener {
     private YamlConfiguration defaultOriginal,namedOriginal;
 
     @Override public void onEnable(){
-        if(!version("Slimefun","4.1.86")||!version("JustEnoughGuide","2.1.78")||!version("SlimefunLegacyTranslation","1.0.0")||!version("SlimeTinker","2.0.8")){
+        if(!version("Slimefun","4.1.86")||!(version("JustEnoughGuide","2.1.78")||version("JustEnoughGuide","2.1.78-p4-fix"))||!version("SlimefunLegacyTranslation","1.0.0")||!version("SlimeTinker","2.0.8")){
             getLogger().warning("Unsupported plugin versions; guide locale inactive. Keep native guide.");
             return;
         }
@@ -226,10 +226,31 @@ public final class GuideLocale extends JavaPlugin implements Listener {
             newRules.put(id,new Rule(id,canonical.getType(),replacement,Set.copyOf(names),Map.copyOf(lines)));
             if(target!=null)newAliases.put(id,new Alias(norm(id),norm(cn),norm(enName)));
         }
+        loadFastMachinesAliases(newAliases);
         if(newRules.size()<500)throw new IOException("Unexpected catalog size: "+newRules.size());
         if(languageBase.isEmpty())overlayNative();
         rules=Map.copyOf(newRules);aliases=Map.copyOf(newAliases);
         getLogger().info("GUIDE_LOCALE_READY rules="+rules.size()+" aliases="+aliases.size()+" static-lore="+rules.values().stream().mapToInt(x->x.lines.size()).sum());
+    }
+    // FastMachines already owns its native Chinese rendering. These aliases are search-only,
+    // derived from the exact version's registered IDs and original bilingual language data.
+    private void loadFastMachinesAliases(Map<String,Alias> target) {
+        try(InputStream in=getResource("fastmachines-search.json")){
+            if(in==null)return;
+            var array=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonArray();
+            if(array.size()!=19)return;
+            Map<String,Alias> extra=new HashMap<>();
+            for(JsonElement el:array){
+                var row=el.getAsJsonObject();String id=str(row,"id"),cn=str(row,"cn"),en=str(row,"en");
+                if(!id.matches("FM_[A-Z0-9_]+")||cn.isBlank()||en.isBlank()||cn.length()>80||en.length()>80||cn.codePoints().anyMatch(Character::isISOControl)||en.codePoints().anyMatch(Character::isISOControl))return;
+                if(extra.putIfAbsent(id,new Alias(norm(id),norm(cn),norm(en)))!=null)return;
+            }
+            int n=0;for(var e:extra.entrySet()){
+                SlimefunItem sf=SlimefunItem.getById(e.getKey());
+                if(sf!=null&&!sf.isDisabled()&&target.putIfAbsent(e.getKey(),e.getValue())==null)n++;
+            }
+            if(n>0)getLogger().info("FAST_MACHINES_SEARCH_ALIASES_READY count="+n);
+        }catch(Exception|LinkageError e){getLogger().log(java.util.logging.Level.WARNING,"FastMachines search aliases unavailable; native guide retained",e);}
     }
     private YamlConfiguration readNative(LanguageFile f)throws IOException{
         String name=switch(f){case CATEGORIES -> "categories";case RESEARCHES -> "researches";case RECIPES -> "recipes";default -> throw new IOException("unsupported language file");};

@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 final class CommandHelp {
-    private record Row(String group,String command,String title,String description,String keywords) {
+    private record Row(String group,String command,String title,String description,String keywords,boolean common) {
         String root(){return command.startsWith("/")?command.substring(1).split(" ",2)[0]:"";}
         String search(){return (command+" "+title+" "+description+" "+keywords+" "+group).toLowerCase(Locale.ROOT);}
     }
@@ -25,7 +25,7 @@ final class CommandHelp {
             if(in==null)throw new IOException("missing commands.json");
             for(JsonElement e:JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonArray()){
                 JsonObject o=e.getAsJsonObject();if(!o.get("role").getAsString().equals("玩家"))continue;
-                rows.add(new Row(o.get("group").getAsString(),o.get("command").getAsString(),o.get("title").getAsString(),o.get("description").getAsString(),o.get("keywords").getAsString()));
+                rows.add(new Row(o.get("group").getAsString(),o.get("command").getAsString(),o.get("title").getAsString(),o.get("description").getAsString(),o.get("keywords").getAsString(),o.has("common")&&o.get("common").getAsBoolean()));
             }
         }catch(Exception x){plugin.getLogger().warning("COMMAND_HELP unavailable: "+x.getClass().getSimpleName());return;}
         var roots=new TreeMap<String,String>();var groups=new TreeSet<String>();
@@ -35,6 +35,7 @@ final class CommandHelp {
                 .then(Commands.argument("query",StringArgumentType.greedyString())
                     .suggests((ctx,b)->{
                         String q=b.getRemainingLowerCase();
+                        if("common".startsWith(q))b.suggest("common",new LiteralMessage("常用入口"));if("full".startsWith(q))b.suggest("full",new LiteralMessage("完整分类索引"));
                         roots.forEach((k,v)->{if(k.startsWith(q))b.suggest(k,new LiteralMessage(v));});
                         groups.forEach(g->{if(g.toLowerCase(Locale.ROOT).startsWith(q))b.suggest(g,new LiteralMessage("查看"+g+"相关指令"));});
                         return b.buildFuture();
@@ -45,7 +46,11 @@ final class CommandHelp {
     }
     private static void show(CommandSender sender,List<Row> rows,Set<String> groups,String raw){
         String q=raw.strip().replaceFirst("^/","").toLowerCase(Locale.ROOT);
-        if(q.isEmpty()){
+        if(q.isEmpty()||q.equals("common")||q.equals("常用")){
+            sender.sendMessage(Component.text("常用入口 · 点击填入；输入 /cmd full 查看全部分类。",NamedTextColor.GOLD));
+            for(Row r:rows.stream().filter(Row::common).limit(12).toList())sender.sendMessage(Component.text(r.command()+" · "+r.title(),NamedTextColor.AQUA).clickEvent(ClickEvent.suggestCommand(r.command().split("[<\\[]",2)[0].strip()+" ")).hoverEvent(HoverEvent.showText(Component.text(r.description()))));return;
+        }
+        if(q.equals("full")||q.equals("完整")){
             sender.sendMessage(Component.text("中文指令速查：输入 /cmd <指令或关键词>，或点击分类。",NamedTextColor.GOLD));
             Component line=Component.empty();
             for(String group:groups)line=line.append(Component.text("["+group+"] ",NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/cmd "+group)).hoverEvent(HoverEvent.showText(Component.text("查询"+group+"指令"))));
@@ -59,7 +64,7 @@ final class CommandHelp {
         for(Row r:result.stream().limit(10).toList()){
             // Only suggest a root command, never auto-run or elevate permissions.
             var line=Component.text(r.command()+" · "+r.title(),NamedTextColor.AQUA);
-            if(!r.root().isEmpty())line=line.clickEvent(ClickEvent.suggestCommand("/"+r.root()+" ")).hoverEvent(HoverEvent.showText(Component.text("点击填入指令名称")));
+            if(!r.root().isEmpty())line=line.clickEvent(ClickEvent.suggestCommand(r.command().split("[<\\[]",2)[0].strip()+" ")).hoverEvent(HoverEvent.showText(Component.text("点击填入指令名称")));
             sender.sendMessage(line);sender.sendMessage(Component.text(r.description(),NamedTextColor.GRAY));
         }
         if(result.size()>10)sender.sendMessage(Component.text("结果较多，请缩小关键词或查看网页指令索引。",NamedTextColor.YELLOW));

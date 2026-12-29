@@ -20,6 +20,8 @@ final class Camp implements Listener,CommandExecutor {
     final Guard plugin;
     final TPHandler tp;
     final NamespacedKey key;
+    final NamespacedKey couponMarker;
+    private CampCouponBridge coupon; private boolean couponApiUnavailable;
     final PluginCommand home,sethome,camp;
     final CommandExecutor oldHome,oldSet;
     final Map<UUID,Pending> pending=new HashMap<>();
@@ -35,7 +37,7 @@ final class Camp implements Listener,CommandExecutor {
         Pending(Location a,Location b,CampState s){from=a;target=b;state=s;}
     }
     Camp(Guard g,TPHandler handler) {
-        plugin=g;tp=handler;key=new NamespacedKey(plugin,"camp_v1");
+        plugin=g;tp=handler;key=new NamespacedKey(plugin,"camp_v1");couponMarker=new NamespacedKey(plugin,"camp_coupon_pending_v1");
         if(tp.getConfig().getBoolean("home.enabled",true))throw new IllegalStateException("native home must stay disabled");
         home=Objects.requireNonNull(tp.getCommand("home"));
         sethome=Objects.requireNonNull(tp.getCommand("sethome"));
@@ -55,9 +57,23 @@ final class Camp implements Listener,CommandExecutor {
         return true;
     }
     private CampState read(Player p){return CampState.decode(p.getPersistentDataContainer().get(key,PersistentDataType.STRING));}
-    private String raw(Player p){return p.getPersistentDataContainer().get(key,PersistentDataType.STRING);}
-    private void raw(Player p,String value){if(value==null)p.getPersistentDataContainer().remove(key);else p.getPersistentDataContainer().set(key,PersistentDataType.STRING,value);}
-    private void save(Player p,CampState next){raw(p,next.encode());p.saveData();}
+    String raw(Player p){return p.getPersistentDataContainer().get(key,PersistentDataType.STRING);}
+    void raw(Player p,String value){if(value==null)p.getPersistentDataContainer().remove(key);else p.getPersistentDataContainer().set(key,PersistentDataType.STRING,value);}
+    void save(Player p,CampState next){raw(p,next.encode());p.saveData();}
+    private CampCouponBridge coupon(){
+        if(coupon!=null)return coupon;
+        if(couponApiUnavailable)return null;
+        try{
+            var wp=Bukkit.getPluginManager().getPlugin("WastelandProgression");
+            if(wp==null||!wp.isEnabled())return null;
+            Class.forName("io.wasteland.progression.api.AccountEntitlementService",false,wp.getClass().getClassLoader()).getMethod("ownConsumeTransaction",String.class,UUID.class);
+            coupon=new CampCouponBridge(this);return coupon;
+        }catch(ReflectiveOperationException|LinkageError|RuntimeException ex){couponApiUnavailable=true;return null;}
+    }
+    private boolean reconcileCoupon(Player p){
+        try{var c=coupon();return c!=null?c.reconcile(p):p.getPersistentDataContainer().get(couponMarker,PersistentDataType.STRING)==null;}
+        catch(RuntimeException|LinkageError ex){return false;}
+    }
     private static boolean main(World w){return w!=null&&w.getEnvironment()==World.Environment.NORMAL&&MAIN_WORLD.equals(w.getName());}
     private static boolean owns(Player p,Location l){
         try {
@@ -83,16 +99,20 @@ final class Camp implements Listener,CommandExecutor {
         msg(p,"§f位置："+(int)Math.floor(s.x())+" "+(int)Math.floor(s.y())+" "+(int)Math.floor(s.z())+
                 "；剩余免费设点 "+s.freeLeft()+" 次；"+(seconds>0?"回家冷却 "+seconds+" 秒。":"可使用 /home 回家。"));
         msg(p,"§7第6次起重设需55点经验，回家免费；同维度站稳10秒，移动或受伤取消。");
+        var c=coupon();if(c!=null&&c.balance(p)>0)msg(p,"§a营地重设券："+c.balance(p)+" 张；/sethome 可选择用券或经验。");
     }
     @Override public boolean onCommand(CommandSender sender,Command cmd,String label,String[] args){
         if(!(sender instanceof Player p)){sender.sendMessage("营地命令仅玩家在游戏中使用。");return true;}
         if(!available(p))return true;
         String action=cmd==home?"go":cmd==sethome?"set":args.length==1?args[0].toLowerCase(Locale.ROOT):"status";
-        if((cmd==home||cmd==sethome)&&args.length!=0){msg(p,"§e用法：/"+cmd.getName());return true;}
+        String payment=cmd==sethome&&args.length==1?args[0].toLowerCase(Locale.ROOT):"";
+        if((cmd==home&&args.length!=0)||(cmd==sethome&&(args.length>1||(!payment.isEmpty()&&!Set.of("xp","coupon").contains(payment))))){msg(p,"§e用法：/"+cmd.getName()+(cmd==sethome?" [xp|coupon]":""));return true;}
         try{
+            boolean ready=reconcileCoupon(p);
+            if(!ready&&!action.equals("status")){msg(p,"§c上一次营地券事务待核对，暂不可修改或返回营地。");return true;}
             CampState s=read(p);
             switch(action){
-                case "set" -> {if(!p.hasPermission("tphandler.sethome"))msg(p,"§c没有设点权限。");else set(p,s);}
+                case "set" -> {if(!p.hasPermission("tphandler.sethome"))msg(p,"§c没有设点权限。");else set(p,s,payment);}
                 case "go" -> {if(!p.hasPermission("tphandler.home"))msg(p,"§c没有回家权限。");else go(p,s);}
                 case "status" -> status(p,s);
                 default -> msg(p,"§e用法：/camp status | /sethome | /home");
@@ -100,7 +120,7 @@ final class Camp implements Listener,CommandExecutor {
         }catch(RuntimeException|LinkageError e){plugin.getLogger().warning("camp command failed: "+e.getClass().getSimpleName());msg(p,"§c营地数据或保护检查暂不可用，请联系服主。");}
         return true;
     }
-    private void set(Player p,CampState old){
+    private void set(Player p,CampState old,String payment){
         if(pending.containsKey(p.getUniqueId())||otherTeleport(p)){msg(p,"§c传送过程中不能重设营地。");return;}
         Location l=p.getLocation();
         if(!main(l.getWorld())||!owns(p,l)){msg(p,"§c只能在本人主世界领地内设置营地。");return;}
@@ -110,9 +130,22 @@ final class Camp implements Listener,CommandExecutor {
         if(old!=null&&old.sameBlock(l.getWorld().getUID(),l.getX(),l.getY(),l.getZ())){msg(p,"§e这里已经是营地，不计次数、不扣经验。");return;}
         int cost=old==null?0:old.resetCost();
         int xp=p.calculateTotalExperiencePoints();
-        if(xp<cost){msg(p,"§c重设需要55点经验，你目前只有 "+xp+" 点。");return;}
+        var c=coupon();long balance=c==null?0:c.balance(p);
+        boolean useCoupon=cost>0&&"coupon".equals(payment);
+        if(cost>0&&payment.isEmpty()&&balance>0){
+            msg(p,"§e重设营地需55点经验或1张营地重设券（持有 "+balance+" 张）。");
+            p.sendMessage(net.kyori.adventure.text.Component.text("【用券重设】").color(net.kyori.adventure.text.format.NamedTextColor.GREEN).clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/sethome coupon"))
+                    .append(net.kyori.adventure.text.Component.text("  【用经验重设】").color(net.kyori.adventure.text.format.NamedTextColor.YELLOW).clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/sethome xp"))));return;
+        }
+        if(useCoupon&&(c==null||balance<1)){msg(p,"§c没有可用营地重设券；可用 /sethome xp 按原规则重设。");return;}
+        if(!useCoupon&&xp<cost){msg(p,"§c重设需要55点经验，你目前只有 "+xp+" 点。");return;}
         int used=old==null?1:Math.addExact(old.used(),1);
         CampState next=new CampState(l.getWorld().getUID(),l.getX(),l.getY(),l.getZ(),l.getYaw(),l.getPitch(),used,old==null?0:old.ready());
+        if(useCoupon){
+            if(c.apply(p,next))msg(p,"§a营地已设置，消耗1张营地重设券，未扣经验。");
+            else msg(p,"§e重设券事务未确认，请使用 /camp status 核对；不要重复操作。");
+            return;
+        }
         String original=raw(p);int total=p.getTotalExperience(),level=p.getLevel();float pct=p.getExp();
         try{
             if(cost>0){p.setExperienceLevelAndProgress(xp-cost);if(p.calculateTotalExperiencePoints()!=xp-cost)throw new IllegalStateException("XP charge mismatch");}
@@ -191,6 +224,7 @@ final class Camp implements Listener,CommandExecutor {
         if(q==null||!q.arriving)return;
         if(e.getCause()!=PlayerTeleportEvent.TeleportCause.PLUGIN||e.getTo()==null||!samePosition(q.target,e.getTo())||!owns(e.getPlayer(),e.getTo())||!safe(e.getTo()))e.setCancelled(true);
     }
+    @EventHandler public void join(PlayerJoinEvent e){if(!reconcileCoupon(e.getPlayer()))msg(e.getPlayer(),"§e营地券事务待核对，可联系管理员。");}
     @EventHandler public void quit(PlayerQuitEvent e){cancel(e.getPlayer().getUniqueId(),null);}
     @EventHandler public void death(PlayerDeathEvent e){cancel(e.getEntity().getUniqueId(),null);}
 }

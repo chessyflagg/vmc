@@ -1,0 +1,13 @@
+# FUTURE EXAMPLE ONLY: fictional far-future dates; NOT an actual approved event.
+festivals:
+  example_lantern_festival:
+    title: "示例 · 灯火聚会"
+    era: 0
+    start: "2099-02-01"
+    end: "2099-02-04"
+    reward: YELLOW_BANNER
+    amount: 1
+    bonus-pool: {LANTERN: 8, BREAD: 12}
+    goals:
+      lantern: {type: donate, arg: LANTERN, target: 6}
+      food: {type: harvest, arg: WHEAT, target: 16}

@@ -1,6 +1,6 @@
 name: WastelandGuideLocale
 main: io.wasteland.guide.GuideLocale
-version: 1.1.7-p2-defense-commands-candidate
+version: 1.1.8-p3-command-candidate
 api-version: '1.21'
 depend: [Slimefun, JustEnoughGuide, SlimefunLegacyTranslation, SlimeTinker]
 commands:

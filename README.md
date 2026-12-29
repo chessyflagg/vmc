@@ -13,3 +13,9 @@
 
 ## 本地维护入口
 统一 Java25 构建和最小回归见 build/README.md；具体测试证据见 docs/BUILD-VALIDATION.md。运维流程见 docs/MAINTENANCE-SOP.md、备份清单见 docs/BACKUP-MANIFEST.md、复用索引见 docs/REUSABLE-MODULES.md。
+
+## 可移植构建与复用样例
+- `python3 guide/build.py --demo` 生成离线示范：规则快照、18页、46项个人任务、1917项科技；不访问正式服/反馈，不提供虚假下载。参见 guide/README.md。
+- build/OPTIONAL-PLUGINS.md：TPGuard、GuideLocale、MechanicalLocale 的统一可选构建；第三方词典需从授权本地输入提供，缺失拒绝打包。
+- examples/rewards-activities/README.md：用真实结算与活动冻结类运行合成贡献分、领奖事务、周常/节日和原生NPC模板。
+- docs/IMPLEMENTATION-STATUS.md：持续跟踪维护路线状态和剩余工作。

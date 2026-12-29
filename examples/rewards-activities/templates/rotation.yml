@@ -1,0 +1,11 @@
+# FUTURE EXAMPLE ONLY. Never merge in a live rule file without design approval.
+weekly:
+  example_weekly_supplies:
+    title: "示例 · 营地支援"
+    era: 0
+    reward: BREAD
+    amount: 4
+    bonus-pool: {IRON_INGOT: 12, TORCH: 16}
+    goals:
+      supplies: {type: donate, arg: BREAD, target: 12}
+      patrol: {type: kill, arg: managed, target: 4}

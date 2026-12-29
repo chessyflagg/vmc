@@ -1,5 +1,5 @@
 {
-  "description": "staged baseline imports and reviewed build/reuse exports; excludes manifest itself",
+  "description": "Audited baseline imports and reviewed portable maintenance exports through 2026-12-29; excludes manifest itself.",
   "files": {
     ".gitignore": {
       "origin": "authored maintenance baseline",
@@ -9,9 +9,9 @@
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "1ca7c489778880db81655a4673d262fb0c482be7ac99628cfe6edfcbfc407d29",
+      "repo_sha256": "92405d08d15123ed621c4a0fcd704543f1900524a59332a6b5f80dadb74eba2b",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "link reviewed build and support modules"
+      "transform": "P1 status and links"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
@@ -80,10 +80,10 @@
       "transform": "none"
     },
     "guide/README.md": {
-      "origin": "guide/README.md",
-      "repo_sha256": "c17f6da16e860659958500580117c891d1fc4a4ab8a7ee05923c177b9ec3d661",
-      "source_sha256": "c7b62696b30c904333f52c5e63063c1723cbf2847ddc462356aa8e2da6dc98cd",
-      "transform": "neutral instance guide URL; portable documentation paths"
+      "origin": "reviewed P1 export: guide/README.md",
+      "repo_sha256": "1a0c4e2b9886f30109a45da71f8b9973429311b8504703e1a442785c39022737",
+      "source_sha256": "1a0c4e2b9886f30109a45da71f8b9973429311b8504703e1a442785c39022737",
+      "transform": "none"
     },
     "guide/UX-MAINTENANCE.md": {
       "origin": "guide/UX-MAINTENANCE.md",
@@ -92,9 +92,9 @@
       "transform": "none"
     },
     "guide/assets/app.js": {
-      "origin": "guide/assets/app.js",
-      "repo_sha256": "85365721c6f585da6516bc61cc3e652ec12f28f0d2481a2bc2de0f4602da4cd7",
-      "source_sha256": "85365721c6f585da6516bc61cc3e652ec12f28f0d2481a2bc2de0f4602da4cd7",
+      "origin": "reviewed P1 export: guide/assets/app.js",
+      "repo_sha256": "9f94bd0c346c3bd9e7a30378cb1258707f8186247ce8dbc0a98b0a594a431d25",
+      "source_sha256": "9f94bd0c346c3bd9e7a30378cb1258707f8186247ce8dbc0a98b0a594a431d25",
       "transform": "none"
     },
     "guide/assets/style.css": {
@@ -104,9 +104,9 @@
       "transform": "none"
     },
     "guide/build.py": {
-      "origin": "guide/build.py",
-      "repo_sha256": "572d4e75ca908383078c8529ac35765626f24c3de216f33525c7899ce7e0ce4b",
-      "source_sha256": "572d4e75ca908383078c8529ac35765626f24c3de216f33525c7899ce7e0ce4b",
+      "origin": "reviewed P1 export: guide/build.py",
+      "repo_sha256": "ccc20387cf4ab2c879c6e1ef42c23fe408df695d7734f453fc98e3d8e1fe6557",
+      "source_sha256": "ccc20387cf4ab2c879c6e1ef42c23fe408df695d7734f453fc98e3d8e1fe6557",
       "transform": "none"
     },
     "guide/content/admin.html": {
@@ -230,9 +230,9 @@
       "transform": "none"
     },
     "guide/game_pages.py": {
-      "origin": "deployed/guide/game_pages.py",
-      "repo_sha256": "5dfcc023c7ecd45023531bb1a92238ad6001ef38601067465ce47b3078dcf1bb",
-      "source_sha256": "5dfcc023c7ecd45023531bb1a92238ad6001ef38601067465ce47b3078dcf1bb",
+      "origin": "reviewed P1 export: guide/game_pages.py",
+      "repo_sha256": "7a83d0028c976c98bfff71529891dfc83d334b5b271a03d39be464055a8b3497",
+      "source_sha256": "7a83d0028c976c98bfff71529891dfc83d334b5b271a03d39be464055a8b3497",
       "transform": "none"
     },
     "guide/httpd.conf": {
@@ -248,10 +248,10 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "deployed/guide/p3_pages.py",
-      "repo_sha256": "75d7e608d9e5a7e90c33c8b57d2cba57de66f87d8316c334884f6c65acb604e7",
-      "source_sha256": "092ed07e6b34807a8cffb94e0307815c3c1087ba56fbd1fec92a356e070bd504",
-      "transform": "neutral instance guide URL"
+      "origin": "reviewed P1 export: guide/p3_pages.py",
+      "repo_sha256": "13c72a64fac2df8d0f583420567ed41867eb35e7e5e3f0bd00b2419b3cedb40f",
+      "source_sha256": "13c72a64fac2df8d0f583420567ed41867eb35e7e5e3f0bd00b2419b3cedb40f",
+      "transform": "none"
     },
     "guide/p4_policy_projection.py": {
       "origin": "guide/p4_policy_projection.py",
@@ -284,21 +284,21 @@
       "transform": "none"
     },
     "locale/guide/BUILD.md": {
-      "origin": "locale/guide/BUILD.md",
-      "repo_sha256": "1018d49312f6bdba5a45855d5db140da4fe626f784f17c73c559de7d02b6dc0b",
-      "source_sha256": "aed55631bff7047b9e77acf516e9630f6d1c4881edbdbf65c6bf96f02f4ba720",
-      "transform": "portable documentation paths"
+      "origin": "reviewed P1 export: locale/guide/BUILD.md",
+      "repo_sha256": "3a908c765ed8478cc6f37af5eb9065b4878c5f9e08df980a3207f1e520413b41",
+      "source_sha256": "3a908c765ed8478cc6f37af5eb9065b4878c5f9e08df980a3207f1e520413b41",
+      "transform": "none"
     },
     "locale/guide/CommandHelp.java": {
-      "origin": "locale/guide/CommandHelp.java",
-      "repo_sha256": "a78ab0bcec784c0bc63ffa2991f3954aa8e988786e5a70c79ac9a557dbe41543",
-      "source_sha256": "a78ab0bcec784c0bc63ffa2991f3954aa8e988786e5a70c79ac9a557dbe41543",
+      "origin": "reviewed P1 export: locale/guide/CommandHelp.java",
+      "repo_sha256": "5d100b327fab7fa40823d306684cbcc26e929c5e807e6936151a4a04f0eada0a",
+      "source_sha256": "5d100b327fab7fa40823d306684cbcc26e929c5e807e6936151a4a04f0eada0a",
       "transform": "none"
     },
     "locale/guide/GuideLocale.java": {
-      "origin": "locale/guide/GuideLocale.java",
-      "repo_sha256": "58756e993eb6e8f99018f2790e023d4f4ea17e70ad373cbaa00fe5aa8d8e0c60",
-      "source_sha256": "58756e993eb6e8f99018f2790e023d4f4ea17e70ad373cbaa00fe5aa8d8e0c60",
+      "origin": "reviewed P1 export: locale/guide/GuideLocale.java",
+      "repo_sha256": "77e8ceea2d1ac39fdfaf8b032b376d4b04b474df27d6f625b4c2b15d62c0413c",
+      "source_sha256": "77e8ceea2d1ac39fdfaf8b032b376d4b04b474df27d6f625b4c2b15d62c0413c",
       "transform": "none"
     },
     "locale/guide/commands.json": {
@@ -308,9 +308,9 @@
       "transform": "none"
     },
     "locale/guide/plugin.yml": {
-      "origin": "locale/guide/plugin.yml",
-      "repo_sha256": "ba2dd17c8f1152dbbce429b43ed9af8b6631e00dbba312782d2a7605446d0104",
-      "source_sha256": "ba2dd17c8f1152dbbce429b43ed9af8b6631e00dbba312782d2a7605446d0104",
+      "origin": "reviewed P1 export: locale/guide/plugin.yml",
+      "repo_sha256": "8dc9ee467dcefa7d9773a0046e193fe70139299fd8b2a64b1eb9dd84549d5260",
+      "source_sha256": "8dc9ee467dcefa7d9773a0046e193fe70139299fd8b2a64b1eb9dd84549d5260",
       "transform": "none"
     },
     "locale/mechanical/MechanicalLocale.java": {
@@ -2828,9 +2828,9 @@
       "transform": "none"
     },
     "plugins/tp-guard/Camp.java": {
-      "origin": "plugins/tp-guard/Camp.java",
-      "repo_sha256": "90b819a61e6dc6cc983c7ec71782c7043353aff6b7e52e2d02b615b482704d35",
-      "source_sha256": "90b819a61e6dc6cc983c7ec71782c7043353aff6b7e52e2d02b615b482704d35",
+      "origin": "reviewed P1 export: plugins/tp-guard/Camp.java",
+      "repo_sha256": "3ea5b6e1b66c9651b703c262fa4bb20b4abe70cd1ac3043d45507653e7fa05f1",
+      "source_sha256": "3ea5b6e1b66c9651b703c262fa4bb20b4abe70cd1ac3043d45507653e7fa05f1",
       "transform": "none"
     },
     "plugins/tp-guard/CampState.java": {
@@ -2852,9 +2852,9 @@
       "transform": "none"
     },
     "plugins/tp-guard/plugin.yml": {
-      "origin": "plugins/tp-guard/plugin.yml",
-      "repo_sha256": "ed3df6d34a8da3aaa6885ce292c8e3d31dcaf5870a5af0baa5b5a31dabc1b6aa",
-      "source_sha256": "ed3df6d34a8da3aaa6885ce292c8e3d31dcaf5870a5af0baa5b5a31dabc1b6aa",
+      "origin": "reviewed P1 export: plugins/tp-guard/plugin.yml",
+      "repo_sha256": "09f693927c61fe21de881a438b8194ee61ca16eb6cdedd73a41f733454d77cea",
+      "source_sha256": "09f693927c61fe21de881a438b8194ee61ca16eb6cdedd73a41f733454d77cea",
       "transform": "none"
     },
     "plugins/tpa-bridge/resources/plugin.yml": {
@@ -2955,8 +2955,98 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
+      "repo_sha256": "c1131e82d0cf9e62ac2c25013c4537a641d5b56f10897b5c4ba5504ac9581c73",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
+      "transform": "P1 status and links"
+    },
+    "guide/test_demo.py": {
+      "origin": "reviewed P1 export: guide/test_demo.py",
+      "repo_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
+      "source_sha256": "0029058688daa996f64eaba1c0040d4cc4ff179d7ccfc1e1cdfd984695951523",
+      "transform": "none"
+    },
+    "build/build-extras.py": {
+      "origin": "reviewed P1 export: build/build-extras.py",
+      "repo_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
+      "source_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
+      "transform": "none"
+    },
+    "build/optional-plugins.lock.json": {
+      "origin": "reviewed P1 export: build/optional-plugins.lock.json",
+      "repo_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
+      "source_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
+      "transform": "none"
+    },
+    "build/OPTIONAL-PLUGINS.md": {
+      "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
+      "repo_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
+      "source_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
+      "transform": "none"
+    },
+    "docs/OPTIONAL-BUILD-VALIDATION.md": {
+      "origin": "reviewed P1 export: docs/OPTIONAL-BUILD-VALIDATION.md",
+      "repo_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
+      "source_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
+      "transform": "none"
+    },
+    "plugins/tp-guard/CampCouponBridge.java": {
+      "origin": "reviewed P1 export: plugins/tp-guard/CampCouponBridge.java",
+      "repo_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
+      "source_sha256": "0015bdce7f7efd76937d126ef0d4a8d0251c46836a742802e65101e6a49c38c2",
+      "transform": "none"
+    },
+    "examples/rewards-activities/README.md": {
+      "origin": "reviewed P1 export: examples/rewards-activities/README.md",
+      "repo_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
+      "source_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
+      "transform": "none"
+    },
+    "examples/rewards-activities/run.py": {
+      "origin": "reviewed P1 export: examples/rewards-activities/run.py",
+      "repo_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
+      "source_sha256": "80cd4a69f76f27b2b518a80bbd13d89a6627e4ace93972fd0aa58a85c844ced6",
+      "transform": "none"
+    },
+    "examples/rewards-activities/ActivityReuseExample.java": {
+      "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
+      "repo_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
+      "source_sha256": "482aabce664cbafbe21f722b287b0af0264c82d9fc269a5a68b3d88c78dac96d",
+      "transform": "none"
+    },
+    "examples/rewards-activities/scenarios.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/scenarios.properties",
+      "repo_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
+      "source_sha256": "703c2da3be7ad71904af340b09db5ace64f51ef7a743b3de8d641d14dbe1b08f",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/rotation.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/rotation.yml",
+      "repo_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
+      "source_sha256": "496a04fbb2328e02d3c3c4a18b3bac1ee82a9836e21e743cfa66b0d75970cca7",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/calendar.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/calendar.yml",
+      "repo_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
+      "source_sha256": "3f09f1f3f3fda94445593ce78704a08f301c72d8f7097103e27bd22230f88011",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/loop-rewards.yml": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/loop-rewards.yml",
+      "repo_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
+      "source_sha256": "5a8f77d20d0143e83d82347dfdf97e47c9265df3b8e0cafbf1d7879227dd2e94",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/desired-weights.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/desired-weights.properties",
+      "repo_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
+      "source_sha256": "0a31a39108f1f1fc5c8b4b0a42aec4ac80aea93b46f73cb4ee38c998dce4e0e9",
+      "transform": "none"
+    },
+    "examples/rewards-activities/templates/roam-example.properties": {
+      "origin": "reviewed P1 export: examples/rewards-activities/templates/roam-example.properties",
+      "repo_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
+      "source_sha256": "3652a5da7d3867665a71ac41604a605a41a1b3a71ebc992d8231b6646b485388",
       "transform": "none"
     }
   },

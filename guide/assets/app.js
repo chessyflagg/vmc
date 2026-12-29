@@ -78,6 +78,7 @@ q.addEventListener("input",()=>filter());g.addEventListener("change",()=>filter(
 }
 async function copy(s){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(s);return true}catch{}}const t=document.createElement("textarea");t.value=s;t.style.position="fixed";t.style.opacity="0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch{}t.remove();return ok}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const ok=await copy(b.dataset.copy);const old=b.textContent;b.textContent=ok?"已复制":"复制失败";const toast=$("toast");if(toast)toast.textContent=ok?"已复制 "+b.dataset.copy:"请手动选中指令复制";setTimeout(()=>b.textContent=old,1400)});
+if($("server-status")&&document.body.dataset.demo==="true"){$("server-status").textContent="离线演示 · 未连接服务器";$("status-time").textContent="不读取实时状态";return}
 if($("server-status")){let timer=null,busy=false;const names={online:"游戏在线",maintenance:"维护中",stopped:"已停服",unavailable:"暂不可用",stale:"状态未更新"};
 let noticeData=null;
 const safeNoticePaths=new Set(["/guide/changelog.html","/guide-zh.html","/guide/commands.html","/guide/play.html"]);
@@ -217,12 +218,14 @@ for(const a of active)root.append(showEventCard(a,false));
 for(const a of ended)(completed||root).append(showEventCard(a,true));
 }
 async function refresh(){if(busy||document.hidden)return;busy=true;try{const r=await fetch("/guide/world.json?t="+Math.floor(Date.now()/60000),{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("HTTP");const d=await r.json();const age=Date.now()/1000-d.checked_at;if(d.state!=="ok"||!Number.isFinite(age)||age>150||age<-60)throw Error("stale");worldDraw(d);eventDraw(d);regionsDraw(d)}catch{worldUnknown();eventUnknown();regionsDraw({regions_state:"unavailable"})}finally{busy=false}}
+if(document.body.dataset.demo==="true"){worldUnknown();eventUnknown();regionsDraw({regions_state:"unavailable"});for(const id of ["world-fresh","regions-fresh","event-fresh"])if($(id))$(id).textContent="离线规则演示 · 未读取实际状态";return}
 function watch(){clearInterval(timer);if(!document.hidden){refresh();timer=setInterval(refresh,60000)}}document.addEventListener("visibilitychange",watch);watch()
 })();
 
 
 (()=>{"use strict";const root=document.getElementById("feedback-list");if(!root)return;
 const $=id=>document.getElementById(id),states={pending:"待处理",working:"处理中",resolved:"已解决",declined:"暂不处理"};
+if(document.body.dataset.demo==="true"){$("feedback-pending").textContent="离线演示 · 未读取真实反馈";$("feedback-published").textContent="";$("feedback-fresh").textContent="不连接服务器";$("feedback-refresh").disabled=true;return}
 let busy=false;async function refresh(){if(busy)return;busy=true;$("feedback-refresh").disabled=true;
 try{const r=await fetch("/guide/feedback.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("HTTP");const d=await r.json();if(!Number.isInteger(d.pending_count)||d.pending_count<0||!Number.isInteger(d.published_count)||d.published_count<0||!Array.isArray(d.entries)||d.entries.length>100)throw Error("shape");$("feedback-pending").textContent="待处理 "+d.pending_count+" 条";$("feedback-published").textContent="已公示 "+d.published_count+" 条";$("feedback-fresh").textContent=Number.isInteger(d.checked_at)?"更新于 "+new Date(d.checked_at*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}):"";root.replaceChildren();
 for(const x of d.entries){if(typeof x.id!=="string"||typeof x.summary!=="string"||!Object.hasOwn(states,x.status)||!Number.isInteger(x.created_at))continue;const row=document.createElement("article");row.className="feedback-row";const meta=document.createElement("div");meta.className="feedback-meta";const id=document.createElement("code");id.textContent=x.id;const status=document.createElement("span");status.className="category";status.textContent=states[x.status];const date=document.createElement("time");date.className="small";date.textContent=new Date(x.created_at*1000).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false,month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});meta.append(id,status,date);const body=document.createElement("p");body.textContent=x.summary;row.append(meta,body);root.append(row);} $("feedback-empty").hidden=root.children.length!==0;

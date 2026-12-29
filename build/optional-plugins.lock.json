@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "toolchain": {
+    "major": 25,
+    "verified": "Microsoft OpenJDK 25.0.3+9-LTS"
+  },
+  "extra_dependencies": [
+    {
+      "file": "SF_JustEnoughGuide2.1.78.jar",
+      "sha256": "9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9",
+      "source": "Installed pinned JEG 2.1.78 narrow patch (not redistributed)",
+      "layout": "plugins/SF_JustEnoughGuide2.1.78.jar"
+    },
+    {
+      "file": "defCoreLib-0.5.0.jar",
+      "sha256": "e84d9fab0301ed29917b0e85dc9af745b19dc9f5aa6b6b8bf3ae3798c22ece66",
+      "source": "Installed pinned DefCoreLib 0.5.0 (not redistributed)",
+      "layout": "plugins/defCoreLib-0.5.0.jar"
+    }
+  ],
+  "modules": {
+    "tp-guard": {
+      "plugin": "WastelandTPGuard",
+      "source_root": "plugins/tp-guard",
+      "sources": [
+        "Camp.java",
+        "CampCouponBridge.java",
+        "CampState.java",
+        "Guard.java"
+      ],
+      "main_class": "io/wasteland/tpguard/Guard.class",
+      "dependencies": [
+        "TPHandler-2.2.0.jar",
+        "LandClaimPlugin-4.0.2.jar"
+      ],
+      "repo_resources": [
+        "plugin.yml"
+      ],
+      "private_resources": {},
+      "reference_name": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
+      "reference_sha256": "fb29615082dd01f2e0eb8aaf64f69d4c773a7888f80c6c51ba9e26079a202d57"
+    },
+    "guide-locale": {
+      "plugin": "WastelandGuideLocale",
+      "source_root": "locale/guide",
+      "sources": [
+        "GuideLocale.java",
+        "CommandHelp.java"
+      ],
+      "main_class": "io/wasteland/guide/GuideLocale.class",
+      "dependencies": [
+        "Slimefun-Legacy4.1.86.jar",
+        "SF_JustEnoughGuide2.1.78.jar"
+      ],
+      "repo_resources": [
+        "plugin.yml"
+      ],
+      "private_resources": {
+        "commands.json": "e6b5fa267162f1d31a727930c21d059d94eda436e42b5af57b51b28a617b033c",
+        "fastmachines-search.json": "9dfec2cbbf75a71d0074cda146d0d196661e8f0ac4a038ed0a17106b577ee525",
+        "static-text.json": "342ac06b8e698221bb48feb5d3280bb1bb07bca953da9bb30b8ea58697e30603"
+      },
+      "reference_name": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
+      "reference_sha256": "f4a038b26a8eeb3c151c29d5629bdd6311aef2ca2173cd877ddd61fa34f14682"
+    },
+    "mechanical-locale": {
+      "plugin": "WastelandMechanicalLocale",
+      "source_root": "locale/mechanical",
+      "sources": [
+        "MechanicalLocale.java"
+      ],
+      "main_class": "io/wasteland/mechanical/MechanicalLocale.class",
+      "dependencies": [
+        "defCoreLib-0.5.0.jar"
+      ],
+      "repo_resources": [
+        "plugin.yml",
+        "config.yml"
+      ],
+      "private_resources": {
+        "mechanical-zh.tsv": "6204dca337e87b4728f2f619b54a59d06e7d749fda77e7057c652c3a16949d09"
+      },
+      "reference_name": "WastelandMechanicalLocale-1.0.3.jar",
+      "reference_sha256": "c99b0ab3b3cd259b3ea31187f1ef9a9d5cebc49377ca46cd361c7bac6cf65eaf"
+    }
+  }
+}

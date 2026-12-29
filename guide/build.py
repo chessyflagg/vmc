@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """从唯一内容源生成玩家手册。仅 Python 标准库。"""
-import argparse,csv,html,json,os,pathlib,shutil,tempfile,hashlib
+import argparse,csv,html,json,os,pathlib,shutil,tempfile,hashlib,re,struct
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import sys
@@ -18,16 +18,18 @@ NAV=[('首页','/guide-zh.html','home'),('入服与整合包','/guide/start.html
 def read(s):return (C/s).read_text(encoding='utf-8')
 def data(s):return json.loads(read(s))
 def asset_version(name):return hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
-def page(title,kind,content):
+def page(title,kind,content,demo=False):
     links=''.join(f'<a href="{url}"'+(' aria-current="page"' if key==kind else '')+f'>{label}</a>' for label,url,key in NAV)
     back='<a href="/guide-zh.html">← 返回手册</a>' if kind!='home' else ''
     navigation='<nav class="focus-global-nav" aria-label="主导航">'+back+'<details class="focus-menu"><summary>指南目录</summary><div class="focus-menu-links">'+links+'</div></details></nav>'
+    demo_attr=' data-demo="true"' if demo else ''
+    demo_banner='<aside class="notice" role="note"><strong>离线演示 · 归档公开规则参考</strong><p>不是正式服实时页面：章节、活动、反馈与服务器状态不接入；示例规则不代表当前开放或已结算资格。地图、整合包及皮肤文件未随演示提供。</p></aside>' if demo else ''
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="description" content="废土复兴玩家手册：任务进度、奖励收藏、生存出行、科技与工具。">
 <title>{E(title)} · 废土复兴</title><link rel="stylesheet" href="/guide/assets/style.css?v={asset_version("style.css")}"><script defer src="/guide/assets/app.js?v={asset_version("app.js")}"></script></head>
-<body data-page="{kind}"><a class="skip" href="#main">跳到正文</a><header class="site-header"><div><a class="brand" href="/guide-zh.html"><span class="brand-emblem" aria-hidden="true">V</span><span class="brand-copy"><b>废土复兴</b><small>VOLCANO · 生存手册</small></span></a>{navigation}</div></header>
-<main id="main" tabindex="-1">{content}</main>
+<body data-page="{kind}"{demo_attr}><a class="skip" href="#main">跳到正文</a><header class="site-header"><div><a class="brand" href="/guide-zh.html"><span class="brand-emblem" aria-hidden="true">V</span><span class="brand-copy"><b>废土复兴</b><small>VOLCANO · 生存手册</small></span></a>{navigation}</div></header>
+<main id="main" tabindex="-1">{demo_banner}{content}</main>
 <footer class="site-footer"><div><a href="/guide-zh.html">玩家手册</a><a href="/guide/commands.html">指令</a><a href="/guide/feedback.html">反馈</a><a href="/guide/changelog.html">更新</a><a href="/guide/admin.html">管理员指南</a><span>Java 26.4.1 · 亲友服</span></div></footer></body></html>'''
 def title(h,p=''):
     return f'<div class="page-title"><h1>{E(h)}</h1>'+ (f'<p>{E(p)}</p>' if p else '')+'</div>'
@@ -100,13 +102,13 @@ def current_tool_settings(spec,items_path=None):
         value=node.get(c['setting']) if isinstance(node,dict) else None
         if type(value) is int and value>0:result[(c['item'],c['setting'])]=value
     return result
-def p4_supplement(game,items_path=None):
+def p4_supplement(game,items_path=None,demo=False):
     path=C/'p4-supplement.json'
     if not path.is_file():return ''
     # The projection is deployed with the exact same data resource as the game plugin.
     spec=json.loads(path.read_text(encoding='utf-8'))
     assert spec['schema']==1 and len(spec['milestones'])==6
-    tool_settings=current_tool_settings(spec,items_path)
+    tool_settings={} if demo else current_tool_settings(spec,items_path)
     prereq={m['questId'] for m in spec['milestones'] if m['requirementType']=='quest'}
     if not prereq or not prereq.issubset({q['id'] for q in game['quests']}):return ''
     doc='<section class="section" id="industrial-milestones"><h2>'+E(spec['title'])+'</h2><p>'+E(spec['intro'])+'</p>'
@@ -171,10 +173,10 @@ class Check(HTMLParser):
             self.ids.add(d['id'])
         for field in ['href','src','data-index-url']:
             if field in d:self.refs.append(d[field])
-def collect_packs():
+def collect_packs(pack_root=PACKS):
     pack_files={}
-    if not PACKS.is_dir():return pack_files
-    entries=[p for p in sorted(PACKS.iterdir()) if p.is_file() and not p.is_symlink() and not p.name.startswith('.')]
+    if not pack_root.is_dir():return pack_files
+    entries=[p for p in sorted(pack_root.iterdir()) if p.is_file() and not p.is_symlink() and not p.name.startswith('.')]
     for p in entries:
         assert p.suffix.lower() in PACK_EXTS,('disallowed pack extension',p.name)
         raw=p.read_bytes()
@@ -198,21 +200,60 @@ def collect_packs():
             verified.add(fname)
         for m in mrpacks:assert m in verified,('mrpack missing from SHA256SUMS.txt',m)
     return pack_files
-def generate():
-    game=game_data.collect(ROOT.parent)
+def demo_game():
+    """Archived public rules; never read an instance or its status in demo mode."""
+    game=data('game-data.json')
+    old_preview=game.pop('p3_plan',{})
+    # Reject stale demos rather than guessing. Check the campaign and duplicated rule tables.
+    _,fp,sha=game_data.plan(ROOT.parent/'rules/campaign.tsv')
+    if game['fingerprint']!=fp or game['campaign_sha256']!=sha:
+        raise ValueError('demo public rule snapshot stale; regenerate with an authorized instance')
+    resources=ROOT.parent/'plugins/progression/resources'
+    if (ROOT.parent/'rules/campaign.tsv').read_bytes()!=(resources/'campaign.tsv').read_bytes():
+        raise ValueError('demo campaign source/resource mismatch')
+    for n in ('p4-world-reward-policy.json','p4-world-reward-policy-v4.json','p4-supplement.json','industrial-start.json'):
+        if (C/n).read_bytes()!=(resources/n).read_bytes():
+            raise ValueError('demo guide/game rule mismatch: '+n)
+    # Only the archived rule revision boundary is retained, not its actual freeze/status.
+    return game,old_preview.get('p4_first')
+
+def demo_client_links(content):
+    """No binary or download links in the source-only preview."""
+    return re.sub(r'<a\b[^>]*href="/guide/packs/[^"]+"[^>]*>(.*?)</a>',
+                  r'<span class="demo-unavailable" aria-disabled="true">\1（演示不提供文件）</span>',content,flags=re.S)
+
+def generate(instance_root=None,demo=False):
+    instance=pathlib.Path(instance_root).resolve() if instance_root is not None else ROOT.parent
+    asset_root=instance/'guide'
+    if demo:
+        game,first=demo_game()
+    else:
+        game=game_data.collect(instance)
+    render_page=lambda t,k,c: page(t,k,c,demo=demo)
     if (C/"p3-plan.json").is_file():
         import p3_pages
         game["p3_plan"]=p3_pages.load(C/"p3-plan.json")
-        # Same exact data as the running P4 settlement; never show unactivated offers.
+        # Same projection and digest checks for both real and deliberately synthetic previews.
         p4path=C/"p4-world-reward-policy.json"
-        statuspath=ROOT.parent/"plugins/WastelandProgression/p3-public-world.json"
-        if p4path.is_file() and statuspath.is_file():
-            import hashlib
+        v4path=C/"p4-world-reward-policy-v4.json"
+        statuspath=instance/"plugins/WastelandProgression/p3-public-world.json"
+        current=None
+        if demo and p4path.is_file() and first is not None:
+            base_sha=hashlib.sha256(p4path.read_bytes()).hexdigest()
+            revision_sha=hashlib.sha256(v4path.read_bytes()).hexdigest() if v4path.is_file() else base_sha
+            plan=game["p3_plan"]
+            # All chapters are hypothetical locked previews; no actual progress or rank is loaded.
+            current={"p4PolicySha":base_sha,"catalogSha256":plan["catalogSha256"],
+                     "seasonId":plan["seasonId"],"p4FirstChapter":first,
+                     "chapters":[{"id":n,"state":"locked","p4ChapterPolicySha":revision_sha,
+                                  "p4PolicyFrozen":False} for n in range(1,17)]}
+        elif not demo and p4path.is_file() and statuspath.is_file():
             current=json.loads(statuspath.read_text(encoding="utf-8"))
+        if current is not None:
             from p4_policy_projection import project
-            v4path=C/"p4-world-reward-policy-v4.json"
             if project(game["p3_plan"],current,p4path.read_bytes(),v4path.read_bytes() if v4path.is_file() else None):
                 p3_pages.NAMES.update(game["p3_plan"].get("p4_gear_names",{}))
+            elif demo:raise ValueError('demo public reward plan does not bind to its policy')
 
     cmds=data('p3-commands.json' if game.get('p3_plan') else 'commands.json');logs=data('changelog.json')
     assert cmds and logs and all(x['role'] in ('玩家','管理员') and x['command'] and x['title'] for x in cmds)
@@ -247,37 +288,41 @@ def generate():
     if game.get("p3_plan"):
         import p3_pages
         p3_start=p3_pages.start(p3_start);p3_play=p3_pages.play(game);admin=admin.replace("worldquest admin-status","worldquest season status")
-    industrial=industrial_start(game);supplement=p4_supplement(game)
+    if demo:p3_start=demo_client_links(p3_start)
+    industrial=industrial_start(game);supplement=p4_supplement(game,instance/"plugins/Slimefun/Items.yml",demo=demo)
     tech_jumps='<nav class="page-jumps" aria-label="科技常用入口"><a class="action-link primary-action" href="#index">查物品与 ID →</a>'
     if industrial:tech_jumps+='<a href="#industrial-start">工业起步</a>'
     if supplement:tech_jumps+='<a href="#industrial-milestones">个人里程碑</a><a href="#equipment-tips">实用装备</a>'
     tech_jumps+='</nav>'
     pages={
-      'guide-zh.html':page('玩家手册','home',home),
-      'guide/start.html':page('入服与整合包','start',title('入服与整合包','服务器连接、整合包下载与首日引导')+'<nav class="page-jumps" aria-label="入服与整合包跳转"><a href="#client">整合包下载</a><a href="#join">加入服务器</a><a href="#start">第一天指南</a></nav>'+p3_start.replace('{{DEATH_RULES}}',E(game_data.death_text(game['death_rules'])))),
-      'guide/play.html':page('任务与活动','play',title('任务与活动','世界主线、个人任务、区域、活动')+game_pages.overview()+p3_play),
-      'guide/commands.html':page('命令速查','tools',title('命令速查','玩家可用指令')+command_list(cmds,'玩家')),
-      'guide/admin.html':page('管理员指南','admin',title('管理员指南','维护、诊断与事件管理')+admin+command_list(cmds,'管理员')),
-      'guide/changelog.html':page('更新日志','tools',title('更新日志')+changes(logs)),
-      'guide/feedback.html':page('反馈公示','tools',title('反馈公示','游玩问题与建议')+read('feedback.html')),
-      'guide/tools.html':page('地图、指令与反馈','tools',title('地图、指令与反馈','地图、命令、反馈与服务器更新')+
+      'guide-zh.html':render_page('玩家手册','home',home),
+      'guide/start.html':render_page('入服与整合包','start',title('入服与整合包','服务器连接、整合包下载与首日引导')+'<nav class="page-jumps" aria-label="入服与整合包跳转"><a href="#client">整合包下载</a><a href="#join">加入服务器</a><a href="#start">第一天指南</a></nav>'+p3_start.replace('{{DEATH_RULES}}',E(game_data.death_text(game['death_rules'])))),
+      'guide/play.html':render_page('任务与活动','play',title('任务与活动','世界主线、个人任务、区域、活动')+game_pages.overview()+p3_play),
+      'guide/commands.html':render_page('命令速查','tools',title('命令速查','玩家可用指令')+command_list(cmds,'玩家')),
+      'guide/admin.html':render_page('管理员指南','admin',title('管理员指南','维护、诊断与事件管理')+admin+command_list(cmds,'管理员')),
+      'guide/changelog.html':render_page('更新日志','tools',title('更新日志')+changes(logs)),
+      'guide/feedback.html':render_page('反馈公示','tools',title('反馈公示','游玩问题与建议')+read('feedback.html')),
+      'guide/tools.html':render_page('地图、指令与反馈','tools',title('地图、指令与反馈','地图、命令、反馈与服务器更新')+
           '<div class="entry-grid">'+''.join(card(*x) for x in [('网页地图','查看已探索地图和标记','/'),('命令速查','按中文关键词查询玩家用法','/guide/commands.html'),('公开反馈','查看反馈处理进度（提交请在游戏内）','/guide/feedback.html'),('更新日志','最近的玩法和规则调整','/guide/changelog.html')])+'</div><section class="section"><h2>游戏反馈</h2><div class="cmdline"><code>/feedback 内容</code><button type="button" data-copy="/feedback ">复制游戏内反馈指令</button></div></section>'),
-      'tech-zh.html':page('科技索引','tech',title('科技索引',f'{len(rows)} 项中英物品与发展路线')+tech_jumps+tech_table(rows,tech_index_url)+industrial+supplement+read('tech-intro.html')),
-      'guide/tech-index-all.html':page('完整科技索引','tech',title('完整科技索引',f'{len(rows)} 项中英物品名称')+tech_full_table(rows)),
+      'tech-zh.html':render_page('科技索引','tech',title('科技索引',f'{len(rows)} 项中英物品与发展路线')+tech_jumps+tech_table(rows,tech_index_url)+industrial+supplement+read('tech-intro.html')),
+      'guide/tech-index-all.html':render_page('完整科技索引','tech',title('完整科技索引',f'{len(rows)} 项中英物品名称')+tech_full_table(rows)),
     }
-    pages.update(game_pages.make_pages(game,page,title))
+    pages.update(game_pages.make_pages(game,render_page,title,demo=demo))
+    if demo:
+        # Existing map links target '/', a real BlueMap page in production.
+        pages['index.html']=render_page('地图不可用（演示）','tools',title('网页地图（演示）')+
+            '<p>离线源码演示不包含实际地图或世界存档。</p><p><a href="/guide-zh.html">返回手册 →</a></p>')
     files={**pages,'guide/assets/tech-index.json':tech_index,'guide/assets/style.css':(ROOT/'assets/style.css').read_text(),'guide/assets/app.js':(ROOT/'assets/app.js').read_text(),'guide/health.txt':'wasteland-guide-v1\n'}
-    pack_files=collect_packs()
-    # The small original skin pack shares the existing atomic binary publication and link validation.
-    import hashlib, re, struct
+    pack_files={} if demo else collect_packs(asset_root/"packs")
+    # Actual binary publication stays strict; only demo omits assets.
     plan=json.loads((C/'p3-plan.json').read_text(encoding='utf-8'))
     gallery=plan.get('skinGallery')
-    if gallery:
+    if gallery and not demo:
         assert gallery.get('schemaVersion')==1 and gallery.get('original') is True
         for entry in gallery['skins']+[gallery['preview']]:
             filename=entry['filename']
             assert re.fullmatch(r'[a-z0-9-]+\.png',filename)
-            raw=(ROOT/'skins'/filename).read_bytes()
+            raw=(asset_root/'skins'/filename).read_bytes()
             assert 0<len(raw)<=32768 and raw.startswith(b'\x89PNG\r\n\x1a\n')
             assert hashlib.sha256(raw).hexdigest()==entry['sha256']
             w,h=struct.unpack('>II',raw[16:24])
@@ -312,15 +357,49 @@ def write_atomic_bytes(base,name,b):
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--publish',action='store_true',help='同步到现有 BlueMap 网页作为兼容回退')
-    a=p.parse_args();files,pack_files,n,m,game=generate()
-    write_atomic(C,'game-data.json',json.dumps(game,ensure_ascii=False,separators=(',',':'))+'\n')
-    for name,body in files.items():write_atomic(PUBLIC,name,body)
-    for name,raw in pack_files.items():write_atomic_bytes(PUBLIC,name,raw)
+    p=argparse.ArgumentParser()
+    p.add_argument('--publish',action='store_true',help='同步到现有 BlueMap 网页作为兼容回退')
+    p.add_argument('--demo',action='store_true',help='从归档公开规则构建离线演示，不连接实例')
+    p.add_argument('--instance-root',type=pathlib.Path,help='只读指定实例以提取实际规则与已授权资产，默认现有目录')
+    p.add_argument('--output',type=pathlib.Path,help='生成目录；离线演示默认 build-output/guide-demo/public')
+    a=p.parse_args()
+    if a.demo and (a.publish or a.instance_root is not None):
+        p.error('--demo cannot use --publish or --instance-root')
+    if a.publish and (a.instance_root is not None or a.output is not None):
+        p.error('--publish is only available in the original instance guide directory')
+    external=a.instance_root is not None
+    if a.demo:
+        default=ROOT.parent/'build-output/guide-demo/public'
+    elif external:
+        default=ROOT.parent/'build-output/guide-instance/public'
+    else:
+        default=PUBLIC
+    output=(a.output or default).resolve()
+    if a.demo:
+        # Never overwrite a deployment or a non-demo directory.
+        if output in (PUBLIC.resolve(),MAP.resolve()) or any(x.resolve() in output.parents for x in (ROOT,MAP)) or output==ROOT or output in ROOT.parents:
+            p.error('demo output must not be a deployment or source root')
+        marker=output/'.vmc-guide-demo'
+        if output.exists() and (not output.is_dir() or (any(output.iterdir()) and
+                (not marker.is_file() or marker.is_symlink() or marker.read_text()!='offline public rules preview\n'))):
+            p.error('demo output must be empty or a marked previous demo')
+        if output.exists() and any(x.is_symlink() for x in output.rglob('*')):
+            p.error('demo output must not contain symlinks')
+    if external:
+        instance=a.instance_root.resolve()
+        if output==instance or output in instance.parents or instance in output.parents:
+            p.error('--instance-root is read-only; use output outside that instance')
+    files,pack_files,n,m,game=generate(a.instance_root,demo=a.demo)
+    if not a.demo and not external and a.output is None:
+        write_atomic(C,'game-data.json',json.dumps(game,ensure_ascii=False,separators=(',',':'))+'\n')
+    if a.demo:write_atomic(output,'.vmc-guide-demo','offline public rules preview\n')
+    for name,body in files.items():write_atomic(output,name,body)
+    for name,raw in pack_files.items():write_atomic_bytes(output,name,raw)
     if a.publish:
         assert MAP.is_dir() and ROOT.name=='guide'
         for name,body in files.items():write_atomic(MAP,name,body)
         for name,raw in pack_files.items():write_atomic_bytes(MAP,name,raw)
     print(f'OK: {len(files)} files, {len(pack_files)} pack files, {n} commands, {m} technology entries')
+    if a.demo or external or a.output is not None:print('Output:',output)
 if __name__=='__main__':main()
 

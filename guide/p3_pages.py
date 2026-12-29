@@ -279,11 +279,14 @@ def chapter_decor_bonus(c,plan):
         if kit.get('chapter')!=c['id']:continue
         return f'<p><strong>装饰套件：</strong>{E(kit["name"])} · {E(items(kit["items"]))}。{E(kit["layout"])}（原版材料，自行布置）</p>'
     return ''
-def skin_gallery(plan):
+def skin_gallery(plan,demo=False):
     raw=plan.get('skinGallery',{})
     if not raw:return ''
     assert raw.get('schemaVersion')==1 and raw.get('original') is True
     s='<section id="appearance" class="section"><h2>主题皮肤</h2><p>末世服原创可选外观，不限定使用资格。保持原有自定义皮肤功能。</p>'
+    if demo:
+        return s+'<p class="notice">演示不提供皮肤图片或下载，也不连接实际皮肤服务。</p><ul>'+''.join(
+            f'<li><strong>{E(row["name"])}</strong> · {E(row["description"])}</li>' for row in raw['skins'])+'</ul></section>'
     preview=raw['preview']['filename']
     s+=f'<p><img src="/guide/assets/skins/{E(preview)}" alt="四款原创末世主题皮肤正面预览" style="max-width:100%;height:auto;image-rendering:pixelated"></p><ul>'
     for row in raw['skins']:
@@ -528,7 +531,7 @@ def chapter_reward_detail(c,plan,mr,tm):
     s+=disclosure('纪念、收藏与章节成果',collections)
     return s
 
-def rewards_page(plan):
+def rewards_page(plan,demo=False):
     from game_pages import ERAS,disclosure
     mr=mount_rewards(plan)
     tm=task_bottles(plan)
@@ -551,7 +554,7 @@ def rewards_page(plan):
         s+=f'<p><a href="/guide/world.html#contribution-{"p4" if p else "legacy"}">本章贡献规则</a></p><p data-policy-warning hidden>奖励政策待同步，请以游戏内 /menu chapterrewards 为准。</p><div data-policy-summary>'+chapter_reward_detail(c,plan,mr,tm)+'</div></details>'
     if prev_era is not None:s+='</details>'
     s+='</section>'
-    for label,content in [('时代排名与限定坐骑',rank_mount_bonus(mr)),('坐骑奖励与使用',mount_rules(mr)),('主题外观',skin_gallery(plan))]:
+    for label,content in [('时代排名与限定坐骑',rank_mount_bonus(mr)),('坐骑奖励与使用',mount_rules(mr)),('主题外观',skin_gallery(plan,demo=demo))]:
         if content:s+=disclosure(label,content)
     if not mr or not mr.get('rankMounts'):s+='<p id="rank-mounts">时代坐骑尚未启用。</p>'
     if not mr or not mr.get('mounts'):s+='<p id="mount-rules">章节坐骑尚未启用。</p>'

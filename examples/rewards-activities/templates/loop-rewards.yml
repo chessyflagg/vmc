@@ -1,0 +1,17 @@
+# FUTURE EXAMPLE ONLY: companion overlays for the two base templates.
+weekly:
+  example_weekly_supplies:
+    reward: BREAD
+    amount: 4
+    pack: {BREAD: 8, TORCH: 8}
+    bonus-pool: {IRON_INGOT: 12, TORCH: 16}
+    coupons: 2
+    display: ""
+festivals:
+  example_lantern_festival:
+    reward: YELLOW_BANNER
+    amount: 1
+    pack: {LANTERN: 4, BREAD: 8}
+    bonus-pool: {LANTERN: 8, BREAD: 12}
+    coupons: 2
+    display: YELLOW_BANNER

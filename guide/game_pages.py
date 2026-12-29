@@ -182,12 +182,12 @@ def events(d):
             else:
                 doc+=f'<details class="quest"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>基础奖励：</b>{E(a["reward"])}</p>{bonus}</details>' 
     return doc+'</section></div></details>'
-def make_pages(d,page,title):
+def make_pages(d,page,title,demo=False):
     if d.get('p3_plan'):
         import p3_pages
         plan=d['p3_plan']; rules=mechanics(d).replace('四个时代的世界篇章完成后，合格贡献者申请推进；在安全黎明切换。最终时代完成后保持第四档。','完成同一时代的四章主线后，在安全黎明推进；最终时代完成后保持第四档。')
         return {'guide/mechanics.html':page('生存、领地与传送','survival',title('生存、领地与传送','感染、防护、领地与交通')+'<nav class="subnav"><a href="/guide/mechanics.html" aria-current="page">生存机制</a><a href="/guide/travel.html">营地、领地传送与权益券</a></nav><nav class="page-jumps" aria-label="生存常用入口"><a href="#infection">感染治疗</a><a href="#death">死亡规则</a><a href="#territory-tpa">圈地与脱困</a><a href="/guide/travel.html#travel-normal">普通传送</a><a href="#difficulty">刷怪参数</a></nav>'+rules+p3_pages.mechanics_extra()),
-                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan)),
+                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan,demo=demo)),
                 'guide/travel.html':page('交通与权益券','survival',title('交通与权益券','营地、领地、TPA与公共航线')+'<nav class="subnav"><a href="/guide/mechanics.html">生存机制</a><a href="/guide/travel.html" aria-current="page">营地、领地传送与权益券</a></nav>'+p3_pages.travel_page(d)),
                 'guide/regions.html':page('区域复兴任务','play',title('区域复兴任务','已发现的公共区域、任务与设施')+subnav('regions')+p3_pages.regions_page()),
                 'guide/quests.html':page('个人任务与每日委托','play',title('个人任务与每日委托',f'{len(d["quests"])} 项个人任务与轮值委托')+quests(d)),

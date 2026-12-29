@@ -100,3 +100,21 @@ Cloudflare Tunnel 为远程管理：将同一 hostname 的路径正则 ^/(guide-
 - 共用 CSS/模板负责导航、任务进度、奖励分层与移动端显示；不复制游戏数据。科技索引仍由 tech.tsv 与 addon 索引的同一行集合生成：快速页首批 40 项，首次搜索/翻页按需获取内容版本化 JSON；完整静态页保留无 JavaScript 和浏览器查找回退。
 - 发布时保持 CSS/JS 内容哈希查询参数，静态资产既有浏览器缓存；动态 status/world/feedback JSON 保持及时更新。避免把实时状态与静态资产统一设长缓存。
 - 一次桌面及移动核心路径验收，抽查规则版本边界和科技搜索，不新增依赖或后台服务。首页首屏必要压缩资产以 50KB 为预算，避免外部字体、大图、自动加载地图与重动画。
+
+## 源码仓库：离线演示与外部实例（不部署）
+
+在干净源码仓根目录执行：
+
+    python3 guide/test_demo.py
+    python3 guide/build.py --demo
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory build-output/guide-demo/public
+
+浏览 http://127.0.0.1:8765/guide-zh.html。标准库即可生成；演示读取仓内已审核的公开规则投影 content/game-data.json、P3 公布计划与同源的 P4 规则文件，验证旧战役指纹/校验以及四项同源规则。它重新投影一个**全部章节锁定的假设性预览**，不读取实际世界进度、排行榜、公告实时状态、真实反馈或玩家信息。页面统一标注离线演示，地图、皮肤图像和整合包下载不可用；科技查询使用生成的本地静态索引。无需下载模组或安装 PyYAML；重复生成不覆盖归档公开规则快照，也不写入正常 guide/public。
+
+需要使用一处有授权的真实实例重新提取规则时，在源码仓库（而非运行中的目录）执行：
+
+    python3 guide/build.py --instance-root /path/to/authorized-instance --output build-output/guide-instance/public
+
+该显式模式仅读取实例，不允许 --publish，生成目录必须在实例之外。需要 PyYAML、实例 plugins/WastelandProgression 的实际规则、战役指纹凭据及开发源码、唯一部署 JAR，Quests/TPHandler/LandClaim/xApocalypse/AirdropPro 的配置和已保存游戏规则，并从实例 guide/packs、guide/skins 读取明确授权且哈希匹配的资产。生成器保留原有 fail-closed 检查；缺少真实输入或与当前策略不一致应报错，不会自动回退到演示。不要提交实例配置、账本和状态文件。若需刷新源码中的公开规则快照，应另审生成的公开字段后更新，而非把运行目录拷贝进仓库。
+
+现有生产目录无参数运行与 --publish 原方式不变；后者仍仅用于该实例自有的指南目录。演示输出禁止使用发布参数。
