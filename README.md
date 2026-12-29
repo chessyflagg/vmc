@@ -1,22 +1,43 @@
 # VMC | Volcano 末世服维护源码
-本仓库是独立私有维护基线，不是运行中的服务器或冷备。当前对应 2026-12-29 10:40 的 Paper 26.4.1 / Java 25 版。
-**禁止直接部署本脱敏基线。** 占位指南域名、NPC 绑定等安全默认值，须由实例管理员重新配置；实际正式制品 SHA 见 release/baseline.json。不得回退旧账本覆盖玩家新进度；不自动部署。
-- plugins/progression、tpa-bridge、tp-guard：自有插件源码、资源和合成测试。
-- rules：规则模板与任务、活动、奖励参数。
-- guide：生成器、文本、规则投影。真正实例的配置、图片与整合包制品由管理员本地提供。
-- locale：自定义桥、命令说明。未确认第三方来源的衍生词表留在原私有归档。
-- patches/jeg：保留 GPL-3.0-only 上游窄补丁、NOTICE、原许可。
-- packs：官方下载锁、SHA；历史脚本仅参考，第三方二进制不入库。
-- ops/reference：不执行的脱敏历史运维参考；新实例须重新配置、审查。
-- docs/MAINTENANCE-ROADMAP-20261229.md、BASELINE-IMPORT.md、THIRD-PARTY.md：计划、导入边界、授权说明。
-- docs/SOURCE-MANIFEST.json：首批导入文件来源、SHA256、变换，后续修改以 Git 历史管理。
 
-## 本地维护入口
-统一 Java25 构建和最小回归见 build/README.md；具体测试证据见 docs/BUILD-VALIDATION.md。运维流程见 docs/MAINTENANCE-SOP.md、备份清单见 docs/BACKUP-MANIFEST.md、复用索引见 docs/REUSABLE-MODULES.md。
+Minecraft Paper 26.4.1 / Java 25 的小型亲友服维护仓库。这里保存游戏规则、自有插件、指南、汉化工具、三档客户端包构建与维护文档。
 
-## 可移植构建与复用样例
-- `python3 guide/build.py --demo` 生成离线示范：规则快照、18页、46项个人任务、1917项科技；不访问正式服/反馈，不提供虚假下载。参见 guide/README.md。
-- build/OPTIONAL-PLUGINS.md：TPGuard、GuideLocale、MechanicalLocale 的统一可选构建；第三方词典需从授权本地输入提供，缺失拒绝打包。
-- examples/rewards-activities/README.md：用真实结算与活动冻结类运行合成贡献分、领奖事务、周常/节日和原生NPC模板。
-- docs/IMPLEMENTATION-STATUS.md：持续跟踪维护路线状态和剩余工作。
-- packs/README-REBUILD.md：三档客户端包可从锁和共用文本覆盖项离线重建；全部16个包内成员与正式包逐字节相同，沉浸档默认开启光影，不会下载/捆绑第三方二进制。
+**这不是正在运行的服务器。** 源码基线已脱敏，实际实例需单独配置；未授权词库、第三方二进制、世界、玩家账本、秘密和冷备不入库。不能直接部署本仓库，也不能用旧账本覆盖玩家新进度。
+
+## 我要做什么？
+
+| 任务 | 从这里开始 |
+|---|---|
+| 参与协作、提交功能改动 | [协作约定 CONTRIBUTING](CONTRIBUTING.md) |
+| 修改世界任务、活动、奖励、难度 | [rules](rules/) · [可运行奖励活动示例](examples/rewards-activities/README.md) |
+| 修改自定义插件 | [plugins](plugins/) · [Java 构建说明](build/README.md) · [可选插件](build/OPTIONAL-PLUGINS.md) |
+| 更新玩家指南、指令与网页 | [guide](guide/) · [指南构建](guide/README.md) |
+| 补充中文显示与上游补丁 | [locale](locale/) · [patches](patches/) · [第三方许可](docs/THIRD-PARTY.md) |
+| 更新客户端整合包 | [packs](packs/) · [三档包重建](packs/README-REBUILD.md) |
+| 同步服务器、候选构建、发布/回退 | [发布流程](docs/DEPLOY.md) · [ops](ops/) |
+| 新维护者了解原有系统 | [可复用模块索引](docs/REUSABLE-MODULES.md) · [维护 SOP](docs/MAINTENANCE-SOP.md) |
+| 核对当前成果和待办 | [实施状态](docs/IMPLEMENTATION-STATUS.md) · [长期纲要](docs/MAINTENANCE-ROADMAP-20261229.md) |
+
+## 快速验证（无需连接正式服）
+
+Python 3.11+：在仓库根目录运行
+
+    python3 guide/build.py --demo
+    python3 guide/test_demo.py
+
+离线示范约18页、46项任务、1917项科技；默认输出 build-output/guide-demo/public。没有实际进度、玩家反馈或第三方资产，也不提供虚假下载。其他组件请按上面的构建入口选择性验证，无需每次全套重测。
+
+## 审核到发布
+
+    python3 ops/maintain.py sync --check
+    python3 ops/maintain.py sync
+    python3 ops/maintain.py prepare-release --component guide-demo --out /path/to/new-candidate
+
+同步只修改维护源码，候选生成与线上部署分离。正式发布需独立实例和版本-specific driver，经明确批准后执行；详见 [DEPLOY](docs/DEPLOY.md)。
+
+## 当前基线与维护依据
+
+- [源文件清单和 SHA](docs/SOURCE-MANIFEST.json)：经过审核的初始导入与维护扩展，不是玩家数据。
+- [10:40正式版制品映射](release/baseline.json)：真实制品哈希；脱敏候选不可直接覆盖线上。
+- [核心构建证据](docs/BUILD-VALIDATION.md)、[可选插件验证](docs/OPTIONAL-BUILD-VALIDATION.md)、[备份清单](docs/BACKUP-MANIFEST.md)。
+- [导入与安全边界](docs/BASELINE-IMPORT.md)：实际实例私有覆盖及许可证限制；原始生产恢复点独立保留。

@@ -9,9 +9,9 @@
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "2855e40c2e8eb3ff3e7d5daeb6d4e07f03b74fead325368a768d0c1fd06f47ec",
+      "repo_sha256": "136ea720741238d3fef32c2caeab238c25ef8d5da3547341f6fa9639cff245c1",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "R07 actual rebuild status and links"
+      "transform": "collaboration and controlled release entry"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
@@ -2955,9 +2955,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "a2ba0f552dcd46ae44e514ad339e732e3cd3abded7b7f417a1523a905042dd01",
+      "repo_sha256": "0ba9e841f0d6291050de917a0daf9a8e7d9b9d8ddb0267d43e061b1336c7f13d",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "R07 actual rebuild status and links"
+      "transform": "collaboration and controlled release entry"
     },
     "guide/test_demo.py": {
       "origin": "reviewed P1 export: guide/test_demo.py",
@@ -3108,6 +3108,24 @@
       "repo_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
       "source_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
       "transform": "none"
+    },
+    "ops/maintain.py": {
+      "origin": "authored collaboration maintenance entry",
+      "source_sha256": "249e124d33ac29a48a9927d3281ce0170c0495c5afe9fd1e778869a8ac2979f4",
+      "repo_sha256": "4c8354474bff37c3cfa084af5bc5a4f294092f57554cb48bc06895d10c50e94c",
+      "transform": "collaboration workflow verified; approval recheck and evidence"
+    },
+    "CONTRIBUTING.md": {
+      "origin": "authored collaboration maintenance entry",
+      "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
+      "repo_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
+      "transform": "collaboration and controlled release entry"
+    },
+    "docs/DEPLOY.md": {
+      "origin": "authored collaboration maintenance entry",
+      "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
+      "repo_sha256": "9a07829c3ba73b13d325ab1adac8c4363ef4c3a06b3bf7a64ee6d4af53c14e37",
+      "transform": "collaboration workflow verified; approval recheck and evidence"
     }
   },
   "schema": 1

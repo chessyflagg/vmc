@@ -27,3 +27,8 @@
 - R01/R02：合成 2人与4人奖励池守恒、动态档12/24/36与8/16/24对照、冷启恢复与重复拒绝、原生NPC权重；见 examples/rewards-activities/README.md。
 - 不新增上线内容；未进行实际 Paper 启动或生产替换。
 - R07：重建三档索引及配置全部16/16成员逐字节匹配；31项依赖锁校验，无重新下载或图形联测。详细见 packs/README-REBUILD.md。
+
+## 协作与受控发布
+- README 功能导航、CONTRIBUTING 及 DEPLOY 已建立协作者统一入口。
+- ops/maintain.py 支持 clean main fast-forward、按组件构建候选、候选 SHA 与提交验证；安装只通过另外审核和明确批准的本地实例专属 driver，暂无适用于任意后续生产版本的通用 driver。
+- 服务器不会随 push 自动部署。
