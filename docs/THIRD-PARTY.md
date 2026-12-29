@@ -1,5 +1,5 @@
 # 授权及外部依赖边界
-私有维护不等于授权公开分发。自有代码未在此授予新的公开分发许可。
+VMC 自有代码由项目维护者决定采用 [GPL-3.0-only](../LICENSE)。本许可证仅适用于项目有权授权的内容；第三方插件、上游衍生代码、素材和词库保留各自许可。仓库公开不改变第三方作品的授权范围。
 Paper、Slimefun Legacy、TPHandler、LandClaim、Quests、FancyNpcs 等依赖由管理员从已授权安装或官方源取得，不提交第三方 JAR。构建锁记录版本、来源、校验值。
 patches/jeg/ 上游 SF_JustEnoughGuide v2.1.78 源材料和修改按 GPL-3.0-only；保留其 NOTICE、GPL-3.0.txt 和原版权声明。此声明不把其他项目代码改授 GPL。
 guide 目录的科技索引为插件名称、中文/英文名称和物品 ID 等事实性索引，客户端锁为官方链接及文件校验值。

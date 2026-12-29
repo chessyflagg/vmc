@@ -44,3 +44,7 @@ python guide/build.py --demo
 - [核心插件构建记录](docs/BUILD-VALIDATION.md) · [其他插件构建记录](docs/OPTIONAL-BUILD-VALIDATION.md) · [源码导入说明](docs/BASELINE-IMPORT.md) · [维护规划](docs/MAINTENANCE-ROADMAP-20261229.md)
 
 仓库不包含线上世界、玩家数据、凭据、未获授权的第三方 JAR 和词库。安装时需准备相应依赖；更新已有服务器请按发布文档执行，不要直接覆盖运行目录。
+
+## 许可证
+
+VMC 自有代码采用 [GNU General Public License v3.0（GPL-3.0-only）](LICENSE)。第三方项目、上游补丁和资源保留各自原有授权，参见 [第三方许可](docs/THIRD-PARTY.md)。

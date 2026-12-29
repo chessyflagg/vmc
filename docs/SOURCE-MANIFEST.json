@@ -21,15 +21,21 @@
     },
     "CONTRIBUTING.md": {
       "origin": "authored collaboration maintenance entry",
-      "repo_sha256": "62d9720b4536003e4ce44d97735fc8756297c5378f524c7462df357a7a805826",
+      "repo_sha256": "bd01cbb541a8d905809067836437441dc94575422c791dd742b256b2b241823d",
       "source_sha256": "bbaf1608a477087aacbc86ee832e6f581e0c9ce0ef45e2282a5bb8e475d1e96b",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "transform": "owner-approved GPL-3.0-only licensing and documentation"
+    },
+    "LICENSE": {
+      "origin": "GNU GPL v3 license text, owner-approved project license",
+      "repo_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "transform": "verbatim license; third-party licenses unchanged"
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "505a73fbed333c08175659f75c8fd6390f310a78016ff13a9007cf276b229b15",
+      "repo_sha256": "edc5dbb277c87bb4f2f26b7ff2efa1a66d12bbaaf2e0e8699558cfef824c64e1",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "transform": "owner-approved GPL-3.0-only licensing and documentation"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
@@ -135,9 +141,9 @@
     },
     "docs/IMPLEMENTATION-STATUS.md": {
       "origin": "maintenance integration status",
-      "repo_sha256": "54cb62109e91f25dfec6791fdfbe96a6e2da63f3ebbbc0169dc67a64e9710ebe",
+      "repo_sha256": "53a0e2d3fd7ef1cbc938ffbcb51d835ed103ff3ab6aac85d0d3d1c045f8e24c5",
       "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "transform": "owner-approved GPL-3.0-only licensing and documentation"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -165,9 +171,9 @@
     },
     "docs/THIRD-PARTY.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "16a30d9af0738321880e27fd61acbeac3e2cb072f0a5ebc4ac4fe459747a06df",
+      "repo_sha256": "fec7b346cce6d1242e6f252cff0daef71ef6429e9f97cc290f50bd91cc0aa0a2",
       "source_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "transform": "owner-approved GPL-3.0-only licensing and documentation"
     },
     "examples/rewards-activities/ActivityReuseExample.java": {
       "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
