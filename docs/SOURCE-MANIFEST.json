@@ -33,9 +33,9 @@
     },
     "README.md": {
       "origin": "authored maintenance baseline",
-      "repo_sha256": "edc5dbb277c87bb4f2f26b7ff2efa1a66d12bbaaf2e0e8699558cfef824c64e1",
+      "repo_sha256": "0b038395ae7e8f2105fd2a9e16534c43f1ee234f636e1cc937170a4ec62526fe",
       "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "owner-approved GPL-3.0-only licensing and documentation"
+      "transform": "project gameplay overview and documentation navigation"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
