@@ -6,6 +6,7 @@ import backup
 
 P = pathlib.Path
 GiB = 1024**3
+WARN = 6_000_000_000
 SOFT = 8_000_000_000
 LIMIT = 9_000_000_000
 TAGS = ["--tag", "vmc-cold"]
@@ -96,13 +97,33 @@ class Remote:
         return p.stdout
 
     def snapshots(self,*args): return self.run("snapshots","--json",*args,json_output=True,timeout=180)
-    def maintain(self):
-        # Never allow cross-host or cross-tag retention. Keep last two even if timestamps coincide.
-        args = ("forget","--tag","vmc-cold","--group-by","host,paths","--keep-last","2","--keep-daily","7","--keep-weekly","4","--keep-monthly","3")
-        self.run(*args,"--dry-run",timeout=300)
+    def maintain(self, used=None):
+        # Group and tag protect unrelated backups. Last two are never removed.
+        used = b2_bytes(self.c) if used is None else used
+        args = ("forget","--tag","vmc-cold","--group-by","host,paths","--keep-last","2","--keep-daily","3")
+        if used < SOFT:
+            args += ("--keep-weekly","2")
+        # Free quota must be confirmed before the caller enters maintenance.
+        print(self.run(*args,"--dry-run",timeout=300).strip(),flush=True)
         self.run(*args,timeout=300)
-        self.run("prune","--max-repack-size","0",timeout=3600)
-        self.run("check",timeout=1800)
+        prune = ("prune","--max-repack-size","0","--max-unused","unlimited")
+        print(self.run(*prune,"--dry-run",timeout=600).strip(),flush=True)
+        self.run(*prune,timeout=600)
+        self.run("check","--with-cache",timeout=600)
+
+def storage_review(remote, meta):
+    # Native B2 listings only: no repository data-pack download or deletion.
+    used = b2_bytes(remote.c)
+    held = (meta/"restic-data-read-hold").exists()
+    state = {"checked_at":dt.datetime.now().astimezone().isoformat(),
+             "remote_bytes":used,"warning_bytes":WARN,"pause_bytes":SOFT,
+             "hard_estimate_limit_bytes":LIMIT,"data_read_hold":held,
+             "retention":{"last":2,"daily":3,"weekly":2 if used<SOFT else 0},
+             "level":"upload_paused" if used>=SOFT else "warning" if used>=WARN else "normal",
+             "maintenance":"quota_confirmation_required" if held and used>=WARN else "held" if held else "eligible"}
+    atomic(meta/"remote-capacity.json",state)
+    print("B2_CAPACITY",state["level"],used,state["maintenance"],flush=True)
+    return state
 
 def exact_snapshot(remote,sha):
     ss = [s for s in remote.snapshots("--tag","archive-sha256:"+sha) if "vmc-cold" in s.get("tags",[])]
@@ -137,7 +158,7 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
             state.update(status="no_pending_archive");return
         if initial_verify and marker.exists(): raise ValueError("initial restore already recorded")
         if not marker.exists() and not initial_verify and not upload_only: raise ValueError("initial full restore not verified; run sync --initial-verify")
-        used=b2_bytes(remote.c)
+        used=storage_review(remote,meta)["remote_bytes"]
         for archive in files:
             sha=backup.expected(archive)
             if not sha: raise ValueError("archive checksum absent")
@@ -178,7 +199,7 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
                 atomic(marker,{"snapshot":snap["id"],"archive":archive.name,"sha256":sha,"verified_at":dt.datetime.now().astimezone().isoformat(),"restore_directory":str(instance)})
                 print("FULL_RESTORE_VERIFIED",snap["id"][:12],flush=True)
             print("REMOTE_OK",archive.name,snap["id"][:12],flush=True)
-            used=b2_bytes(remote.c)
+            used=storage_review(remote,meta)["remote_bytes"]
             state.update(status="success",last_archive=archive.name,last_snapshot=snap["id"],remote_bytes=used,last_success=dt.datetime.now().astimezone().isoformat())
             atomic(state_path,state)
         # Initial verification and cleanup are deliberately separate. The operator
@@ -207,7 +228,7 @@ def main():
     p.add_argument("--credentials",type=P,default=P.home()/".config/vmc-restic/credentials.json")
     p.add_argument("--work",type=P,default=P.home()/".local/state/vmc-restic")
     sp=p.add_subparsers(dest="action",required=True)
-    sp.add_parser("capacity");sp.add_parser("init");sp.add_parser("status");sp.add_parser("maintain");sp.add_parser("check-data")
+    sp.add_parser("capacity");sp.add_parser("init");sp.add_parser("status");sp.add_parser("maintain");sp.add_parser("review");sp.add_parser("check-data")
     sy=sp.add_parser("sync");g=sy.add_mutually_exclusive_group();g.add_argument("--initial-verify",action="store_true");g.add_argument("--upload-only",action="store_true")
     rr=sp.add_parser("restore");rr.add_argument("snapshot");rr.add_argument("--target",type=P,required=True)
     a=p.parse_args()
@@ -215,7 +236,7 @@ def main():
     if a.action=="capacity":capacity(s.root,meta);return
     if (meta/"restic-billing-hold").exists():
         raise ValueError("remote billing hold; verify provider free-quota caps before resuming")
-    if (meta/"restic-data-read-hold").exists() and not (a.action=="status" or a.action=="sync" and a.upload_only):
+    if (meta/"restic-data-read-hold").exists() and not (a.action in ("status","review") or a.action=="sync" and a.upload_only):
         raise ValueError("data-heavy Restic operations paused pending verified free download budget")
     r=Remote(config(a.credentials))
     a.work=a.work.resolve();a.work.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -227,9 +248,15 @@ def main():
         elif a.action=="status":
             print("B2_BYTES",b2_bytes(r.c))
             for x in r.snapshots("--tag","vmc-cold"):print(x["id"][:12],x["time"])
+        elif a.action=="review":
+            storage_review(r,meta)
         elif a.action=="maintain":
-            if not (meta/"restic-restore-verified.json").is_file():raise ValueError("initial restore not verified")
-            r.maintain(); print("B2_BYTES",b2_bytes(r.c))
+            basic=meta/"restic-basic-acceptance.json"
+            accepted=(meta/"restic-restore-verified.json").is_file() or (basic.is_file() and json.loads(basic.read_text()).get("status")=="basic_acceptance_passed")
+            if not accepted:raise ValueError("backup acceptance not verified")
+            before=storage_review(r,meta)
+            r.maintain(before["remote_bytes"])
+            storage_review(r,meta)
         elif a.action=="check-data":
             r.run("check","--read-data-subset=5%",timeout=7200);print("SAMPLED_CHECK_OK")
         elif a.action=="restore":
