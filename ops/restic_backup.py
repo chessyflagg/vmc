@@ -64,7 +64,8 @@ def capacity(root, meta):
             items[name] = int(p.stdout.split()[0])
     fp = meta/"capacity-history.json"
     old = json.loads(fp.read_text()) if fp.exists() else []
-    old = [x for x in old if x["date"] != now][-44:]
+    cutoff = (dt.date.fromisoformat(now) - dt.timedelta(days=29)).isoformat()
+    old = [x for x in old if cutoff <= x["date"] < now][-29:]
     state = {"date":now,"free_bytes":usage.free,"total_bytes":usage.total,"used_bytes":usage.used,"categories":items}
     old.append(state)
     atomic(fp,old)
@@ -184,7 +185,13 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
         # may inspect/boot the restored sandbox first. Only after enabling the
         # cleanup marker may acknowledged archives be removed.
         if not upload_only and (meta/"restic-cleanup-enabled").is_file() and marker.is_file():
+            # backup.listed is newest-first; always protect the configured newest archives.
+            retained = backup.listed(s.backup_dir)[:s.keep]
+            if not retained or not all(backup.verified(p) for p in retained):
+                raise ValueError("retained backup checksum failed; no deletion")
             for archive in files:
+                if archive in retained:
+                    continue
                 sha=backup.expected(archive)
                 if sha and exact_snapshot(remote,sha):
                     archive.unlink();backup.sidecar(archive).unlink(missing_ok=True)

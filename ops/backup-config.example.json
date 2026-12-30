@@ -1,10 +1,15 @@
 {
   "root": ".",
   "backup_dir": "backups",
-  "keep": 2,
+  "keep": 1,
   "profile": "instance",
   "mode": "offline",
-  "schedule_hours": [4, 5, 6, 7],
+  "schedule_hours": [
+    4,
+    5,
+    6,
+    7
+  ],
   "schedule_minute": 5,
   "min_free_gib": 2,
   "extra_paths": [],
