@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "工业起步 · 个人里程碑",
-  "intro": "个人可选成长，与世界任务分开计数和结算。先完成工程师委托，再研究关键配件，搭好第一套电网，最后让物流自动取料。",
+  "intro": "先领可用补给，搭起第一套电网，再让货运代替手动取料。工程师委托是可选教学，不限制自主研究。",
   "researchNames": {
     "copper_wire": "铜线",
     "electric_motor": "电动机",
@@ -10,25 +10,82 @@
     "cargo_nodes": "货运节点"
   },
   "researchCosts": [
-    {"key": "smelters_pickaxe", "name": "熔炉镐", "from": 17, "to": 12},
-    {"key": "lumber_axe", "name": "伐木斧", "from": 21, "to": 15},
-    {"key": "hazmat_suit", "name": "防护服", "from": 21, "to": 16},
-    {"key": "slime_steel_armor", "name": "黏液钢甲", "from": 27, "to": 20},
-    {"key": "blade_of_vampires", "name": "吸血鬼之刃", "from": 26, "to": 18},
-    {"key": "explosive_tools", "name": "爆炸工具", "from": 30, "to": 24},
-    {"key": "pickaxe_of_the_seeker", "name": "寻矿镐", "from": 19, "to": 14},
-    {"key": "cobalt_pickaxe", "name": "钴镐", "from": 14, "to": 12},
-    {"key": "pickaxe_of_vein_mining", "name": "矿脉镐", "from": 29, "to": 21}
+    {
+      "key": "smelters_pickaxe",
+      "name": "熔炉镐",
+      "from": 17,
+      "to": 12
+    },
+    {
+      "key": "lumber_axe",
+      "name": "伐木斧",
+      "from": 21,
+      "to": 15
+    },
+    {
+      "key": "hazmat_suit",
+      "name": "防护服",
+      "from": 21,
+      "to": 16
+    },
+    {
+      "key": "slime_steel_armor",
+      "name": "黏液钢甲",
+      "from": 27,
+      "to": 20
+    },
+    {
+      "key": "blade_of_vampires",
+      "name": "吸血鬼之刃",
+      "from": 26,
+      "to": 18
+    },
+    {
+      "key": "explosive_tools",
+      "name": "爆炸工具",
+      "from": 30,
+      "to": 24
+    },
+    {
+      "key": "pickaxe_of_the_seeker",
+      "name": "寻矿镐",
+      "from": 19,
+      "to": 14
+    },
+    {
+      "key": "cobalt_pickaxe",
+      "name": "钴镐",
+      "from": 14,
+      "to": 12
+    },
+    {
+      "key": "pickaxe_of_vein_mining",
+      "name": "矿脉镐",
+      "from": 29,
+      "to": 21
+    }
   ],
   "itemSettings": [
-    {"item": "PICKAXE_OF_THE_SEEKER", "setting": "max-range", "name": "寻矿镐范围", "from": 5, "to": 6},
-    {"item": "PICKAXE_OF_VEIN_MINING", "setting": "max-blocks", "name": "矿脉镐最大连采数", "from": 16, "to": 24}
+    {
+      "item": "PICKAXE_OF_THE_SEEKER",
+      "setting": "max-range",
+      "name": "寻矿镐范围",
+      "from": 5,
+      "to": 6
+    },
+    {
+      "item": "PICKAXE_OF_VEIN_MINING",
+      "setting": "max-blocks",
+      "name": "矿脉镐最大连采数",
+      "from": 16,
+      "to": 24
+    }
   ],
   "combat": {
     "vampireBlade": {
       "itemId": "BLADE_OF_VAMPIRES",
       "name": "吸血鬼之刃",
-      "damageBonus": 0.30,
+      "damageBonus": 0.3,
       "maxFlatBonus": 2.0,
       "description": "合法直接攻击敌对怪物时伤害 +30%，额外最多 2 生命点；不提高火伤、吸血概率或回复量，不作用于 PvP、扫击、投射物、测试 OP 和非生存模式。"
     },
@@ -38,35 +95,102 @@
       "maxPieces": 4,
       "description": "主世界生存中，穿戴对应槽位的黏液钢甲每件减免僵尸直接攻击 3%，最多 12%；不改变其他伤害、环境、摔落与原有跳跃效果。",
       "slots": [
-        {"slot": "HEAD", "itemId": "SLIME_STEEL_HELMET", "name": "黏液钢头盔"},
-        {"slot": "CHEST", "itemId": "SLIME_STEEL_CHESTPLATE", "name": "黏液钢胸甲"},
-        {"slot": "LEGS", "itemId": "SLIME_STEEL_LEGGINGS", "name": "黏液钢护腿"},
-        {"slot": "FEET", "itemId": "SLIME_STEEL_BOOTS", "name": "黏液钢靴子"}
+        {
+          "slot": "HEAD",
+          "itemId": "SLIME_STEEL_HELMET",
+          "name": "黏液钢头盔"
+        },
+        {
+          "slot": "CHEST",
+          "itemId": "SLIME_STEEL_CHESTPLATE",
+          "name": "黏液钢胸甲"
+        },
+        {
+          "slot": "LEGS",
+          "itemId": "SLIME_STEEL_LEGGINGS",
+          "name": "黏液钢护腿"
+        },
+        {
+          "slot": "FEET",
+          "itemId": "SLIME_STEEL_BOOTS",
+          "name": "黏液钢靴子"
+        }
       ]
     }
   },
   "equipmentTips": [
-    {"name": "铜剑", "itemId": "COPPER_SWORD", "search": "铜剑", "scenario": "新手打僵尸", "note": "低成本亡灵杀手 II，前期可靠。"},
-    {"name": "吸血鬼之刃", "itemId": "BLADE_OF_VAMPIRES", "search": "吸血鬼之刃", "scenario": "战斗续航", "note": "45% 概率回复 2 颗心；合法直击额外 +30%（最多 2 生命点）。"},
-    {"name": "硅铁剑", "itemId": "FERROSILICON_SWORD", "search": "硅铁剑", "scenario": "高阶亡灵", "note": "亡灵杀手 VIII，对亡灵特攻。"},
-    {"name": "熔炉镐", "itemId": "SMELTERS_PICKAXE", "search": "熔炉镐", "scenario": "采矿冶炼", "note": "采集时自动熔炼，保留耐久与配方。"},
-    {"name": "矿脉镐", "itemId": "PICKAXE_OF_VEIN_MINING", "search": "矿脉镐", "scenario": "采矿冶炼", "note": "连采上限 24 块，原生领地与设施保护仍生效。"},
-    {"name": "伐木斧", "itemId": "LUMBER_AXE", "search": "伐木斧", "scenario": "砍树", "note": "整树采集，不放宽范围与领地检查。"},
-    {"name": "防护服", "itemId": "HAZMAT_CHESTPLATE", "search": "防护服", "scenario": "远征环境", "note": "火焰/岩浆环境专用，不宣称抗感染。"},
-    {"name": "黏液钢甲", "itemId": "SLIME_STEEL_CHESTPLATE", "search": "黏液钢甲", "scenario": "远征环境", "note": "机动装备；每件减免僵尸直击 3%，最多 12%。"}
+    {
+      "name": "铜剑",
+      "itemId": "COPPER_SWORD",
+      "search": "铜剑",
+      "scenario": "新手打僵尸",
+      "note": "低成本亡灵杀手 II，前期可靠。"
+    },
+    {
+      "name": "吸血鬼之刃",
+      "itemId": "BLADE_OF_VAMPIRES",
+      "search": "吸血鬼之刃",
+      "scenario": "战斗续航",
+      "note": "45% 概率回复 2 颗心；合法直击额外 +30%（最多 2 生命点）。"
+    },
+    {
+      "name": "硅铁剑",
+      "itemId": "FERROSILICON_SWORD",
+      "search": "硅铁剑",
+      "scenario": "高阶亡灵",
+      "note": "亡灵杀手 VIII，对亡灵特攻。"
+    },
+    {
+      "name": "熔炉镐",
+      "itemId": "SMELTERS_PICKAXE",
+      "search": "熔炉镐",
+      "scenario": "采矿冶炼",
+      "note": "采集时自动熔炼，保留耐久与配方。"
+    },
+    {
+      "name": "矿脉镐",
+      "itemId": "PICKAXE_OF_VEIN_MINING",
+      "search": "矿脉镐",
+      "scenario": "采矿冶炼",
+      "note": "连采上限 24 块，原生领地与设施保护仍生效。"
+    },
+    {
+      "name": "伐木斧",
+      "itemId": "LUMBER_AXE",
+      "search": "伐木斧",
+      "scenario": "砍树",
+      "note": "整树采集，不放宽范围与领地检查。"
+    },
+    {
+      "name": "防护服",
+      "itemId": "HAZMAT_CHESTPLATE",
+      "search": "防护服",
+      "scenario": "远征环境",
+      "note": "火焰/岩浆环境专用，不宣称抗感染。"
+    },
+    {
+      "name": "黏液钢甲",
+      "itemId": "SLIME_STEEL_CHESTPLATE",
+      "search": "黏液钢甲",
+      "scenario": "远征环境",
+      "note": "机动装备；每件减免僵尸直击 3%，最多 12%。"
+    }
   ],
   "milestones": [
     {
       "id": "workshop_prep_1",
       "step": 1,
-      "title": "工坊筹备（一）",
+      "title": "工坊筹备（一）· 可选委托",
       "icon": "EXPERIENCE_BOTTLE",
-      "requirement": "完成工程师委托 vol22（旧记录直接识别）",
+      "requirement": "完成可选工程师委托（旧记录直接识别）",
       "requirementType": "quest",
       "questId": "vol22",
       "research": [],
-      "note": "研究路线：铜线 → 镀金铁 → 电动机（实际等级以原生研究配置为准）。",
-      "rewards": {"xp": 210, "items": []}
+      "note": "委托只需完成失联第一夜；不用带发射器、工作台，不是后续工业里程碑前置。",
+      "rewards": {
+        "xp": 210,
+        "items": []
+      }
     },
     {
       "id": "workshop_prep_2",
@@ -76,15 +200,39 @@
       "requirement": "个人已研究铜线、电动机、镀金铁",
       "requirementType": "research",
       "questId": "",
-      "research": ["copper_wire", "electric_motor", "gilded_iron"],
-      "note": "未解锁时显示缺项；不要求先通电。一次领取。",
+      "research": [
+        "copper_wire",
+        "electric_motor",
+        "gilded_iron"
+      ],
+      "note": "三项研究齐全即可领，不要求工程师委托或通电。配件支持第一套电网，仍需自己取得其他合成材料。",
       "rewards": {
-        "xp": 0,
+        "xp": 210,
         "items": [
-          {"kind": "SLIMEFUN", "id": "COPPER_WIRE", "amount": 32, "name": "铜线"},
-          {"kind": "SLIMEFUN", "id": "ELECTRIC_MOTOR", "amount": 3, "name": "电动机"},
-          {"kind": "SLIMEFUN", "id": "HEATING_COIL", "amount": 2, "name": "加热线圈"},
-          {"kind": "SLIMEFUN", "id": "GILDED_IRON", "amount": 4, "name": "镀金铁"}
+          {
+            "kind": "SLIMEFUN",
+            "id": "COPPER_WIRE",
+            "amount": 32,
+            "name": "铜线"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "ELECTRIC_MOTOR",
+            "amount": 4,
+            "name": "电动机"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "HEATING_COIL",
+            "amount": 5,
+            "name": "加热线圈"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "GILDED_IRON",
+            "amount": 4,
+            "name": "镀金铁"
+          }
         ]
       }
     },
@@ -101,9 +249,24 @@
       "rewards": {
         "xp": 210,
         "items": [
-          {"kind": "VANILLA", "id": "COAL", "amount": 32, "name": "煤炭"},
-          {"kind": "VANILLA", "id": "REDSTONE", "amount": 8, "name": "红石"},
-          {"kind": "VANILLA", "id": "RAW_IRON", "amount": 16, "name": "粗铁"}
+          {
+            "kind": "VANILLA",
+            "id": "COAL",
+            "amount": 32,
+            "name": "煤炭"
+          },
+          {
+            "kind": "VANILLA",
+            "id": "REDSTONE",
+            "amount": 8,
+            "name": "红石"
+          },
+          {
+            "kind": "VANILLA",
+            "id": "RAW_IRON",
+            "amount": 16,
+            "name": "粗铁"
+          }
         ]
       }
     },
@@ -116,14 +279,34 @@
       "requirementType": "proof_batches",
       "questId": "",
       "research": [],
-      "note": "首批可同时计入首次通电；不计算移动库存。",
+      "note": "首批可同时计入首次通电；不计算移动库存；不限制领取货运起步包。",
       "rewards": {
-        "xp": 315,
+        "xp": 105,
         "items": [
-          {"kind": "VANILLA", "id": "RAW_COPPER", "amount": 16, "name": "粗铜"},
-          {"kind": "VANILLA", "id": "RAW_GOLD", "amount": 12, "name": "粗金"},
-          {"kind": "VANILLA", "id": "REDSTONE", "amount": 8, "name": "红石"},
-          {"kind": "VANILLA", "id": "LAPIS_LAZULI", "amount": 6, "name": "青金石"}
+          {
+            "kind": "VANILLA",
+            "id": "RAW_COPPER",
+            "amount": 16,
+            "name": "粗铜"
+          },
+          {
+            "kind": "VANILLA",
+            "id": "RAW_GOLD",
+            "amount": 12,
+            "name": "粗金"
+          },
+          {
+            "kind": "VANILLA",
+            "id": "REDSTONE",
+            "amount": 8,
+            "name": "红石"
+          },
+          {
+            "kind": "VANILLA",
+            "id": "LAPIS_LAZULI",
+            "amount": 6,
+            "name": "青金石"
+          }
         ]
       }
     },
@@ -132,18 +315,41 @@
       "step": 3,
       "title": "物流起步包",
       "icon": "HOPPER",
-      "requirement": "个人已研究基础货运与货运节点（各 15 级）",
+      "requirement": "个人已研究基础货运与货运节点",
       "requirementType": "research",
       "questId": "",
-      "research": ["cargo_basics", "cargo_nodes"],
-      "note": "不要求先拥有货运管理器；一次领取。",
+      "research": [
+        "cargo_basics",
+        "cargo_nodes"
+      ],
+      "note": "不要求工程师委托、先通电或连续加工；原生研究齐全即可一次领取。",
       "rewards": {
         "xp": 0,
         "items": [
-          {"kind": "SLIMEFUN", "id": "CARGO_MANAGER", "amount": 1, "name": "货运管理器"},
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE_INPUT", "amount": 1, "name": "输入节点"},
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE_OUTPUT", "amount": 1, "name": "输出节点"},
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE", "amount": 2, "name": "连接节点"}
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_MANAGER",
+            "amount": 1,
+            "name": "货运管理器"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE_INPUT",
+            "amount": 1,
+            "name": "输入节点"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE_OUTPUT",
+            "amount": 1,
+            "name": "输出节点"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE",
+            "amount": 2,
+            "name": "连接节点"
+          }
         ]
       }
     },
@@ -152,17 +358,32 @@
       "step": 3,
       "title": "首次自动取料",
       "icon": "CHEST",
-      "requirement": "在已登记工坊的同频道线路上，真实把机器输出转运到箱子并通过短时主动核验",
+      "requirement": "研究基础货运与货运节点，在已登记工坊的同频道线路上，真实把机器输出转运到箱子并通过短时主动核验",
       "requirementType": "proof_cargo",
       "questId": "",
       "research": [],
-      "note": "短时主动核验；玩家手动取放、无权限、网络变更或超时均作废且不发放。",
+      "note": "不需要先完成四批加工；手动取放、无权限、网络变更或超时均不计。",
       "rewards": {
         "xp": 210,
         "items": [
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE_INPUT", "amount": 1, "name": "输入节点"},
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE_OUTPUT", "amount": 1, "name": "输出节点"},
-          {"kind": "SLIMEFUN", "id": "CARGO_NODE", "amount": 2, "name": "连接节点"}
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE_INPUT",
+            "amount": 1,
+            "name": "输入节点"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE_OUTPUT",
+            "amount": 1,
+            "name": "输出节点"
+          },
+          {
+            "kind": "SLIMEFUN",
+            "id": "CARGO_NODE",
+            "amount": 2,
+            "name": "连接节点"
+          }
         ]
       }
     }

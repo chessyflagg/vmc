@@ -379,6 +379,7 @@ def world(plan):
                 desc=goal_detail(g); req='必做' if g['mandatory'] else '可选'
                 s+=f'<li><div class="goal-copy"><strong>{E(g["title"])}</strong><span class="small">{req} · {g["weight"]}分</span>'
                 if desc:s+=f'<span class="small">{E(desc)}</span>'
+                s+=f'<span class="small" data-goal-places="{E(g["id"])}" hidden></span>'
                 if not g["mandatory"]:s+=f'<span class="small bounty" data-optional-bounty="{E(g["id"])}"></span>'
                 s+=f'</div><div class="goal-progress"><span data-goal="{E(g["id"])}" data-target="{g["target"]}">— / {g["target"]}</span><progress max="{g["target"]}" value="0" hidden></progress></div></li>'
             s+='</ul>'

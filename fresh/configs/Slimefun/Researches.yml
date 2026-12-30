@@ -477,7 +477,7 @@ slimefun:
     currency-cost: 875.0
     enabled: true
   electric_motor:
-    cost: 20
+    cost: 15
     currency-cost: 800.0
     enabled: true
   block_placer:
@@ -725,11 +725,11 @@ slimefun:
     currency-cost: 500.0
     enabled: true
   cargo_basics:
-    cost: 15
+    cost: 12
     currency-cost: 750.0
     enabled: true
   cargo_nodes:
-    cost: 15
+    cost: 12
     currency-cost: 750.0
     enabled: true
   electric_ingot_machines:

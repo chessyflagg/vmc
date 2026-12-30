@@ -66,6 +66,12 @@ final class P3PublicStatusWriter {
     boolean done(int ch){return ledger.isChapterCompleted(ch);}
     boolean goalOpen(int ch,String id){return ledger.isGoalOpen(ch,id);}
     int weight(int ch,Goal g){var r=rules(ch).orElse(null);if(r==null)return g.weight();return r.goals().stream().filter(x->x.goalId().equals(g.id())).map(x->r.rewardOverlay()==null?x.weightPct():r.rewardOverlay().scoreWeight(x)).findFirst().orElse(g.weight());}
+    List<TaskPlaces.Place> goalPlaces(int ch,String id){
+        if(!healthy()||ledger.isPaused()||!open(ch)||!goalOpen(ch,id)||!"NONE".equals(ledger.eraTransitionState().name()))return List.of();
+        var g=chapter(ch).goals().stream().filter(x->x.id().equals(id)).findFirst().orElse(null);
+        if(g==null||count(ch,id)>=g.target())return List.of();
+        return TaskPlaces.world(plugin,rules(ch).orElse(null),g);
+    }
     int stage(int ch){return ledger.currentActiveStage(ch);}
     int count(int ch,String goal){return ledger.goalCount(ch,goal);}
     int era(){return Math.min(4,ledger.currentEra()+1);}
@@ -232,7 +238,10 @@ final class P3PublicStatusWriter {
                  if(ledger.isP4FutureChapter(c.id())){ledger.p4ChapterPolicyHash(c.id()).ifPresent(hash->j.addProperty("p4ChapterPolicySha",hash));j.addProperty("p4PolicyFrozen",r!=null);}
                  JsonObject goals=new JsonObject();
                 for(Goal g:c.goals()){int count=r==null?0:ledger.goalCount(c.id(),g.id());if(count<0||count>g.target())throw new IllegalStateException("public goal count invalid");goals.addProperty(g.id(),count);}
-                j.add("goals",goals);ledger.p4Thresholds(c.id()).ifPresent(t->{JsonArray a=new JsonArray();a.add(t.low());a.add(t.mid());a.add(t.high());j.add("p4Thresholds",a);});if(ledger.isChapterOpen(c.id())||ledger.isChapterCompleted(c.id())){try{var rows=ranks(c.id());j.add("contributionRanks",publicRanks(rows,false));j.addProperty("contributorCount",rows.size());}catch(RuntimeException ex){/* leave unavailable */}}optionalBounty(c.id()).ifPresent(b->{JsonObject extra=new JsonObject();extra.addProperty("goal",b.goal());extra.addProperty("team",!b.teamGoal().isEmpty());extra.addProperty("route",b.routeCoupons());JsonObject items=new JsonObject();b.items().forEach(items::addProperty);extra.add("items",items);j.add("optionalBounty",extra);});arr.add(j);
+                j.add("goals",goals);JsonObject places=new JsonObject();
+                if(ledger.isChapterOpen(c.id()))for(var g:c.goals()){var rows=goalPlaces(c.id(),g.id());if(!rows.isEmpty()){var a=new JsonArray();rows.forEach(x->a.add(x.publicRow()));places.add(g.id(),a);}}
+                if(!places.isEmpty())j.add("goalPlaces",places);
+                ledger.p4Thresholds(c.id()).ifPresent(t->{JsonArray a=new JsonArray();a.add(t.low());a.add(t.mid());a.add(t.high());j.add("p4Thresholds",a);});if(ledger.isChapterOpen(c.id())||ledger.isChapterCompleted(c.id())){try{var rows=ranks(c.id());j.add("contributionRanks",publicRanks(rows,false));j.addProperty("contributorCount",rows.size());}catch(RuntimeException ex){/* leave unavailable */}}optionalBounty(c.id()).ifPresent(b->{JsonObject extra=new JsonObject();extra.addProperty("goal",b.goal());extra.addProperty("team",!b.teamGoal().isEmpty());extra.addProperty("route",b.routeCoupons());JsonObject items=new JsonObject();b.items().forEach(items::addProperty);extra.add("items",items);j.add("optionalBounty",extra);});arr.add(j);
             }root.add("chapters",arr);JsonArray hist=new JsonArray();for(int era=1;era<=ledger.currentEra();era++){JsonObject h=new JsonObject();h.addProperty("era",era);hist.add(h);}if(ledger.isChapterCompleted(16)){JsonObject h=new JsonObject();h.addProperty("era",4);hist.add(h);}root.add("history",hist);JsonArray rankings=new JsonArray();for(int e=1;e<=Math.min(4,ledger.currentEra()+1);e++){JsonObject er=new JsonObject();er.addProperty("era",e);er.addProperty("settled",eraSettled(e));try{var rows=eraRanks(e);er.add("ranks",publicRanks(rows,true));er.addProperty("contributorCount",rows.size());rankings.add(er);}catch(RuntimeException ex){/* leave unavailable */}}root.add("eraRanks",rankings);
             Path tmp=Files.createTempFile(out.getParent(),".p3-public-",".tmp");try{Files.writeString(tmp,root.toString(),StandardCharsets.UTF_8);Files.move(tmp,out,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}finally{Files.deleteIfExists(tmp);}warned=false;
         }catch(Exception|LinkageError ex){if(!warned){plugin.getLogger().warning("P3 public progress unavailable: "+ex.getClass().getSimpleName());warned=true;}}

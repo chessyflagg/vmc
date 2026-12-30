@@ -1,5 +1,5 @@
 {
-  "description": "Audited repository source and portable maintenance exports through resource world UX update 2026-12-30; excludes manifest itself and runtime/player state.",
+  "description": "Audited repository source and portable maintenance exports through industrial access and task guidance update 2026-12-30; excludes manifest itself and runtime/player state.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -140,10 +140,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "maintenance integration status",
-      "repo_sha256": "aa5db0cb648e97535d6f27a7f84479490329d7951bdb21c6a4bcd8687224a040",
-      "source_sha256": "ddcec1fdfabceafcafc5b02a4dcfd39278c384fcb1604e3fbd3e56d02f8fcafe",
-      "transform": "documented portable backup and restore utilities"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "554e5ecae6bec1eb82a3be2bccaa4d61a57863f55387f08a3e76e12c9c621143",
+      "source_sha256": "554e5ecae6bec1eb82a3be2bccaa4d61a57863f55387f08a3e76e12c9c621143",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -416,10 +416,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "fresh/configs/Quests/storage/quests.yml": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
-      "source_sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
-      "transform": "fresh instance only; no runtime player state"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "a0273326e633b404f7fa4e24cf5204fab4247ab037c988952f9a81f943da99da",
+      "source_sha256": "a0273326e633b404f7fa4e24cf5204fab4247ab037c988952f9a81f943da99da",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "fresh/configs/Slimefun/CraftingRestrictions.yml": {
       "origin": "reviewed fresh-server static template/source",
@@ -434,10 +434,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "fresh/configs/Slimefun/Researches.yml": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
-      "source_sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
-      "transform": "fresh instance only; no runtime player state"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "4622df621136cfabc50f8909bc84f10226aec3540f96829144cbb7b5edfddeec",
+      "source_sha256": "4622df621136cfabc50f8909bc84f10226aec3540f96829144cbb7b5edfddeec",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "fresh/configs/Slimefun/config.yml": {
       "origin": "reviewed fresh-server static template/source",
@@ -554,10 +554,10 @@
       "transform": "none"
     },
     "guide/assets/app.js": {
-      "origin": "reviewed P1 export: guide/assets/app.js",
-      "repo_sha256": "9f94bd0c346c3bd9e7a30378cb1258707f8186247ce8dbc0a98b0a594a431d25",
-      "source_sha256": "9f94bd0c346c3bd9e7a30378cb1258707f8186247ce8dbc0a98b0a594a431d25",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "97c859b68c15611882274299afd436d783dc0d27f88a36547441777cd9f2c310",
+      "source_sha256": "97c859b68c15611882274299afd436d783dc0d27f88a36547441777cd9f2c310",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "guide/assets/style.css": {
       "origin": "guide/assets/style.css",
@@ -566,10 +566,10 @@
       "transform": "shared guide action affordance and start-page flow"
     },
     "guide/build.py": {
-      "origin": "reviewed P1 export: guide/build.py",
-      "repo_sha256": "bcb844f20f5054ffd22928fbb1f73b16f95b413ba929ced87da8a985d707b583",
-      "source_sha256": "ccc20387cf4ab2c879c6e1ef42c23fe408df695d7734f453fc98e3d8e1fe6557",
-      "transform": "shared guide action affordance and start-page flow; resource world and storage maintenance integration"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "6496577ded589b6a40ff115d739769313a081088062173d01fdb5cede8dc8785",
+      "source_sha256": "6496577ded589b6a40ff115d739769313a081088062173d01fdb5cede8dc8785",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "guide/content/admin.html": {
       "origin": "guide/content/admin.html",
@@ -614,10 +614,10 @@
       "transform": "public static rules projection (reference); no runtime status"
     },
     "guide/content/industrial-start.json": {
-      "origin": "guide/content/industrial-start.json",
-      "repo_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
-      "source_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
+      "source_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "guide/content/mechanical-index.tsv": {
       "origin": "guide/content/mechanical-index.tsv",
@@ -638,10 +638,10 @@
       "transform": "none"
     },
     "guide/content/p4-supplement.json": {
-      "origin": "guide/content/p4-supplement.json",
-      "repo_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
-      "source_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
+      "source_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "guide/content/p4-world-reward-policy-v4.json": {
       "origin": "guide/content/p4-world-reward-policy-v4.json",
@@ -686,9 +686,9 @@
       "transform": "none"
     },
     "guide/game_data.py": {
-      "origin": "reviewed resource world UX source / contributor tools",
-      "repo_sha256": "63c3e062ced1ab4c8659a6c26cf3d2494005110da887564dea40ade0b093f8b2",
-      "source_sha256": "63c3e062ced1ab4c8659a6c26cf3d2494005110da887564dea40ade0b093f8b2",
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "0c0e25514d9d881344f418ee5f7ef91f5886d96bbe41a373849fc7e8e436b9c3",
+      "source_sha256": "0c0e25514d9d881344f418ee5f7ef91f5886d96bbe41a373849fc7e8e436b9c3",
       "transform": "no server runtime/player state or third-party binary"
     },
     "guide/game_pages.py": {
@@ -710,9 +710,9 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "reviewed resource world UX source / contributor tools",
-      "repo_sha256": "6bed6eb5a1f4f9bc2f5d0a073cf5f4c87a8a94fa5bc88aa9f5ccc427645c164f",
-      "source_sha256": "6bed6eb5a1f4f9bc2f5d0a073cf5f4c87a8a94fa5bc88aa9f5ccc427645c164f",
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "adbdb2216ba75091dde5719b3182f65315953a897daa7373829a1edd7dea76e3",
+      "source_sha256": "adbdb2216ba75091dde5719b3182f65315953a897daa7373829a1edd7dea76e3",
       "transform": "no server runtime/player state or third-party binary"
     },
     "guide/p4_policy_projection.py": {
@@ -728,10 +728,10 @@
       "transform": "none"
     },
     "guide/region_public_reader.py": {
-      "origin": "guide/region_public_reader.py",
-      "repo_sha256": "7ced04dedc2aa5b2ed0fc31a9fabcea84f88c762edffce51fe93b513dcd003c4",
-      "source_sha256": "7ced04dedc2aa5b2ed0fc31a9fabcea84f88c762edffce51fe93b513dcd003c4",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "82b94a22b83a60beffb72a173f954339d743a67e8dac2ed001a684977ec59ff5",
+      "source_sha256": "82b94a22b83a60beffb72a173f954339d743a67e8dac2ed001a684977ec59ff5",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "guide/serve.sh": {
       "origin": "guide/serve.sh",
@@ -1250,10 +1250,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/industrial-start.json": {
-      "origin": "maintained-source-next.zip:progression/resources/industrial-start.json",
-      "repo_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
-      "source_sha256": "853c5ead060f104d3688be2e048299d1631f6ab9806a151667e9691c920f3341",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
+      "source_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/resources/loop-rewards.yml": {
       "origin": "maintained-source-next.zip:progression/resources/loop-rewards.yml",
@@ -1298,10 +1298,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/p4-supplement.json": {
-      "origin": "maintained-source-next.zip:progression/resources/p4-supplement.json",
-      "repo_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
-      "source_sha256": "f8eba28b60c2c13755717a51d73082e50c1bca64df44db4c0ecbd445e7b4941b",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
+      "source_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/resources/p4-world-reward-policy-v4.json": {
       "origin": "maintained-source-next.zip:progression/resources/p4-world-reward-policy-v4.json",
@@ -1340,9 +1340,9 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ActionDashboard.java": {
-      "origin": "reviewed resource world UX source / contributor tools",
-      "repo_sha256": "5f95486c30bcd3d36f6a17058bd4f3f6e783e86051b5087d4beb2eaded6d5ef9",
-      "source_sha256": "5f95486c30bcd3d36f6a17058bd4f3f6e783e86051b5087d4beb2eaded6d5ef9",
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "e5a87bb3411a1588d6e5cd8c76df5d57197ab8635164ae615d32e16cead805df",
+      "source_sha256": "e5a87bb3411a1588d6e5cd8c76df5d57197ab8635164ae615d32e16cead805df",
       "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/ActivityPolicy.java": {
@@ -1400,9 +1400,9 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterHandbook.java": {
-      "origin": "reviewed resource world UX source / contributor tools",
-      "repo_sha256": "a56324e1c3347e1294f3daf1ddb64f8fe9a03b9984cbfe473775d25eb7d3e2c4",
-      "source_sha256": "a56324e1c3347e1294f3daf1ddb64f8fe9a03b9984cbfe473775d25eb7d3e2c4",
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "5ed4c867456c4ece94a10624539ab1e68e117205d90fe3f4c573cafb7a1e81ca",
+      "source_sha256": "5ed4c867456c4ece94a10624539ab1e68e117205d90fe3f4c573cafb7a1e81ca",
       "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterPressure.java": {
@@ -1784,10 +1784,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/P3PublicStatusWriter.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P3PublicStatusWriter.java",
-      "repo_sha256": "781c24498100378440ebfd41f8109067143568adce05d8b43cc9e72c8eaba673",
-      "source_sha256": "781c24498100378440ebfd41f8109067143568adce05d8b43cc9e72c8eaba673",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "41ddd23832c50185a0a8b588d353225ca7778814df4aad6fe57194cbf42aec98",
+      "source_sha256": "41ddd23832c50185a0a8b588d353225ca7778814df4aad6fe57194cbf42aec98",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/P4CombatEnhancements.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4CombatEnhancements.java",
@@ -1808,10 +1808,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/P4IndustryMilestones.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4IndustryMilestones.java",
-      "repo_sha256": "1aa4f3a8a4c744408b5b64b26f0883b19423b36dfaad9bd16883eea34a153b6b",
-      "source_sha256": "1aa4f3a8a4c744408b5b64b26f0883b19423b36dfaad9bd16883eea34a153b6b",
-      "transform": "none"
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "25eda1b929f204740c69549d9fef034df4377f49836c32358c28640924915cc6",
+      "source_sha256": "25eda1b929f204740c69549d9fef034df4377f49836c32358c28640924915cc6",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java",
@@ -2028,6 +2028,12 @@
       "repo_sha256": "fd7f26c1077247430d11524825a4d186067a2ad6ba62eb5012ed1a7bc2bc2f5e",
       "source_sha256": "fd7f26c1077247430d11524825a4d186067a2ad6ba62eb5012ed1a7bc2bc2f5e",
       "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/TaskPlaces.java": {
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "3d05c2243f1841b030abeca48ec99f4709626d6d732d7daae0b4c2d8b5a0bf46",
+      "source_sha256": "3d05c2243f1841b030abeca48ec99f4709626d6d732d7daae0b4c2d8b5a0bf46",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/TechBoxNativeGateway.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/TechBoxNativeGateway.java",
@@ -3283,6 +3289,12 @@
       "source_sha256": "4c48e1be126b1643b98bf8c2b6b4fa4b69a21b6db7cf2c3a29d0f13de3e89bf8",
       "transform": "none"
     },
+    "plugins/progression/tests/io/wasteland/progression/IndustryAccessPolicyCheck.java": {
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "df3a622bce1dc69d18a823b1060f75adf0e720e81186e73b55eec99da91e2f24",
+      "source_sha256": "df3a622bce1dc69d18a823b1060f75adf0e720e81186e73b55eec99da91e2f24",
+      "transform": "no server runtime/player state or third-party binary"
+    },
     "plugins/progression/tests/io/wasteland/progression/ResourceUxCheck.java": {
       "origin": "reviewed resource world UX source / contributor tools",
       "repo_sha256": "52cefb49dadb15f02cbe5c972460bde49600dc20b91bf5b2b5be96cf74715071",
@@ -3300,6 +3312,12 @@
       "repo_sha256": "a8c72095ebc7aa353535a0ce5a8b980e93bccdc0feea032e9bfdcd6ad60c7bf9",
       "source_sha256": "a8c72095ebc7aa353535a0ce5a8b980e93bccdc0feea032e9bfdcd6ad60c7bf9",
       "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/TaskPlacesCheck.java": {
+      "origin": "reviewed industrial access source / contributor tools",
+      "repo_sha256": "3f117fa1ddc1e197e541e40df1a0fa46a6416305eb5066671e63eb74be7b184a",
+      "source_sha256": "3f117fa1ddc1e197e541e40df1a0fa46a6416305eb5066671e63eb74be7b184a",
+      "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/tests/io/wasteland/progression/era1/Era1AdapterTestSuite.java": {
       "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/era1/Era1AdapterTestSuite.java",

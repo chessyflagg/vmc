@@ -331,6 +331,15 @@ def _region_projection(
                     }
                     if kind == 'sfplace':
                         gobj['ready_count'] = _count_active_machines(props, prefix, str(gkey), gdef, target)
+                    if state != 'UNDISCOVERED' and (gobj['count']<target or gobj.get('ready_count',target)<target):
+                        locations=[]
+                        if kind=='visit':
+                            parts=str(gdef.get('arg','')).split(',')
+                            if len(parts)==4 and all(re.fullmatch(r'-?\d+',x.strip()) for x in parts):locations.append([int(x) for x in parts[:3]])
+                        elif kind=='sfplace':
+                            locations=gdef.get('install_slots') or []
+                        locations=[v for v in locations if isinstance(v,list) and len(v)==3 and all(type(x) is int for x in v) and -64<=v[1]<=320]
+                        if locations:gobj['coords']=locations[:16]
                     stage_goals.append(gobj)
 
         item = {

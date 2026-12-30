@@ -169,7 +169,9 @@ def quest_stage(st):
         known=[]
         for i,loc in enumerate(st['locations-to-reach']):
             names=st.get('reach-location-names',[])
-            if str(loc).split()==['wasteland','13','72','12']:known.append('补给站（13,72,12）')
+            parts=str(loc).split()
+            if parts==['wasteland','13','72','12']:known.append('联络员附近（'+','.join(parts[1:])+ '）')
+            elif parts==['wasteland','36','72','36'] and not (st.get('password-phrases') or st.get('password-displays')):known.append('旧信号站（'+','.join(parts[1:])+ '）')
             else:known.append(public_location_text(names[i]) if i<len(names) else '任务日志指定地点')
         out.append('到达：'+'、'.join(known).strip('、')+'；其他地点坐标以游戏内线索为准')
     if st.get('password-phrases') or st.get('password-displays'):out.append('按游戏内提示查找并输入暗号。')
@@ -400,6 +402,21 @@ def snapshot(game,static,now):
                 counts[g['id']]=n
             if set(counts)!=set(c['goals']):raise ValueError('P3 goal drift')
             row=dict(id=chapter['id'],state=c['state'],goals=counts)
+            # Only the native plugin's current actionable, public locations; never publish raw bindings.
+            if c['state']=='open' and isinstance(c.get('goalPlaces'),dict):
+                places={}
+                by_goal={g['id']:g for g in chapter['goals']}
+                for gid,rows in c['goalPlaces'].items():
+                    if gid not in by_goal or counts[gid]>=by_goal[gid]['target'] or not isinstance(rows,list) or not 0<len(rows)<=16:continue
+                    good=[]
+                    for v in rows:
+                        if not isinstance(v,dict) or set(v)!={'label','world','x','y','z'} or v['world']!='主世界':continue
+                        if not isinstance(v['label'],str) or not 0<len(v['label'])<=180 or not all(type(v[k]) is int for k in ('x','y','z')):continue
+                        if not (-30000000<v['x']<30000000 and -64<=v['y']<=320 and -30000000<v['z']<30000000):continue
+                        good.append(v)
+                    if good:places[gid]=good
+                if places:row['goalPlaces']=places
+
             expected=p3.get('p4_versions',{}).get(str(chapter['id']))
             if expected is not None:
                 actual=c.get('p4ChapterPolicySha')

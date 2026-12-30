@@ -242,19 +242,23 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
         return List.copyOf(out);
     }
 
+    // Claimable milestones first; optional narrative is not a compulsory industry path.
+    static MilestoneView recommended(List<MilestoneView> views) {
+        for (MilestoneView v : views) if (v.claimable()) return v;
+        for (String id : List.of("workshop_prep_2","first_power","cargo_starter","first_cargo_transfer","auto_processing_4","workshop_prep_1")) {
+            for (MilestoneView v : views) if (v.milestone().id().equals(id) && v.state()!=State.DONE) return v;
+        }
+        return null;
+    }
+
     String nextStepSummary(Player p) {
         if (p == null || closed) return "工业起步暂不可用";
-        int done = 0;
-        P4SupplementData.Milestone next = null;
-        for (P4SupplementData.Milestone m : data.milestones()) {
-            Status st = status(p, m);
-            if (st.state() == State.DONE) { done++; continue; }
-            if (next == null) next = m;
-        }
-        if (next == null) return "全部里程碑已完成（" + done + "/" + data.milestones().size() + "）";
-        Status st = status(p, next);
-        String tail = st.missing().isEmpty() ? next.title() : next.title() + " · " + st.missing().get(0);
-        return done + "/" + data.milestones().size() + " 已完成 · 下一步：" + tail;
+        List<MilestoneView> all=views(p);
+        long done=all.stream().filter(v->v.state()==State.DONE).count();
+        MilestoneView next=recommended(all);
+        if(next==null)return "全部里程碑已完成（"+done+"/"+all.size()+"）";
+        String detail=next.lines().stream().filter(x->x.startsWith("缺：")).findFirst().orElse(next.statusText());
+        return done+"/"+all.size()+" 已领取 · 下一步："+next.milestone().title()+" · "+detail;
     }
 
     private boolean runtimeActive() {
@@ -262,24 +266,35 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
                 && wp.p4SupplementRuntimeActive() && ledger.fault().isEmpty();
     }
 
+    // Proofs inherit their relevant research requirements from the same one-time pack data.
+    // The optional story and four-batch proof never gate the logistics starter or transfer.
+    static String prerequisiteResearchSource(String id) {
+        return switch(id) {
+            case "first_power","auto_processing_4" -> "workshop_prep_2";
+            case "first_cargo_transfer" -> "cargo_starter";
+            default -> "";
+        };
+    }
+
     private List<String> missingPrerequisites(Player p, String id) {
-        List<String> missing = new ArrayList<>();
-        if (!questCompleted(p, "vol22")) missing.add("尚未完成工程师委托 vol22");
-        if (!id.equals("workshop_prep_1") && !id.equals("workshop_prep_2")) {
-            missing.addAll(missingResearch(p, List.of("copper_wire", "electric_motor", "gilded_iron")));
-            if (id.equals("cargo_starter") || id.equals("first_cargo_transfer")) {
-                String step = ledger.get(statusKey(p.getUniqueId(), "auto_processing_4"));
-                if (!P4IndustryLedger.STATUS_DONE.equals(step) && !P4IndustryLedger.STATUS_AVAILABLE.equals(step))
-                    missing.add("尚未完成连续自动加工（4 批）");
-            }
-            if (id.equals("first_cargo_transfer")) missing.addAll(missingResearch(p, List.of("cargo_basics", "cargo_nodes")));
-        }
-        return missing;
+        String source=prerequisiteResearchSource(id);
+        return source.isEmpty()?List.of():missingResearch(p,data.milestone(source).research());
+    }
+
+    static Integer actualResearchCost(String key) {
+        try {
+            NamespacedKey nk=NamespacedKey.fromString("slimefun:"+key);
+            Research r=nk==null?null:Research.getResearch(nk).orElse(null);
+            return r==null?null:r.getCost();
+        }catch(RuntimeException|LinkageError ex){return null;}
     }
 
     private List<String> missingResearch(Player p, List<String> keys) {
         List<String> missing = new ArrayList<>();
-        for (String key : keys) if (!researchUnlocked(p, key)) missing.add("未研究：" + data.researchName(key) + " (" + key + ")");
+        for (String key : keys) if (!researchUnlocked(p, key)) {
+            Integer cost=actualResearchCost(key);
+            missing.add("未研究："+data.researchName(key)+(cost==null?"":"（"+cost+"级）"));
+        }
         return missing;
     }
 
@@ -472,7 +487,6 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
         if (closed) return "工业里程碑暂不可用。";
         if (!eligibleWorkshopPlayer(p)) return "仅限主世界生存模式非 OP 玩家登记工坊。";
         if (!Bukkit.isPrimaryThread()) return "请在游戏内登记工坊。";
-        if (!questCompleted(p, "vol22")) return "尚未完成工程师委托 vol22。";
         World world = p.getWorld();
         Location origin = p.getLocation();
         int ox = origin.getBlockX(), oy = origin.getBlockY(), oz = origin.getBlockZ();
@@ -1062,7 +1076,7 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
         if (hasViewers(w.machine) || hasViewers(w.chest)) return "机器或箱子已被打开";
         Player p = Bukkit.getPlayer(uuid);
         if (p == null || !p.isOnline()) return "玩家不在线";
-        if (!eligibleClaimPlayer(p) || !missingPrerequisites(p,"first_cargo_transfer").isEmpty()) return "个人任务或研究前置已失效";
+        if (!eligibleClaimPlayer(p) || !missingPrerequisites(p,"first_cargo_transfer").isEmpty()) return "货运研究前置已失效";
         if (p.isDead() || p.getGameMode() != GameMode.SURVIVAL || p.isOp()) return "玩家状态已变化";
         World world = Bukkit.getWorld(worldName);
         if (world == null || p.getWorld() != world) return "世界已变化";

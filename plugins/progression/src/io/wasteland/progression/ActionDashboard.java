@@ -322,7 +322,7 @@ final class ActionDashboard implements Listener {
                 if(!commission.hint().isBlank())lore.add(t(commission.hint(),NamedTextColor.GRAY));
                 lore.add(t("点击查看一次性工程补给",NamedTextColor.AQUA));
                 lore.add(commission.reward());
-                put(h,10,Material.WRITABLE_BOOK,"工程师委托",lore,new Action(Kind.QUEST,commission.quest().getId(),0));
+                put(h,10,Material.WRITABLE_BOOK,"工程师委托（可选）",lore,new Action(Kind.QUEST,commission.quest().getId(),0));
             }
             if(intro.routes()!=null)card(h,21,Material.FURNACE,"中高级工业路线",page(Page.INDUSTRIAL_ROUTES,0),"金属再生、农业燃料、仓储和自动化");
             for(var item:intro.cards()){
@@ -351,16 +351,22 @@ final class ActionDashboard implements Listener {
         }
         if(!views.isEmpty()){
             long done=views.stream().filter(v->v.state()==P4IndustryMilestones.State.DONE).count();
-            var next=views.stream().filter(P4IndustryMilestones.MilestoneView::claimable).findFirst()
-                .orElseGet(()->views.stream().filter(v->v.state()!=P4IndustryMilestones.State.DONE).findFirst().orElse(null));
+            var next=P4IndustryMilestones.recommended(views);
             List<Component> summary=new ArrayList<>();
             summary.add(t("已领取 "+done+"/"+views.size(),NamedTextColor.GREEN));
             if(next==null)summary.add(t("全部工业里程碑已领取",NamedTextColor.GREEN));
             else{
                 summary.add(t("下一步："+next.milestone().title(),NamedTextColor.AQUA));
                 wrapLore(next.statusText()).forEach(part->summary.add(t(part,NamedTextColor.GRAY)));
+                next.lines().stream().filter(x->x.startsWith("缺：")).findFirst().ifPresent(x->wrapLore(x).forEach(part->summary.add(t(part,NamedTextColor.GRAY))));
             }
             put(h,4,Material.COMPASS,"个人工业进度",summary,null);
+            var costs=new ArrayList<String>();
+            for(String key:List.of("copper_wire","gilded_iron","electric_motor","cargo_basics","cargo_nodes")){
+                Integer cost=P4IndustryMilestones.actualResearchCost(key);
+                costs.add(industry.data().researchName(key)+"："+(cost==null?"以原生指南为准":cost+"级"));
+            }
+            card(h,6,Material.EXPERIENCE_BOTTLE,"当前入门研究费用",null,costs.toArray(String[]::new));
         }
         int slot=28;
         for(var view:views){

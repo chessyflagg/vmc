@@ -102,7 +102,25 @@ def current_tool_settings(spec,items_path=None):
         value=node.get(c['setting']) if isinstance(node,dict) else None
         if type(value) is int and value>0:result[(c['item'],c['setting'])]=value
     return result
-def p4_supplement(game,items_path=None,demo=False):
+def current_industry_research(spec,research_path=None):
+    # Project only these five public native research costs; never infer a missing value.
+    path=research_path if research_path is not None else ROOT.parent/'plugins/Slimefun/Researches.yml'
+    try:
+        import yaml
+    except ImportError:
+        return {}
+    try:
+        raw=yaml.safe_load(pathlib.Path(path).read_text(encoding='utf-8'))
+    except (OSError,UnicodeError,yaml.YAMLError):
+        return {}
+    items=raw.get('slimefun',{}) if isinstance(raw,dict) else {}
+    result={}
+    for key in ('copper_wire','gilded_iron','electric_motor','cargo_basics','cargo_nodes'):
+        data=items.get(key,{}) if isinstance(items,dict) else {}
+        if isinstance(data,dict) and data.get('enabled') is True and type(data.get('cost')) is int and data['cost']>0:result[key]=data['cost']
+    return result
+
+def p4_supplement(game,items_path=None,demo=False,research_path=None):
     path=C/'p4-supplement.json'
     if not path.is_file():return ''
     # The projection is deployed with the exact same data resource as the game plugin.
@@ -112,7 +130,9 @@ def p4_supplement(game,items_path=None,demo=False):
     prereq={m['questId'] for m in spec['milestones'] if m['requirementType']=='quest'}
     if not prereq or not prereq.issubset({q['id'] for q in game['quests']}):return ''
     doc='<section class="section" id="industrial-milestones"><h2>'+E(spec['title'])+'</h2><p>'+E(spec['intro'])+'</p>'
-    doc+='<p>这里展示公共任务规则与一次性奖励。个人研究、登记、完成与待领状态仅在游戏内查看：<code>/menu tech</code>。不计入世界任务贡献。</p><div class="entry-grid">'
+    doc+='<p>这里展示公共任务规则与一次性奖励。个人研究、登记、完成与待领状态仅在游戏内查看：<code>/menu tech</code>。不计入世界任务贡献。</p>'
+    costs=current_industry_research(spec,(ROOT.parent/'fresh/configs/Slimefun/Researches.yml') if demo and research_path is None else research_path)
+    doc+='<p><b>当前入门研究：</b>'+E(' · '.join(spec['researchNames'][key]+' '+(str(costs[key])+'级' if key in costs else '以游戏为准') for key in ('copper_wire','gilded_iron','electric_motor','cargo_basics','cargo_nodes')))+'</p><div class="entry-grid">'
     for m in spec['milestones']:
         rewards=m['rewards'];items=[]
         if rewards['xp']:items.append('研究经验 '+str(rewards['xp'])+' 点（研究经验瓶）')

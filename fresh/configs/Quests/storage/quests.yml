@@ -2259,24 +2259,12 @@ quests:
         v: 5141
   vol22:
     name: 22-工程师委托·重启工坊
-    ask-message: 营地准备恢复供电。带上增强工作台用的发射器和工作台，领取一次工业起步补给。
+    ask-message: 联络员正在筹备恢复供电。完成第一项个人剧情后，来领取一次工业起步补给；科技发展也可独立进行。
     finish-message: 工业起步补给已到手。先研究铜线、镀金铁、电动机，再建立第一套电网。幸存者手册的科技入口会给出路线。
     requirements:
       quests:
-      - vol04
-      items:
-      - ==: org.bukkit.inventory.ItemStack
-        type: DISPENSER
-        amount: 1
-        v: 5141
-      - ==: org.bukkit.inventory.ItemStack
-        type: CRAFTING_TABLE
-        amount: 1
-        v: 5141
-      remove-items:
-      - false
-      - false
-      fail-requirement-message: 先完成「04-重新点火」，并随身携带发射器与工作台各1个（不会扣除）。
+      - vol01
+      fail-requirement-message: 先完成「01-失联第一夜」。不需要携带发射器或工作台。
     stages:
       ordered:
         '1':

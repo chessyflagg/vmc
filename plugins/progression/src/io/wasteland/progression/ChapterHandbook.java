@@ -179,6 +179,12 @@ final class ChapterHandbook implements Listener {
         d.optionalBounty(ch).filter(b->b.goal().equals(g.id())).ifPresent(b->{var list=new ArrayList<Component>(HandbookRewardView.items(b.items()));
             list.add(Component.text("航线券 ×"+b.routeCoupons()));list.add(Component.text(b.teamGoal().isEmpty()?"每个有效单位":"全队固定池，按有效击杀权重分配"));list.add(Component.text("可选目标完成或章末结算；不计主线贡献。"));
             rich(h,8,Material.CHEST,"额外悬赏",null,list);});
+        if(active){
+            var places=d.goalPlaces(ch,g.id());int slot=9;
+            for(var place:places){if(slot>17)break;
+                card(h,slot++,Material.COMPASS,"前往："+place.label(),x->{var fresh=data().goalPlaces(ch,g.id());if(!plugin.inResourceWorld(x)&&fresh.contains(place))place.navigate(x);else goal(x,ch,g);},place.text(),"点击设置普通指南针方向；不传送");
+            }
+        }
         if(active&&g.operation().equals("DELIVER")){
             int left=g.target()-d.count(ch,g.id());
             int[] amounts={1,8,16,32,64};int slot=11;
@@ -382,7 +388,10 @@ final class ChapterHandbook implements Listener {
                 objective.setItemMeta(meta);h.inv.setItem(18+j++,objective);
             }
             card(h,40,Material.COMPASS,"完整原生目标与地点",x->{x.closeInventory();plugin.dashboardQuestObjectives(x,id);});
-            if(!plugin.inResourceWorld(p)&&plugin.dashboardQuestNavigation(p,id).isPresent())card(h,38,Material.RECOVERY_COMPASS,"导航至公开目标",x->{var target=plugin.dashboardQuestNavigation(x,id);if(target.isPresent()){x.closeInventory();x.setCompassTarget(target.get());x.sendMessage("§a指南针已指向当前公开目标。");}else quest(x,id);},"只设置指南针方向，不传送。");
+            var locations=TaskPlaces.personal(plugin,p,id);
+            if(!locations.isEmpty()){var place=locations.getFirst();
+                card(h,38,Material.COMPASS,"导航至公开目标",x->{if(!plugin.inResourceWorld(x)&&TaskPlaces.personal(plugin,x,id).contains(place))place.navigate(x);else quest(x,id);},place.text(),"普通指南针红针指向目标，不传送。");}
+
         }
         if(q.state()==NativeQuestViews.State.AVAILABLE&&q.quest() instanceof me.pikamug.quests.quests.BukkitQuest b){
             if(plugin.inResourceWorld(p))card(h,37,Material.PAPER,"请返回主世界接取",null,b.getNpcStart()!=null?"NPC："+Objects.toString(b.getNpcStartName(),"任务指定NPC"):"按原有领取条件接取");
@@ -410,7 +419,10 @@ final class ChapterHandbook implements Listener {
             else {x.sendMessage("§e活动已结束或暂停。");activity(x,id);return;}
             x.saveData();activity(x,id);
         },"首页显示下一步与剩余时间","替换当前固定任务，不影响任务进度");
-        if(a.open()&&!a.navigationHint().isBlank())card(h,15,Material.COMPASS,"前往目标",null,a.navigationHint(),"方向仅供指引，不会传送");
+        if(a.open()&&!a.navigationHint().isBlank()){
+            var places=TaskPlaces.activity(plugin,a);var place=places.isEmpty()?null:places.getFirst();
+            card(h,15,Material.COMPASS,"前往目标",place==null?null:x->{var fresh=plugin.dashboardActivity(x,id);if(!plugin.inResourceWorld(x)&&fresh.isPresent()&&TaskPlaces.activity(plugin,fresh.get()).contains(place))place.navigate(x);else activity(x,id);},a.navigationHint(),place==null?"方向仅供指引，不会传送":place.text(),place==null?"":"点击设置普通指南针方向");
+        }
         int j=0;for(var g:a.goals())if(j<18){
             boolean active=a.open()&&!a.complete()&&!g.done();
             Consumer<Player> action=null;
@@ -535,6 +547,8 @@ final class ChapterHandbook implements Listener {
         var r=plugin.dashboardRegions(p).regions().stream().filter(x->x.id().equals(id)&&!x.hiddenUndiscovered()).findFirst().orElse(null);
         if(r==null){regions(p);return;}
         View h=new View(p,r.title());card(h,4,Material.MAP,r.title(),null,r.stateLabel(),r.summary(),r.coordsText());
+        var centers=TaskPlaces.region(id,null);if(!centers.isEmpty()){var center=centers.getFirst();
+            card(h,6,Material.COMPASS,"导航至区域",x->{if(!plugin.inResourceWorld(x)&&TaskPlaces.region(id,null).contains(center))center.navigate(x);else region(x,id);},center.text());}
         int j=0;for(var g:r.stageGoals())if(j<21){
             Consumer<Player> action=null;
             if(g.open()&&!g.done()&&!r.paused()){
@@ -542,7 +556,18 @@ final class ChapterHandbook implements Listener {
                     card(v,21,Material.LIME_DYE,"提交最多16",y->nativeCommand(y,"wq region donate "+id+" "+g.key()+" 16"));card(v,23,Material.RED_DYE,"取消",y->region(y,id));display(x,v);};
                 else if(!Set.of("kill","harvest","npc").contains(g.kind()))action=x->nativeCommand(x,"wq region report "+id+" "+g.key());
             }
-            card(h,GRID[j++],g.done()?Material.LIME_DYE:Material.PAPER,g.title(),action,g.count()+"/"+g.target(),"本人 "+g.myContribution());
+            var places=(!g.done()&&g.open())?TaskPlaces.region(id,g.key()):List.<TaskPlaces.Place>of();
+            var lines=new ArrayList<String>();lines.add(g.count()+"/"+g.target());lines.add("本人 "+g.myContribution());
+            places.forEach(z->lines.add(z.text()));
+            // Right-click navigation and original left-click registration are intentionally separate; no action semantics changed.
+            if(!places.isEmpty()){
+                var place=places.getFirst();Consumer<Player> original=action;
+                action=x->{View v=new View(x,g.title());card(v,4,Material.PAPER,g.title(),null,lines.toArray(String[]::new));
+                    int i=9;for(var loc:places){if(i>17)break;card(v,i++,Material.COMPASS,"导航："+loc.label(),y->{if(!plugin.inResourceWorld(y)&&TaskPlaces.region(id,g.key()).contains(loc))loc.navigate(y);else region(y,id);},loc.text());}
+                    if(original!=null)card(v,22,Material.LIME_DYE,"现场操作",original);
+                    card(v,45,Material.ARROW,"返回区域",y->region(y,id));display(x,v);};
+            }
+            card(h,GRID[j++],g.done()?Material.LIME_DYE:Material.PAPER,g.title(),action,lines.toArray(String[]::new));
         }
         if(r.dailySupplyAvailableToday())card(h,37,Material.CHEST,"领取今日配给",x->nativeCommand(x,"wq region supply "+id));
         if(r.storyReplayAvailable())card(h,39,Material.BOOK,"回顾区域故事",x->nativeCommand(x,"wq region replay "+id));
