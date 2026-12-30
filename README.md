@@ -12,6 +12,7 @@ VMC（Volcano Minecraft）是一套面向多人联机的 Minecraft 末世生存�
 - [贡献指南](CONTRIBUTING.md)：提交修改、代码审查及合并流程。
 - [版本发布与更新](docs/DEPLOY.md)：将审核后的变更应用到已有服务器。
 - [备份与恢复](docs/BACKUP-MANIFEST.md)：配置备份、核验与恢复实例。
+- [存储管理与异地备份](docs/STORAGE-MAINTENANCE.md)：容量、Restic/B2、地图边界及保留策略。
 
 ## 目录结构
 
