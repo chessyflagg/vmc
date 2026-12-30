@@ -1003,15 +1003,30 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         for(String line:io.wasteland.progression.season.SeasonPluginGate.formatPublicReadOnlyStatus(completionSource))p.sendMessage(line);
     }
     String resourceWorldStatus(){return resourceWorld==null?"暂不可用":resourceWorld.menuStatus();}
+    boolean inResourceWorld(Player p){return resourceWorld!=null&&resourceWorld.isResourcePlayer(p);}
     boolean resourceWorldMenu(Player p){
         if(resourceWorld==null||!resourceWorld.isResourcePlayer(p))return false;
         resourceWorld.status(p);return true;
     }
     private boolean handleProductionCommand(CommandSender s,Command cmd,String[] a){
-        if(s instanceof Player p&&resourceWorld!=null&&resourceWorld.isResourcePlayer(p)){
-            if(cmd.getName().equalsIgnoreCase("menu")){resourceWorld.status(p);return true;}
-            if(a!=null&&a.length>0&&!a[0].equalsIgnoreCase("resource")){
-                s.sendMessage("资源世界仅用于采集，任务和奖励请返回主世界处理。/wq resource return");return true;
+        if(s instanceof Player p&&inResourceWorld(p)){
+            String sub=a==null||a.length==0?"":a[0].toLowerCase(Locale.ROOT);
+            if(cmd.getName().equalsIgnoreCase("menu")){
+                if(a==null||a.length<=1){
+                    ActionDashboard.Page page=switch(sub){case "tasks"->ActionDashboard.Page.TASKS;case "today"->ActionDashboard.Page.DAILY;case "events"->ActionDashboard.Page.EVENTS;case "tech"->ActionDashboard.Page.TECH;case "info"->ActionDashboard.Page.INFO;default->null;};
+                    if(page!=null&&actionDashboard!=null){actionDashboard.open(p,page,0);return true;}
+                    if(Set.of("world","contribution","chapterrewards").contains(sub)&&p.hasPermission(MenuPolicy.PERM_MENU)){
+                        if(sub.equals("contribution"))showPersonalContribution(p);else if(sub.equals("chapterrewards"))showCurrentChapterRewards(p);else{for(String line:p3PublicStatus==null?io.wasteland.progression.season.SeasonPluginGate.formatPublicReadOnlyStatus(completionSource):p3PublicStatus.worldOverview())p.sendMessage(line);showCurrentChapterRewards(p);}
+                        return true;
+                    }
+                }
+                resourceWorld.status(p);return true;
+            }
+            if(a==null||a.length==0||!sub.equals("resource")){
+                if(a!=null&&a.length==1&&Set.of("status","world","next").contains(sub)){
+                    for(String line:p3PublicStatus==null?io.wasteland.progression.season.SeasonPluginGate.formatPublicReadOnlyStatus(completionSource):p3PublicStatus.worldOverview())p.sendMessage(line);return true;
+                }
+                s.sendMessage("资源世界可查询任务与科技；提交、领奖请返回主世界。/wq resource return");return true;
             }
         }
         if(cmd.getName().equalsIgnoreCase("menu")){
@@ -1132,7 +1147,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             return opts.stream().filter(x->x.startsWith(p)).toList();
         }
         String sub=a[0].toLowerCase(Locale.ROOT);
-        if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","status").stream().filter(x->x.startsWith(p)).toList();
+        if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","status","navigate").stream().filter(x->x.startsWith(p)).toList();
         boolean playerTaskEligible=s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId());
         if(sub.equals("industry")&&industryMilestones()!=null&&(console(s)||playerTaskEligible))return industryMilestones().tabComplete(s,a);
         if(sub.equals("mount")&&nativeTypedRewards!=null&&(playerTaskEligible||console(s)))return nativeTypedRewards.mountComplete(s,a);
@@ -1522,7 +1537,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         for(var r:ledger.chapterRanks(chapter))s.sendMessage(String.format(Locale.ROOT,"§7%s %.1f 分",friendlyStoredPlayer(r.id(),r.name()),r.score()));
     }
     NativeQuestViews.View personalQuestView(Player p){
-        return NativeQuestViews.read(p,quests,(expansion!=null&&expansion.dailyAllowed()||qaDashboardAuthorized&&dashboardPlayerAllowed(p))&&eligible(p),
+        return NativeQuestViews.read(p,quests,(expansion!=null&&expansion.dailyAllowed()||qaDashboardAuthorized&&dashboardPlayerAllowed(p))&&(eligible(p)||inResourceWorld(p)),
             nativeTypedRewards!=null&&nativeTypedRewards.dailyCouponsReady());
     }
     void daily(Player p){

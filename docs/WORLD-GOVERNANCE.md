@@ -36,7 +36,7 @@
 
 - WastelandProgression：resource-world.enabled: true、min-chapter: 4、radius: 1500、reset-days: 14、auto-reset: true。核对营地安全坐标。
 - xApocalypse 的 enabled-worlds 加入 vmc_resource；LandClaimPlugin 的 claiming.blockWorld 加入 vmc_resource。
-- 玩家在公共营地附近使用 /wq resource enter 进入，/wq resource return 返回，/wq resource 查看实际状态。进入受移动及战斗限制，资源世界不可利用永久领地、传送点、跨世界 TPA、长期科技机器、任务贡献等绕过限制。退出游戏若留在资源世界，重新上线回营地。死亡及物品由现有规则处理。
+- 玩家在联络员附近32格内使用 /wq resource enter 进入，/wq resource navigate 指南针导航，/wq resource return 返回，/wq resource 查看实际状态。传送5秒等待中移动、受击、攻击或其他传送会取消。手册只读任务、活动、科技、帮助入口可用，提交领奖须回主世界。入口8格小范围拒绝敌对生物刷出及战斗，维持外围怪物机制。正常退出资源世界再上线回联络员附近；战斗断线记录当前 epoch，未重置且世界可用时保持原位置并重新施加10秒冷却；世界重置或关闭后安全回主世界。死亡及物品由现有规则处理。
 - 重置前带走物资，禁止在资源世界建立长期营地或存储。主世界及其他维度不在重置范围。
 
 维护者将 ops/resource_reset.py 放入已配置的 Linux live 实例，确认对应备份目录及 Restic work。它依赖既有 backup.py/tmux/status.py、backup-config.json 中正确的 live.expected_host，且只操作固定资源维度。没有生产 launcher 的 fresh 初始化只部署插件和配置，不设置 cron；须先配置和验证 live 适配器。

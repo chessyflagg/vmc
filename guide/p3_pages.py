@@ -591,7 +591,7 @@ def travel_page(d=None):
     extra=""
     if resource:
         intro=intro.replace('<a href="#travel">权益券</a>','<a href="#resource-world">资源世界</a><a href="#travel">权益券</a>',1)
-        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；<code>/wq resource enter</code> 在公共营地附近免费进入；保持原地等待5秒。</p></article><article><h3>返回营地</h3><p><code>/wq resource return</code> 通过安全检查后返回主世界营地。战斗中不能借此逃离。从资源世界退出游戏后，重新上线会回公共营地。</p></article></div><p>资源世界供临时采矿、探索和采集；背包、经验与主世界共享。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
+        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；在联络员附近32格内输入 <code>/wq resource enter</code> 免费进入；距离较远可用 <code>/wq resource navigate</code> 设置指南针方向。传送等待5秒，移动或受伤会取消。</p></article><article><h3>返回联络员附近</h3><p><code>/wq resource return</code> 免费返回主世界联络员附近。正常退出游戏后再上线会返回主世界；战斗中断线会回到资源世界原位置（地图未重置时），重新上线后需等待战斗冷却。</p></article></div><p>资源世界供临时采矿、探索和采集，仍会出现僵尸；入口有小范围保护。背包、经验与主世界共享。可在手册查询世界进度、个人任务、活动、科技及反馈，提交任务和领奖需回主世界。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
     return intro+normal+extra+vouchers
 
 def regions_page():

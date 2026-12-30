@@ -215,8 +215,9 @@ def resource_public(flags):
 def resource_commands():
     return [
       dict(role="玩家",group="交通",command="/wq resource",title="资源世界",description="查看开放状态、规则、下次重置及出入入口。",keywords="采矿 资源世界 重置 策略"),
-      dict(role="玩家",group="交通",command="/wq resource enter",title="进入资源世界",description="在公共营地附近，开放后通过安全检查即可免费进入。",keywords="采矿 资源世界 进入"),
-      dict(role="玩家",group="交通",command="/wq resource return",title="返回营地",description="从资源世界安全返回主世界营地，战斗中不得逃离。",keywords="采矿 资源世界 返回"),
+      dict(role="玩家",group="交通",command="/wq resource navigate",title="导航至联络员",description="在主世界设置指南针方向，前往联络员附近的资源世界入口。",keywords="采矿 资源世界 导航 联络员"),
+      dict(role="玩家",group="交通",command="/wq resource enter",title="进入资源世界",description="在联络员附近，开放后通过安全检查即可免费进入。",keywords="采矿 资源世界 进入"),
+      dict(role="玩家",group="交通",command="/wq resource return",title="返回联络员附近",description="从资源世界免费返回主世界联络员附近，战斗中不得逃离。",keywords="采矿 资源世界 返回"),
     ]
 
 def collect(game,progression_jar=None):

@@ -121,9 +121,17 @@ final class ActionDashboard implements Listener {
     static <T> List<T> window(List<T> entries,int i){
         int start=Math.min(Math.max(0,i)*CARDS.length,entries.size());return List.copyOf(entries.subList(start,Math.min(entries.size(),start+CARDS.length)));
     }
+    static boolean resourceReadPage(Page page){return Set.of(Page.TASKS,Page.DAILY,Page.EVENTS,Page.TECH,Page.EQUIPMENT,Page.INDUSTRIAL_ROUTES,Page.INFO).contains(page);}
+    private static boolean resourceReadAction(Action a){return switch(a.kind()){
+        case PAGE->Page.valueOf(a.key())==Page.HOME||resourceReadPage(Page.valueOf(a.key()));
+        case QUEST,EVENT,LINK->true;
+        case NAV->Set.of("menu text","cmd","sfzh","sf guide","defcorelib catalog").contains(a.key());
+        case FEATURE->Set.of("feedback","sf_search","nick_lookup").contains(a.key());
+        default->false;
+    };}
     static int pageCount(int n){return Math.max(1,(n+CARDS.length-1)/CARDS.length);}
     void open(Player p,Page page,int index){
-        if(plugin.resourceWorldMenu(p))return;
+        if(plugin.inResourceWorld(p)&&!resourceReadPage(page)){plugin.resourceWorldMenu(p);return;}
         if(!p.isOnline()||p.isDead()||!p.hasPermission(MenuPolicy.PERM_MENU))return;
         if(!plugin.dashboardPlayerAllowed(p)){p.sendMessage("§e行动面板暂不可用，请使用 /menu text。");return;}
         try{
@@ -138,7 +146,12 @@ final class ActionDashboard implements Listener {
             case EVENTS->events(h,data,p);
             case TECH->tech(h,p,data.quests());case EQUIPMENT->equipment(h,p);case INDUSTRIAL_ROUTES->industrialRoutes(h,p);case AIRDROP->airdrop(h,p);case INFO->info(h,p);
         }
-        footer(h,size,pages);p.openInventory(h.inv);
+        footer(h,size,pages);
+        if(plugin.inResourceWorld(p)){
+            card(h,0,Material.PAPER,"资源世界 · 仅查询",null,"任务提交和领奖请返回主世界");
+            h.actions.entrySet().removeIf(e->{if(resourceReadAction(e.getValue()))return false;h.inv.setItem(e.getKey(),null);return true;});
+        }
+        p.openInventory(h.inv);
         }catch(RuntimeException|LinkageError e){p.sendMessage("§e行动面板暂不可用，请使用 /menu text。");}
     }
     private static List<NativeQuestViews.Card> dailyCards(NativeQuestViews.View v){
@@ -530,6 +543,7 @@ final class ActionDashboard implements Listener {
         e.setCancelled(true);
         if(!(e.getWhoClicked() instanceof Player p)||!p.getUniqueId().equals(h.owner)||h.busy||!simpleClick(e.getClick()))return;
         Action a=h.actions.get(e.getRawSlot());if(a==null||e.getRawSlot()<0||e.getRawSlot()>=h.inv.getSize())return;
+        if(plugin.inResourceWorld(p)&&!resourceReadAction(a)){p.sendMessage("此操作请返回主世界完成。");return;}
         h.busy=true;
         Bukkit.getScheduler().runTask(plugin,()->{
             if(!p.isOnline()||p.isDead()||p.getOpenInventory().getTopInventory().getHolder()!=h||!p.hasPermission(MenuPolicy.PERM_MENU)||!plugin.dashboardPlayerAllowed(p))return;

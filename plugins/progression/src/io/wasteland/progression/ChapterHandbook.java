@@ -382,17 +382,18 @@ final class ChapterHandbook implements Listener {
                 objective.setItemMeta(meta);h.inv.setItem(18+j++,objective);
             }
             card(h,40,Material.COMPASS,"完整原生目标与地点",x->{x.closeInventory();plugin.dashboardQuestObjectives(x,id);});
-            if(plugin.dashboardQuestNavigation(p,id).isPresent())card(h,38,Material.RECOVERY_COMPASS,"导航至公开目标",x->{var target=plugin.dashboardQuestNavigation(x,id);if(target.isPresent()){x.closeInventory();x.setCompassTarget(target.get());x.sendMessage("§a指南针已指向当前公开目标。");}else quest(x,id);},"只设置指南针方向，不传送。");
+            if(!plugin.inResourceWorld(p)&&plugin.dashboardQuestNavigation(p,id).isPresent())card(h,38,Material.RECOVERY_COMPASS,"导航至公开目标",x->{var target=plugin.dashboardQuestNavigation(x,id);if(target.isPresent()){x.closeInventory();x.setCompassTarget(target.get());x.sendMessage("§a指南针已指向当前公开目标。");}else quest(x,id);},"只设置指南针方向，不传送。");
         }
         if(q.state()==NativeQuestViews.State.AVAILABLE&&q.quest() instanceof me.pikamug.quests.quests.BukkitQuest b){
-            if(b.getNpcStart()==null&&b.getBlockStart()==null)
+            if(plugin.inResourceWorld(p))card(h,37,Material.PAPER,"请返回主世界接取",null,b.getNpcStart()!=null?"NPC："+Objects.toString(b.getNpcStartName(),"任务指定NPC"):"按原有领取条件接取");
+            else if(b.getNpcStart()==null&&b.getBlockStart()==null)
                 card(h,37,Material.LIME_DYE,"接取任务",x->{
                     var fresh=questCard(x,id);if(fresh==null||fresh.state()!=NativeQuestViews.State.AVAILABLE){quest(x,id);return;}
                     nativeCommand(x,"quests take "+fresh.quest().getName());
                 },"遵守原生前置条件和每日限制");
             else card(h,37,Material.NAME_TAG,"领取地点",null,b.getNpcStart()!=null?"NPC："+Objects.toString(b.getNpcStartName(),"任务指定NPC"):"请前往该任务指定地点");
         }
-        if(q.state()==NativeQuestViews.State.AVAILABLE||q.state()==NativeQuestViews.State.ACTIVE)card(h,42,Material.COMPASS,id.equals(p.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"取消固定任务":"固定任务",x->nativeCommand(x,id.equals(x.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"menu track off":"menu track "+id),"固定在首页；再次登录仍保留");
+        if(!plugin.inResourceWorld(p)&&(q.state()==NativeQuestViews.State.AVAILABLE||q.state()==NativeQuestViews.State.ACTIVE))card(h,42,Material.COMPASS,id.equals(p.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"取消固定任务":"固定任务",x->nativeCommand(x,id.equals(x.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"menu track off":"menu track "+id),"固定在首页；再次登录仍保留");
         card(h,45,Material.ARROW,"返回任务列表",x->nativeCommand(x,questBack(id)));card(h,49,Material.PAPER,"刷新",x->quest(x,id));homeAt(h,53);
         display(p,h);
     }
@@ -402,7 +403,7 @@ final class ChapterHandbook implements Listener {
         card(h,13,Material.CHEST,"奖励",null,a.rewardDisplay());
         String pin=ActivityTracking.PREFIX+id;
         boolean selected=pin.equals(p.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING));
-        if(a.open()||selected)card(h,8,Material.COMPASS,selected?"取消活动追踪":"追踪本活动",x->{
+        if(!plugin.inResourceWorld(p)&&(a.open()||selected))card(h,8,Material.COMPASS,selected?"取消活动追踪":"追踪本活动",x->{
             var current=plugin.dashboardActivity(x,id).orElse(null);
             if(pin.equals(x.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING)))x.getPersistentDataContainer().remove(trackKey);
             else if(current!=null&&current.open()&&!current.complete())x.getPersistentDataContainer().set(trackKey,org.bukkit.persistence.PersistentDataType.STRING,pin);
@@ -413,11 +414,11 @@ final class ChapterHandbook implements Listener {
         int j=0;for(var g:a.goals())if(j<18){
             boolean active=a.open()&&!a.complete()&&!g.done();
             Consumer<Player> action=null;
-            if(ActionDashboard.activityDonateActionable(a,g))action=x->activityDonation(x,id,g);
-            else if(active&&Set.of("visit","research").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
+            if(!plugin.inResourceWorld(p)&&ActionDashboard.activityDonateActionable(a,g))action=x->activityDonation(x,id,g);
+            else if(!plugin.inResourceWorld(p)&&active&&Set.of("visit","research").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
             card(h,18+j++,g.done()?Material.LIME_DYE:g.type().equals("npc")?Material.NAME_TAG:g.type().equals("kill")?Material.IRON_SWORD:Material.PAPER,g.label(),action,g.count()+"/"+g.target(),ActionDashboard.activityGoalHint(a,g),action==null?"":"点击操作，遵守现场条件");
         }
-        if(a.claimable())card(h,40,Material.CHEST,a.complete()?"领取本活动奖励":"领取未完成补偿",x->nativeCommand(x,"wq activities claim "+id),"返回补给站领取；原生条件实时核验");
+        if(!plugin.inResourceWorld(p)&&a.claimable())card(h,40,Material.CHEST,a.complete()?"领取本活动奖励":"领取未完成补偿",x->nativeCommand(x,"wq activities claim "+id),"返回补给站领取；原生条件实时核验");
         card(h,45,Material.ARROW,"返回活动",x->nativeCommand(x,"menu events"));card(h,49,Material.PAPER,"刷新",x->activity(x,id));homeAt(h,53);display(p,h);
     }
     private void activityDonation(Player p,String id,Expansion.GoalView goal){
@@ -477,7 +478,7 @@ final class ChapterHandbook implements Listener {
         card(h,0,Material.RED_BED,"返回个人营地",x->nativeCommand(x,"home"),"遵守原有冷却和维度规则");
         feature(h,p,1,Material.OAK_FENCE,"claim_warps");feature(h,p,2,Material.MAP,"claim_public");feature(h,p,6,Material.ENDER_EYE,"claim_unstuck");
         card(h,7,Material.COMPASS,"坐标券",x->nativeCommand(x,"wq travel"),"坐标需要自由输入，成功才扣券");
-        card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"免费营地入口；地图定期重置");
+        card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"联络员附近免费进入；地图定期重置");
         card(h,8,Material.SADDLE,"坐骑厩",x->nativeCommand(x,"ns storage"));
         var peers=Bukkit.getOnlinePlayers().stream().filter(x->!x.getUniqueId().equals(p.getUniqueId())).toList();
         var routes=plugin.dashboardRoutes(p);

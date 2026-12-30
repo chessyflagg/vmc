@@ -3,6 +3,8 @@ import de.oliver.fancynpcs.api.FancyNpcsPlugin;
 import de.oliver.fancynpcs.api.events.NpcInteractEvent;
 import io.github.thebusybiscuit.slimefun4.api.events.*;
 import me.pikamug.quests.events.quester.BukkitQuesterPreUpdateObjectiveEvent;
+import me.pikamug.quests.events.quester.BukkitQuesterPreStartQuestEvent;
+import me.pikamug.quests.events.quester.BukkitQuesterPreCompleteQuestEvent;
 import org.ayosynk.landClaimPlugin.api.event.*;
 import org.bukkit.Bukkit;
 import org.bukkit.event.*;
@@ -23,6 +25,10 @@ final class ResourceWorldNativeGuards implements Listener {
  public void waypoint(WaypointCreateEvent e){if(ResourceWorldService.isResource(e.getLocation().getWorld()))e.setCancelled(true);}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
  public void objective(BukkitQuesterPreUpdateObjectiveEvent e){if(Bukkit.isPrimaryThread()&&service.isResourcePlayer(e.getQuester().getPlayer()))e.setCancelled(true);}
+ @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+ public void questStart(BukkitQuesterPreStartQuestEvent e){if(Bukkit.isPrimaryThread()&&service.isResourcePlayer(e.getQuester().getPlayer())){e.setCancelled(true);e.getQuester().getPlayer().sendMessage("请返回主世界联络员附近或指定任务地点接取任务。");}}
+ @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+ public void questComplete(BukkitQuesterPreCompleteQuestEvent e){if(Bukkit.isPrimaryThread()&&service.isResourcePlayer(e.getQuester().getPlayer()))e.setCancelled(true);}
  @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
  public void npc(NpcInteractEvent e){
   if(!Bukkit.isPrimaryThread()||!plugin.getConfig().getBoolean("resource-world.enabled",false)||e.getPlayer()==null||e.getNpc()==null)return;
