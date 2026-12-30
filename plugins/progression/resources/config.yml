@@ -260,3 +260,13 @@ p4-world-reward-v4-enabled: false
 p4-world-reward-v4-base-for-future: false
 qa-p4-world-reward-v4-enabled: false
 qa-p4-world-reward-v4-base-for-future: false
+
+resource-world:
+  enabled: false
+  min-chapter: 4
+  radius: 1500
+  reset-days: 14
+  auto-reset: true
+  camp-x: 13.5
+  camp-y: 72
+  camp-z: 12.5

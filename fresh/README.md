@@ -74,3 +74,7 @@ java -Xms2G -Xmx4G -jar paper.jar --nogui
 - [备份与恢复](../docs/BACKUP-MANIFEST.md)：迁移原服务器时需保留世界、玩家与任务数据。
 
 新服配置位于 `fresh/`。修改玩法时，应同时更新适用的新服配置，并运行 `python fresh/profile_check.py`；确认规则变更后，可用 `--refresh` 更新静态文件哈希。奖励目录的版本绑定需要单独核对。参见[初始化设计](../docs/FRESH-SERVER-ROADMAP.md)。
+
+## 资源世界
+
+默认从第4章解锁，自动重置已启用。新实例需使用当前源码构建的 WastelandProgression，不可拿旧发布 JAR 冒充含资源世界功能的版本。按[世界治理指南](../docs/WORLD-GOVERNANCE.md)配置宿主调度与保留策略；fresh 初始化不自动安装生产维护定时任务。

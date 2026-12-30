@@ -123,6 +123,7 @@ final class ActionDashboard implements Listener {
     }
     static int pageCount(int n){return Math.max(1,(n+CARDS.length-1)/CARDS.length);}
     void open(Player p,Page page,int index){
+        if(plugin.resourceWorldMenu(p))return;
         if(!p.isOnline()||p.isDead()||!p.hasPermission(MenuPolicy.PERM_MENU))return;
         if(!plugin.dashboardPlayerAllowed(p)){p.sendMessage("§e行动面板暂不可用，请使用 /menu text。");return;}
         try{

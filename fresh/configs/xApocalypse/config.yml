@@ -5,6 +5,7 @@ update-checker:
   notify-admins: true
 enabled-worlds:
 - wasteland
+- vmc_resource
 lobby-worlds:
 - lobby
 performance:

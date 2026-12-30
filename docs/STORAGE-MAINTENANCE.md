@@ -64,7 +64,7 @@ python3 restic_backup.py --root . restore SNAPSHOT_ID --target /path/to/new-empt
 - BlueMap 保留已有范围掩码、低线程及有人在线暂停渲染设置；地图缓存可以重建，但应优先用原生清理操作，不动世界存档。
 - [Chunky](https://github.com/pop4959/Chunky/wiki/Trimming-chunks)：仅在磁盘增长确有压力或需要有限区域预生成时使用。不得全图预生成或自动裁剪。先明确同一维度、中心、形状和半径，预览范围，对照保护名单并完成独立可恢复备份。建议对隔离副本检验，再停服裁剪；核对实际版本支持的 `chunky world`、`chunky center`、`chunky radius`、`chunky trim` 命令；有不确定区块则保留。
 - [MCA Selector](https://github.com/Querz/mcaselector)：专项离线分析工具。先确认所用版本兼容实际世界 DataVersion；仅在复制出的地图打开，不按低 InhabitedTime/最后访问时间直接批量删除。保护所有领地、玩家建筑、机器、村民、交通线、任务设施及周边缓冲区，排除跨维度传送口；生成明确候选清单、复核后才裁剪。正式世界停服且备份验证后才允许覆盖；不得自动使用。
-- 资源世界：当主世界资源循环不足或存储增长确有压力时再引入独立世界。设有限边界、明确重置周期和公告，禁止永久领地/关键任务绑定；重置只针对专用资源世界，绝不重置主世界或共享任务进度。
+- 资源世界：当从第4章解锁独立资源世界。设有限边界、明确重置周期和公告，禁止永久领地/关键任务绑定；重置只针对专用资源世界，绝不重置主世界或共享任务进度。
 - CoreProtect：若插件启用且实际有审计数据增长，原则上只保留30天。按官方文档在无人在线时运行 `co purge t:30d`，先确认版本支持及数据库类型；首次用备份后小范围验证，确认后再做定期清理。数据库压缩/优化只在实际需要且后端支持时执行，不能假定 DuckDB、SQLite 和 MySQL 共用清理指令。若只有历史数据目录而没有启用插件，不为几MB遗留数据额外安装插件或直接改库。
 
 参考：[Restic 官方文档](https://restic.readthedocs.io/en/stable/)、[Backblaze Restic 配置](https://www.backblaze.com/docs/cloud-storage-integrate-restic-with-backblaze-b2)、[CoreProtect 指令](https://docs.coreprotect.net/commands/)。
@@ -78,3 +78,5 @@ python3 restic_backup.py --root . restore SNAPSHOT_ID --target /path/to/new-empt
 `restic_backup.py --root . review` 只查询 B2 对象元数据并写入 `.maintenance/remote-capacity.json`，不下载数据包或删除对象。下载保护存在时，周任务只运行此检查。6 GB 预警，8 GB 停止新增上传，预测达到9 GB则提前拒绝。
 
 当账户实际每日/月度免费下载余量和$0费用上限均已确认后，管理员可临时移走下载暂停标记，运行 `restic_backup.py --root . maintain`，完成后恢复标记。该命令先预览保留快照，再清理无引用数据包（`--max-repack-size 0 --max-unused unlimited`），不会主动对部分使用的数据包重组；仍需要读取少量元数据，不能把它当成零下载。仓库数据包只有完全不被保留快照引用才会删除，B2 隐藏版本生命周期清理后才体现实际空间下降。若无法释放足够空间，暂停而不是突破额度，不手工删除 Restic 对象。
+
+新快照仅在稳定资源世界状态明确时精确排除其可再生地形、实体及 POI；本地冷备仍保留完整内容。恢复需按[资源世界异地备份说明](RESOURCE-BACKUP.md)重建该维度。边界、区块审查和正常重置见[世界治理指南](WORLD-GOVERNANCE.md)。

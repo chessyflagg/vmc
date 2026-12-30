@@ -190,9 +190,9 @@
     {
       "source": "fresh/configs/WastelandProgression/config.yml",
       "target": "plugins/WastelandProgression/config.yml",
-      "sha256": "eae876809634527923762a9a0be6cd8459b88f54486df0308edf9911645767fb",
+      "sha256": "961dc5ca9dbd7f44c184b53774785c0ca16ec5d2faa65b35a9a76525241d618f",
       "kind": "staged-config",
-      "origin": "live gameplay settings, activation off, dates reset"
+      "origin": "live gameplay settings, activation off, dates reset; resource world C4 gate and protection policy"
     },
     {
       "source": "fresh/configs/Quests/storage/quests.yml",
@@ -211,9 +211,9 @@
     {
       "source": "fresh/configs/xApocalypse/config.yml",
       "target": "plugins/xApocalypse/config.yml",
-      "sha256": "04f2f5bac4bb6ddd8bb0b6f3e18c3ef6f73da3c0f032e8199859421f15597e46",
+      "sha256": "f0b502d1adbc288d9abdcdf9ff96da975d23e7c03deca23cdd24161d40d911c5",
       "kind": "static-config",
-      "origin": "gameplay configuration; external storage/credentials excluded"
+      "origin": "gameplay configuration; external storage/credentials excluded; resource world C5 gate and protection policy"
     },
     {
       "source": "fresh/configs/xApocalypse/infection.yml",
@@ -260,9 +260,9 @@
     {
       "source": "fresh/configs/LandClaimPlugin/config.yml",
       "target": "plugins/LandClaimPlugin/config.yml",
-      "sha256": "a779793a138dd19cb635f4455f5e266d57ab0589bab2c7eb57ebbf416c1ae434",
+      "sha256": "9c3528448eb8c2b4bf9e1ecc1857960d39929728bc36dd78324cec8b5e359afd",
       "kind": "static-config",
-      "origin": "gameplay configuration; external storage/credentials excluded"
+      "origin": "gameplay configuration; external storage/credentials excluded; resource world C5 gate and protection policy"
     },
     {
       "source": "fresh/configs/TPHandler/config.yml",
@@ -374,7 +374,8 @@
     "fresh world site geometry and NPC placement",
     "empty legacy + season activation",
     "authorized translation resources, third-party dependencies",
-    "non-OP first chapter representative path"
+    "non-OP first chapter representative path",
+    "resource world C4 availability, player evacuation, 48-hour same-cycle cold backup checks and reset"
   ],
   "authorized_locale_resources": {
     "locales/zh_cn.json": "69aaf9e1ad34febf3523c70e1c49f129e4f9017b7f248df3e9019ec932298c4d",

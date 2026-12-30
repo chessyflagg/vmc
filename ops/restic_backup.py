@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """VMC off-site backup: verified cold archive -> encrypted restic, outside game downtime."""
 from __future__ import annotations
-import argparse, base64, datetime as dt, json, os, pathlib, shutil, subprocess, sys, time, urllib.request
+import argparse, base64, datetime as dt, json, os, pathlib, shutil, subprocess, sys, time, urllib.request, stat, uuid
 import backup
 
 P = pathlib.Path
@@ -10,6 +10,10 @@ WARN = 6_000_000_000
 SOFT = 8_000_000_000
 LIMIT = 9_000_000_000
 TAGS = ["--tag", "vmc-cold"]
+RESOURCE_STATE = P("plugins/WastelandProgression/resource-state.json")
+OFFSITE_MANIFEST = ".vmc-offsite.json"
+OFFSITE_PROFILE = "persistent-plus-resource-rebuild-v1"
+REGENERABLE = ("region", "entities", "poi")
 os.umask(0o077)
 
 def atomic(path, data):
@@ -130,6 +134,114 @@ def exact_snapshot(remote,sha):
     if len(ss)>1: raise ValueError("duplicate archive snapshots; inspect manually")
     return ss[0] if ss else None
 
+def resource_state(stage):
+    """Trust only the frozen resource-state contract; unknown state means no exclusion."""
+    stage=stage.resolve()
+    path=stage/RESOURCE_STATE
+    try:
+        if path.resolve()!=path or not path.is_file() or path.stat().st_size>65536:
+            return None
+        d=json.loads(path.read_text(encoding="utf-8"))
+        base=P(backup.core_world(stage))/"dimensions/vmc/resource"
+        if (type(d.get("schema")) is not int or d["schema"]!=1 or
+            d.get("world_key")!="vmc:resource" or d.get("world_path")!=base.as_posix() or
+            type(d.get("epoch")) is not int or d["epoch"]<1 or
+            type(d.get("seed")) is not int or not -(2**63)<=d["seed"]<2**63 or
+            type(d.get("next_reset_at")) is not int or d["next_reset_at"]<=0 or
+            d.get("state")!="OPEN" or not isinstance(d.get("world_uid"),str) or
+            str(uuid.UUID(d["world_uid"]))!=d["world_uid"].lower()):
+            return None
+        root=stage/base
+        if root.resolve()!=root or not root.is_dir():
+            return None
+        # Paper 26.4 places configuration and generation data here. Never drop them.
+        for name in ("paper-world.yml","data/minecraft/world_gen_settings.dat"):
+            f=root/name
+            if f.resolve()!=f or not f.is_file():
+                return None
+        return {k:d[k] for k in ("schema","world_key","world_path","epoch","seed",
+                                 "state","next_reset_at","world_uid")}
+    except (ValueError,OSError,TypeError,KeyError,AttributeError):
+        return None
+
+def stage_logical_bytes(stage, roots=()):
+    """Count regular-file bytes in retained and excluded trees; links aren't followed.
+    Hard links count once per name, conservatively. Restic can deduplicate them.
+    """
+    retained=excluded=0
+    def fail(e):
+        raise e
+    for directory, _, files in os.walk(stage,followlinks=False,onerror=fail):
+        for name in files:
+            p=P(directory)/name
+            st=p.lstat()
+            if stat.S_ISREG(st.st_mode):
+                r=p.relative_to(stage)
+                if any(r.is_relative_to(root) for root in roots):
+                    excluded+=st.st_size
+                else:
+                    retained+=st.st_size
+    return retained,excluded
+
+def prepare_offsite(stage, sha):
+    """Only operate on the verified, extracted backup staging tree, never the live world."""
+    stage=stage.resolve()
+    m=stage/OFFSITE_MANIFEST
+    if os.path.lexists(m):
+        raise ValueError("reserved offsite manifest path occupied")
+    state=resource_state(stage)
+    roots=[]
+    if state:
+        base=P(state["world_path"])
+        for suffix in REGENERABLE:
+            rel=base/suffix
+            p=stage/rel
+            if not os.path.lexists(p):
+                continue
+            if p.resolve()!=p or not p.is_dir():
+                roots=[];break # unsafe or unexpected resource subtree: keep whole archive
+            roots.append(rel)
+    # Restic uses glob patterns even when supplied an absolute path.
+    if any(c in str(stage) for c in "*?[]\\"):
+        roots=[]
+    kept,excluded=stage_logical_bytes(stage,roots)
+    if not roots:
+        return {"profile":"full","retained_bytes":kept,"excluded_bytes":0,"exclude_args":[]}
+    record={"schema":1,"profile":OFFSITE_PROFILE,"archive_sha256":sha,
+            "resource":state,"excluded_paths":[p.as_posix() for p in roots],
+            "excluded_logical_bytes":excluded,
+            "retained_logical_bytes_before_manifest":kept,
+            "restore_semantics":"persistent data plus resource world rebuild; terrain, entities and POI excluded",
+            "rebuild_required":True}
+    atomic(m,record)
+    args=[]
+    for root in roots:
+        args.extend(("--exclude",str(stage/root)))
+    return {"profile":OFFSITE_PROFILE,"retained_bytes":kept+m.stat().st_size,
+            "excluded_bytes":excluded,"exclude_args":args}
+
+def validate_offsite_restore(instance):
+    """Fail if a subset restore is missing its recreation data or claims more than it has."""
+    m=instance/OFFSITE_MANIFEST
+    if not os.path.lexists(m):
+        return None # legacy full snapshot
+    if m.resolve()!=m or not m.is_file() or m.stat().st_size>65536:
+        raise RuntimeError("invalid offsite restore manifest")
+    d=json.loads(m.read_text())
+    info=json.loads((instance/".vmc-restore.json").read_text())
+    state=resource_state(instance)
+    if (d.get("schema")!=1 or d.get("profile")!=OFFSITE_PROFILE or
+        d.get("rebuild_required") is not True or d.get("archive_sha256")!=info.get("sha256") or
+        not state or d.get("resource")!=state):
+        raise RuntimeError("offsite restore manifest or resource recreation state mismatch")
+    roots=d.get("excluded_paths")
+    allowed={str(P(state["world_path"])/name) for name in REGENERABLE}
+    if (not isinstance(roots,list) or not roots or not all(isinstance(n,str) for n in roots)
+        or len(set(roots))!=len(roots) or not set(roots)<=allowed
+        or any(os.path.lexists(instance/n) for n in roots)):
+        raise RuntimeError("offsite restore exclusion mismatch")
+    return d
+
 def remote_restore(remote,snapshot,target):
     if target.exists(): raise ValueError("restore target must be new")
     if not target.parent.is_dir(): raise ValueError("restore parent must exist")
@@ -141,6 +253,7 @@ def remote_restore(remote,snapshot,target):
     world=backup.core_world(instance)
     if not (instance/world/"level.dat").is_file() or not (instance/"paper.jar").is_file() or not (instance/"plugins").is_dir():
         raise RuntimeError("restored core files missing")
+    validate_offsite_restore(instance)
     return instance
 
 def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
@@ -167,21 +280,32 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
                 if used>=SOFT:
                     if upload_only: raise ValueError("B2 soft storage threshold; data-heavy maintenance paused")
                     remote.maintain();used=b2_bytes(remote.c)
-                # Conservative size estimate: refuse before starting if the entire archive's
-                # uncompressed contents could exceed the available budget.
+                # Keep full local cold archive. Stage first under the existing backup lock;
+                # estimate actual retained logical bytes after precise offsite exclusions.
                 details=backup.inspect_archive(archive)
-                if used+details["logical_bytes"]+100_000_000>LIMIT:
-                    raise ValueError("B2 budget guard: prune or raise your approved capacity before uploading")
                 if stage.exists(): raise ValueError("staging path occupied; inspect previous failed run")
+                if shutil.disk_usage(stage.parent).free < details["logical_bytes"]+10*GiB:
+                    raise ValueError("low staging disk; preserve local cold archive")
                 try:
                     backup.restore(archive,stage)
+                    plan=prepare_offsite(stage,sha)
+                    if initial_verify and archive==files[-1] and plan["profile"]!= "full":
+                        raise ValueError("resource-aware snapshot cannot attest a full terrain restore")
+                    if used+plan["retained_bytes"]+100_000_000>LIMIT:
+                        raise ValueError("B2 budget guard: retained payload plus reserve exceeds approved capacity")
+                    if used>=SOFT:
+                        raise ValueError("B2 soft storage threshold; no new upload")
                     timestamp=dt.datetime.strptime(backup.PAT.fullmatch(archive.name)[1],"%Y%m%d-%H%M%S").strftime("%Y-%m-%d %H:%M:%S")
-                    remote.run("backup",str(stage),"--host","vmc-cold","--time",timestamp,*TAGS,"--tag","archive-sha256:"+sha,timeout=7200)
+                    tags=["--tag","offsite-profile:"+OFFSITE_PROFILE] if plan["profile"]!= "full" else []
+                    print("OFFSITE_PLAN",plan["profile"],"retained_bytes",plan["retained_bytes"],"excluded_bytes",plan["excluded_bytes"],flush=True)
+                    remote.run("backup",str(stage),"--host","vmc-cold","--time",timestamp,*TAGS,"--tag","archive-sha256:"+sha,*tags,*plan["exclude_args"],timeout=7200)
                     snap=exact_snapshot(remote,sha)
                     if not snap: raise RuntimeError("snapshot not found after backup")
                     if initial_verify and archive==files[-1]:
                         target=stage.parent/"restore-verification"
                         instance=remote_restore(remote,snap["id"],target)
+                        if validate_offsite_restore(instance):
+                            raise ValueError("resource-aware snapshot cannot attest a full terrain restore")
                         for name in ("server.properties","paper.jar",backup.core_world(stage)+"/level.dat"):
                             if backup.digest(instance/name)!=backup.digest(stage/name): raise RuntimeError("restore comparison failed: "+name)
                         # --verify compares all restored data against the repository.
@@ -191,8 +315,12 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
                 finally:
                     if stage.is_dir() and not stage.is_symlink(): shutil.rmtree(stage)
             elif initial_verify and archive==files[-1]:
+                if "offsite-profile:"+OFFSITE_PROFILE in snap.get("tags",[]):
+                    raise ValueError("resource-aware snapshot cannot attest a full terrain restore")
                 target=stage.parent/"restore-verification"
                 instance=remote_restore(remote,snap["id"],target)
+                if validate_offsite_restore(instance):
+                    raise ValueError("resource-aware snapshot cannot attest a full terrain restore")
                 info=json.loads((instance/".vmc-restore.json").read_text())
                 if info["sha256"]!=sha: raise RuntimeError("restore source checksum mismatch")
                 remote.run("check",timeout=1800)
@@ -200,7 +328,8 @@ def sync(s,remote,stage,meta,initial_verify=False,upload_only=False):
                 print("FULL_RESTORE_VERIFIED",snap["id"][:12],flush=True)
             print("REMOTE_OK",archive.name,snap["id"][:12],flush=True)
             used=storage_review(remote,meta)["remote_bytes"]
-            state.update(status="success",last_archive=archive.name,last_snapshot=snap["id"],remote_bytes=used,last_success=dt.datetime.now().astimezone().isoformat())
+            profile=OFFSITE_PROFILE if "offsite-profile:"+OFFSITE_PROFILE in snap.get("tags",[]) else "full"
+            state.update(status="success",last_archive=archive.name,last_snapshot=snap["id"],remote_bytes=used,last_success=dt.datetime.now().astimezone().isoformat(),offsite_profile=profile,resource_rebuild_required=(profile==OFFSITE_PROFILE))
             atomic(state_path,state)
         # Initial verification and cleanup are deliberately separate. The operator
         # may inspect/boot the restored sandbox first. Only after enabling the
@@ -261,7 +390,11 @@ def main():
             r.run("check","--read-data-subset=5%",timeout=7200);print("SAMPLED_CHECK_OK")
         elif a.action=="restore":
             if a.target.resolve().is_relative_to(s.root):raise ValueError("never restore into running instance")
-            print("RESTORE_OK",remote_restore(r,a.snapshot,a.target.resolve()))
+            instance=remote_restore(r,a.snapshot,a.target.resolve())
+            profile=validate_offsite_restore(instance)
+            print("RESTORE_OK",instance,"RESOURCE_REBUILD_REQUIRED" if profile else "SNAPSHOT_FILES_RESTORED_NO_RESOURCE_MANIFEST")
+            if profile:
+                print("Keep resource entry closed. Rebuild resource world from persisted manifest before exposing the restored server.")
         elif a.action=="sync":
             with backup.backup_lock(s.backup_dir): sync(s,r,a.work/"instance",meta,a.initial_verify,a.upload_only)
 

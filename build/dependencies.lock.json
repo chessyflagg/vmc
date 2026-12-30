@@ -84,6 +84,13 @@
       "layout": "plugins/LandClaimPlugin-4.0.2.jar"
     },
     {
+      "file": "multiverse-core-5.9.0.jar",
+      "sha256": "5eef63454113aa9a0fe1b2e7a624c24b6020b0cbd16f9b2575b102a8f719de1c",
+      "size": 4648725,
+      "source": "https://repo.onarandombox.com/content/groups/public/org/mvplugins/multiverse/core/multiverse-core/5.9.0/multiverse-core-5.9.0.jar",
+      "layout": "plugins/multiverse-core-5.9.0.jar"
+    },
+    {
       "file": "NobleSteeds-2.0.0.jar",
       "sha256": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8",
       "source": "Installed pinned plugin artifact (see license register; not redistributed)",

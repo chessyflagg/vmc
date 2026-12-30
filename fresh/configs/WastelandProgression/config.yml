@@ -138,3 +138,13 @@ qa-p4-world-reward-v4-base-for-future: false
 activity-policy-v1-enabled: true
 instant-tpa-coupon-enabled: true
 instant-route-coupon-enabled: true
+
+resource-world:
+  enabled: true
+  min-chapter: 4
+  radius: 1500
+  reset-days: 14
+  auto-reset: true
+  camp-x: 13.5
+  camp-y: 72
+  camp-z: 12.5

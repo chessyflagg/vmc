@@ -3,7 +3,7 @@ version: 1.0.0-p3-final-candidate
 main: io.wasteland.progression.WastelandProgression
 api-version: '1.21.11'
 depend: [xApocalypse, Quests, Slimefun]
-softdepend: [AirdropPro, LandClaimPlugin, TPHandler, JustEnoughGuide, FancyNpcs, BlueMap, BlockShips, PatsPets, NobleSteeds]
+softdepend: [AirdropPro, LandClaimPlugin, TPHandler, JustEnoughGuide, FancyNpcs, BlueMap, BlockShips, PatsPets, NobleSteeds, Multiverse-Core]
 commands:
   nick:
     description: 设置或查询玩家显示昵称

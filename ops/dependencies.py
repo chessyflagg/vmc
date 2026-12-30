@@ -35,7 +35,7 @@ def select(scope,catalog,names,progression=False):
 
 def download(row,target):
     info=row["download"]; url=info["url"]; host=urlparse(url).hostname
-    if host not in {"cdn.modrinth.com","fill-data.papermc.io","repo.maven.apache.org","libraries.minecraft.net","github.com","release-assets.githubusercontent.com","hangarcdn.papermc.io"} or not url.startswith("https://"):
+    if host not in {"cdn.modrinth.com","fill-data.papermc.io","repo.maven.apache.org","libraries.minecraft.net","github.com","release-assets.githubusercontent.com","hangarcdn.papermc.io","repo.onarandombox.com"} or not url.startswith("https://"):
         raise ValueError("publisher URL is not allowed")
     with tempfile.NamedTemporaryFile(dir=target.parent,prefix=".download-",delete=False) as out:
         tmp=Path(out.name)

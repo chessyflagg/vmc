@@ -477,6 +477,7 @@ final class ChapterHandbook implements Listener {
         card(h,0,Material.RED_BED,"返回个人营地",x->nativeCommand(x,"home"),"遵守原有冷却和维度规则");
         feature(h,p,1,Material.OAK_FENCE,"claim_warps");feature(h,p,2,Material.MAP,"claim_public");feature(h,p,6,Material.ENDER_EYE,"claim_unstuck");
         card(h,7,Material.COMPASS,"坐标券",x->nativeCommand(x,"wq travel"),"坐标需要自由输入，成功才扣券");
+        card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"免费营地入口；地图定期重置");
         card(h,8,Material.SADDLE,"坐骑厩",x->nativeCommand(x,"ns storage"));
         var peers=Bukkit.getOnlinePlayers().stream().filter(x->!x.getUniqueId().equals(p.getUniqueId())).toList();
         var routes=plugin.dashboardRoutes(p);

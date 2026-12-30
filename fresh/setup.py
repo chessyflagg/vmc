@@ -26,7 +26,7 @@ def main():
     core_ready=all(n in candidate for n in CORE)
     if core_ready:
         with zipfile.ZipFile(candidate["WastelandProgression"]["path"]) as z:
-            core_ready=b"isProvisionedFreshRoot" in z.read("io/wasteland/progression/season/SeasonPluginGate.class") and b"firstFullTierChapter" in z.read("io/wasteland/progression/season/SeasonLedger.class")
+            core_ready=b"isProvisionedFreshRoot" in z.read("io/wasteland/progression/season/SeasonPluginGate.class") and b"firstFullTierChapter" in z.read("io/wasteland/progression/season/SeasonLedger.class") and all("io/wasteland/progression/"+n in z.namelist() for n in ("ResourceWorldService.class","MultiverseResourceAdapter.class","ResourceWorldNativeGuards.class"))
         with zipfile.ZipFile(candidate["P3TpaCouponDurableBridge"]["path"]) as z:
             core_ready=core_ready and b"active approved progression" in z.read("io/wasteland/tpacoupon/TpaCouponDurablePlugin.class")
     tobuild=[] if core_ready else list(CORE)

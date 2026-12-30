@@ -587,7 +587,12 @@ def travel_page(d=None):
         vouchers=vouchers.replace('不会取消对方同意、前摇或领地保护；取消或失败后先核对游戏回执及余额，不要重复确认。','双方交战后10秒内不可用券；成功抵达才扣1张，取消或失败不扣。仍须对方同意、同维度并遵守领地保护。',1)
     if (d or {}).get('instant_route'):
         vouchers=vouchers.replace('直接确认。</li></ol><p><b>消耗与失败：</b>预览不是确认；','直接确认。</li><li>通过安全检查后即时传送，无额外10秒前摇。</li></ol><p><b>消耗与失败：</b>交战后10秒内不可用券；成功抵达才扣1张，失败不扣。预览不是确认；',1)
-    return intro+normal+vouchers
+    resource=(d or {}).get("resource_world")
+    extra=""
+    if resource:
+        intro=intro.replace('<a href="#travel">权益券</a>','<a href="#resource-world">资源世界</a><a href="#travel">权益券</a>',1)
+        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；<code>/wq resource enter</code> 在公共营地附近免费进入；保持原地等待5秒。</p></article><article><h3>返回营地</h3><p><code>/wq resource return</code> 通过安全检查后返回主世界营地。战斗中不能借此逃离。从资源世界退出游戏后，重新上线会回公共营地。</p></article></div><p>资源世界供临时采矿、探索和采集；背包、经验与主世界共享。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
+    return intro+normal+extra+vouchers
 
 def regions_page():
     return '''<section id="regions" class="section"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域状态更新。</p><p>在游戏中完成公开场地调查、设施验收和防守；未发现的地标不显示详细坐标。</p><div id="world-regions" class="quest-list"></div></section>'''

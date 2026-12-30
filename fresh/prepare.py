@@ -56,7 +56,13 @@ def main():
             if name in a.build_repo_plugin:continue
             if name in candidates:
                 require(r["kind"]=="project-source" and candidates[name]["version"]==r["version"] and candidates[name]["requires"]==set(r["requires"]),"candidate identity mismatch "+name)
-                c=candidates[name];jars.append(("plugins/"+r["file"],c["path"],c["sha256"]));continue
+                c=candidates[name]
+                if r.get("fresh_requires_source_build"):
+                    import zipfile
+                    with zipfile.ZipFile(c["path"]) as z:
+                        require(all("io/wasteland/progression/"+n in z.namelist() for n in ("ResourceWorldService.class","MultiverseResourceAdapter.class","ResourceWorldNativeGuards.class")),"fresh resource module missing; rebuild current source")
+                jars.append(("plugins/"+r["file"],c["path"],c["sha256"]));continue
+            require(not r.get("fresh_requires_source_build"),"fresh resource module requires current source build: "+name)
             f=dev.locate(assets,r["file"],r["sha256"],"plugins/"+r["file"])
             if not f: missing.append(r["file"]+" ("+r["source"]+")")
             else:

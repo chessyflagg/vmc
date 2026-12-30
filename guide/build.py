@@ -256,6 +256,7 @@ def generate(instance_root=None,demo=False):
             elif demo:raise ValueError('demo public reward plan does not bind to its policy')
 
     cmds=data('p3-commands.json' if game.get('p3_plan') else 'commands.json');logs=data('changelog.json')
+    if game.get("resource_world"):cmds+=game_data.resource_commands()
     assert cmds and logs and all(x['role'] in ('玩家','管理员') and x['command'] and x['title'] for x in cmds)
     assert len({(x['role'],x['command']) for x in cmds})==len(cmds)
     assert all(len(x['date'])==10 and x['changes'] for x in logs)

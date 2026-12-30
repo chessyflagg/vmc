@@ -58,6 +58,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     private P4CombatEnhancements p4Combat;
     private org.bukkit.scheduler.BukkitTask p4StartupTask;
     private P3PublicStatusWriter p3PublicStatus;
+    private ResourceWorldService resourceWorld;
     private SupplyEvents supplies;
     private RegionManager regions;
     private DefenseEvent defense;
@@ -429,6 +430,14 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         nativeEra1C1.bindC7RuntimeSupport(seasonC7Support);
         startProductionLaterRuntime(sl);
         startP4Supplement(dataDir);
+        try{
+            int gate=getConfig().getInt("resource-world.min-chapter",4);
+            if(gate<1||gate>16)throw new IllegalArgumentException("invalid resource-world.min-chapter");
+            resourceWorld=new ResourceWorldService(this,worldName,
+                    ()->productionActive()&&(sl.isChapterOpen(gate)||sl.isChapterCompleted(gate)),
+                    p->productionMenuPlayerEligible(p.getUniqueId()));
+            new ResourceWorldNativeGuards(this,resourceWorld);
+        }catch(Exception|LinkageError ex){if(resourceWorld!=null)resourceWorld.nativeGuardsUnavailable();getLogger().warning("资源世界模块关闭："+ex.getClass().getSimpleName());}
         actionDashboard=new ActionDashboard(this);getServer().getPluginManager().registerEvents(actionDashboard,this);
         seasonMenu=createProductionSeasonEntryMenu();
         getServer().getPluginManager().registerEvents(new PersonalEntryListener(),this);
@@ -993,7 +1002,18 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         if(nativeEra1C1!=null){nativeEra1C1.sendPlayerNextView(p);if(nativeEra1C1.hasProductionTeamGoal())p.sendMessage(Component.text("靠近本章登记的真实设备后，点击 [登记生产订单]").clickEvent(ClickEvent.runCommand("/wq team")));return;}
         for(String line:io.wasteland.progression.season.SeasonPluginGate.formatPublicReadOnlyStatus(completionSource))p.sendMessage(line);
     }
+    String resourceWorldStatus(){return resourceWorld==null?"暂不可用":resourceWorld.menuStatus();}
+    boolean resourceWorldMenu(Player p){
+        if(resourceWorld==null||!resourceWorld.isResourcePlayer(p))return false;
+        resourceWorld.status(p);return true;
+    }
     private boolean handleProductionCommand(CommandSender s,Command cmd,String[] a){
+        if(s instanceof Player p&&resourceWorld!=null&&resourceWorld.isResourcePlayer(p)){
+            if(cmd.getName().equalsIgnoreCase("menu")){resourceWorld.status(p);return true;}
+            if(a!=null&&a.length>0&&!a[0].equalsIgnoreCase("resource")){
+                s.sendMessage("资源世界仅用于采集，任务和奖励请返回主世界处理。/wq resource return");return true;
+            }
+        }
         if(cmd.getName().equalsIgnoreCase("menu")){
             if(seasonMenu==null)seasonMenu=createProductionSeasonEntryMenu();
             if(s instanceof Player p&&actionDashboard!=null&&a.length==1&&actionDashboard.handleMenuShortcut(p,a[0]))return true;
@@ -1001,6 +1021,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         }
         String op=(a==null||a.length==0)?"status":a[0].toLowerCase(Locale.ROOT);
         switch(op){
+            case "resource"->{if(resourceWorld==null){s.sendMessage("资源世界暂不可用。");return true;}return resourceWorld.command(s,a);}
             case "industry"->{
                 var industry=industryMilestones();
                 if(industry==null){s.sendMessage("§e工业里程碑暂不可用。");return true;}
@@ -1096,6 +1117,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         String p=a[a.length-1]==null?"":a[a.length-1].toLowerCase(Locale.ROOT);
         if(a.length==1){
             var opts=new ArrayList<>(List.of("status","next","rewards","coupons","claim","activities","regions","region","daily"));
+            if(resourceWorld!=null)opts.add("resource");
             if(s instanceof Player && nativeTypedRewards!=null && nativeTypedRewards.isLandRuntimeAvailable())opts.add("landstatus");
             if(s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId())&&nativeTypedRewards!=null){if(nativeTypedRewards.isEraRankRewardsActive())opts.add("era-rank");if(nativeTypedRewards.isHonorsAvailable())opts.addAll(List.of("history","titles","contributions"));if(nativeTypedRewards.isTravelCouponsAvailable())opts.add("travel");if(nativeTypedRewards.isMountRecoveryAvailable())opts.add("mount");}
             if(s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId())){if(expansion!=null&&expansion.isAvailable())opts.add("box");if(combatLoot!=null)opts.add("loot");}
@@ -1110,6 +1132,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             return opts.stream().filter(x->x.startsWith(p)).toList();
         }
         String sub=a[0].toLowerCase(Locale.ROOT);
+        if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","status").stream().filter(x->x.startsWith(p)).toList();
         boolean playerTaskEligible=s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId());
         if(sub.equals("industry")&&industryMilestones()!=null&&(console(s)||playerTaskEligible))return industryMilestones().tabComplete(s,a);
         if(sub.equals("mount")&&nativeTypedRewards!=null&&(playerTaskEligible||console(s)))return nativeTypedRewards.mountComplete(s,a);
@@ -1244,6 +1267,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         return entryHints;
     }
     @Override public void onDisable(){
+        if(resourceWorld!=null)try{resourceWorld.close();}catch(RuntimeException e){getLogger().warning("Resource world close failed");}
         try{closeProductionSeasonRuntime();}catch(RuntimeException e){getLogger().warning("Production season runtime close failed");}
         if(seasonC8Support!=null)try{seasonC8Support.close();}catch(RuntimeException e){getLogger().warning("C8 native support close failed");}
         if(seasonC7Support!=null)try{seasonC7Support.close();}catch(RuntimeException e){getLogger().warning("C7 native support close failed");}

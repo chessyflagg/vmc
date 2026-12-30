@@ -360,7 +360,9 @@
       ],
       "source": "repository plugins/progression",
       "kind": "project-source",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "sha256_scope": "historical authorized release reference; not rebuilt candidate SHA",
+      "fresh_requires_source_build": true
     },
     {
       "name": "WastelandTPGuard",
@@ -429,6 +431,21 @@
       "source": "patches/xapocalypse/README.md (GPL-3.0-only original: https://modrinth.com/plugin/xapocalypse/version/1.8.0)",
       "kind": "patched-upstream",
       "redistribution": "not-bundled; verify license"
+    },
+    {
+      "name": "Multiverse-Core",
+      "version": "5.9.0",
+      "file": "multiverse-core-5.9.0.jar",
+      "sha256": "5eef63454113aa9a0fe1b2e7a624c24b6020b0cbd16f9b2575b102a8f719de1c",
+      "requires": [],
+      "source": "https://mvplugins.org/core/developers/developer-api-starter/",
+      "kind": "external",
+      "redistribution": "not-bundled; upstream BSD-3-Clause",
+      "download": {
+        "url": "https://repo.onarandombox.com/content/groups/public/org/mvplugins/multiverse/core/multiverse-core/5.9.0/multiverse-core-5.9.0.jar",
+        "size": 4648725,
+        "match": "official Maven artifact, exact SHA256 and size pinned"
+      }
     }
   ]
 }
