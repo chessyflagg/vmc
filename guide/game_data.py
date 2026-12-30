@@ -263,7 +263,7 @@ def collect(game,progression_jar=None):
     # Player-facing travel/claim fields only; never export storage or authentication.
     travel=y(game/'plugins/TPHandler/config.yml')
     land=y(game/'plugins/LandClaimPlugin/config.yml')
-    travel_rules=dict(tpa_timeout=int(travel['tpa']['request-timeout-seconds']),tpa_cooldown=int(travel['tpa']['cooldown-seconds']),tpa_warmup=int(travel['tpa']['warmup-seconds']),cancel_on_move=bool(travel['teleport']['cancel-on-move']),cancel_on_damage=bool(travel['teleport']['cancel-on-damage']),claim_base=int(land['limits']['chunkClaimLimit']),claim_total=int(land['limits']['maxTotalClaimLimit']),claim_members=int(land['limits']['maxClaimMembers']),claim_connected=bool(land['claiming']['requireConnectedClaims']))
+    travel_rules=dict(tpa_timeout=int(travel['tpa']['request-timeout-seconds']),tpa_cooldown=int(travel['tpa']['cooldown-seconds']),tpa_warmup=int(travel['tpa']['warmup-seconds']),cancel_on_move=bool(travel['teleport']['cancel-on-move']),movement_strict=str(travel['teleport'].get('movement-strict','BLOCK')).upper(),cancel_on_damage=bool(travel['teleport']['cancel-on-damage']),claim_base=int(land['limits']['chunkClaimLimit']),claim_total=int(land['limits']['maxTotalClaimLimit']),claim_members=int(land['limits']['maxClaimMembers']),claim_connected=bool(land['claiming']['requireConnectedClaims']))
     profiles=y(w/'difficulty-profiles.yml')
     flags=y(w/'config.yml') or {}
     # Mirrors the reviewed native daily completion award; never read individual receipts here.

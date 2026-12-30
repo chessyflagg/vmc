@@ -882,7 +882,7 @@ final class CampaignMenu implements InventoryHolder {
         }
         if (snap.tools.tpaAvailable()) {
             put(toolSlot++, Material.ENDER_PEARL, "§b队友传送",
-                    List.of("§7同维度请求传送，站稳 5 秒生效", "§7冷却 180 秒，移动或受伤取消", "§e点击在聊天栏获取 /tpa 快捷按钮"),
+                    List.of("§7同维度请求传送，站稳 5 秒生效", "§7冷却 180 秒，可转动视角；离开原方块或受伤取消", "§e点击在聊天栏获取 /tpa 快捷按钮"),
                     new MenuAction(ActionKind.CHAT_TPA, ""));
         }
         if (snap.tech.available() && snap.tech.hasAnySearch()) {
@@ -906,7 +906,7 @@ final class CampaignMenu implements InventoryHolder {
         if (snap.tools.campAvailable()) {
             put(28, Material.OAK_DOOR, "§a个人营地", List.of("§7/home 回家，冷却5分钟", "§7/sethome 在自己主世界领地设点", "§7前5次免费，第6次起55点经验"), MenuAction.command(AllowedCommand.CAMP_STATUS));
             if (snap.tools.campHomePerm()) {
-                put(29, Material.RED_BED, "§a返回营地", List.of("§7回家免费；同维度，移动或受伤取消"), MenuAction.command(AllowedCommand.CAMP_HOME));
+                put(29, Material.RED_BED, "§a返回营地", List.of("§7回家免费；同维度，可转动视角；移动或战斗取消"), MenuAction.command(AllowedCommand.CAMP_HOME));
             }
             if (snap.tools.campSetPerm()) {
                 put(30, Material.COMPASS, "§a设置营地", List.of("§7覆盖原位置；前5次免费，之后55点经验"), MenuAction.command(AllowedCommand.CAMP_SET));

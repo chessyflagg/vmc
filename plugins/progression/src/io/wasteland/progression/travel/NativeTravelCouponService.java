@@ -74,7 +74,7 @@ import java.util.function.Consumer;
  * - Does not wrap or modify LandClaim warps, native TPA or Camp/home commands.
  */
 public final class NativeTravelCouponService implements Listener, AutoCloseable {
-    private static final double MOVE_EPSILON_SQ = 1.0E-4;
+    private static final double MOVE_EPSILON_SQ = 0.09; // 0.3 block radial tolerance from warmup start
     private static final double ARRIVAL_EPSILON_SQ = 4.0;
     private static final int MAX_CONCURRENT_CHUNK_LOADS = 2;
     private static final int MAX_CHUNK_KEYS_PER_REQUEST = 12;
@@ -580,7 +580,7 @@ public final class NativeTravelCouponService implements Listener, AutoCloseable 
         String couponName = kind.displayNameZh();
         player.sendMessage(Component.text("[传送券] ", NamedTextColor.GOLD)
                 .append(Component.text(label + " 安全校验通过；", NamedTextColor.WHITE))
-                .append(Component.text("将消耗 1 张" + couponName + "（当前可用 " + available + " 张），"+(kind==EntitlementKind.PUBLIC_ROUTE_COUPON&&instantRoute()?"安全检查后立即传送；10秒战斗标记限制":"10秒前摇；移动/受击/战斗/跨维度取消")+"，失败不扣；仅按需加载已生成区块，不生成新区块。", NamedTextColor.GRAY)));
+                .append(Component.text("将消耗 1 张" + couponName + "（当前可用 " + available + " 张），"+(kind==EntitlementKind.PUBLIC_ROUTE_COUPON&&instantRoute()?"安全检查后立即传送；10秒战斗标记限制":"10秒前摇，可转动视角；离开原位置/受击/战斗/跨维度取消")+"，失败不扣；仅按需加载已生成区块，不生成新区块。", NamedTextColor.GRAY)));
         player.sendMessage(Component.text("  确认请点击填入并回车执行：", NamedTextColor.YELLOW)
                 .append(Component.text("[填入确认指令]", NamedTextColor.GREEN)
                         .clickEvent(ClickEvent.suggestCommand(confirmCommand))
@@ -683,7 +683,7 @@ public final class NativeTravelCouponService implements Listener, AutoCloseable 
             return;
         }
         say(player, "已预留 1 张" + session.kind.displayNameZh() + "，10 秒后传送至 " + label
-                + "；期间移动、受击、战斗或跨维度将取消并释放预留。", NamedTextColor.GREEN);
+                + "；可转动视角；期间离开原位置、受击、战斗或跨维度将取消并释放预留。", NamedTextColor.GREEN);
     }
 
     // ------------------------------------------------------------------ bounded existing-chunk support

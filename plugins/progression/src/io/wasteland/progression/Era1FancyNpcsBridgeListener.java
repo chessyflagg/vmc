@@ -32,6 +32,29 @@ final class Era1FancyNpcsBridgeListener implements Listener {
         this.service = service;
     }
 
+    /**
+     * Invoked solely by RegionManager for an event it received uncancelled and then
+     * cancelled to suppress stock NPC actions. Ordinary foreign cancellations stay ignored.
+     */
+    boolean onRegionOwnedInteract(NpcInteractEvent event) {
+        if (!Bukkit.isPrimaryThread() || !event.isCancelled()) return false;
+        Player player=event.getPlayer();
+        Npc npc=event.getNpc();
+        if (player==null || npc==null || npc.getData()==null) return false;
+        var data=npc.getData();
+        String id=data.getId();
+        var api=FancyNpcsPlugin.get();
+        if (id==null || api==null || api.getNpcManager()==null || api.getNpcManager().getNpcById(id)!=npc) return false;
+        if (!service.matchesOpenRegionNpc(player,id,data.getLocation())) return false;
+        if (service.regionNpcActorAllowed(player)) dispatchOnMainThread(player,npc,id,true);
+        player.sendMessage(net.kyori.adventure.text.Component.text("【世界任务】下一步：",net.kyori.adventure.text.format.NamedTextColor.GREEN)
+            .append(net.kyori.adventure.text.Component.text("[查看当前目标]",net.kyori.adventure.text.format.NamedTextColor.AQUA)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/menu world")))
+            .append(net.kyori.adventure.text.Component.text("  [区域复兴]",net.kyori.adventure.text.format.NamedTextColor.GRAY)
+                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/menu regions"))));
+        return true;
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onNpcInteract(NpcInteractEvent event) {
         Player player = event.getPlayer();

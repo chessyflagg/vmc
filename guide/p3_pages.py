@@ -571,7 +571,7 @@ def travel_page(d=None):
         return f'<p><code>{E(key)}</code>：{E(commands.get(key,"实际条件请查看游戏内提示。"))}</p>'
     normal='<section id="travel-normal" class="section"><h2>普通传送 · 无需权益券</h2><div class="practical-actions">'
     if t:
-        safety=('移动取消；' if t.get('cancel_on_move') else '')+('受伤取消；' if t.get('cancel_on_damage') else '')
+        safety=(('可转动视角，离开原方块取消；' if t.get('movement_strict')=='BLOCK' else '移动取消；') if t.get('cancel_on_move') else '')+('受伤取消；' if t.get('cancel_on_damage') else '')
         normal+=f'<article><h3>队友互传</h3><p><code>/tpa 玩家</code> 请求，<code>/tpaccept</code> 同意；{t["tpa_timeout"]}秒请求期限、{t["tpa_warmup"]}秒前摇、成功后{t["tpa_cooldown"]}秒冷却。{safety}同维度并遵守领地保护。</p></article>'
     else:normal+='<article><h3>队友互传</h3>'+cmd('/tpa <玩家名>')+cmd('/tpaccept')+'</article>'
     normal+='<article><h3>设置营地与回家</h3>'+cmd('/sethome')+cmd('/home')+'</article><article><h3>原生领地传送点</h3>'+cmd('/claim warps')+cmd('/claim publicwarps')+'</article><article><h3>安全脱困</h3>'+cmd('/claim unstuck')+'</article></div><p class="small">普通传送不等于免等待；权限与实际结果由原生机制核验。<a href="/guide/mechanics.html#territory-tpa">领地及队友传送细则</a></p></section>'
@@ -580,7 +580,7 @@ def travel_page(d=None):
 <div class="voucher-grid">
 <article id="voucher-tpa"><h3>TPA免冷却券</h3><p><b>用途：</b>普通 <code>/tpa 玩家</code> 在冷却期间申请跳过冷却。</p><ol><li>发起普通传送请求。</li><li>冷却期间按游戏提示使用。</li><li>对方同意后等待原有前摇。</li></ol><p><b>消耗与失败：</b>不会取消对方同意、前摇或领地保护；取消或失败后先核对游戏回执及余额，不要重复确认。</p></article>
 <article id="voucher-home"><h3>营地重设券</h3><p><b>用途：</b>在本人主世界领地内重设唯一营地。</p><ol><li>站在本人主世界领地。</li><li><code>/sethome</code>，按实际提示选择用券或55点经验；也可 <code>/sethome coupon</code>。</li></ol><p><b>消耗与失败：</b>前5次有效设置免费，不扣券；有效设置次数用完后选择支付方式。位置不合规时按游戏提示处理。</p></article>
-<article id="voucher-coord"><h3>坐标券</h3><p><b>用途：</b>主世界安全坐标传送。</p><ol><li><code>/wq travel coord X Y Z</code> 先预览安全落点。</li><li>按提示确认，或 <code>/wq travel coord X Y Z confirm</code> 直接确认。</li><li>站稳10秒，等待抵达。</li></ol><p><b>消耗与失败：</b>成功抵达后才扣券；移动、受伤、战斗或跨维度取消。</p>'''+disclosure('落点与区块核实规则','<p>目标区块尚未加载但已经生成时，会限并发异步加载并重新校验世界边界、领地、公共区域与安全方块；不生成新区块、不同步加载、不长期强制加载。</p>')+'''</article>
+<article id="voucher-coord"><h3>坐标券</h3><p><b>用途：</b>主世界安全坐标传送。</p><ol><li><code>/wq travel coord X Y Z</code> 先预览安全落点。</li><li>按提示确认，或 <code>/wq travel coord X Y Z confirm</code> 直接确认。</li><li>保持原地10秒，可转动视角。</li></ol><p><b>消耗与失败：</b>成功抵达后才扣券；离开原位置、受伤、战斗或跨维度取消。</p>'''+disclosure('落点与区块核实规则','<p>目标区块尚未加载但已经生成时，会限并发异步加载并重新校验世界边界、领地、公共区域与安全方块；不生成新区块、不同步加载、不长期强制加载。</p>')+'''</article>
 <article id="voucher-route"><h3>公共航线券</h3><p><b>用途：</b>仅可选本人已经亲访登记的公开站点。</p><ol><li>NPC站与其交谈登记；已恢复公共据点须亲自到达中心8格内，打开交通菜单登记。</li><li><code>/wq travel route</code> 查看中文站点、就绪/待加载/锁定原因与两券余额。</li><li><code>/wq travel route 站点ID</code> 先预览，或 <code>/wq travel route 站点ID confirm</code> 直接确认。</li></ol><p><b>消耗与失败：</b>预览不是确认；站点锁定、安全检查失败或传送中断时，按游戏提示处理并核对回执及余额。</p>'''+disclosure('公共区域与加载限制','<p>仅按需异步加载已生成的目标/区域核实区块，加载后必须重新通过公共区域核实与安全落点校验，不进入别人领地、不生成新区块、不持久强制加载。</p>')+'''</article></div></section>'''
     if (d or {}).get('instant_tpa'):
         vouchers=vouchers.replace('普通 <code>/tpa 玩家</code> 在冷却期间申请跳过冷却。','冷却期间按提示使用；也可主动用 <code>/tpa 玩家 fast</code>，跳过冷却及前摇。',1)
@@ -592,7 +592,7 @@ def travel_page(d=None):
     extra=""
     if resource:
         intro=intro.replace('<a href="#travel">权益券</a>','<a href="#resource-world">资源世界</a><a href="#travel">权益券</a>',1)
-        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；在联络员附近32格内输入 <code>/wq resource enter</code> 免费进入；距离较远可用 <code>/wq resource navigate</code> 设置指南针方向。传送等待5秒，移动或受伤会取消。</p></article><article><h3>返回联络员附近</h3><p><code>/wq resource return</code> 免费返回主世界联络员附近。正常退出游戏后再上线会返回主世界；战斗中断线会回到资源世界原位置（地图未重置时），重新上线后需等待战斗冷却。</p></article></div><p>资源世界供临时采矿、探索和采集，仍会出现僵尸；入口有小范围保护。背包、经验与主世界共享。可在手册查询世界进度、个人任务、活动、科技及反馈，提交任务和领奖需回主世界。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
+        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；在联络员附近32格内输入 <code>/wq resource enter</code> 免费进入；距离较远可用 <code>/wq resource navigate</code> 设置指南针方向。传送等待5秒，可转动视角；离开原位置或战斗会取消。</p></article><article><h3>返回联络员附近</h3><p><code>/wq resource return</code> 免费返回主世界联络员附近。正常退出游戏后再上线会返回主世界；战斗中断线会回到资源世界原位置（地图未重置时），重新上线后需等待战斗冷却。</p></article></div><p>资源世界供临时采矿、探索和采集，仍会出现僵尸；入口有小范围保护。背包、经验与主世界共享。可在手册查询世界进度、个人任务、活动、科技及反馈，提交任务和领奖需回主世界。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
     return intro+normal+extra+vouchers
 
 def regions_page():

@@ -13,7 +13,7 @@ teleport:
   cancel-on-move: true
   cancel-on-damage: true
   cancel-on-combat: true
-  movement-strict: EXACT
+  movement-strict: BLOCK
   feedback:
     mode: BOSSBAR
     bossbar:

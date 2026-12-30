@@ -192,8 +192,9 @@ final class ActionDashboard implements Listener {
         long claims=d.activities().stream().filter(Expansion.ActivityView::claimable).count();
         card(h,20,Material.MAP,"活动与远征 · "+d.activities().size()+" 项",page(Page.EVENTS,0),"可领奖活动 "+claims+" 项","查看截止时间、奖励及追踪入口");
         card(h,22,Material.CHEST,"待领奖励 · "+(d.pending()<0?"待查询":d.pending()+" 项待领"),nav("menu rewards"),"查看本人回执与奖励","不会自动领取");
-        card(h,21,Material.NAME_TAG,"我的收藏",nav("menu collection"),"称号、纪念物、宠物与坐骑");
-        if(d.regions())card(h,29,Material.FILLED_MAP,"探索已发现区域",nav("menu regions"),"查看公共设施、区域和NPC");
+        if(d.regions())card(h,21,Material.COPPER_BULB,"区域复兴",nav("menu regions"),"共同修复区域，解锁公共设施和航线","查看区域目标与奖励 · 独立于世界主线");
+        else card(h,21,Material.GRAY_DYE,"区域复兴 · 暂不可用",null,"稍后重试");
+        card(h,29,Material.NAME_TAG,"我的收藏",nav("menu collection"),"称号、纪念物、宠物与坐骑");
         if(d.land())card(h,30,Material.OAK_FENCE,"领地与营地",nav("menu land"),"领地管理、传送点、安全屋");
         if(d.travel())card(h,31,Material.ENDER_PEARL,"交通与权益券",nav("menu travel"),"查看本人权益和公共航线");
         card(h,32,Material.REDSTONE,"科技与配方",page(Page.TECH,0),"粘液科技、机械配方、中文搜索");

@@ -73,6 +73,11 @@ final class RegionManager implements Listener, RegionQueryService, RegionContrib
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
 
     private final WastelandProgression plugin;
+    // Only this region listener may hand its genuine, previously uncancelled event to the main quest.
+    private java.util.function.Predicate<NpcInteractEvent> nativeNpcHandoff = event -> false;
+    void bindNativeNpcHandoff(java.util.function.Predicate<NpcInteractEvent> listener) {
+        nativeNpcHandoff = java.util.Objects.requireNonNull(listener);
+    }
     private final xApocalypse xa;
     private final String defaultWorld;
     private final IntSupplier eraSupplier;
@@ -2414,6 +2419,9 @@ final class RegionManager implements Listener, RegionQueryService, RegionContrib
                         tryDiscover(r.id(), p.getUniqueId(), p.getName());
                         st = ledger.state(r.id());
                     }
+                    // The cancellation above suppresses FancyNpcs' stock actions, not our main quest.
+                    // Give the active, exact main NPC goal first choice before opening the region UI.
+                    if (nativeNpcHandoff.test(e)) return;
                     List<String> lines = nb.dialogues().getOrDefault(st, List.of());
                     for (String line : lines) {
                         p.sendMessage(MINI.deserialize(line));

@@ -230,12 +230,13 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   if(!ready(p)){explainReady(p);return;}warp(p,false);
  }
  private void cancelPending(Player p,String why){Pending t=pending.remove(p.getUniqueId());if(t!=null){t.task().cancel();if(p.isOnline())p.sendMessage("传送已取消："+why+"。");}}
+ private static boolean withinWarmup(Location a,Location b){return a!=null&&b!=null&&a.getWorld()!=null&&a.getWorld()==b.getWorld()&&a.distanceSquared(b)<=.09;}
  private void warp(Player p,boolean enter){
   UUID id=p.getUniqueId();if(pending.containsKey(id)){p.sendMessage("已有传送等待。");return;}
-  Location origin=p.getLocation().clone();p.sendMessage("5秒后传送，请保持原地并脱离战斗。");
+  Location origin=p.getLocation().clone();p.sendMessage("5秒后传送，可转动视角；请保持原地并脱离战斗。");
   BukkitTask task=Bukkit.getScheduler().runTaskLater(plugin,()->{
    pending.remove(id);
-   if(!ready(p)||p.getWorld()!=origin.getWorld()||p.getLocation().distanceSquared(origin)>.25){p.sendMessage("已取消传送。");return;}
+   if(!ready(p)||!withinWarmup(origin,p.getLocation())){p.sendMessage("已取消传送。");return;}
    Location dest=enter?entry:camp;if(dest!=null&&!safeAt(dest))dest=safeNear(dest,true);if((enter&&(!available()||!actor.test(p)||!nearCamp(p)))||(!enter&&!isResourcePlayer(p))||!safeAt(dest)){p.sendMessage("目标暂不可用。");return;}
    if(enter)p.getPersistentDataContainer().set(playerEpoch,PersistentDataType.LONG,state.epoch());
    permit.put(id,dest.clone());try{boolean ok=p.teleport(dest,PlayerTeleportEvent.TeleportCause.PLUGIN);
@@ -245,7 +246,7 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   },100);pending.put(id,new Pending(origin,task));
  }
  @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
- public void move(PlayerMoveEvent e){Pending q=pending.get(e.getPlayer().getUniqueId());Location to=e.getTo();if(q!=null&&(to==null||to.getWorld()!=q.start().getWorld()||to.distanceSquared(q.start())>.25))cancelPending(e.getPlayer(),"移动");}
+ public void move(PlayerMoveEvent e){Pending q=pending.get(e.getPlayer().getUniqueId());Location to=e.getTo();if(q!=null&&!withinWarmup(q.start(),to))cancelPending(e.getPlayer(),"移动");}
  @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
  public void damage(EntityDamageEvent e){if(e.getEntity() instanceof Player p&&e.getFinalDamage()>0)cancelPending(p,"受到伤害");}
  static Entity attacker(Entity e){return e instanceof Projectile q&&q.getShooter() instanceof Entity shooter?shooter:e;}

@@ -74,6 +74,25 @@ final class TaskPlaces {
         for(String k:List.of("engineerNpcId","medicNpcId","terminalNpcId")){String id=str(root,k);if(!id.isEmpty())return id;}
         return "";
     }
+    /** Exact public frozen NPC binding for routing a shared click, never for awarding progress. */
+    static boolean matchesNpc(JavaPlugin plugin,FrozenChapterRules rules,String goalId,String id,Location location){
+        try{
+            if(id==null||id.isBlank()||location==null||location.getWorld()==null||rules==null||!rules.hasContentBinding())return false;
+            String body=rules.contentBinding().canonicalPayloadUtf8();
+            var root=JsonParser.parseString(body).getAsJsonObject();
+            var goals=(root.has("relevantSites")?root.getAsJsonObject("chapter"):root).getAsJsonArray("goals");
+            boolean npcGoal=false;
+            for(var entry:goals){var goal=entry.getAsJsonObject();if(goalId.equals(str(goal,"goalId"))){
+                npcGoal="NPC_INTERACT".equals(str(goal,"operationKind"));break;}}
+            if(!npcGoal)return false;
+            for(var raw:parse(body,goalId)){
+                var p=raw.place();
+                if(id.equals(npcId(plugin,rules.chapterId(),raw,root))&&p.world().equals(location.getWorld().getName())
+                   &&Math.abs(p.x()-location.getX())<=3&&Math.abs(p.y()-location.getY())<=3&&Math.abs(p.z()-location.getZ())<=3)return true;
+            }
+            return false;
+        }catch(RuntimeException|LinkageError ex){return false;}
+    }
     private static Optional<Place> liveNpc(String id,Place expected){
         try{
             var api=FancyNpcsPlugin.get();if(api==null||api.getNpcManager()==null||id.isBlank())return Optional.empty();

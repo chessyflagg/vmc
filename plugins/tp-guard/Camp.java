@@ -5,6 +5,8 @@ import org.bukkit.command.*;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.persistence.PersistentDataType;
@@ -98,7 +100,7 @@ final class Camp implements Listener,CommandExecutor {
         long seconds=s.cooldownSeconds(System.currentTimeMillis());
         msg(p,"§f位置："+(int)Math.floor(s.x())+" "+(int)Math.floor(s.y())+" "+(int)Math.floor(s.z())+
                 "；剩余免费设点 "+s.freeLeft()+" 次；"+(seconds>0?"回家冷却 "+seconds+" 秒。":"可使用 /home 回家。"));
-        msg(p,"§7第6次起重设需55点经验，回家免费；同维度站稳10秒，移动或受伤取消。");
+        msg(p,"§7第6次起重设需55点经验，回家免费；同维度等待10秒，可转动视角；离开原位置、受伤或战斗取消。");
         var c=coupon();if(c!=null&&c.balance(p)>0)msg(p,"§a营地重设券："+c.balance(p)+" 张；/sethome 可选择用券或经验。");
     }
     @Override public boolean onCommand(CommandSender sender,Command cmd,String label,String[] args){
@@ -165,15 +167,16 @@ final class Camp implements Listener,CommandExecutor {
         if(seconds>0){msg(p,"§c还需等待 "+seconds+" 秒才能回家。");return;}
         World w=Bukkit.getWorld(s.world());
         if(!main(w)||!w.equals(p.getWorld())){msg(p,"§c只能在营地所在的主世界维度回家。");return;}
+        if(!combatClear(p)){msg(p,"§c战斗中暂不能回家，请脱离战斗后重试。");return;}
         Location l=new Location(w,s.x(),s.y(),s.z(),s.yaw(),s.pitch());
         // Claim index lookup is independent of chunk loading.
         if(!owns(p,l)){msg(p,"§c营地已不属于你，需在自己的领地重新设置。");return;}
         Pending q=new Pending(p.getLocation(),l,s);pending.put(id,q);
-        msg(p,"§e10秒后返回营地，请站稳；移动、受伤或进入其他传送将取消。");
+        msg(p,"§e10秒后返回营地，可转动视角；离开原位置、受伤、战斗或其他传送会取消。");
         q.task=Bukkit.getScheduler().runTaskLater(plugin,()->loadAndArrive(id,q),WARMUP);
     }
     private boolean valid(Player p,Pending q){
-        return p!=null&&p.isOnline()&&!p.isDead()&&p.getWorld().equals(q.from.getWorld())&&samePosition(q.from,p.getLocation())
+        return p!=null&&p.isOnline()&&!p.isDead()&&p.getWorld().equals(q.from.getWorld())&&withinWarmup(q.from,p.getLocation())&&combatClear(p)
                 &&!otherTeleport(p)&&Objects.equals(q.state,read(p))&&owns(p,q.target);
     }
     private void loadAndArrive(UUID id,Pending q){
@@ -200,6 +203,19 @@ final class Camp implements Listener,CommandExecutor {
             }));
         }catch(RuntimeException|LinkageError ex){cancel(id,"§c营地不可用，回家取消。");}
     }
+    // Only warmup tolerates tiny position jitter; destination checks remain exact.
+    private static boolean withinWarmup(Location a,Location b){
+        if(a==null||b==null||a.getWorld()==null||a.getWorld()!=b.getWorld())return false;
+        return a.distanceSquared(b)<=0.09;
+    }
+    private boolean combatClear(Player p){
+        try{
+            var api=LandClaimAPI.getInstance();
+            if(api==null||api.isInCombat(p)||tp.getCombatLogHook().isInCombat(p))return false;
+            var progression=Bukkit.getPluginManager().getPlugin("WastelandProgression");
+            return progression==null||!progression.isEnabled()||io.wasteland.progression.api.CouponCombatGate.clear(p);
+        }catch(RuntimeException|LinkageError ex){return false;}
+    }
     private static boolean samePosition(Location a,Location b){return a.getWorld().equals(b.getWorld())&&a.getX()==b.getX()&&a.getY()==b.getY()&&a.getZ()==b.getZ();}
     private void cancel(UUID id,String reason){
         Pending q=pending.remove(id);if(q==null)return;if(q.task!=null)q.task.cancel();
@@ -209,10 +225,17 @@ final class Camp implements Listener,CommandExecutor {
     public void move(PlayerMoveEvent e){
         if(e instanceof PlayerTeleportEvent)return;
         Pending q=pending.get(e.getPlayer().getUniqueId());
-        if(q!=null&&!q.arriving&&e.getTo()!=null&&!samePosition(q.from,e.getTo()))cancel(e.getPlayer().getUniqueId(),"§c移动了，回家取消。");
+        if(q!=null&&!q.arriving&&!withinWarmup(q.from,e.getTo()))cancel(e.getPlayer().getUniqueId(),"§c移动了，回家取消。");
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void damage(EntityDamageEvent e){if(e.getEntity() instanceof Player p)cancel(p.getUniqueId(),"§c受到伤害，回家取消。");}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void attack(EntityDamageByEntityEvent e){
+        if(e.getFinalDamage()<=0)return;
+        var attacker=e.getDamager();
+        if(attacker instanceof Projectile shot&&shot.getShooter() instanceof org.bukkit.entity.Entity shooter)attacker=shooter;
+        if(attacker instanceof Player p)cancel(p.getUniqueId(),"§c进入战斗，回家取消。");
+    }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void other(PlayerTeleportEvent e){
         Pending q=pending.get(e.getPlayer().getUniqueId());

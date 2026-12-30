@@ -1,5 +1,5 @@
 {
-  "description": "Audited repository source and portable maintenance exports through industrial access and task guidance update 2026-12-30; excludes manifest itself and runtime/player state.",
+  "description": "Audited portable maintenance sources through NPC, teleport and SlimeTinker display update 2026-12-31; excludes runtime/player data and manifest itself.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -140,10 +140,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "554e5ecae6bec1eb82a3be2bccaa4d61a57863f55387f08a3e76e12c9c621143",
-      "source_sha256": "554e5ecae6bec1eb82a3be2bccaa4d61a57863f55387f08a3e76e12c9c621143",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "NPC and teleport/SlimeTinker release status",
+      "repo_sha256": "20ee65ee784c427cbe94fa1d8b6cbf297f6c25920bd19ecab61da1abe0ad8c2f",
+      "source_sha256": "20ee65ee784c427cbe94fa1d8b6cbf297f6c25920bd19ecab61da1abe0ad8c2f",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -452,10 +452,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "fresh/configs/TPHandler/config.yml": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
-      "source_sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
-      "transform": "fresh instance only; no runtime player state"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "2c4294c8dfa0f81dbb2b955e27d03a507d10ba10a0d54d5d935d1c03b9288abf",
+      "source_sha256": "2c4294c8dfa0f81dbb2b955e27d03a507d10ba10a0d54d5d935d1c03b9288abf",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "fresh/configs/WastelandProgression/config.yml": {
       "origin": "reviewed fresh-server static template/source",
@@ -578,10 +578,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "guide/content/changelog.json",
-      "repo_sha256": "3f6354eb31a0acdcc677d3a26d029b0d85a4334bdff17944944198045009a89b",
-      "source_sha256": "3f6354eb31a0acdcc677d3a26d029b0d85a4334bdff17944944198045009a89b",
-      "transform": "reviewed public release note; no runtime data"
+      "origin": "player-facing change log",
+      "repo_sha256": "b2d754e7ff6e811cf7975f1f56dde58ca4cf24ae34e2adcb7c599a11f83c0536",
+      "source_sha256": "b2d754e7ff6e811cf7975f1f56dde58ca4cf24ae34e2adcb7c599a11f83c0536",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/content/combat-salvage.json": {
       "origin": "guide/content/combat-salvage.json",
@@ -656,10 +656,10 @@
       "transform": "none"
     },
     "guide/content/play.html": {
-      "origin": "guide/content/play.html",
-      "repo_sha256": "166547fcbe4892f6c324fb883142a6d041b5e65ec88643a7f686b0ead9d48870",
-      "source_sha256": "166547fcbe4892f6c324fb883142a6d041b5e65ec88643a7f686b0ead9d48870",
-      "transform": "none"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "1df9bf029266a43fdcf684b19ee4b13e60e0b20e610498427a461d8865e54727",
+      "source_sha256": "1df9bf029266a43fdcf684b19ee4b13e60e0b20e610498427a461d8865e54727",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/content/start.html": {
       "origin": "guide/content/start.html",
@@ -668,10 +668,10 @@
       "transform": "shared guide action affordance and start-page flow"
     },
     "guide/content/tech-intro.html": {
-      "origin": "guide/content/tech-intro.html",
-      "repo_sha256": "56080bc74a55b7cc4eef1ad97e6129ce895b21657db8574bae428e2fa54b1a1c",
-      "source_sha256": "56080bc74a55b7cc4eef1ad97e6129ce895b21657db8574bae428e2fa54b1a1c",
-      "transform": "none"
+      "origin": "reviewed seven-item display delta",
+      "repo_sha256": "c6eff3e0a4693dc098301b451a25b3b5f7d72f4832dc43f6e624c2a1720cc95f",
+      "source_sha256": "c6eff3e0a4693dc098301b451a25b3b5f7d72f4832dc43f6e624c2a1720cc95f",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/content/tech-sources.html": {
       "origin": "guide/content/tech-sources.html",
@@ -680,22 +680,22 @@
       "transform": "none"
     },
     "guide/content/tech.tsv": {
-      "origin": "guide/content/tech.tsv",
-      "repo_sha256": "cc977daf379427eec72d709ebabed169d6547a72d58cb8714e7e74cef313bbc1",
-      "source_sha256": "cc977daf379427eec72d709ebabed169d6547a72d58cb8714e7e74cef313bbc1",
-      "transform": "none"
+      "origin": "reviewed seven-item display delta",
+      "repo_sha256": "2a7fa067ca56ba4aba49ee00dcad1dcc3a3ccca6e1551df43403d21ab82cae44",
+      "source_sha256": "2265c4eb9cc3496ddcca85cc88b987abdfd767d7fb67bdcb6cd28c1dc884fbd1",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
     },
     "guide/game_data.py": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "0c0e25514d9d881344f418ee5f7ef91f5886d96bbe41a373849fc7e8e436b9c3",
-      "source_sha256": "0c0e25514d9d881344f418ee5f7ef91f5886d96bbe41a373849fc7e8e436b9c3",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "814e95d77ee1c6348462fa1be39da3699f8d6a78067ba6150ef3351eb32d345c",
+      "source_sha256": "814e95d77ee1c6348462fa1be39da3699f8d6a78067ba6150ef3351eb32d345c",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/game_pages.py": {
-      "origin": "reviewed P1 export: guide/game_pages.py",
-      "repo_sha256": "7a83d0028c976c98bfff71529891dfc83d334b5b271a03d39be464055a8b3497",
-      "source_sha256": "7a83d0028c976c98bfff71529891dfc83d334b5b271a03d39be464055a8b3497",
-      "transform": "none"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "06a0580c2bed8b89b04fdfc8e4ee3a6d9dfe2529c4e5fda52029c9f60bde191e",
+      "source_sha256": "06a0580c2bed8b89b04fdfc8e4ee3a6d9dfe2529c4e5fda52029c9f60bde191e",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/httpd.conf": {
       "origin": "guide/httpd.conf",
@@ -710,10 +710,10 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "adbdb2216ba75091dde5719b3182f65315953a897daa7373829a1edd7dea76e3",
-      "source_sha256": "adbdb2216ba75091dde5719b3182f65315953a897daa7373829a1edd7dea76e3",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "7e84e66a136be08551a3376176cfea4f8c8cbcc3bebf257a68e3292e4aebdae9",
+      "source_sha256": "7e84e66a136be08551a3376176cfea4f8c8cbcc3bebf257a68e3292e4aebdae9",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/p4_policy_projection.py": {
       "origin": "guide/p4_policy_projection.py",
@@ -752,10 +752,10 @@
       "transform": "none"
     },
     "locale/guide/BUILD.md": {
-      "origin": "reviewed P1 export: locale/guide/BUILD.md",
-      "repo_sha256": "3a908c765ed8478cc6f37af5eb9065b4878c5f9e08df980a3207f1e520413b41",
-      "source_sha256": "3a908c765ed8478cc6f37af5eb9065b4878c5f9e08df980a3207f1e520413b41",
-      "transform": "none"
+      "origin": "portable overlay maintenance instructions",
+      "repo_sha256": "6e0e9847cd56f4e628cd52644f91a2c95e741d5038a032e3f6e704f55473ce61",
+      "source_sha256": "6e0e9847cd56f4e628cd52644f91a2c95e741d5038a032e3f6e704f55473ce61",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "locale/guide/CommandHelp.java": {
       "origin": "reviewed P1 export: locale/guide/CommandHelp.java",
@@ -780,6 +780,18 @@
       "repo_sha256": "8dc9ee467dcefa7d9773a0046e193fe70139299fd8b2a64b1eb9dd84549d5260",
       "source_sha256": "8dc9ee467dcefa7d9773a0046e193fe70139299fd8b2a64b1eb9dd84549d5260",
       "transform": "none"
+    },
+    "locale/guide/tinker-display/apply-overlay.py": {
+      "origin": "authored portable SlimeTinker display overlay",
+      "repo_sha256": "814b6c8b7f240c55e98979b687bee479bfec3f15971fa7ff3b7e72804df2c50c",
+      "source_sha256": "86db15e3abb7111ac75344259e563b7b3d17c3da5c93f561cafbee4bff318f26",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; removed surplus EOF blank line"
+    },
+    "locale/guide/tinker-display/tinker-display-overlay.json": {
+      "origin": "authored portable SlimeTinker display overlay",
+      "repo_sha256": "6e86d1a8b2776814883e4543852f0f04e4f9b875dad628c6b4fe2d1183af545c",
+      "source_sha256": "6e86d1a8b2776814883e4543852f0f04e4f9b875dad628c6b4fe2d1183af545c",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "locale/mechanical/MechanicalLocale.java": {
       "origin": "locale/mechanical/MechanicalLocale.java",
@@ -1340,10 +1352,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ActionDashboard.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "e5a87bb3411a1588d6e5cd8c76df5d57197ab8635164ae615d32e16cead805df",
-      "source_sha256": "e5a87bb3411a1588d6e5cd8c76df5d57197ab8635164ae615d32e16cead805df",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "803dd9d3228108326b1e69e90f2c72c3c7285f30ffafc02331050b7011f7390d",
+      "source_sha256": "803dd9d3228108326b1e69e90f2c72c3c7285f30ffafc02331050b7011f7390d",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ActivityPolicy.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActivityPolicy.java",
@@ -1376,10 +1388,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/CampaignMenu.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CampaignMenu.java",
-      "repo_sha256": "16c9fe2165f20df03baf1a2a1b8e314f87c387df9f773ab1c6409c5b7ee31fc2",
-      "source_sha256": "59282a227963d94288d023a6db17b154c30d374838b5ab898bc76fe93ac7fdb6",
-      "transform": "none"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "bc1089dbcab087c901fe49f1d66c9efb85f834039069c4333b2e3b5b879a2b55",
+      "source_sha256": "bc1089dbcab087c901fe49f1d66c9efb85f834039069c4333b2e3b5b879a2b55",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/CampaignPlan.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/CampaignPlan.java",
@@ -1460,10 +1472,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/Era1FancyNpcsBridgeListener.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era1FancyNpcsBridgeListener.java",
-      "repo_sha256": "b5668641abf8a7ef567237f47cfaca32dc29c56de91518e9a8aaa36dde10ad85",
-      "source_sha256": "b5668641abf8a7ef567237f47cfaca32dc29c56de91518e9a8aaa36dde10ad85",
-      "transform": "none"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "fc59ebdbbcff6d914e666c84cb0dff61d18c8ed68125cb754e07e8fc2e194b61",
+      "source_sha256": "fc59ebdbbcff6d914e666c84cb0dff61d18c8ed68125cb754e07e8fc2e194b61",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/Era1VanillaFurnaceBridge.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era1VanillaFurnaceBridge.java",
@@ -1652,10 +1664,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/NativeEra1C1Service.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeEra1C1Service.java",
-      "repo_sha256": "f41108aba49c2f42fd7d931387ade5c1d44bcf2433866e5aa709cdf229b9f31f",
-      "source_sha256": "f41108aba49c2f42fd7d931387ade5c1d44bcf2433866e5aa709cdf229b9f31f",
-      "transform": "none"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "e7724463ce1ea1f305112636170f5cffb2a883e276c6bc3f31b9b2948578018f",
+      "source_sha256": "e961db10f83c5b7b8b0bc5eaca080ec08fed2e269d5b39a5fa0919dce8de3dbb",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
     },
     "plugins/progression/src/io/wasteland/progression/NativeLandRewardService.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeLandRewardService.java",
@@ -1868,10 +1880,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/RegionManager.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionManager.java",
-      "repo_sha256": "1338415f7cd930a7044106da2400385767dfb32501a873c5780194f70b753b8b",
-      "source_sha256": "2571dc2cb9a9ce847e765ec726a5f0590cba216b2d8b34291220d07f534ee4e1",
-      "transform": "none"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "75b369f2e303bf7a7663a5512caf6be3afa0d4bf72d93181f2164bec5fb536f4",
+      "source_sha256": "2c6c2124cf2e4b51e80aec092ca355c8c02f46d1144933ea11b31247a3d2579f",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
     },
     "plugins/progression/src/io/wasteland/progression/RegionPlan.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/RegionPlan.java",
@@ -1898,10 +1910,10 @@
       "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/src/io/wasteland/progression/ResourceWorldService.java": {
-      "origin": "reviewed resource world UX source / contributor tools",
-      "repo_sha256": "29af6c265adc82b1606bd7451bff4f100f00c6cfb9d7734c068832c21ac7cfb2",
-      "source_sha256": "29af6c265adc82b1606bd7451bff4f100f00c6cfb9d7734c068832c21ac7cfb2",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "451f888e6a5be411406f91a376b51ab42edee84a03202a0a379b9bc9910a93fb",
+      "source_sha256": "451f888e6a5be411406f91a376b51ab42edee84a03202a0a379b9bc9910a93fb",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/Season37AttachedTpaDataGenerator.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Season37AttachedTpaDataGenerator.java",
@@ -2030,10 +2042,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/TaskPlaces.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "3d05c2243f1841b030abeca48ec99f4709626d6d732d7daae0b4c2d8b5a0bf46",
-      "source_sha256": "3d05c2243f1841b030abeca48ec99f4709626d6d732d7daae0b4c2d8b5a0bf46",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "3dc8c10a6655237f92ee55f86abc783850d2b3f3e605733efcec14a61cb8e393",
+      "source_sha256": "3dc8c10a6655237f92ee55f86abc783850d2b3f3e605733efcec14a61cb8e393",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/TechBoxNativeGateway.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/TechBoxNativeGateway.java",
@@ -2792,10 +2804,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/travel/NativeTravelCouponService.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/NativeTravelCouponService.java",
-      "repo_sha256": "1b222c1d957d93c427cabcc8652a1c018a32cc331e13d12781e1284caf030ebf",
-      "source_sha256": "1b222c1d957d93c427cabcc8652a1c018a32cc331e13d12781e1284caf030ebf",
-      "transform": "none"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "24546e22127f744995154e9a01f8ffd126529a61d63c77c5de6f283ee9b95193",
+      "source_sha256": "24546e22127f744995154e9a01f8ffd126529a61d63c77c5de6f283ee9b95193",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/travel/PublicRouteDirectory.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/travel/PublicRouteDirectory.java",
@@ -2816,10 +2828,10 @@
       "transform": "none"
     },
     "plugins/progression/tests/ActionDashboardRegression.java": {
-      "origin": "maintained-source-next.zip:progression/tests/ActionDashboardRegression.java",
-      "repo_sha256": "91d7057b5fffa53589dc00887e75ef390da3f797288f56651f36e4642ca133f7",
-      "source_sha256": "91d7057b5fffa53589dc00887e75ef390da3f797288f56651f36e4642ca133f7",
-      "transform": "none"
+      "origin": "reviewed NPC handoff and dashboard source",
+      "repo_sha256": "64b1db135d5d551f600014e29cfb597e352246b7bfb2ebe9cd8244471a6d2fad",
+      "source_sha256": "5a76ba8f72b4817db33bbab1657548b57c80c95ded453c2c01ae3188c49e0102",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
     },
     "plugins/progression/tests/ActivityTemplateQA.java": {
       "origin": "maintained-source-next.zip:progression/tests/ActivityTemplateQA.java",
@@ -3572,10 +3584,10 @@
       "transform": "none"
     },
     "plugins/tp-guard/Camp.java": {
-      "origin": "reviewed P1 export: plugins/tp-guard/Camp.java",
-      "repo_sha256": "3ea5b6e1b66c9651b703c262fa4bb20b4abe70cd1ac3043d45507653e7fa05f1",
-      "source_sha256": "3ea5b6e1b66c9651b703c262fa4bb20b4abe70cd1ac3043d45507653e7fa05f1",
-      "transform": "none"
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "37b82e8af975677e3eafad0a59ddf8d7c1bc288f9c4a99eb5999e8f09ca29fb8",
+      "source_sha256": "37b82e8af975677e3eafad0a59ddf8d7c1bc288f9c4a99eb5999e8f09ca29fb8",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/tp-guard/CampCouponBridge.java": {
       "origin": "reviewed P1 export: plugins/tp-guard/CampCouponBridge.java",
@@ -3600,6 +3612,12 @@
       "repo_sha256": "29121086122d5caed4b92038afe9dc17aed696c2693232a8140ff68c78b5aab1",
       "source_sha256": "29121086122d5caed4b92038afe9dc17aed696c2693232a8140ff68c78b5aab1",
       "transform": "none"
+    },
+    "plugins/tp-guard/WarmupCheck.java": {
+      "origin": "reviewed teleport QOL candidate source",
+      "repo_sha256": "d3e0014d457155842aae286697e02d2acd97a7e2e71b63c9716abd8d079e110f",
+      "source_sha256": "7637af377d1d052e420f40eab643a86fec89de3f7933b3e2b65d1aa5bb031e07",
+      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "plugins/tp-guard/plugin.yml": {
       "origin": "reviewed P1 export: plugins/tp-guard/plugin.yml",

@@ -1168,13 +1168,13 @@
 粘液匠魂	特性：磁性镁（Magnetesium）	Trait : Magnetesium	MAGNETESIUM_TRAIT_PROP_ROD_MAGNESIUM_DUST
 粘液匠魂	特性：法师	Trait : Magus	MAGUS_TRAIT_PROP_PLATES_ALUMINUM_BRASS_INGOT
 粘液匠魂	特性：延展性	Trait : Malleable	MALLEABLE_TRAIT_PROP_HEAD_TIN_DUST
-粘液匠魂	强化材料：钻石	Modification: Diamond	MOD_DIAMOND_DUMMY
-粘液匠魂	强化材料：绿宝石	Modification: Emerald	MOD_EMERALD_DUMMY
-粘液匠魂	强化材料：青金石	Modification: Lapis	MOD_LAPIS_DUMMY
+粘液匠魂	强化效果：反伤（钻石）	Modification: Diamond	MOD_DIAMOND_DUMMY
+粘液匠魂	强化效果：额外经验（绿宝石）	Modification: Emerald	MOD_EMERALD_DUMMY
+粘液匠魂	强化效果：额外掉落（青金石）	Modification: Lapis	MOD_LAPIS_DUMMY
 粘液匠魂	强化板	Reinforced Plate	MOD_PLATE
-粘液匠魂	强化材料：强化板	Modification: Reinforced Plate	MOD_PLATE_DUMMY
-粘液匠魂	强化材料：石英	Modification: Quartz	MOD_QUARTZ_DUMMY
-粘液匠魂	强化材料：红石	Modification: Redstone	MOD_REDSTONE_DUMMY
+粘液匠魂	强化效果：耐久强化（强化板）	Modification: Reinforced Plate	MOD_PLATE_DUMMY
+粘液匠魂	强化效果：额外伤害（石英）	Modification: Quartz	MOD_QUARTZ_DUMMY
+粘液匠魂	强化效果：急迫（红石）	Modification: Redstone	MOD_REDSTONE_DUMMY
 粘液匠魂	熔融善意合金	Molten Niceinium	NICEINIUM_ALLOY
 粘液匠魂	熔融善意合金	Molten Niceinium	NICEINIUM_LIQUID
 粘液匠魂	特性：善意	Trait : Nice	NICE_TRAIT_PROP_HEAD_INGOT_CAST_NICE

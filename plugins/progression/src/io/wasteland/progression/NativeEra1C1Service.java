@@ -337,7 +337,10 @@ public final class NativeEra1C1Service implements Listener {
 
         Plugin fnPlugin = plugin.getServer().getPluginManager().getPlugin("FancyNpcs");
         if (fnPlugin != null && fnPlugin.isEnabled()) {
-            plugin.getServer().getPluginManager().registerEvents(new Era1FancyNpcsBridgeListener(plugin, this), plugin);
+            var bridge = new Era1FancyNpcsBridgeListener(plugin, this);
+            plugin.getServer().getPluginManager().registerEvents(bridge, plugin);
+            var regionQuery = plugin.getServer().getServicesManager().load(io.wasteland.progression.api.RegionQueryService.class);
+            if (regionQuery instanceof RegionManager manager) manager.bindNativeNpcHandoff(bridge::onRegionOwnedInteract);
             this.fancyNpcsHooked = true;
         } else {
             this.fancyNpcsHooked = false;
@@ -790,6 +793,29 @@ public final class NativeEra1C1Service implements Listener {
             }
         }
         return (KNOWN_VANILLA_BLOCKS.contains(upper) ? "block.minecraft." : "item.minecraft.") + lower;
+    }
+
+    // Routing only; the original native engine still validates identity, proximity, player and receipts.
+    boolean matchesOpenRegionNpc(Player player,String id,Location location) {
+        if (player==null || location==null || location.getWorld()==null
+            || !player.getWorld().equals(location.getWorld()) || ledger.fault().isPresent()
+            || ledger.isPaused() || !"NONE".equals(ledger.eraTransitionState().name())) return false;
+        for (int ch : ledger.trackedChapters()) {
+            if (!ledger.isChapterOpen(ch)) continue;
+            var rules=ledger.frozenRules(ch).orElse(null);
+            if (rules==null || !rules.hasContentBinding()) continue;
+            for (var goal:rules.goals()) {
+                if (!ledger.isGoalOpen(ch,goal.goalId()) || ledger.goalCount(ch,goal.goalId())>=goal.target()) continue;
+                if (TaskPlaces.matchesNpc(plugin,rules,goal.goalId(),id,location)) return true;
+            }
+        }
+        return false;
+    }
+
+    boolean regionNpcActorAllowed(Player player) {
+        if (isEligibleQaPlayer(player)) return true;
+        if (player!=null) player.sendMessage(Component.text(actorDeniedMessage(),NamedTextColor.YELLOW));
+        return false;
     }
 
     // ------------------------------------------------------------------ Real Paper event listeners
