@@ -411,7 +411,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
                 getLogger().info("[P3-Supply] coordinator enabled from current era "+(sl.currentEra()+1));
             }catch(Exception|LinkageError ex){supplyFault=true;getLogger().warning("[P3-Supply] coordinator unavailable: "+ex.getClass().getSimpleName());}
         }
-        if(expansion!=null&&regions!=null&&spawnBalance!=null)expansion.initializeSupplyInvestigation(regions,spawnBalance,this::productionSupplyInvestigationSafe);
+        if(expansion!=null&&regions!=null&&spawnBalance!=null){expansion.initializeSupplyInvestigation(regions,spawnBalance,this::productionSupplyInvestigationSafe);expansion.frostChapterGate(()->completionSource!=null&&completionSource.isChapterCompleted(10));}
         combatLoot=CombatLootService.startIfConfigured(this,xa,worldName,this::productionActive);
         if(expansion!=null&&getConfig().getBoolean("season-production-roaming-enabled",false))roamingEncounter=new NativeRoamingEncounter(this,expansion,worldName,sl::currentEra,this::productionSafeExpansionEvent);
         // P3-109: bind the verified C1-C8 real task cores to the single production activation context
@@ -866,6 +866,12 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             productionMenuPlayerEligible(p.getUniqueId()),landReady(),regions!=null,
             nativeTypedRewards!=null&&nativeTypedRewards.isTravelCouponsAvailable());
     }
+    Optional<WorkshopDefensePolicy.View> dashboardBoss(Player p){if(expansion==null)return Optional.empty();try{return Optional.of(expansion.bossView(p)).filter(WorkshopDefensePolicy.View::visible);}catch(RuntimeException|LinkageError ex){return Optional.empty();}}
+    Optional<WorkshopDefensePolicy.View> dashboardWorkshopDefense(Player p){
+        if(expansion==null)return Optional.empty();
+        try{return Optional.of(expansion.workshopView(p)).filter(WorkshopDefensePolicy.View::visible);}
+        catch(RuntimeException|LinkageError ex){return Optional.empty();}
+    }
     Optional<Expansion.ActivityView> dashboardActivity(Player p,String id){
         if(expansion==null||!MenuPolicy.isValidToken(id))return Optional.empty();
         try{return expansion.visibleActivities(p.getUniqueId()).stream().filter(a->a.key().equals(id)).findFirst();}
@@ -1027,6 +1033,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
                         return true;
                     }
                 }
+                if(actionDashboard!=null&&(a==null||a.length==0)){actionDashboard.open(p,ActionDashboard.Page.HOME,0);return true;}
                 resourceWorld.status(p);return true;
             }
             if(a==null||a.length==0||!sub.equals("resource")){
@@ -1154,7 +1161,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             return opts.stream().filter(x->x.startsWith(p)).toList();
         }
         String sub=a[0].toLowerCase(Locale.ROOT);
-        if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","status","navigate").stream().filter(x->x.startsWith(p)).toList();
+        if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","return-contact","status","navigate").stream().filter(x->x.startsWith(p)).toList();
         boolean playerTaskEligible=s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId());
         if(sub.equals("industry")&&industryMilestones()!=null&&(console(s)||playerTaskEligible))return industryMilestones().tabComplete(s,a);
         if(sub.equals("mount")&&nativeTypedRewards!=null&&(playerTaskEligible||console(s)))return nativeTypedRewards.mountComplete(s,a);

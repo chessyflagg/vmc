@@ -16,6 +16,19 @@ def overview():
     return subnav()
 def table(headers,rows):
     return '<div class="table-wrap"><table class="rules-table"><thead><tr>'+''.join(f'<th scope="col">{E(h)}</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td data-label="{E(h)}">{E(v)}</td>' for h,v in zip(headers,r))+'</tr>' for r in rows)+'</tbody></table></div>'
+def scene_monsters(d):
+    # Keep controlled event enemies separate from naturally generated profession weights.
+    available=d.get('special_scene_availability') or {}
+    rows=[
+        ('装甲巡卫','失联补给调查／进阶运输线远征','重装、生命较高；善用盾牌、保持距离，优先清除普通感染者。',(available.get('supply_investigation',d.get('special_investigation',False)) or available.get('deep_relay',False))),
+        ('医护感染者','无线电救援 / 第一时代','白旗辨识；每6秒最多给6格内2只同场普通感染者各恢复1点生命，最多3次。优先击败医护。',available.get('wireless_rescue',d.get('special_wireless_rescue',False))),
+        ('工坊破坏者','工坊守备 / 第一时代','黄旗辨识；每波1只，蓄力攻击虚拟核心。优先击退破坏者、受损后可紧急维修。不会破坏实际建筑。',d.get('workshop_defense',False)),
+        ('电网畸变感染者','电网故障 / 第二时代起','3秒预警，预警标记半径4格内报名玩家会受到2秒缓慢 I；走出标记范围即可避开。间隔至少8秒，每场最多3次。',available.get('blackout_stabilization',False)),
+        ('寒霜守卫','北境告警 / 第三时代、完成第10章且现场核验后','霜雾预警3秒，标记半径4格内报名玩家会受到2秒缓慢 I；及时离开范围。间隔至少8秒，每场最多3次。',available.get('frost_sample',False)),
+        ('失控的工坊监工','独立首领挑战 / 完成第3章且现场核验后','3秒预警后离开4格圈；低于65%生命时召唤2名护卫并暂时减伤，先打护卫可提前解除；约25%生命时出现短暂破绽。',available.get('foreman_boss',False)),
+        ('工坊护卫','独立首领挑战 / 监工进入防守阶段','两名护卫仅在本场第二阶段出现；优先击退两名护卫，解除监工防守。',available.get('foreman_boss',False)),
+    ]
+    return '<section class="section" id="scene-monsters"><h2>怪物图鉴：特殊事件感染者</h2><p>以下敌人仅随指定受控场景出现，不属于自然感染者变种，也不参与自然刷怪权重。实际开放须满足时代、地点核验和活动安全条件。</p>'+table(['怪物','出现场合','特点与应对','规则状态'],[[name,where,how,'已启用（按活动条件出现）' if enabled else '暂未开放'] for name,where,how,enabled in rows])+'<p>这些场景敌人没有普通战利品或掉落经验，也不会重复计入其他任务；有效参与可在该事件结束后领取对应的贡献奖励。<a href="/guide/events.html">查看活动规则与奖池</a>。</p></section>'
 def mechanics(d):
     rows=[]
     quiet=['60秒内3只 → 暂缓60秒','60秒内4只 → 暂缓30秒','无','无']
@@ -54,7 +67,7 @@ def mechanics(d):
     t=d['travel_rules']
     doc+=f'''<section class="section" id="territory-tpa"><h2>圈地、管理与脱困</h2><div class="practical-actions"><article><strong>认领、扩大领地</strong><code>/claim</code><p>站在脚下或相邻未认领区块，按原插件核验。</p></article><article><strong>管理成员与传送点</strong><code>/claim menu</code><p>管理角色、成员、访客与领地设置。</p></article><article><strong>安全脱困</strong><code>/claim unstuck</code><p>由原插件寻找安全的附近野外位置。</p></article><article><strong>查看公共传送点</strong><code>/claim publicwarps</code><p>权限及实际传送条件由原插件判断。</p></article></div><p>领地基础额度 {t["claim_base"]} 个区块，每区块16×16格；综合上限 {t["claim_total"]} 个区块，单领地成员默认上限 {t["claim_members"]} 人。{"新增区块需要连接已有领地。" if t["claim_connected"] else ""}实际权限和剩余额度以 <code>/claim menu</code> 为准。</p>
     <p>安全屋并非无敌：阻止部分刷怪不代表已经出现的感染者不能从入口追击。公共据点防守不破坏建筑，也不伤害未参与玩家。</p><p>普通玩家之间使用 <code>/tpa &lt;玩家&gt;</code> 请求、<code>/tpaccept</code> 同意。请求 {t["tpa_timeout"]} 秒过期，成功后冷却 {t["tpa_cooldown"]} 秒，传送前等待 {t["tpa_warmup"]} 秒；{"可转动视角，离开原方块会取消，" if t["cancel_on_move"] and t.get("movement_strict")=="BLOCK" else ("移动会取消，" if t["cancel_on_move"] else "")}{"受伤会取消，" if t["cancel_on_damage"] else ""}需同维度且不得进入禁止访问的领地。<a href="/guide/travel.html">个人营地设置与回家规则</a>。</p></section>'''
-    return doc+difficulty
+    return doc+scene_monsters(d)+difficulty
 def _quest_group(q):
     if q['category']!='personal':return DAYS[q['weekday']-1]
     prefix=q['name'].split('-',1)[0]
@@ -155,7 +168,10 @@ def world(d):
     for i,h in enumerate(HONORS,1):doc+=f'<li data-honor="{i}">时代 {i} · {h}：<span>等待同步</span></li>'
     return doc+'</ol></section><section class="section" id="regions"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域进度同步。</p><p>探索区域、完成阶段目标、领取公共奖励。未发现区域的节点和目标不公开。详细任务在游戏内 <code>/menu regions</code> 查看；已恢复且经过设施校验的据点，有对应设施功能。<a href="/guide/events.html">了解据点防守</a>。</p><div id="world-regions" class="quest-list"></div></section>'
 def events(d):
-    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">在 <code>/menu events</code> 选择突发事件并追踪，普通调查点真实到场后自动登记；也可在目标卡点击登记。最终交接、提交、科研及其他活动仍按实际目标操作。共享进度以游戏内为准。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
+    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a><a href="/guide/mechanics.html#scene-monsters">怪物图鉴</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">在 <code>/menu events</code> 选择突发事件并追踪，普通调查点真实到场后自动登记；也可在目标卡点击登记。最终交接、提交、科研及其他活动仍按实际目标操作。共享进度以游戏内为准。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
+    if d.get('foreman_boss'):
+        boss='<section class="section" id="foreman-boss"><h2>独立首领挑战 · 失控的工坊监工</h2><p>完成第3章且西部复兴工坊核验开放后，在游戏内 <code>/menu events</code> 查看并报名。地点：西部复兴工坊（-53,76,34）。每周一00:00至周五00:00、周五00:00至下周一00:00（北京时间）各可成功一次；失败后15分钟可再尝试。1–4人，报名20秒、战斗最多6分钟。</p><p>监工会发出3秒预警，走出4格预警圈即可躲避。约65%生命召出两名护卫并短暂减伤50%（最多15秒），优先击退护卫可提前解除；约25%生命时预警后出现5秒破绽。击退监工及存活护卫后，真实战斗贡献者须在60秒内于现场确认回收战利品。只会攻击参与玩家，不破坏建筑。</p><p>有效伤害与击杀合计结算贡献，监工占70%、两护卫各15%；达到整场10%可领个人礼包及专属<a href="/guide/rewards.html#collectible-art">铁甲监工铭牌</a>。真实贡献者可分配共享池，7天内到联络员附近领奖。失败不发额外补偿；不重复计入主线击杀。</p><details><summary>个人礼包与整场共享物资</summary><p><b>个人礼包：</b>'+E(d.get('foreman_personal',''))+'</p><p><b>整场共享池：</b>'+E('、'.join(f'{k} ×{v}' for k,v in d.get('foreman_shared',{}).items()))+'</p></details><p class="small"><a href="/guide/mechanics.html#scene-monsters">查看监工与护卫图鉴</a> · 实时可用状态以游戏内手册为准。</p></section>'
+        doc=doc.replace('<details class="focus-fold" id="event-rule-library">',boss+'<details class="focus-fold" id="event-rule-library">',1)
     rows=[]
     for p in d['difficulty']:
         b=p['bloodmoon_multipliers'];rows.append([f'时代 {p["era"]}','开启' if p['bloodmoon'] else '关闭',f'{p["bloodmoon_days"]} 游戏日',*(f'{b[k]:g}×' for k in ['health','damage','speed','horde-size'])])
@@ -164,7 +180,17 @@ def events(d):
     doc+=disclosure('各时代空投间隔与品质',table(['时代','最短补给机会间隔','可出现品质'],[[f'时代 {i+1}',f'{p["supply_minutes"]}分钟',['普通','普通 / 稀有','普通 / 稀有 / 史诗','普通 / 稀有 / 史诗 / 传奇'][i]] for i,p in enumerate(d['difficulty'])]))
     doc+='<p>品质决定解锁等待和补给内容。补给箱 '+str(d['airdrop']['despawn'])+' 秒后消失。每箱从对应原生奖池等概率随机抽取若干组物资，可重复抽到同一项；不是每项都发放。游戏内使用 <code>/menu airdrop</code> 查看实时状态、追踪与完整奖池。</p>'+disclosure('查看各品质完整奖池',table(['品质','解锁等待','每箱物资组数','奖池（单次抽中数量）'],[[{'COMMON':'普通','RARE':'稀有','MYTHIC':'史诗','LEGENDARY':'传奇'}.get(t['tier'],t['tier']),str(t['lock'])+'秒',f"{t['minimum']}–{t['maximum']}",'、'.join(f"{x['name']} ×{x['amount']}" for x in t['loot'])] for t in d['airdrop']['tiers']]))+'</section>'
     upgraded=d.get('upgraded_events',False)
-    if d.get('defense_events'):
+    if d.get('workshop_defense'):
+        doc+='<section class="section" id="defense"><h2>工坊守备 · 紧急稳压</h2><p>时代 I，在已核验开放的西部复兴工坊（-53,76,34）通过 <code>/menu events</code> 选择「工坊守备」，或用 <code>/wq activities defense status</code> 查看实时状态。点击开始，20秒内最多4人加入。原主线防守仍使用 <code>/wq defense</code>，两者独立。</p><p>共两波：单人每波2只，2人3只，3–4人4只；每波一只<a href="/guide/mechanics.html#scene-monsters">工坊破坏者</a>会蓄力攻击虚拟核心。核心初始3点耐久，归零失败；受损后允许一次3秒紧急维修，受击或离开会中断。限时4分钟（含报名），守住核心并击退两波即完成。不会破坏实际建筑、机器或伤及旁观者。</p><p>同一据点每天最多成功1次，失败后15分钟再尝试，不发失败礼包。有效伤害与击杀结算贡献，实际维修最多占整场5%；正贡献可分共享物资，达到10%可领个人礼包。7天内在联络员附近领奖。</p>'
+        doc+='<p><b>个人礼包：</b>'+E(d.get('defense_personal') or '灰色纪念旗 ×1')+'</p>'
+        if d.get('defense_shared'):
+            doc+='<p><b>整场共享物资池：</b>'+E('、'.join(f'{k} ×{v}' for k,v in d['defense_shared'].items()))+'</p>'
+        else:
+            doc+='<p><b>整场共享物资池：</b>铁锭 ×10–16（按人数）、火把 ×16、熟牛肉 ×8、研究经验瓶（21点） ×4。</p>'
+        doc+='<p class="small">事件怪不掉落普通战利品或经验，也不重复计入主线或其他活动。安全条件不足将无法开启。</p></section>'
+    elif d.get('production_season'):
+        doc+='<section class="section" id="defense"><h2>主线防守</h2><p>部分世界任务需要保护据点。防守随当前世界章节开放，游戏内通过 <code>/wq defense</code> 查看条件。独立活动防守尚未开放。</p></section>'
+    elif d.get('defense_events'):
         doc+='<section class="section" id="defense"><h2>据点防守</h2><p>到已发现且完成设施校验的公共据点，通过 <code>/wq defense status</code> 查看位置和实时状态；<code>/wq defense start &lt;据点ID&gt;</code> 发起，20秒内 <code>/wq defense join</code> 加入，最多4人。现有据点为旧信号站。</p>'
         doc+=table(['时代','波次','每波怪物（按人数）'],[['I','2','2–4'],['II','3','3–5'],['III','3','4–6'],['IV','4','5–6']])
         doc+='<p>限时4分钟。同一时刻全服仅一场，每个据点北京时间每天可完成一次。防守只发生在登记的公共核心区域，不破坏建筑；血月、空投、怪物预算不足、低性能或无人参与时取消。未完成不发放奖励，退出、离开核心区或全员掉线可能中止（失败冷却15分钟），不会扣除原世界任务进度。旁观者不参与伤害或被攻击。</p>'
@@ -194,7 +220,21 @@ def events(d):
                 policy=d['newyear_policy'];signin=policy['pack'];rescue='<p>实际领取共享或个人物资者另附坐骑救援券 ×1。</p>' if d.get('newyear_rescue') else ''
                 doc+=f'<details class="quest" id="newyear2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>先接广播、筹备灯火与清剿感染者，最后在纪念碑登记。不依赖区域恢复或科技研究。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p><p>提交4份物资、击杀2只感染者或完成两项不同现场登记可拿个人礼包及附赠TPA/航线券。未达标的有效贡献仍按上列权重分享总池。</p>{bonus}{rescue}<p><b>独立签到：</b>活动期间到补给站 (13,72,12)，在游戏内 <code>/menu events</code> 点击「元旦个人签到」或 <code>/wq activities newyear</code>，一人一份曙光纪念钟 ×{signin["CLOCK"]}、烟花火箭 ×{signin["FIREWORK_ROCKET"]}；共享完成后仍可签到。1月4日 00:00 前签到，1月11日 00:00 前领取，不附资源池、经验或权益券。</p></details>'
             elif a.get('id')=='supply_investigation':
-                doc+=f'<details class="quest" id="supply-investigation"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起 · 1–4人</span></summary><p>活动开放时，在 <code>/menu events</code> 追踪，前往旧信号站（36,72,36）。现场依次点击调查、报名战斗（20秒内可加入）、回收补给。战斗共3只感染者，其中1只装甲巡卫；限时4分钟。完成后由有战斗贡献的玩家在现场回收补给，7天内到联络员附近领奖。调查与回收必须主动点击，单纯到达不会结算。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>有效贡献可分享物资；战斗贡献达到10%，或完成调查与回收两个现场操作（回收者须有战斗贡献），可领个人礼包。事件怪不掉落普通战利品或经验，也不计入其他任务。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
+                doc+=f'<details class="quest" id="supply-investigation"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起 · 1–4人</span></summary><p>活动开放时，在 <code>/menu events</code> 追踪，前往旧信号站（36,72,36）。现场依次点击调查、报名战斗（20秒内可加入）、回收补给。战斗共3只感染者，其中1只<a href="/guide/mechanics.html#scene-monsters">装甲巡卫</a>；限时4分钟。完成后由有战斗贡献的玩家在现场回收补给，7天内到联络员附近领奖。调查与回收必须主动点击，单纯到达不会结算。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>有效贡献可分享物资；战斗贡献达到10%，或完成调查与回收两个现场操作（回收者须有战斗贡献），可领个人礼包。事件怪不掉落普通战利品或经验，也不计入其他任务。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
+            elif a.get('id')=='wireless_rescue':
+                doc+=f'<details class="quest" id="wireless-rescue"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起 · 1–4人</span></summary><p>活动开放时，在 <code>/menu events</code> 追踪并前往旧信号站（36,72,36）。提前带烤马铃薯8个、玻璃瓶4个。接通广播后有20秒报名时间，限时4分钟清理2只普通感染者与1只医护感染者。优先击败<a href="/guide/mechanics.html#scene-monsters">医护感染者</a>可阻止它有限治疗同伴。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>完成战斗后，队友可分批现场提交物资；有真实战斗或物资贡献者负责撤离确认。有效战斗贡献10%、实际交付至少4份物资，或完成广播与撤离且有实际贡献，可获得个人礼包；7天内到联络员附近领奖。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
+            elif a.get('id')=='deep_relay':
+                doc+=f'<details class="quest" id="deep-relay"><summary><strong>{E(a["title"])}</strong><span class="category">第二时代起 · 第5章完成且两站点公开核验 · 1–4人</span></summary><p>在 <code>/menu events</code> 追踪。先到西部复兴工坊检查运输记录，再到已公开的应急哨站核对路标；交付红石12个和铜锭8个（可分批分工）；报名击退三只拦截者（含一只装甲巡卫），最后在现场交接，不用折返。目的地未公开时不会展示坐标，开放后按当期追踪位置前往。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>进度可跨日保留；拦截失败后15分钟可再试，每周最多3次战斗尝试，不重复扣除已交付材料，失败战斗分不保留。有效战斗贡献达10%或实际交付至少4份物资可领个人礼包，真实调查支持也可分享贡献池。原运输线远征与升级版共用一个周周期，不额外叠加奖池。完成后7天内在联络员附近领奖。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}<p class="small">礼包内的运输线调查罗盘可选外观，不增加传送权限。<a href="/guide/rewards.html#collectible-art">收藏图鉴</a></p></details>'
+            elif a.get('id') in ('blackout_stabilization','frost_sample'):
+                if a['id']=='blackout_stabilization':
+                    anchor='blackout-stabilization'
+                    desc='在 <code>/menu events</code> 追踪，前往西部复兴工坊。先检查设施、交付红石6个和铜锭4个（可分批分工），再20秒内报名战斗。限时4分钟，共3只敌人（含1只<a href="/guide/mechanics.html#scene-monsters">电网畸变感染者</a>）。清场后，在现场连续校准6秒；已解锁基础能源研究的玩家只需3秒，研究不是必须条件。校准时移动、受击或离开会中断。'
+                    opening='第二时代起'
+                else:
+                    anchor='frost-sample'
+                    desc='先完成第10章并等待现场核验。活动开放后在 <code>/menu events</code> 追踪已开放的北境前哨：调查异常踪迹、交付煤炭12个，再20秒内报名战斗。限时4分钟，共3只敌人（含1只<a href="/guide/mechanics.html#scene-monsters">寒霜守卫</a>）。清场后前往独立采样点确认，具体位置随追踪指示。'
+                    opening='第三时代起 · 第10章完成后'
+                doc+=f'<details class="quest" id="{anchor}"><summary><strong>{E(a["title"])}</strong><span class="category">{opening} · 1–4人</span></summary><p>{desc}</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>实际战斗贡献达10%或真实交付至少4份物资可获得个人礼包；仅点击调查与收尾不够。真实有效贡献仍可分享物资；收尾须有战斗或交付贡献。事件怪不掉落普通战利品或经验。完成后7天内到联络员附近领奖。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
             elif a.get('id')=='spring2027' and d.get('spring_policy'):
                 signin=d['spring_policy']
                 doc+=f'<details class="quest" id="spring2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>收获成熟作物、筹备面包和灯笼，到联络员附近登记。作物按不同位置计数。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}<p><b>个人签到：</b>在联络员附近 (13,72,12)，打开 <code>/menu events</code> 点击春节个人签到，或输入 <code>/wq activities spring</code>。独立领取团圆纪念灯 ×{signin["LANTERN"]}、烟花 ×{signin["FIREWORK_ROCKET"]}，无需等待共享完成。2月14日0点前签到，2月21日0点前领取。</p></details>'
@@ -205,8 +245,8 @@ def make_pages(d,page,title,demo=False):
     if d.get('p3_plan'):
         import p3_pages
         plan=d['p3_plan']; rules=mechanics(d).replace('四个时代的世界篇章完成后，合格贡献者申请推进；在安全黎明切换。最终时代完成后保持第四档。','完成同一时代的四章主线后，在安全黎明推进；最终时代完成后保持第四档。')
-        return {'guide/mechanics.html':page('生存、领地与传送','survival',title('生存、领地与传送','感染、防护、领地与交通')+'<nav class="subnav"><a href="/guide/mechanics.html" aria-current="page">生存机制</a><a href="/guide/travel.html">营地、领地传送与权益券</a></nav><nav class="page-jumps" aria-label="生存常用入口"><a href="#infection">感染治疗</a><a href="#death">死亡规则</a><a href="#territory-tpa">圈地与脱困</a><a href="/guide/travel.html#travel-normal">普通传送</a><a href="#difficulty">刷怪参数</a></nav>'+rules+p3_pages.mechanics_extra()),
-                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan,demo=demo,collectibles=d.get("collectibles"))),
+        return {'guide/mechanics.html':page('生存、领地与传送','survival',title('生存、领地与传送','感染、防护、领地与交通')+'<nav class="subnav"><a href="/guide/mechanics.html" aria-current="page">生存机制</a><a href="/guide/travel.html">营地、领地传送与权益券</a></nav><nav class="page-jumps" aria-label="生存常用入口"><a href="#infection">感染治疗</a><a href="#death">死亡规则</a><a href="#territory-tpa">圈地与脱困</a><a href="/guide/travel.html#travel-normal">普通传送</a><a href="#scene-monsters">怪物图鉴</a><a href="#difficulty">刷怪参数</a></nav>'+rules+p3_pages.mechanics_extra()),
+                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan,demo=demo,collectibles=d.get("collectibles"),collection_availability=d.get("special_scene_availability"))),
                 'guide/travel.html':page('交通与权益券','survival',title('交通与权益券','营地、领地、TPA与公共航线')+'<nav class="subnav"><a href="/guide/mechanics.html">生存机制</a><a href="/guide/travel.html" aria-current="page">营地、领地传送与权益券</a></nav>'+p3_pages.travel_page(d)),
                 'guide/regions.html':page('区域复兴任务','play',title('区域复兴任务','已发现的公共区域、任务与设施')+subnav('regions')+p3_pages.regions_page()),
                 'guide/quests.html':page('个人任务与每日委托','play',title('个人任务与每日委托',f'{len(d["quests"])} 项个人任务与轮值委托')+quests(d)),

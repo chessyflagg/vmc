@@ -98,11 +98,15 @@ final class CombatLootService implements Listener {
         disabled=true;trackers.clear();
     }
 
+    static boolean ordinaryWorldIdentity(String main,String name,org.bukkit.NamespacedKey key){
+        return main!=null&&main.equals(name)||ResourceWorldService.KEY.equals(key);
+    }
+    private boolean ordinaryWorld(org.bukkit.World w){return w!=null&&ordinaryWorldIdentity(world,w.getName(),w.getKey());}
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void onSpawn(CreatureSpawnEvent e){
         if(disabled||!started||!plugin.isEnabled())return;
         try{
-            if(!(e.getEntity() instanceof Zombie z)||!world.equals(z.getWorld().getName()))return;
+            if(!(e.getEntity() instanceof Zombie z)||!ordinaryWorld(z.getWorld()))return;
             if(CombatLootPolicy.isSpawnerReason(e.getSpawnReason().name()))z.getPersistentDataContainer().set(excludedKey,PersistentDataType.BYTE,(byte)1);
         }catch(RuntimeException|LinkageError ex){/* native spawn untouched */}
     }
@@ -111,13 +115,13 @@ final class CombatLootService implements Listener {
     public void onDamage(EntityDamageEvent e){
         if(!active())return;
         try{
-            if(!(e.getEntity() instanceof Zombie z)||!world.equals(z.getWorld().getName())||DefenseEvent.owned(z))return;
+            if(!(e.getEntity() instanceof Zombie z)||!ordinaryWorld(z.getWorld())||DefenseEvent.owned(z))return;
             double dmg=Math.min(Math.max(0.0,e.getFinalDamage()),Math.max(0.0,z.getHealth()));
             if(dmg<=0.0||!Double.isFinite(dmg))return;
             Tracker tr=trackers.computeIfAbsent(z.getUniqueId(),id->new Tracker());
             tr.totalDamage+=dmg;tr.lastWasPlayer=false;
             Player attacker=e instanceof EntityDamageByEntityEvent by?playerDamager(by.getDamager()):null;
-            if(attacker==null||attacker.isOp()||!attacker.getWorld().getName().equals(world)||attacker.getGameMode()!=GameMode.SURVIVAL||!attacker.isOnline())return;
+            if(attacker==null||attacker.isOp()||attacker.getWorld()!=z.getWorld()||attacker.getGameMode()!=GameMode.SURVIVAL||!attacker.isOnline())return;
             UUID uid=attacker.getUniqueId();if(tr.playerDamage.size()<16||tr.playerDamage.containsKey(uid))tr.playerDamage.merge(uid,dmg,Double::sum);
             tr.lastPlayer=uid;tr.lastWasPlayer=true;
         }catch(RuntimeException|LinkageError ex){/* fail closed for loot only */}
@@ -128,7 +132,7 @@ final class CombatLootService implements Listener {
         if(!active())return;
         try{
             Entity entity=e.getEntity();
-            if(!(entity instanceof Zombie z)||!world.equals(z.getWorld().getName()))return;
+            if(!(entity instanceof Zombie z)||!ordinaryWorld(z.getWorld()))return;
             if(DefenseEvent.owned(z))return;
             Tracker tr=trackers.remove(z.getUniqueId());
             if(tr==null||!tr.lastWasPlayer||tr.lastPlayer==null)return;
@@ -141,11 +145,11 @@ final class CombatLootService implements Listener {
             var pdc=z.getPersistentDataContainer();
             boolean eventMob=pdc.has(eventMobKey,PersistentDataType.STRING);
             boolean allowed=eventMob
-                    ?CombatLootPolicy.allowedEventKill(killer.getGameMode().name(),killer.isOnline(),world.equals(killer.getWorld().getName()),
+                    ?CombatLootPolicy.allowedEventKill(killer.getGameMode().name(),killer.isOnline(),killer.getWorld()==z.getWorld(),
                             z.getLastDamageCause() instanceof EntityDamageByEntityEvent,last.equals(killer.getUniqueId()),excluded,share)
-                    :CombatLootPolicy.allowedPlayerKill(killer.getGameMode().name(),killer.isOnline(),world.equals(killer.getWorld().getName()),
+                    :CombatLootPolicy.allowedPlayerKill(killer.getGameMode().name(),killer.isOnline(),killer.getWorld()==z.getWorld(),
                             z.getLastDamageCause() instanceof EntityDamageByEntityEvent,last.equals(killer.getUniqueId()),excluded,share);
-            if(!allowed)return;
+            if(!allowed||eventMob&&!world.equals(z.getWorld().getName()))return;
             boolean managed;
             ZombieType type;
             try{managed=xa.getUtils().isManagedZombie(z);type=managed?xa.getUtils().getZombieType(z):null;}

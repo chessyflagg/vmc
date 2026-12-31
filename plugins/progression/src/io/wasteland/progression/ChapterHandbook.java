@@ -406,6 +406,33 @@ final class ChapterHandbook implements Listener {
         card(h,45,Material.ARROW,"返回任务列表",x->nativeCommand(x,questBack(id)));card(h,49,Material.PAPER,"刷新",x->quest(x,id));homeAt(h,53);
         display(p,h);
     }
+    void bossChallenge(Player p){
+        var v=plugin.dashboardBoss(p).orElse(null);if(v==null){nativeCommand(p,"menu events");return;}
+        View h=new View(p,v.title());card(h,4,Material.IRON_SWORD,v.title(),null,v.state(),v.objective(),"每周一/五0点换窗口，最多一次成功");
+        card(h,10,Material.COMPASS,"前往工坊",x->{x.closeInventory();if(!plugin.inResourceWorld(x)&&plugin.dashboardBoss(x).isPresent())new TaskPlaces.Place("西部复兴工坊",plugin.getConfig().getString("world","wasteland"),-52.5,76,34.5).navigate(x);},v.location(),"点击设置普通指南针方向");
+        card(h,13,Material.CHEST,"完成奖励",null,v.reward(),"领取地点：联络员附近 · 完成后7天内");
+        card(h,16,Material.REDSTONE,"挑战规则",null,"最多4人、20秒报名、战斗6分钟","监工约65%HP进入防守，优先处理两护卫；约25%HP有5秒破绽","失败15分钟冷却，失败不发战利品");
+        if(!plugin.inResourceWorld(p)&&v.start())card(h,20,Material.LIME_DYE,"开始报名",x->nativeCommand(x,"wq activities boss start"));
+        if(!plugin.inResourceWorld(p)&&v.join())card(h,21,Material.LIME_DYE,"加入报名",x->nativeCommand(x,"wq activities boss join"));
+        if(!plugin.inResourceWorld(p)&&v.repair())card(h,23,Material.CHEST,"回收战利品",x->nativeCommand(x,"wq activities boss recover"),"击退全部敌人后由实际战斗贡献者现场确认");
+        if(v.leave())card(h,24,Material.BARRIER,"退出挑战",x->nativeCommand(x,"wq activities boss leave"));
+        card(h,40,Material.CHEST,"活动奖励",x->nativeCommand(x,"menu rewards"),"完成后在联络员附近领取");
+        card(h,45,Material.ARROW,"返回活动",x->nativeCommand(x,"menu events"));card(h,49,Material.PAPER,"刷新",this::bossChallenge);homeAt(h,53);display(p,h);
+    }
+    void workshopDefense(Player p){
+        var v=plugin.dashboardWorkshopDefense(p).orElse(null);if(v==null){nativeCommand(p,"menu events");return;}
+        View h=new View(p,v.title());
+        card(h,4,Material.SHIELD,v.title(),null,v.state(),v.objective(),"独立限时活动 · 非主线站防");
+        card(h,10,Material.COMPASS,"前往工坊",x->{x.closeInventory();if(!plugin.inResourceWorld(x)&&plugin.dashboardWorkshopDefense(x).isPresent())new TaskPlaces.Place("西部复兴工坊",plugin.getConfig().getString("world","wasteland"),-52.5,76,34.5).navigate(x);},v.location(),"点击设置普通指南针方向");
+        card(h,13,Material.CHEST,"完成奖励",null,v.reward(),"领取地点：联络员附近 · 7天内");
+        card(h,16,Material.REDSTONE,"守备规则",null,"最多4人、两波、总4分钟","核心初始3耐久，破坏者蓄力攻击","一次连续3秒紧急维修；真实维修从同一1000贡献分中分配50");
+        if(v.start())card(h,20,Material.LIME_DYE,"开始报名",x->nativeCommand(x,"wq activities defense start"));
+        if(v.join())card(h,21,Material.LIME_DYE,"加入报名",x->nativeCommand(x,"wq activities defense join"));
+        if(v.repair())card(h,23,Material.IRON_INGOT,"紧急维修",x->nativeCommand(x,"wq activities defense repair"),"在核心范围连续3秒，受伤或离场中断");
+        if(v.leave())card(h,24,Material.BARRIER,"退出守备",x->nativeCommand(x,"wq activities defense leave"));
+        card(h,40,Material.CHEST,"活动奖励",x->nativeCommand(x,"menu rewards"),"完成后在联络员附近领取");
+        card(h,45,Material.ARROW,"返回活动",x->nativeCommand(x,"menu events"));card(h,49,Material.PAPER,"刷新",this::workshopDefense);homeAt(h,53);display(p,h);
+    }
     void activity(Player p,String id){
         var opt=plugin.dashboardActivity(p,id);if(opt.isEmpty()){nativeCommand(p,"menu events");return;}var a=opt.get();
         View h=new View(p,a.title());card(h,4,Material.CLOCK,a.title(),null,ActionDashboard.activityCategory(a)+" · "+ActionDashboard.activityStatus(a),ActionDashboard.activityClock(a,System.currentTimeMillis()),"领奖截止 "+NativeQuestViews.at(a.end()+ExpansionLedger.GRACE),ActionDashboard.activityPersonalHint(a));
@@ -424,7 +451,8 @@ final class ChapterHandbook implements Listener {
             card(h,15,Material.COMPASS,"前往目标",place==null?null:x->{var fresh=plugin.dashboardActivity(x,id);if(!plugin.inResourceWorld(x)&&fresh.isPresent()&&TaskPlaces.activity(plugin,fresh.get()).contains(place))place.navigate(x);else activity(x,id);},a.navigationHint(),place==null?"方向仅供指引，不会传送":place.text(),place==null?"":"点击设置普通指南针方向");
         }
         int j=0;for(var g:a.goals())if(j<18){
-            boolean active=a.open()&&!a.complete()&&!g.done();
+            var prepared=PreparedScenePolicy.of(a);
+            boolean active=prepared!=null?prepared.actionable(a,g):a.open()&&!a.complete()&&!g.done()&&(!WirelessRescuePolicy.isView(a)||g.id().equals(WirelessRescuePolicy.SIGNAL)||g.id().equals(WirelessRescuePolicy.COMBAT)&&a.goals().get(0).done()||g.id().equals(WirelessRescuePolicy.EVAC)&&a.goals().stream().filter(x->!x.id().equals(WirelessRescuePolicy.EVAC)).allMatch(Expansion.GoalView::done));
             Consumer<Player> action=null;
             if(!plugin.inResourceWorld(p)&&ActionDashboard.activityDonateActionable(a,g))action=x->activityDonation(x,id,g);
             else if(!plugin.inResourceWorld(p)&&active&&Set.of("visit","research","action","combat").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
@@ -438,7 +466,7 @@ final class ChapterHandbook implements Listener {
         var current=fresh==null?null:fresh.goals().stream().filter(g->g.id().equals(goal.id())).findFirst().orElse(null);
         if(current==null||!ActionDashboard.activityDonateActionable(fresh,current)){activity(p,id);return;}
         View h=new View(p,"活动提交");int left=current.target()-current.count();
-        card(h,4,Material.CHEST,current.label(),null,"剩余 "+left,"到补给站提交，按实际背包及剩余需求");
+        card(h,4,Material.CHEST,current.label(),null,"剩余 "+left,!PreparedScenePolicy.localDonation(fresh).isBlank()?ActivityTracking.visitLabel(PreparedScenePolicy.localDonation(fresh))+"8格内提交，按实际背包及剩余需求":"到联络员附近提交，按实际背包及剩余需求");
         String goalId=current.id();int j=0;for(int n:new int[]{1,4,16,64})if(n<left)card(h,11+j++,Material.CHEST,"确认提交最多 "+n,x->nativeCommand(x,"wq activities donate "+id+" "+goalId+" "+n));
         if(left>0)card(h,22,Material.CHEST,"确认提交剩余需求",x->nativeCommand(x,"wq activities donate "+id+" "+goalId+" "+left));
         card(h,45,Material.ARROW,"取消",x->activity(x,id));display(p,h);
@@ -490,7 +518,7 @@ final class ChapterHandbook implements Listener {
         card(h,0,Material.RED_BED,"返回个人营地",x->nativeCommand(x,"home"),"遵守原有冷却和维度规则");
         feature(h,p,1,Material.OAK_FENCE,"claim_warps");feature(h,p,2,Material.MAP,"claim_public");feature(h,p,6,Material.ENDER_EYE,"claim_unstuck");
         card(h,7,Material.COMPASS,"坐标券",x->nativeCommand(x,"wq travel"),"坐标需要自由输入，成功才扣券");
-        card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"联络员附近免费进入；地图定期重置");
+        card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"联络员或本人营地附近免费进入；地图定期重置");
         card(h,8,Material.SADDLE,"坐骑厩",x->nativeCommand(x,"ns storage"));
         var peers=Bukkit.getOnlinePlayers().stream().filter(x->!x.getUniqueId().equals(p.getUniqueId())).toList();
         var routes=plugin.dashboardRoutes(p);

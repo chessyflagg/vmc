@@ -100,7 +100,7 @@ function watch(){clearInterval(timer);if(!document.hidden){refresh();timer=setIn
 })();
 
 (()=>{"use strict";
-const $=id=>document.getElementById(id),by=(root,selector)=>[...root.querySelectorAll(selector)],days=["周一","周二","周三","周四","周五","周六","周日"],eras=["失联·火种","重建·工坊","工业·远征","反攻·黎明"],cats={weekly:"世界周常",festival:"节日活动",expedition:"区域远征",incident:"突发事件"};
+const $=id=>document.getElementById(id),by=(root,selector)=>[...root.querySelectorAll(selector)],days=["周一","周二","周三","周四","周五","周六","周日"],eras=["失联·火种","重建·工坊","工业·远征","反攻·黎明"],cats={weekly:"世界周常",festival:"节日活动",expedition:"区域远征",incident:"突发事件",defense:"据点防守",boss:"首领挑战"};
 const nowWeek=()=>{const s=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"Asia/Shanghai"}).format(new Date());return ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(s)+1};
 let shownDay=0;
 function refreshToday(){

@@ -32,6 +32,10 @@ final class ActivityTracking {
         if(a[0]==36&&a[2]==36)return "旧信号站";
         if(a[0]==13&&a[2]==12)return "联络员附近";
         if(a[0]==544&&a[2]==-1168)return "冰原调查点";
+        if(a[0]==-53&&a[2]==34)return "西部复兴工坊";
+        if(a[0]==-168&&a[2]==-172)return "北部矿区前哨";
+        if(a[0]==-174&&a[2]==-176)return "北部样本点";
+        if(a[0]==190&&a[2]==158)return "东南应急哨站";
         return "任务调查点";
     }
     static String visitLocation(String pos){
@@ -91,8 +95,9 @@ final class ActivityTracking {
                 if(!p.getWorld().isChunkLoaded(x>>4,z>>4)||query.getRegionAt(loc).filter(rr->rr.id().equals(r.id())&&publicReady(rr,world)).isEmpty())return "已到"+r.title()+"附近，寻找旅人";
                 return describe("旅人所在区域",loc.getX(),loc.getZ(),here.getX(),here.getZ());
             }
-            if(goal.type().equals("donate"))return describe("联络员附近",13,12,here.getX(),here.getZ());
-            String pos=Set.of("visit","action","combat").contains(goal.type())?goal.arg():goal.type().equals("kill")&&goal.arg().endsWith("_local")?c.goals().stream().filter(g->g.type().equals("visit")&&!finalCheckpoint(c,g)).map(ExpansionLedger.Goal::arg).findFirst().orElse(""):"";
+            String donationSite=PreparedScenePolicy.localDonation(c);
+            if(goal.type().equals("donate")&&donationSite.isBlank())return describe("联络员附近",13,12,here.getX(),here.getZ());
+            String pos=goal.type().equals("donate")?donationSite:Set.of("visit","action","combat").contains(goal.type())?goal.arg():goal.type().equals("kill")&&goal.arg().endsWith("_local")?c.goals().stream().filter(g->g.type().equals("visit")&&!finalCheckpoint(c,g)).map(ExpansionLedger.Goal::arg).findFirst().orElse(""):"";
             if(pos.isBlank())return "";
             if(query==null||!query.isBusinessAvailable())return "公共区域状态暂不可用";
             int[] a=Expansion.position(pos);var loc=new Location(p.getWorld(),a[0]+.5,a[1],a[2]+.5);

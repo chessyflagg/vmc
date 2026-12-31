@@ -85,3 +85,35 @@ incidents:
       clue: {type: action, arg: "36,72,36,8", target: 1}
       intercept: {type: combat, arg: "36,72,36,12", target: 1000}
       recover: {type: action, arg: "36,72,36,8", target: 1}
+  wireless_rescue:
+    title: "无线电求救 · 紧急救援行动"
+    era: 0
+    reward: BREAD
+    amount: 5
+    goals:
+      rescue_signal: {type: action, arg: "36,72,36,8", target: 1}
+      rescue_battle: {type: combat, arg: "36,72,36,12", target: 1000}
+      rescue_food: {type: donate, arg: BAKED_POTATO, target: 8}
+      rescue_medicine: {type: donate, arg: GLASS_BOTTLE, target: 4}
+      rescue_evac: {type: action, arg: "36,72,36,8", target: 1}
+  blackout_stabilization:
+    title: "电网故障 · 紧急稳压"
+    era: 1
+    reward: COAL
+    amount: 6
+    goals:
+      grid_inspect: {type: action, arg: "-53,76,34,8", target: 1}
+      grid_wire: {type: donate, arg: REDSTONE, target: 6}
+      grid_copper: {type: donate, arg: COPPER_INGOT, target: 4}
+      grid_defend: {type: combat, arg: "-53,76,34,12", target: 1000}
+      grid_calibrate: {type: action, arg: "-53,76,34,8", target: 1}
+  frost_sample:
+    title: "北境告警 · 冻尸样本"
+    era: 2
+    reward: GOLDEN_CARROT
+    amount: 6
+    goals:
+      frost_inspect: {type: action, arg: "-168,107,-172,4", target: 1}
+      frost_fuel: {type: donate, arg: COAL, target: 12}
+      frost_battle: {type: combat, arg: "-168,107,-172,12", target: 1000}
+      frost_sample: {type: action, arg: "-174,107,-176,3", target: 1}

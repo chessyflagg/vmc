@@ -39,11 +39,13 @@ final class ResourceWorldService implements Listener,AutoCloseable {
  static final Gson GSON=new GsonBuilder().setPrettyPrinting().create();
  final JavaPlugin plugin;final BooleanSupplier chapter;final Predicate<Player> actor;
  final String mainName;final Path root,manifest,marker,request,result,combatLogouts;
- final NamespacedKey playerEpoch;
+ final NamespacedKey playerEpoch,returnKey;
+ final Path peacefulLogouts;
  final Map<UUID,Location> permit=new HashMap<>();
  record Pending(Location start,BukkitTask task){}
  final Map<UUID,Pending> pending=new HashMap<>();
  private final Map<UUID,Long> combatLogoutEpoch=new ConcurrentHashMap<>();
+ private final Map<UUID,Long> peacefulLogoutEpoch=new ConcurrentHashMap<>();
  private final Map<UUID,Long> rejoinUntil=new HashMap<>();
  final boolean enabled;final int radius,days;
  private volatile State state=State.initial();
@@ -64,6 +66,8 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   marker=root.resolve(".vmc-offsite.json");request=root.resolve(".maintenance/resource-world-maintenance.request.json");
   result=root.resolve(".maintenance/resource-world-maintenance-result.json");playerEpoch=new NamespacedKey(p,"resource_world_epoch");
   combatLogouts=p.getDataFolder().toPath().resolve("resource-combat-reconnect.json");
+  peacefulLogouts=p.getDataFolder().toPath().resolve("resource-peaceful-reconnect.json");
+  returnKey=new NamespacedKey(p,"resource_return_v1");
   enabled=p.getConfig().getBoolean("resource-world.enabled",false);
   radius=p.getConfig().getInt("resource-world.radius",1500);days=p.getConfig().getInt("resource-world.reset-days",14);
   if(radius<256||radius>3000||days<7||days>90)throw new IllegalArgumentException("resource radius/days out of range");
@@ -73,6 +77,12 @@ final class ResourceWorldService implements Listener,AutoCloseable {
    if(Files.isRegularFile(combatLogouts)){
     var saved=JsonParser.parseString(Files.readString(combatLogouts)).getAsJsonObject();
     for(var e:saved.entrySet())if(e.getValue().getAsLong()==state.epoch())combatLogoutEpoch.put(UUID.fromString(e.getKey()),e.getValue().getAsLong());
+   }
+   if(Files.isRegularFile(peacefulLogouts)){
+    try{
+     var saved=JsonParser.parseString(Files.readString(peacefulLogouts)).getAsJsonObject();
+     for(var e:saved.entrySet())if(e.getValue().getAsLong()==state.epoch())peacefulLogoutEpoch.put(UUID.fromString(e.getKey()),e.getValue().getAsLong());
+    }catch(RuntimeException|IOException e){plugin.getLogger().warning("RESOURCE_PEACEFUL_RECONNECT_READ_FAILED");}
    }
    if(Files.exists(marker)){
     JsonObject m=JsonParser.parseString(Files.readString(marker)).getAsJsonObject();
@@ -129,7 +139,7 @@ final class ResourceWorldService implements Listener,AutoCloseable {
    if(!eligible||!auto()||!s.state().equals("OPEN")||s.epoch()==0)return;
    long left=s.next_reset_at()-Instant.now().getEpochSecond();
    if(left<=0){persist(s.set("CLOSING",true,true,true,true,"等待全服空闲"));
-    Bukkit.broadcast(Component.text("资源世界维护时间已到，停止进入；请 /wq resource return 返回营地。"));}
+    Bukkit.broadcast(Component.text("资源世界维护时间已到，停止进入；请 /wq resource return 返回主世界。"));}
    else if(left<=600&&!s.warned_ten()){persist(s.set("OPEN",true,true,true,true,"10分钟提醒"));
     Bukkit.broadcast(Component.text("资源世界约10分钟后停止进入，请取回物资。"));}
    else if(left<=86400&&!s.warned_day()){persist(s.set("OPEN",true,true,true,false,"24小时提醒"));
@@ -195,12 +205,66 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   String op=a.length<2?"status":a[1].toLowerCase(Locale.ROOT);
   if("maintain".equals(op)){if(s instanceof ConsoleCommandSender&&a.length==3)maintain(a[2]);else s.sendMessage("仅宿主维护脚本可调用。");return true;}
   if(!(s instanceof Player p)||!p.isOnline()){s.sendMessage("资源世界："+menuStatus());return true;}
-  if("status".equals(op)&&a.length<=2)status(p);else if("enter".equals(op)&&a.length==2)enter(p);else if("return".equals(op)&&a.length==2)returnCamp(p);else if("navigate".equals(op)&&a.length==2)navigate(p);
-  else p.sendMessage("用法：/wq resource [enter|return|navigate]");return true;
+  if("status".equals(op)&&a.length<=2)status(p);else if("enter".equals(op)&&a.length==2)enter(p);else if("return".equals(op)&&a.length==2)returnCamp(p,false);else if("return-contact".equals(op)&&a.length==2)returnCamp(p,true);else if("navigate".equals(op)&&a.length==2)navigate(p);
+  else p.sendMessage("用法：/wq resource [enter|return|return-contact|navigate]");return true;
  }
  private Component button(String text,String cmd){return Component.text("["+text+"]",net.kyori.adventure.text.format.NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand(cmd));}
  private String campCoords(){Location c=camp;return c==null?"联络员附近":String.format(Locale.ROOT,"联络员附近（%d, %d, %d）",c.getBlockX(),c.getBlockY(),c.getBlockZ());}
  private boolean nearCamp(Player p){Location c=camp;return c!=null&&p.getWorld()==c.getWorld()&&p.getLocation().distanceSquared(c)<=32*32;}
+ // Use the existing registered camp, not an arbitrary coordinate or other player's claim.
+ private boolean owned(Player p,Location l){
+  try{var api=org.ayosynk.landClaimPlugin.api.LandClaimAPI.getInstance();if(api==null||l==null)return false;
+   var claim=api.getClaimAt(l);
+   return claim!=null&&api.isOwner(claim,p.getUniqueId())&&!claim.isBanned(p.getUniqueId());
+  }catch(RuntimeException|LinkageError e){return false;}
+ }
+ private boolean nearPersonalCamp(Player p){
+  try{
+   if(p.getWorld()!=main()||!p.hasPermission("wasteland.camp"))return false;
+   var guard=Bukkit.getPluginManager().getPlugin("WastelandTPGuard");
+   if(guard==null||!guard.isEnabled())return false;
+   var raw=p.getPersistentDataContainer().get(new NamespacedKey(guard,"camp_v1"),PersistentDataType.STRING);
+   if(raw==null)return false;String[] a=raw.split("\\|",-1);
+   if(a.length!=9||!"v1".equals(a[0])||!p.getWorld().getUID().equals(UUID.fromString(a[1])))return false;
+   double x=Double.parseDouble(a[2]),y=Double.parseDouble(a[3]),z=Double.parseDouble(a[4]);
+   if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z))return false;
+   Location home=new Location(p.getWorld(),x,y,z);
+   return home.distanceSquared(p.getLocation())<=32*32&&owned(p,home)&&owned(p,p.getLocation());
+  }catch(RuntimeException|LinkageError e){return false;}
+ }
+ private boolean entryOrigin(Player p){return nearCamp(p)||nearPersonalCamp(p);}
+ record ReturnPoint(long epoch,String world,double x,double y,double z,float yaw,boolean own){}
+ private void recordOrigin(Player p,Location origin){
+  Location l=origin.clone();l.setX(l.getBlockX()+.5);l.setZ(l.getBlockZ()+.5);
+  if(!safeAt(l)){p.getPersistentDataContainer().remove(returnKey);return;}
+  ReturnPoint r=new ReturnPoint(state.epoch(),l.getWorld().getUID().toString(),l.getX(),l.getY(),l.getZ(),l.getYaw(),!nearCamp(p)||owned(p,l));
+  p.getPersistentDataContainer().set(returnKey,PersistentDataType.STRING,GSON.toJson(r));
+ }
+ private ReturnPoint savedOrigin(Player p){
+  try{String raw=p.getPersistentDataContainer().get(returnKey,PersistentDataType.STRING);
+   if(raw==null)return null;ReturnPoint r=GSON.fromJson(raw,ReturnPoint.class);
+   World m=main();if(r==null||m==null||r.epoch()!=state.epoch()||!m.getUID().toString().equals(r.world())
+    ||!Double.isFinite(r.x())||!Double.isFinite(r.y())||!Double.isFinite(r.z())||!Float.isFinite(r.yaw()))return null;
+   return r;
+  }catch(RuntimeException e){return null;}
+ }
+ private Location originLocation(Player p){
+  ReturnPoint r=savedOrigin(p);if(r==null)return null;
+  Location l=new Location(main(),r.x(),r.y(),r.z(),r.yaw(),0);
+  try{
+   var api=org.ayosynk.landClaimPlugin.api.LandClaimAPI.getInstance();if(api==null||!l.getWorld().getWorldBorder().isInside(l))return null;
+   var claim=api.getClaimAt(l);
+   if(r.own()? !owned(p,l): claim!=null&&!owned(p,l))return null;
+   return l;
+  }catch(RuntimeException|LinkageError e){return null;}
+ }
+ private boolean tpaIdle(Player p){
+  try{var raw=Bukkit.getPluginManager().getPlugin("TPHandler");
+   if(raw==null||!raw.isEnabled())return true;
+   if(!(raw instanceof pt.henrique.tphandler.TPHandler tp))return false;
+   return !tp.getTpaManager().hasActiveSession(p.getUniqueId())&&!tp.getTeleportManager().hasActiveWarmup(p.getUniqueId());
+  }catch(RuntimeException|LinkageError e){return false;}
+ }
  private long combatRemaining(Player p){long external=CouponCombatGate.remainingSeconds(p.getUniqueId());if(external<0)return -1;
   Long until=rejoinUntil.get(p.getUniqueId());long own=until==null?0:Math.max(0,(until-System.nanoTime()+TimeUnit.SECONDS.toNanos(1)-1)/TimeUnit.SECONDS.toNanos(1));
   if(own==0)rejoinUntil.remove(p.getUniqueId());return Math.max(external,own);}
@@ -208,42 +272,78 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   p.sendMessage(Component.text("资源世界 · "+menuStatus()));
   p.sendMessage("采矿与探索；有僵尸，地图定期重置，不能建立永久领地或科技设施。");
   if(isResourcePlayer(p)){
-   p.sendMessage(button("返回联络员附近","/wq resource return").append(Component.text(" · 免费，等待5秒")));
+   p.sendMessage(button("返回出发地点","/wq resource return").append(Component.space()).append(button("返回联络员","/wq resource return-contact")).append(Component.text(" · 免费，等待5秒")));
    p.sendMessage(button("世界进度","/menu world").append(Component.space()).append(button("个人任务","/menu tasks")).append(Component.space()).append(button("今日委托","/menu today")).append(Component.space()).append(button("活动","/menu events")));
-   p.sendMessage(button("科技指南","/menu tech").append(Component.space()).append(button("反馈与帮助","/menu info")).append(Component.text("；任务提交与领奖请返回主世界。")));
+   p.sendMessage(button("科技指南","/menu tech").append(Component.space()).append(button("反馈与帮助","/menu info")).append(Component.text("；日常委托的普通采集与战斗目标可累计，交接与领奖请返回主世界。")));
   }else if(available()){
-   p.sendMessage("入口："+campCoords()+"，32格内可免费进入。");
-   if(nearCamp(p))p.sendMessage(button("进入资源世界","/wq resource enter"));else p.sendMessage(button("指南针指向联络员","/wq resource navigate"));
+   p.sendMessage("入口："+campCoords()+"，或本人已登记营地附近且位于自己领地内，可免费进入。");
+   if(entryOrigin(p))p.sendMessage(button("进入资源世界","/wq resource enter"));else p.sendMessage(button("指南针指向联络员","/wq resource navigate"));
   }
  }
  private void navigate(Player p){Location c=camp;if(c==null||p.getWorld()!=c.getWorld()){p.sendMessage("请先返回主世界；入口在"+campCoords()+"。");return;}p.setCompassTarget(c.clone());p.sendMessage("指南针已指向"+campCoords()+"；到达32格内即可进入。");}
  private boolean ready(Player p){return p.isOnline()&&!p.isDead()&&p.getGameMode()==GameMode.SURVIVAL&&!p.isInsideVehicle()
-   &&p.getPassengers().isEmpty()&&!p.isGliding()&&combatRemaining(p)==0;}
- private void explainReady(Player p){long left=combatRemaining(p);if(left>0)p.sendMessage("战斗冷却还剩 "+left+" 秒。");else if(left<0)p.sendMessage("传送安全检查暂不可用，请稍后重试。");else p.sendMessage("请使用生存模式，离开载具及滑翔状态后重试。");}
+   &&p.getPassengers().isEmpty()&&!p.isGliding()&&combatRemaining(p)==0&&tpaIdle(p);}
+ private void explainReady(Player p){long left=combatRemaining(p);if(left>0)p.sendMessage("战斗冷却还剩 "+left+" 秒。");else if(left<0)p.sendMessage("传送安全检查暂不可用，请稍后重试。");else p.sendMessage("请使用生存模式，离开载具、滑翔状态并结束其他传送后重试。");}
  private void enter(Player p){
   if(!available()||!actor.test(p)){p.sendMessage("资源世界尚不可进入。");return;}
-  if(!nearCamp(p)){p.sendMessage("请到"+campCoords()+"的32格范围内。");if(p.getWorld()==main())p.sendMessage(button("指南针导航","/wq resource navigate"));return;}
-  if(!ready(p)){explainReady(p);return;}warp(p,true);
+  if(!entryOrigin(p)){p.sendMessage("请到"+campCoords()+"的32格范围内，或本人已登记营地附近的自有领地。");if(p.getWorld()==main())p.sendMessage(button("指南针导航","/wq resource navigate"));return;}
+  if(!ready(p)){explainReady(p);return;}warp(p,true,false);
  }
- private void returnCamp(Player p){
+ private void returnCamp(Player p,boolean contact){
   if(!isResourcePlayer(p)){p.sendMessage("你不在资源世界。");return;}
-  if(!ready(p)){explainReady(p);return;}warp(p,false);
+  if(!ready(p)){explainReady(p);return;}warp(p,false,contact);
  }
  private void cancelPending(Player p,String why){Pending t=pending.remove(p.getUniqueId());if(t!=null){t.task().cancel();if(p.isOnline())p.sendMessage("传送已取消："+why+"。");}}
  private static boolean withinWarmup(Location a,Location b){return a!=null&&b!=null&&a.getWorld()!=null&&a.getWorld()==b.getWorld()&&a.distanceSquared(b)<=.09;}
- private void warp(Player p,boolean enter){
+ private void warp(Player p,boolean enter,boolean contact){
   UUID id=p.getUniqueId();if(pending.containsKey(id)){p.sendMessage("已有传送等待。");return;}
   Location origin=p.getLocation().clone();p.sendMessage("5秒后传送，可转动视角；请保持原地并脱离战斗。");
   BukkitTask task=Bukkit.getScheduler().runTaskLater(plugin,()->{
-   pending.remove(id);
-   if(!ready(p)||!withinWarmup(origin,p.getLocation())){p.sendMessage("已取消传送。");return;}
-   Location dest=enter?entry:camp;if(dest!=null&&!safeAt(dest))dest=safeNear(dest,true);if((enter&&(!available()||!actor.test(p)||!nearCamp(p)))||(!enter&&!isResourcePlayer(p))||!safeAt(dest)){p.sendMessage("目标暂不可用。");return;}
-   if(enter)p.getPersistentDataContainer().set(playerEpoch,PersistentDataType.LONG,state.epoch());
-   permit.put(id,dest.clone());try{boolean ok=p.teleport(dest,PlayerTeleportEvent.TeleportCause.PLUGIN);
-    if(ok){if(!enter)p.getPersistentDataContainer().remove(playerEpoch);p.sendMessage(enter?"已进入资源世界。手册和 /wq resource return 可返回联络员附近。":"已返回联络员附近。");}
-    else p.sendMessage("传送未完成。");
-   }finally{permit.remove(id);}
+   Pending q=pending.get(id);
+   if(q==null)return;
+   if(!validWarp(p,q,enter)){cancelPending(p,"条件已变化");return;}
+   Location target=enter?entry:contact?camp:originLocation(p);
+   if(target==null)target=enter?null:camp;
+   if(target==null||target.getWorld()==null){cancelPending(p,"目标暂不可用");return;}
+   final Location requested=target;
+   if(!requested.getWorld().isChunkLoaded(requested.getBlockX()>>4,requested.getBlockZ()>>4)){
+    try{requested.getWorld().getChunkAtAsync(requested,false).whenComplete((chunk,error)->Bukkit.getScheduler().runTask(plugin,()->{
+     if(pending.get(id)!=q)return;
+     finishWarp(p,q,enter,contact,error==null&&chunk!=null?requested:null);
+    }));}catch(RuntimeException ex){finishWarp(p,q,enter,contact,null);}
+   }else finishWarp(p,q,enter,contact,requested);
   },100);pending.put(id,new Pending(origin,task));
+ }
+ private boolean validWarp(Player p,Pending q,boolean enter){
+  return ready(p)&&withinWarmup(q.start(),p.getLocation())&&(enter?available()&&actor.test(p)&&entryOrigin(p):isResourcePlayer(p));
+ }
+ private void finishWarp(Player p,Pending q,boolean enter,boolean contact,Location requested){
+  UUID id=p.getUniqueId();if(pending.get(id)!=q)return;
+  if(!validWarp(p,q,enter)){cancelPending(p,"条件已变化");return;}
+  Location dest;
+  if(enter){dest=entry;if(!safeAt(dest)&&dest!=null)dest=safeNear(dest,true);}
+  else{
+   Location current=contact?null:originLocation(p);
+   dest=current!=null&&requested!=null&&current.equals(requested)&&safeAt(current)?current:camp;
+   if(!safeAt(dest)&&dest!=null)dest=safeNear(dest,true);
+  }
+  if(!safeAt(dest)){cancelPending(p,"目标暂不可用");return;}
+  pending.remove(id,q);
+  String old=p.getPersistentDataContainer().get(returnKey,PersistentDataType.STRING);
+  if(enter)recordOrigin(p,q.start());
+  permit.put(id,dest.clone());
+  try{
+   boolean ok=p.teleport(dest,PlayerTeleportEvent.TeleportCause.PLUGIN);
+   if(ok){
+    if(enter)p.getPersistentDataContainer().set(playerEpoch,PersistentDataType.LONG,state.epoch());
+    else {p.getPersistentDataContainer().remove(playerEpoch);p.getPersistentDataContainer().remove(returnKey);}
+    try{p.saveData();}catch(RuntimeException ex){plugin.getLogger().warning("RESOURCE_PLAYER_SAVE_FAILED");}
+    p.sendMessage(enter?"已进入资源世界。打开手册即可返回出发地点或联络员。":dest.equals(camp)?"已返回联络员附近。":"已返回出发地点。");
+   }else{
+    if(enter){if(old==null)p.getPersistentDataContainer().remove(returnKey);else p.getPersistentDataContainer().set(returnKey,PersistentDataType.STRING,old);}
+    p.sendMessage("传送未完成。");
+   }
+  }finally{permit.remove(id);}
  }
  @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
  public void move(PlayerMoveEvent e){Pending q=pending.get(e.getPlayer().getUniqueId());Location to=e.getTo();if(q!=null&&!withinWarmup(q.start(),to))cancelPending(e.getPlayer(),"移动");}
@@ -275,6 +375,7 @@ final class ResourceWorldService implements Listener,AutoCloseable {
  @EventHandler(priority=EventPriority.HIGHEST)
  public void respawn(PlayerRespawnEvent e){
   if(isResourcePlayer(e.getPlayer())||isResource(e.getRespawnLocation().getWorld())){
+   e.getPlayer().getPersistentDataContainer().remove(returnKey);e.getPlayer().getPersistentDataContainer().remove(playerEpoch);
    Location c=camp;if(c!=null)e.setRespawnLocation(c.clone());
   }
  }
@@ -284,18 +385,31 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   if(!isResource(e.getSpawnLocation().getWorld()))return;
   State snapshot=state;UUID id=e.getConnection().getProfile().getId();
   if(id!=null&&resumeCombat(combatLogoutEpoch.get(id),snapshot.epoch(),snapshot.state(),entry!=null&&enabled&&!rebuild))return;
+  if(id!=null&&resumePeaceful(peacefulLogoutEpoch.get(id),snapshot.epoch(),snapshot.state(),entry!=null&&enabled&&!rebuild))return;
   Location c=camp;if(c!=null)e.setSpawnLocation(c.clone());
   else e.getConnection().disconnect(Component.text("资源世界关闭，联络员附近的安全点待检查，请稍后再试。"));
  }
+ static boolean resumePeaceful(Long savedEpoch,long liveEpoch,String liveState,boolean safeWorld){return savedEpoch!=null&&savedEpoch==liveEpoch&&safeWorld&&"OPEN".equals(liveState);}
+ private void persistPeacefulLogouts(){try{atomic(peacefulLogouts,peacefulLogoutEpoch);}catch(IOException e){plugin.getLogger().warning("RESOURCE_PEACEFUL_RECONNECT_WRITE_FAILED");}}
  private void persistCombatLogouts(){try{atomic(combatLogouts,combatLogoutEpoch);}catch(IOException e){plugin.getLogger().warning("RESOURCE_COMBAT_RECONNECT_WRITE_FAILED");}}
  @EventHandler(priority=EventPriority.MONITOR)
- public void join(PlayerJoinEvent e){Player p=e.getPlayer();Long old=combatLogoutEpoch.remove(p.getUniqueId());if(old!=null){
+ public void join(PlayerJoinEvent e){Player p=e.getPlayer();Long peaceful=peacefulLogoutEpoch.remove(p.getUniqueId());
+  if(peaceful!=null){persistPeacefulLogouts();if(isResourcePlayer(p))p.sendMessage("资源世界未重置，已继续上次探索。");}
+  if(!isResourcePlayer(p)){
+   Long visited=p.getPersistentDataContainer().get(playerEpoch,PersistentDataType.LONG);
+   if(visited!=null&&safeAt(camp))p.teleport(camp,PlayerTeleportEvent.TeleportCause.PLUGIN);
+   p.getPersistentDataContainer().remove(returnKey);p.getPersistentDataContainer().remove(playerEpoch);
+  }
+  Long old=combatLogoutEpoch.remove(p.getUniqueId());if(old!=null){
    if(isResourcePlayer(p)&&old==state.epoch()){rejoinUntil.put(p.getUniqueId(),System.nanoTime()+TimeUnit.SECONDS.toNanos(10));p.sendMessage("战斗中断线，已回到原位置；10秒后可尝试返回联络员附近。");}
    persistCombatLogouts();
   }}
  @EventHandler(priority=EventPriority.MONITOR)
  public void quit(PlayerQuitEvent e){Player p=e.getPlayer();UUID id=p.getUniqueId();Pending t=pending.remove(id);if(t!=null)t.task().cancel();
-  if(isResourcePlayer(p)&&combatRemaining(p)!=0){combatLogoutEpoch.put(id,state.epoch());persistCombatLogouts();}
+  if(isResourcePlayer(p)){
+   if(combatRemaining(p)!=0){if(peacefulLogoutEpoch.remove(id)!=null)persistPeacefulLogouts();combatLogoutEpoch.put(id,state.epoch());persistCombatLogouts();}
+   else {peacefulLogoutEpoch.put(id,state.epoch());persistPeacefulLogouts();}
+  }
   rejoinUntil.remove(id);
  }
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
@@ -303,7 +417,7 @@ final class ResourceWorldService implements Listener,AutoCloseable {
   if(!isResourcePlayer(e.getPlayer()))return;
   String r=e.getMessage().substring(1).trim().toLowerCase(Locale.ROOT).split("\\s+",2)[0];
   if(r.contains(":"))r=r.substring(r.indexOf(':')+1);
-  if(Set.of("sethome","delhome","camp","claim","landclaim","setwarp","warp","tpa","tpaccept","tpahere","home","mv","mvtp","ns","noblesteeds","pets").contains(r)){
+  if(Set.of("sethome","delhome","camp","claim","landclaim","setwarp","warp","home","mv","mvtp","ns","noblesteeds","pets").contains(r)){
    e.setCancelled(true);e.getPlayer().sendMessage("资源世界不支持该操作，请使用 /wq resource return 返回联络员附近。");
   }
  }

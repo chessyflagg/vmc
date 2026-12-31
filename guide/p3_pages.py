@@ -532,17 +532,23 @@ def chapter_reward_detail(c,plan,mr,tm):
     s+=disclosure('纪念、收藏与章节成果',collections)
     return s
 
-def collectible_gallery(manifest,demo=False):
+def collectible_gallery(manifest,demo=False,availability=None):
     if not manifest:return ''
     rows=manifest['samples']
     # All names/IDs come from the asset manifest, not a second reward table.
-    body='<p>收藏品外观是可选的，不改变已获奖励、资格或游戏数值。普通钟和指南针保留原版指示；纪念款的图案固定，适合背包或展示框陈列。</p><ul>'+''.join(f'<li><strong>{E(r["name"])}</strong> · {E(r["description"])}</li>' for r in rows)+'</ul>'
+    availability=availability or {}
+    body='<p>收藏外观是可选的，不改变奖励资格或游戏数值。普通钟和指南针保留原版指示；运输线调查罗盘也保留真实动态指针。其他纪念纹理为固定图案，适合背包或展示框陈列。</p><ul>'
+    for r in rows:
+        source=' · 来源：'+E(r['source_label']) if r.get('source_label') else ''
+        status=' · '+('已启用（按活动条件领取）' if availability.get(r['scene']) else '暂未开放') if r.get('scene') else ''
+        body+=f'<li><strong>{E(r["name"])}</strong> · {E(r["description"])}{source}{status}</li>'
+    body+='</ul>'
     if demo:body+='<p class="small">源码演示不附资源包。正式服另行提供已校验的版本。</p>'
     else:
-        body+=f'<p><a class="action-link primary-action" href="/guide/assets/collectibles/{E(manifest["filename"])}">下载收藏品资源包（可选）</a> · {manifest["zip_bytes"]/1024:.1f} KiB</p><p>把 ZIP 原样放入客户端 resourcepacks 目录，游戏设置 → 资源包 → 启用即可。不安装也能正常游玩。</p><details><summary>查看实际纹理预览</summary><img loading="lazy" width="1260" height="1190" src="/guide/assets/collectibles/{E(manifest["preview"]["filename"])}" alt="七件废土主题原创收藏品" style="max-width:100%;height:auto"></details>'
+        body+=f'<p><a class="action-link primary-action" href="/guide/assets/collectibles/{E(manifest["filename"])}">下载收藏品资源包（可选）</a> · {manifest["zip_bytes"]/1024:.1f} KiB</p><p>把 ZIP 原样放入客户端 resourcepacks 目录，游戏设置 → 资源包 → 启用即可。不安装也能正常游玩。</p><details><summary>查看实际纹理预览</summary><img loading="lazy" width="{int(manifest["preview"].get("width",1260))}" height="{int(manifest["preview"].get("height",1190))}" src="/guide/assets/collectibles/{E(manifest["preview"]["filename"])}" alt="{len(rows)}件废土主题原创收藏品" style="max-width:100%;height:auto"></details>'
     return '<section class="section" id="collectible-art"><h2>收藏品外观资源包</h2>'+body+'</section>'
 
-def rewards_page(plan,demo=False,collectibles=None):
+def rewards_page(plan,demo=False,collectibles=None,collection_availability=None):
     from game_pages import ERAS,disclosure
     mr=mount_rewards(plan)
     tm=task_bottles(plan)
@@ -567,7 +573,7 @@ def rewards_page(plan,demo=False,collectibles=None):
     s+='</section>'
     for label,content in [('时代排名与限定坐骑',rank_mount_bonus(mr)),('坐骑奖励与使用',mount_rules(mr)),('主题外观',skin_gallery(plan,demo=demo))]:
         if content:s+=disclosure(label,content)
-    if collectibles:s+=disclosure('主题藏品与可选材质',collectible_gallery(collectibles,demo=demo))
+    if collectibles:s+=disclosure('主题藏品与可选材质',collectible_gallery(collectibles,demo=demo,availability=collection_availability))
     if not mr or not mr.get('rankMounts'):s+='<p id="rank-mounts">时代坐骑尚未启用。</p>'
     if not mr or not mr.get('mounts'):s+='<p id="mount-rules">章节坐骑尚未启用。</p>'
     if not plan.get('skinGallery'):s+='<p id="appearance">主题皮肤尚未启用。</p>'
@@ -603,7 +609,7 @@ def travel_page(d=None):
     extra=""
     if resource:
         intro=intro.replace('<a href="#travel">权益券</a>','<a href="#resource-world">资源世界</a><a href="#travel">权益券</a>',1)
-        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；在联络员附近32格内输入 <code>/wq resource enter</code> 免费进入；距离较远可用 <code>/wq resource navigate</code> 设置指南针方向。传送等待5秒，可转动视角；离开原位置或战斗会取消。</p></article><article><h3>返回联络员附近</h3><p><code>/wq resource return</code> 免费返回主世界联络员附近。正常退出游戏后再上线会返回主世界；战斗中断线会回到资源世界原位置（地图未重置时），重新上线后需等待战斗冷却。</p></article></div><p>资源世界供临时采矿、探索和采集，仍会出现僵尸；入口有小范围保护。背包、经验与主世界共享。可在手册查询世界进度、个人任务、活动、科技及反馈，提交任务和领奖需回主世界。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
+        extra=f'''<section id="resource-world" class="section"><h2>资源世界</h2><p>第{E(resource["min_chapter"])}章起开放 · 半径{E(resource["radius"])}格 · 每{E(resource["reset_days"])}天重置。</p><div class="practical-actions"><article><h3>进入资源世界</h3><p><code>/wq resource</code> 查看实际开放状态和下次重置时间；在联络员附近32格内，或本人已登记营地32格内且仍处于自己领地时，输入 <code>/wq resource enter</code> 免费进入；距离较远可用 <code>/wq resource navigate</code> 设置指南针方向。传送等待5秒，可转动视角；离开原位置或战斗会取消。</p></article><article><h3>返回主世界</h3><p>手册中可选择返回出发地点（<code>/wq resource return</code>）或联络员附近（<code>/wq resource return-contact</code>）。出发点不再安全则返回联络员附近。同一周期内正常下线可继续探索；重置或关闭后返回联络员附近。战斗中断线保留战斗冷却。</p></article></div><p>资源世界供临时采矿、探索和采集，仍会出现僵尸；入口有小范围保护。背包、经验与主世界共享。手册直接提供返程、重置时间、个人委托和科技查询。已接取的日常委托可在这里累计普通采集、合成、烧炼、钓鱼和击杀目标，交接及领奖仍需回主世界。普通僵尸新增战利品与主世界共用每日40次有效击杀额度及保底。可向同一资源世界内的队友发起TPA（遵守原冷却和战斗规则），不可跨世界传送。不要在这里建立永久领地、传送点、仓库或长期科技设施，重置前带走物资。实际可用状态以游戏内消息为准。</p></section>'''
     return intro+normal+extra+vouchers
 
 def regions_page():
@@ -619,7 +625,7 @@ def combat_salvage_rules():
     for row in data['ordinary']:
         opts='、'.join(f"{name(x['material'])} {x['min']}–{x['max']} 个（权重 {x['weight']}%）" for x in row['options'])
         rows.append(f"<tr><td>{E(labels.get(row['variant'],row['variant']))} <small>{E(row['variant'])}</small></td><td>{E(row['chancePercent'])}%</td><td>每 {E(row['pityEvery'])} 次有效同类击杀</td><td>{E(opts)}</td></tr>")
-    return '<section class="section"><h2>僵尸资源战利品</h2><p>在原有掉落以外，每次符合条件的直接战斗可获得一组材料；保底按已有有效同类击杀序号计算。各变种只在实际开放的时代出现，刷怪塔和环境击杀不会触发新增奖励。精英的材料组必出，首领保留原奖励优先和领取容量规则；材料组有 '+E(data['eventDoubleChance'])+'% 的翻倍机会。</p><div class="table-wrap"><table><thead><tr><th>变种</th><th>额外概率</th><th>保底</th><th>随机材料（单组，非全部）</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></section>'
+    return '<section class="section"><h2>僵尸资源战利品</h2><p>在原有掉落以外，每次符合条件的直接战斗可获得一组材料；保底按已有有效同类击杀序号计算。各变种只在实际开放的时代出现，主世界与资源世界内的普通僵尸共用每日40次有效击杀额度及保底；刷怪塔和环境击杀不会触发新增奖励。精英的材料组必出，首领保留原奖励优先和领取容量规则；材料组有 '+E(data['eventDoubleChance'])+'% 的翻倍机会。</p><div class="table-wrap"><table><thead><tr><th>变种</th><th>额外概率</th><th>保底</th><th>随机材料（单组，非全部）</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></section>'
 def mechanics_extra():
     return '''<section class="section"><h2>新增玩法</h2><p>每章逐步推进普通尸群警戒；原版黑暗刷怪塔、领地传送点及现有私人营地规则保留。正常刷怪塔仍需玩家与出生平台保持至少24格距离。</p><p>普通怪物、精英、首领与区域事件的新增战利品遵守实际战斗门槛。精英和首领按实际有效伤害登记个人战利品，在奖励中心领取。精英保证3瓶研究经验瓶（各21点）、战斗补给；首领保证4瓶精炼经验瓶（各42点）、3钻石与金苹果，并有额外稀有掉落机会。原版普通怪物掉落不变。周常和远征完成后可领取活动科技箱，连续两次普通结果后有合格进阶候选则第三次必出；同时可补领遗漏的普通章节纪念品、章节宠物或普通坐骑资格，不重发排名奖励。节日与巡回旅人属于可选活动，不阻挡世界主线。</p><p>领地原生传送点保留，公用/私用点共用原生配额。公共航线和坐标券是单次消耗的不同奖励，使用方式见<a href="/guide/travel.html#travel">权益券指南</a>。</p></section>'''+combat_salvage_rules()
 def start(content):

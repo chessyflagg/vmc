@@ -48,3 +48,15 @@ expeditions:
       wiring: {type: donate, arg: REDSTONE, target: 16}
       component: {type: donate, arg: "sf:BASIC_CIRCUIT_BOARD", target: 2}
 
+  deep_relay:
+    title: "重返失联运输线"
+    era: 1
+    reward: GOLDEN_CARROT
+    amount: 6
+    goals:
+      relay_records: {type: action, arg: "-53,76,34,8", target: 1}
+      relay_route: {type: action, arg: "190,64,158,8", target: 1}
+      relay_wire: {type: donate, arg: REDSTONE, target: 12}
+      relay_copper: {type: donate, arg: COPPER_INGOT, target: 8}
+      relay_intercept: {type: combat, arg: "190,64,158,12", target: 1000}
+      relay_recover: {type: action, arg: "190,64,158,8", target: 1}

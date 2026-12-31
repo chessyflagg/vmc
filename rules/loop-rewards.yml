@@ -226,19 +226,17 @@ incidents:
       TORCH: 12
       COAL: 6
       COOKED_BEEF: 4
-      EXPERIENCE_BOTTLE: 5
+      EXPERIENCE_BOTTLE: 2
       STRING: 2
       BONE: 2
-      GLASS_BOTTLE: 4
-      HONEY_BOTTLE: 1
     bonus-pool:
       BREAD: 16
       COAL: 12
       COPPER_INGOT: 8
       TORCH: 16
-      EXPERIENCE_BOTTLE: 8
+      EXPERIENCE_BOTTLE: 4
       STRING: 4
-    coupons: 6
+    coupons: 3
     display: ''
   blackout:
     reward: COAL
@@ -249,17 +247,16 @@ incidents:
       COPPER_INGOT: 6
       REDSTONE: 8
       LANTERN: 2
-      EXPERIENCE_BOTTLE: 6
+      EXPERIENCE_BOTTLE: 4
       STRING: 4
       GUNPOWDER: 2
-      RAW_COPPER: 6
     bonus-pool:
       IRON_INGOT: 24
       COPPER_INGOT: 16
       REDSTONE: 16
-      EXPERIENCE_BOTTLE: 9
+      EXPERIENCE_BOTTLE: 8
       STRING: 8
-    coupons: 8
+    coupons: 5
     display: ''
   patrol:
     reward: BAKED_POTATO
@@ -269,8 +266,7 @@ incidents:
       ARROW: 16
       BONE: 8
       STRING: 8
-      EXPERIENCE_BOTTLE: 6
-      SPIDER_EYE: 2
+      EXPERIENCE_BOTTLE: 4
     bonus-pool:
       IRON_INGOT: 24
       GOLDEN_CARROT: 12
@@ -279,7 +275,7 @@ incidents:
       GUNPOWDER: 8
       SPIDER_EYE: 4
       EXPERIENCE_BOTTLE: 10
-    coupons: 8
+    coupons: 5
     display: ''
   roadwatch:
     reward: TORCH
@@ -289,17 +285,15 @@ incidents:
       BREAD: 8
       ARROW: 12
       STRING: 6
-      EXPERIENCE_BOTTLE: 6
-      COOKED_BEEF: 4
-      RAW_COPPER: 4
+      EXPERIENCE_BOTTLE: 3
     bonus-pool:
       IRON_INGOT: 16
       COPPER_INGOT: 8
       BONE: 12
       GUNPOWDER: 6
       ARROW: 16
-      EXPERIENCE_BOTTLE: 8
-    coupons: 6
+      EXPERIENCE_BOTTLE: 6
+    coupons: 3
     display: ''
   frost_alert:
     reward: GOLDEN_CARROT
@@ -346,24 +340,23 @@ festivals:
   newyear2027:
     pack:
       YELLOW_BANNER: 1
-      FIREWORK_ROCKET: 48
+      FIREWORK_ROCKET: 16
       LANTERN: 12
       COPPER_INGOT: 24
       TORCH: 32
       EXPERIENCE_BOTTLE: 12
-      GUNPOWDER: 16
-      STRING: 16
+      GUNPOWDER: 8
+      STRING: 4
     bonus-pool:
       COPPER_INGOT: 48
       IRON_INGOT: 32
       LANTERN: 16
-      FIREWORK_ROCKET: 32
-      GUNPOWDER: 32
-      STRING: 32
+      FIREWORK_ROCKET: 16
+      GUNPOWDER: 16
       GOLDEN_APPLE: 2
       EXPERIENCE_BOTTLE: 28
     coupons: 18
-    display: YELLOW_BANNER
+    display: FIREWORK_ROCKET
   spring2027:
     pack:
       RED_BANNER: 1
@@ -383,7 +376,7 @@ festivals:
       BONE_MEAL: 32
       EXPERIENCE_BOTTLE: 32
     coupons: 20
-    display: RED_BANNER
+    display: LANTERN
   qingming2027:
     pack:
       GRAY_BANNER: 1
@@ -422,7 +415,7 @@ festivals:
       FISHING_ROD: 1
       EXPERIENCE_BOTTLE: 32
     coupons: 20
-    display: GREEN_BANNER
+    display: OAK_BOAT
   midautumn2027:
     pack:
       ORANGE_BANNER: 1
@@ -442,7 +435,7 @@ festivals:
       EXPERIENCE_BOTTLE: 28
       BONE_MEAL: 24
     coupons: 18
-    display: ORANGE_BANNER
+    display: CAKE
   halloween2027:
     pack:
       PURPLE_BANNER: 1
@@ -461,7 +454,7 @@ festivals:
       GOLDEN_APPLE: 4
       EXPERIENCE_BOTTLE: 32
     coupons: 20
-    display: PURPLE_BANNER
+    display: CARVED_PUMPKIN
   christmas2027:
     pack:
       WHITE_BANNER: 1
@@ -499,3 +492,24 @@ defense:
   bonus-pool: {}
   coupons: 8
   display: SHIELD
+boss:
+  pack:
+    IRON_INGOT: 16
+    COPPER_INGOT: 12
+    COAL: 8
+    ARROW: 24
+    STRING: 8
+    GUNPOWDER: 6
+    COOKED_BEEF: 8
+    EXPERIENCE_BOTTLE: 10
+    IRON_NUGGET: 1
+  bonus-pool:
+    IRON_INGOT: 32
+    COPPER_INGOT: 24
+    REDSTONE: 12
+    BONE: 12
+    GUNPOWDER: 12
+    STRING: 12
+    EXPERIENCE_BOTTLE: 14
+  coupons: 8
+  display: IRON_NUGGET

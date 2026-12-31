@@ -24,6 +24,8 @@ final class ExpansionLedger {
             token(key);token(category);
             if(title==null||title.isBlank()||start>=end||era<0||era>3||amount<1||amount>64||goals.isEmpty()||goals.stream().map(Goal::id).distinct().count()!=goals.size())throw new IllegalArgumentException("bad cycle "+key);
             goals=List.copyOf(goals);bonusPool=validatedBonus(bonusPool);pack=validatedBonus(pack);policy=policy==null?"":policy;weights=ActivityPolicy.validate(goals,policy,weights);
+            if(ActivityPolicy.V2.equals(policy)&&!(category.equals("incident")&&(title.equals(SupplyInvestigationPolicy.TITLE)&&SupplyInvestigationPolicy.validGoals(goals,weights)||title.equals(WirelessRescuePolicy.TITLE)&&WirelessRescuePolicy.validGoals(goals,weights))||PreparedScenePolicy.validIdentity(category,title,era,goals,weights)||BossPolicy.validIdentity(category,title,goals,weights)))throw new IllegalArgumentException("invalid frozen scene identity");
+            if(ActivityPolicy.V2.equals(policy)&&"boss".equals(category)&&(!BossPolicy.validKey(key,start)||end>BossPolicy.windowEnd(start)))throw new IllegalArgumentException("invalid boss window");
             if(coupons<0L||coupons>64L)throw new IllegalArgumentException("bad coupons "+key);
             display=display==null?"":display;
             if(!display.isEmpty()&&!display.matches("[A-Z0-9_]{1,80}"))throw new IllegalArgumentException("bad display "+key);
@@ -218,7 +220,7 @@ final class ExpansionLedger {
     }
     Map<String,Integer> failurePack(Cycle c,UUID owner,long now){
         if(owner==null||paused()||!ActivityPolicy.active(c)||now<c.end()||now>=c.end()+GRACE||complete(c)||!cycle(c.key()).filter(c::equals).isPresent()||Boolean.parseBoolean(p.getProperty(base(c.key())+"admin-paused","false"))||!receipt(c,owner.toString()).equals("NONE"))return Map.of();
-        if(SupplyInvestigationPolicy.isCycle(c)&&supplyState(c).equals("STARTED"))return Map.of();
+        if(SupplyInvestigationPolicy.isCycle(c)&&supplyState(c).equals("STARTED")||WirelessRescuePolicy.isCycle(c)&&rescueState(c).equals("STARTED")||PreparedScenePolicy.of(c)!=null&&preparedState(c).equals("STARTED"))return Map.of();
         return ActivityPolicy.compensation(c,g->n(p,base(c.key())+"detail."+owner+"."+g.id()));
     }
     Optional<Cycle> failureCycle(Cycle source,UUID owner){return cycle(ActivityPolicy.privateKey(source,owner)).filter(ActivityPolicy::synthetic);}
@@ -247,6 +249,77 @@ final class ExpansionLedger {
             points.forEach((p,n)->add(q,c,g,p.toString(),"defense-points-"+p,n));
         });cache=null;return true;
     }
+    // Current B1 attempt marker stays independent of the immutable successful defense cycle.
+    // One durable marker only; completed cycles use the existing defense reward receipt format.
+    record WorkshopAttempt(String key,UUID eventId,long opened,String phase,long retryAt){}
+    Optional<WorkshopAttempt> workshopAttempt(){
+        if(!p.containsKey("workshop-attempt.key"))return Optional.empty();
+        String key=token(p.getProperty("workshop-attempt.key"));long opened=l(p,"workshop-attempt.opened"),retry=l(p,"workshop-attempt.retry");
+        UUID event=UUID.fromString(p.getProperty("workshop-attempt.event"));String phase=p.getProperty("workshop-attempt.phase");
+        if(!WorkshopDefensePolicy.validKey(key,opened)||!Set.of("STARTED","ABORTED","DONE").contains(phase)||opened<0||retry<0)throw new IllegalStateException("invalid workshop marker");
+        return Optional.of(new WorkshopAttempt(key,event,opened,phase,retry));
+    }
+    boolean workshopMayStart(String key,long now){
+        return !paused()&&pending().isEmpty()&&WorkshopDefensePolicy.validKey(key,now)&&cycle(key).isEmpty()
+                &&workshopAttempt().filter(x->x.phase().equals("STARTED")||x.retryAt()>now).isEmpty();
+    }
+    boolean workshopBegin(String key,UUID eventId,long now)throws IOException{
+        if(eventId==null||!workshopMayStart(key,now))return false;
+        commit(q->{q.setProperty("workshop-attempt.key",key);q.setProperty("workshop-attempt.event",eventId.toString());
+            q.setProperty("workshop-attempt.opened",Long.toString(now));q.setProperty("workshop-attempt.phase","STARTED");q.setProperty("workshop-attempt.retry","0");});return true;
+    }
+    void workshopAbort(String key,UUID id,long now)throws IOException{
+        if(workshopAttempt().filter(x->x.key().equals(key)&&x.eventId().equals(id)&&x.phase().equals("STARTED")).isEmpty())return;
+        commit(q->{q.setProperty("workshop-attempt.phase","ABORTED");q.setProperty("workshop-attempt.retry",Long.toString(Math.addExact(now,DefensePlan.RETRY_MS)));});
+    }
+    /** Atomic success cycle, real all-wave combat and single repair evidence. Old defense readers can still decode reward. */
+    boolean createCompletedWorkshopDefense(Cycle c,UUID eventId,String leaseId,B1DefenseState state,SceneCombatRound round)throws IOException{
+        if(paused()||pending().isPresent()||cycle(c.key()).isPresent()||eventId==null||leaseId==null||leaseId.isBlank()||state==null||round==null)return false;
+        var attempt=workshopAttempt().orElse(null);
+        if(attempt==null||!attempt.key().equals(c.key())||!attempt.eventId().equals(eventId)||!attempt.phase().equals("STARTED")
+                ||attempt.opened()!=c.start()||state.openedAt()!=c.start()||c.end()>=state.deadline()||c.era()!=0||!c.title().equals(WorkshopDefensePolicy.TITLE)
+                ||!c.category().equals("defense")||!c.policy().isEmpty()||c.goals().size()!=1||!defenseScoreGoal(c.goals().getFirst())
+                ||state.phase()!=B1DefenseState.Phase.CLEARED||state.integrity()<1||!round.complete()||round.expectedMobs!=state.plan().total()
+                ||!round.players.equals(state.members())||!round.kills.keySet().equals(state.seen()))return false;
+        var actual=round.points();var settlement=state.settle(actual);var points=settlement.points();
+        if(points.values().stream().mapToInt(Integer::intValue).sum()!=DefensePlan.SCORE_TOTAL)throw new IllegalArgumentException("workshop conservation");
+        String b=base(c.key());Goal goal=c.goals().getFirst();
+        commit(q->{writeCycle(q,c);q.setProperty(b+"defense-evidence-version","3");q.setProperty(b+"defense-event-id",eventId.toString());
+            q.setProperty(b+"defense-lease",leaseId);q.setProperty(b+"defense-integrity",Integer.toString(state.integrity()));
+            q.setProperty(b+"defense-waves",Integer.toString(state.wave()));q.setProperty(b+"defense-roster",String.join(",",state.members().stream().map(UUID::toString).sorted().toList()));
+            round.kills.forEach((mob,player)->q.setProperty(b+"defense-kill."+mob,player.toString()));
+            round.damage.forEach((player,units)->q.setProperty(b+"defense-damage."+player,Integer.toString(units)));
+            actual.forEach((player,n)->q.setProperty(b+"defense-combat-points."+player,Integer.toString(n)));
+            if(settlement.repair()!=null){var repair=settlement.repair();q.setProperty(b+"defense-repair.actor",repair.actor().toString());
+                q.setProperty(b+"defense-repair.start",Long.toString(repair.started()));q.setProperty(b+"defense-repair.end",Long.toString(repair.completed()));
+                q.setProperty(b+"defense-repair.before",Integer.toString(repair.before()));q.setProperty(b+"defense-repair.after",Integer.toString(repair.after()));}
+            points.forEach((player,n)->add(q,c,goal,player.toString(),"defense-points-"+player,n));
+            q.setProperty("workshop-attempt.phase","DONE");q.setProperty("workshop-attempt.retry","0");});cache=null;return true;
+    }
+    record BossAttempt(String key,UUID eventId,long opened,String phase,long retryAt){}
+    Optional<BossAttempt> bossAttempt(){
+        if(!p.containsKey("boss-attempt.key"))return Optional.empty();
+        String key=token(p.getProperty("boss-attempt.key"));long opened=l(p,"boss-attempt.opened"),retry=l(p,"boss-attempt.retry");UUID event=UUID.fromString(p.getProperty("boss-attempt.event"));
+        String phase=p.getProperty("boss-attempt.phase");if(!BossPolicy.validKey(key,opened)||!Set.of("STARTED","ABORTED","DONE").contains(phase)||opened<0||retry<0)throw new IllegalStateException("invalid boss marker");
+        return Optional.of(new BossAttempt(key,event,opened,phase,retry));
+    }
+    boolean bossMayStart(String key,long now){return !paused()&&pending().isEmpty()&&BossPolicy.validKey(key,now)&&cycle(key).isEmpty()&&
+        bossAttempt().filter(a->a.phase().equals("STARTED")||a.retryAt()>now).isEmpty();}
+    boolean bossBegin(String key,UUID event,long now)throws IOException{
+        if(event==null||!bossMayStart(key,now))return false;
+        commit(q->{q.setProperty("boss-attempt.key",key);q.setProperty("boss-attempt.event",event.toString());q.setProperty("boss-attempt.opened",Long.toString(now));q.setProperty("boss-attempt.retry","0");q.setProperty("boss-attempt.phase","STARTED");});return true;
+    }
+    void bossAbort(String key,UUID event,long now)throws IOException{
+        if(bossAttempt().filter(a->a.key().equals(key)&&a.eventId().equals(event)&&a.phase().equals("STARTED")).isEmpty())return;
+        commit(q->{q.setProperty("boss-attempt.phase","ABORTED");q.setProperty("boss-attempt.retry",Long.toString(now+15*60000L));});
+    }
+    boolean createCompletedBoss(Cycle c,UUID event,String leaseId,BossCombatRound round,long opened,long ended)throws IOException{
+        var a=bossAttempt().orElse(null);if(paused()||pending().isPresent()||cycle(c.key()).isPresent()||!BossPolicy.isCycle(c)||a==null||!a.phase().equals("STARTED")||!a.key().equals(c.key())||!a.eventId().equals(event)||a.opened()!=opened||ended<=opened||ended>BossPolicy.windowEnd(opened)||leaseId==null||leaseId.isBlank()||round==null||!round.complete())return false;
+        var points=round.points();if(points.values().stream().mapToInt(Integer::intValue).sum()!=1000)throw new IllegalArgumentException("boss points conservation");
+        commit(q->{writeCycle(q,c);String b=base(c.key());q.setProperty(b+"boss-evidence","1");q.setProperty(b+"boss-lease",leaseId);
+            round.kills.forEach((mob,player)->q.setProperty(b+"boss-kill."+mob,player.toString()));round.damage.forEach((player,n)->q.setProperty(b+"boss-damage."+player,Integer.toString(n)));
+            points.forEach((player,n)->add(q,c,c.goals().getFirst(),player.toString(),"boss-points-"+player,n));q.setProperty("boss-attempt.phase","DONE");q.setProperty("boss-attempt.retry","0");});cache=null;return true;
+    }
     Optional<Tx> pending(){
         if(!p.containsKey("tx.id"))return Optional.empty();
         return Optional.of(new Tx(token(p.getProperty("tx.id")),token(p.getProperty("tx.key")),token(p.getProperty("tx.goal")),who(p.getProperty("tx.player")),n(p,"tx.amount"),p.getProperty("tx.kind")));
@@ -260,7 +333,9 @@ final class ExpansionLedger {
         String dk=b+"detail."+who(player)+"."+g.id;q.setProperty(dk,Integer.toString(n(q,dk)+amount));q.setProperty(b+"event."+token(event),"1");
     }
     Optional<Tx> reserve(Cycle c,Goal g,String player,int offered,long now,int era)throws IOException{
-        if(pending().isPresent()||!open(c,now,era)||!g.type.equals("donate")||offered<1)return Optional.empty();
+        if(pending().isPresent()||!open(c,now,era)||!g.type.equals("donate")||offered<1||!cycle(c.key()).filter(c::equals).isPresent()||!c.goals().contains(g))return Optional.empty();
+        if(WirelessRescuePolicy.isCycle(c)&&(!cycle(c.key()).filter(c::equals).isPresent()||!WirelessRescuePolicy.donationGoal(g)||!rescueState(c).equals("CLEARED")))return Optional.empty();
+        if(PreparedScenePolicy.of(c)!=null&&!preparedDonationAllowed(c,g))return Optional.empty();
         int amount=Math.min(offered,g.target-count(c,g));if(amount<1)return Optional.empty();
         Tx t=new Tx(UUID.randomUUID().toString(),c.key,g.id,who(player),amount,"donate");commit(q->setTx(q,t));return Optional.of(t);
     }
@@ -273,7 +348,18 @@ final class ExpansionLedger {
     boolean resolve(String tx,boolean applied)throws IOException{
         Optional<Tx> pend=pending();if(pend.isEmpty()||!pend.get().id.equals(tx))return false;
         Tx t=pend.get();Cycle c=cycle(t.key).orElseThrow();
-        commit(q->{if(t.kind.equals("donate")){if(applied)add(q,c,goal(c,t.goal),t.player,t.id,t.amount);}
+        commit(q->{if(t.kind.equals("donate")){if(applied){
+                Goal donation=goal(c,t.goal);
+                if(WirelessRescuePolicy.isCycle(c)){
+                    if(!WirelessRescuePolicy.donationGoal(donation)||!rescueState(c).equals("CLEARED")||t.amount<1||t.amount>donation.target()-count(c,donation))throw new IllegalStateException("rescue donation receipt mismatch");
+                    add(q,c,donation,t.player,t.id,t.amount);
+                    if(n(q,base(c.key())+"count."+WirelessRescuePolicy.FOOD)==WirelessRescuePolicy.FOOD_COUNT&&n(q,base(c.key())+"count."+WirelessRescuePolicy.MEDICINE)==WirelessRescuePolicy.MEDICINE_COUNT)
+                        q.setProperty(base(c.key())+"rescue-state","STABILIZED");
+                }else if(PreparedScenePolicy.of(c)!=null){
+                    if(!preparedDonationAllowed(c,donation)||t.amount<1||t.amount>donation.target()-count(c,donation))throw new IllegalStateException("prepared scene donation receipt mismatch");
+                    add(q,c,donation,t.player,t.id,t.amount);
+                }else add(q,c,donation,t.player,t.id,t.amount);
+            }}
             else if(t.kind.equals("claim")){String r=base(c.key)+"receipt."+t.player;if(applied)q.setProperty(r,"DONE");else q.remove(r);}
             else throw new IllegalStateException("unknown tx");clearTx(q);});return true;
     }
@@ -282,7 +368,7 @@ final class ExpansionLedger {
         Map<String,Cycle> map=new HashMap<>();for(Cycle c:cycles())map.put(c.key,c);
         int[] total={0};Properties q=new Properties();q.putAll(p);
         for(Credit e:entries){Cycle c=map.get(e.key);if(c==null||!open(c,now,era)||e.amount<1)continue;
-            Goal g=goal(c,e.goal);if(Set.of("donate","action","combat").contains(g.type))continue;
+            Goal g=goal(c,e.goal);if(Set.of("donate","action","combat").contains(g.type)||defenseScoreGoal(g)||BossPolicy.isCycle(c))continue;
             if(NewYear2027.isFinal(c,g)&&c.goals().stream().filter(other->!other.equals(g)).anyMatch(other->n(q,base(c.key)+"count."+other.id())<other.target()))continue;
             String b=base(c.key),ek=b+"event."+token(e.event);
             if(q.containsKey(ek))continue;int amount=Math.min(e.amount,g.target-n(q,b+"count."+g.id));
@@ -305,19 +391,19 @@ final class ExpansionLedger {
         if(!supplyOpen(c,now,era)||eventId==null||!supplyState(c).equals("NONE")||count(c,c.goals().get(0))!=1||count(c,c.goals().get(1))!=0)return false;
         commit(q->{q.setProperty(base(c.key())+"supply-state","STARTED");q.setProperty(base(c.key())+"supply-event",eventId.toString());});return true;
     }
-    boolean supplyCombat(Cycle c,UUID eventId,String leaseId,SupplyInvestigationRound round,long now,int era)throws IOException{
-        if(!supplyOpen(c,now,era)||eventId==null||leaseId==null||leaseId.isBlank()||!supplyState(c).equals("STARTED")||!eventId.toString().equals(p.getProperty(base(c.key())+"supply-event"))||count(c,c.goals().get(1))!=0||round==null||!round.complete())return false;
+    boolean supplyCombat(Cycle c,UUID eventId,String leaseId,SceneCombatRound round,long now,int era)throws IOException{
+        if(!supplyOpen(c,now,era)||eventId==null||leaseId==null||leaseId.isBlank()||!supplyState(c).equals("STARTED")||!eventId.toString().equals(p.getProperty(base(c.key())+"supply-event"))||count(c,c.goals().get(1))!=0||round==null||round.expectedMobs!=SupplyInvestigationPolicy.MOB_COUNT||!round.complete())return false;
         var points=round.points();if(points.values().stream().mapToInt(Integer::intValue).sum()!=SupplyInvestigationPolicy.SCORE)throw new IllegalArgumentException("supply conservation");
         commit(q->{String b=base(c.key());q.setProperty(b+"supply-state","CLEARED");q.setProperty(b+"supply-lease",leaseId);
             round.kills.forEach((mob,player)->q.setProperty(b+"supply-kill."+mob,player.toString()));
             round.damage.forEach((player,units)->q.setProperty(b+"supply-damage."+player,Integer.toString(units)));
             points.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"supply-combat-"+player,n));});return true;
     }
-    void supplyAbort(Cycle c,UUID eventId,boolean natural,SupplyInvestigationRound round,long now)throws IOException{
+    void supplyAbort(Cycle c,UUID eventId,boolean natural,SceneCombatRound round,long now)throws IOException{
         if(!SupplyInvestigationPolicy.isCycle(c)||!cycle(c.key()).filter(c::equals).isPresent()||!supplyState(c).equals("STARTED")||eventId==null||!eventId.toString().equals(p.getProperty(base(c.key())+"supply-event")))return;
         // A safely interrupted battle is terminal for this slot, never compensated or replayed.
         // On actual player timeout/withdrawal only, record bounded partial real combat, never >=1000.
-        boolean ordinary=natural&&!paused()&&pending().isEmpty();var partial=ordinary&&round!=null?round.partialPoints():Map.<UUID,Integer>of();
+        boolean ordinary=natural&&!paused()&&pending().isEmpty();var partial=ordinary&&round!=null&&round.expectedMobs==SupplyInvestigationPolicy.MOB_COUNT?round.partialPoints():Map.<UUID,Integer>of();
         commit(q->{String b=base(c.key());q.setProperty(b+"supply-state","ABORTED");
             if(!ordinary)q.setProperty(b+"admin-paused","true");
             partial.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"supply-partial-"+player,n));});
@@ -325,6 +411,91 @@ final class ExpansionLedger {
     boolean supplyRecover(Cycle c,UUID owner,long now,int era)throws IOException{
         if(!supplyOpen(c,now,era)||owner==null||!supplyState(c).equals("CLEARED")||count(c,c.goals().get(1))!=SupplyInvestigationPolicy.SCORE||n(p,base(c.key())+"detail."+owner+"."+c.goals().get(1).id())<=0||count(c,c.goals().get(2))!=0)return false;
         commit(q->{add(q,c,c.goals().get(2),owner.toString(),"supply-recover",1);q.setProperty(base(c.key())+"supply-state","RECOVERED");});return true;
+    }
+    // A2 keeps its exact phase fields separate: never reinterpret the persisted A1 supply-state or old v1 cycles.
+    private boolean rescueOpen(Cycle c,long now,int era){return WirelessRescuePolicy.isCycle(c)&&open(c,now,era)&&pending().isEmpty()&&cycle(c.key()).filter(c::equals).isPresent();}
+    String rescueState(Cycle c){requireCanonical(c);return p.getProperty(base(c.key())+"rescue-state","NONE");}
+    UUID rescueEvent(Cycle c){requireCanonical(c);return UUID.fromString(p.getProperty(base(c.key())+"rescue-event"));}
+    int rescuePlayerPoints(Cycle c,UUID owner){requireCanonical(c);return n(p,base(c.key())+"detail."+owner+"."+WirelessRescuePolicy.COMBAT);}
+    int rescueDonationCount(Cycle c,UUID owner){requireCanonical(c);String b=base(c.key())+"detail."+owner+".";return n(p,b+WirelessRescuePolicy.FOOD)+n(p,b+WirelessRescuePolicy.MEDICINE);}
+    boolean rescueSignal(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!rescueOpen(c,now,era)||owner==null||!rescueState(c).equals("NONE")||count(c,c.goals().get(0))!=0)return false;
+        commit(q->add(q,c,c.goals().get(0),owner.toString(),"rescue-signal",1));return true;
+    }
+    boolean rescueStart(Cycle c,UUID eventId,long now,int era)throws IOException{
+        if(!rescueOpen(c,now,era)||eventId==null||!rescueState(c).equals("NONE")||count(c,c.goals().get(0))!=1||count(c,c.goals().get(1))!=0)return false;
+        commit(q->{q.setProperty(base(c.key())+"rescue-state","STARTED");q.setProperty(base(c.key())+"rescue-event",eventId.toString());});return true;
+    }
+    boolean rescueCombat(Cycle c,UUID eventId,String leaseId,SceneCombatRound round,long now,int era)throws IOException{
+        if(!rescueOpen(c,now,era)||eventId==null||leaseId==null||leaseId.isBlank()||!rescueState(c).equals("STARTED")||!eventId.toString().equals(p.getProperty(base(c.key())+"rescue-event"))||count(c,c.goals().get(1))!=0||round==null||round.expectedMobs!=3||!round.complete())return false;
+        var points=round.points();if(points.values().stream().mapToInt(Integer::intValue).sum()!=WirelessRescuePolicy.SCORE)throw new IllegalArgumentException("rescue conservation");
+        commit(q->{String b=base(c.key());q.setProperty(b+"rescue-state","CLEARED");q.setProperty(b+"rescue-lease",leaseId);
+            round.kills.forEach((mob,player)->q.setProperty(b+"rescue-kill."+mob,player.toString()));
+            round.damage.forEach((player,units)->q.setProperty(b+"rescue-damage."+player,Integer.toString(units)));
+            points.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"rescue-combat-"+player,n));});return true;
+    }
+    void rescueAbort(Cycle c,UUID eventId,boolean natural,SceneCombatRound round,long now)throws IOException{
+        if(!WirelessRescuePolicy.isCycle(c)||!cycle(c.key()).filter(c::equals).isPresent()||!rescueState(c).equals("STARTED")||eventId==null||!eventId.toString().equals(p.getProperty(base(c.key())+"rescue-event")))return;
+        boolean ordinary=natural&&!paused()&&pending().isEmpty();var partial=ordinary&&round!=null&&round.expectedMobs==3?round.partialPoints():Map.<UUID,Integer>of();
+        commit(q->{String b=base(c.key());q.setProperty(b+"rescue-state","ABORTED");
+            if(!ordinary)q.setProperty(b+"admin-paused","true");
+            partial.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"rescue-partial-"+player,n));});
+    }
+    boolean rescueEvacuate(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!rescueOpen(c,now,era)||owner==null||!rescueState(c).equals("STABILIZED")||count(c,c.goals().get(1))!=WirelessRescuePolicy.SCORE||
+           count(c,c.goals().get(2))!=WirelessRescuePolicy.FOOD_COUNT||count(c,c.goals().get(3))!=WirelessRescuePolicy.MEDICINE_COUNT||
+           rescuePlayerPoints(c,owner)+rescueDonationCount(c,owner)<=0||count(c,c.goals().get(4))!=0)return false;
+        commit(q->{add(q,c,c.goals().get(4),owner.toString(),"rescue-evacuate",1);q.setProperty(base(c.key())+"rescue-state","EVACUATED");});return true;
+    }
+    private boolean preparedOpen(Cycle c,long now,int era){return PreparedScenePolicy.of(c)!=null&&open(c,now,era)&&pending().isEmpty()&&cycle(c.key()).filter(c::equals).isPresent();}
+    private String preparedBase(Cycle c){requireCanonical(c);var k=Objects.requireNonNull(PreparedScenePolicy.of(c));return base(c.key())+k.prefix+"-";}
+    String preparedState(Cycle c){return p.getProperty(preparedBase(c)+"state","NONE");}
+    UUID preparedEvent(Cycle c){return UUID.fromString(p.getProperty(preparedBase(c)+"event"));}
+    private int preparedDetail(Cycle c,UUID owner,Goal g){return n(p,base(c.key())+"detail."+owner+"."+g.id());}
+    int preparedPlayerPoints(Cycle c,UUID owner){return preparedDetail(c,owner,Objects.requireNonNull(PreparedScenePolicy.of(c)).battle());}
+    int preparedDonationCount(Cycle c,UUID owner){return Objects.requireNonNull(PreparedScenePolicy.of(c)).donated(g->preparedDetail(c,owner,g));}
+    boolean preparedDonationAllowed(Cycle c,Goal g){var k=PreparedScenePolicy.of(c);return k!=null&&k.donationGoal(g)&&preparedState(c).equals("NONE")&&count(c,k.goals.getFirst())==1&&(k!=PreparedScenePolicy.RELAY||count(c,k.goals.get(1))==1);}
+    boolean relayRoute(Cycle c,UUID owner,long now,int era){
+        if(PreparedScenePolicy.of(c)!=PreparedScenePolicy.RELAY||!preparedOpen(c,now,era)||owner==null||!preparedState(c).equals("NONE")||count(c,c.goals().getFirst())!=1||count(c,c.goals().get(1))!=0)return false;return true;
+    }
+    boolean relayRouteCredit(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!relayRoute(c,owner,now,era))return false;commit(q->add(q,c,c.goals().get(1),owner.toString(),"relay-route",1));return true;
+    }
+    int relayAttempts(Cycle c){return PreparedScenePolicy.of(c)==PreparedScenePolicy.RELAY?n(p,preparedBase(c)+"attempts"):0;}
+    long relayRetry(Cycle c){return PreparedScenePolicy.of(c)==PreparedScenePolicy.RELAY?Long.parseLong(p.getProperty(preparedBase(c)+"retry","0")):0;}
+    boolean relayMayBattle(Cycle c,long now){return PreparedScenePolicy.of(c)!=PreparedScenePolicy.RELAY||relayAttempts(c)<3&&now>=relayRetry(c);}
+
+    boolean preparedInspect(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!preparedOpen(c,now,era)||owner==null||!preparedState(c).equals("NONE")||count(c,c.goals().getFirst())!=0)return false;
+        commit(q->add(q,c,c.goals().getFirst(),owner.toString(),PreparedScenePolicy.of(c).prefix+"-inspect",1));return true;
+    }
+    boolean preparedStart(Cycle c,UUID eventId,long now,int era)throws IOException{
+        var k=PreparedScenePolicy.of(c);
+        if(!preparedOpen(c,now,era)||eventId==null||!preparedState(c).equals("NONE")||!relayMayBattle(c,now)||!k.prepared(g->count(c,g))||count(c,k.battle())!=0)return false;
+        String b=preparedBase(c);int attempts=relayAttempts(c);commit(q->{q.setProperty(b+"state","STARTED");q.setProperty(b+"event",eventId.toString());if(k==PreparedScenePolicy.RELAY)q.setProperty(b+"attempts",Integer.toString(attempts+1));});return true;
+    }
+    boolean preparedCombat(Cycle c,UUID eventId,String leaseId,SceneCombatRound round,long now,int era)throws IOException{
+        var k=PreparedScenePolicy.of(c);
+        if(!preparedOpen(c,now,era)||eventId==null||leaseId==null||leaseId.isBlank()||!preparedState(c).equals("STARTED")||!eventId.equals(preparedEvent(c))||count(c,k.battle())!=0||round==null||round.expectedMobs!=3||!round.complete())return false;
+        var points=round.points();if(points.values().stream().mapToInt(Integer::intValue).sum()!=1000)throw new IllegalArgumentException("prepared scene conservation");
+        String b=preparedBase(c);commit(q->{q.setProperty(b+"state","CLEARED");q.setProperty(b+"lease",leaseId);
+            round.kills.forEach((mob,player)->q.setProperty(b+"kill."+mob,player.toString()));round.damage.forEach((player,units)->q.setProperty(b+"damage."+player,Integer.toString(units)));
+            points.forEach((player,n)->add(q,c,k.battle(),player.toString(),k.prefix+"-combat-"+player,n));});return true;
+    }
+    void preparedAbort(Cycle c,UUID eventId,boolean natural,SceneCombatRound round,long now)throws IOException{
+        var k=PreparedScenePolicy.of(c);if(k==null||!cycle(c.key()).filter(c::equals).isPresent()||!preparedState(c).equals("STARTED")||eventId==null||!eventId.equals(preparedEvent(c)))return;
+        String b=preparedBase(c);boolean ordinary=natural&&!paused()&&pending().isEmpty();var partial=ordinary&&round!=null&&round.expectedMobs==3?round.partialPoints():Map.<UUID,Integer>of();
+        if(k==PreparedScenePolicy.RELAY){int attempts=relayAttempts(c);boolean retry=attempts<3&&now+15*60000L<c.end();
+            commit(q->{q.setProperty(b+"state",retry?"NONE":"ABORTED");q.setProperty(b+"retry",Long.toString(now+15*60000L));
+                if(!ordinary&&!retry)q.setProperty(base(c.key())+"admin-paused","true");});return;}
+        commit(q->{q.setProperty(b+"state","ABORTED");if(!ordinary)q.setProperty(base(c.key())+"admin-paused","true");partial.forEach((player,n)->add(q,c,k.battle(),player.toString(),k.prefix+"-partial-"+player,n));});
+    }
+    boolean preparedCanRecover(Cycle c,UUID owner,long now,int era){
+        var k=PreparedScenePolicy.of(c);return preparedOpen(c,now,era)&&owner!=null&&preparedState(c).equals("CLEARED")&&count(c,k.battle())==1000&&k.prepared(g->count(c,g))&&preparedPlayerPoints(c,owner)+preparedDonationCount(c,owner)>0&&count(c,k.finalGoal())==0;
+    }
+    boolean preparedRecover(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!preparedCanRecover(c,owner,now,era))return false;var k=PreparedScenePolicy.of(c);String b=preparedBase(c);
+        commit(q->{add(q,c,k.finalGoal(),owner.toString(),k.prefix+"-recover",1);q.setProperty(b+"state","RECOVERED");});return true;
     }
     void prune(long now)throws IOException{
         String pendingKey=pending().map(Tx::key).orElse("");

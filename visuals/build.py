@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-import json,zipfile,hashlib
+import json,zipfile,hashlib,math
 import argparse
 parser=argparse.ArgumentParser(description="Build optional VMC collectible inventory models from a local licensed 26.4.1 client JAR.")
 parser.add_argument("--client-jar",required=True,type=Path)
@@ -117,6 +117,65 @@ def lantern():
  d.rectangle((8,25,23,28),fill='#9f653e');d.line((10,25,21,25),fill='#dda15b')
  d.line((15,28,15,31),fill='#c25c3c');d.line((17,28,17,30),fill='#c25c3c')
  return im
+# The foreman's stamped serial plate uses a rusty-copper lip, cold metal face and relief emblem.
+def foreman():
+ im,d=sprite()
+ d.polygon([(6,5),(22,5),(28,9),(28,24),(24,28),(5,28),(2,24),(2,10)],fill='#241f1d')
+ d.polygon([(6,6),(22,6),(27,10),(27,23),(23,27),(6,27),(3,23),(3,11)],fill='#925c3d')
+ d.line((6,6,22,6,27,10),fill='#d49768',width=2)
+ d.line((3,23,6,27,23,27),fill='#513c31',width=2)
+ d.polygon([(7,9),(22,9),(24,11),(24,22),(21,24),(7,24),(6,22),(6,11)],fill='#344247')
+ d.polygon([(7,10),(22,10),(23,12),(23,21),(21,23),(8,23),(7,21)],fill='#768484')
+ d.line((8,10,22,10),fill='#b3c3bd')
+ # Relief helmet / furnace stamp, set apart from the gear-shaped foundry badge.
+ d.polygon([(11,12),(19,12),(21,14),(21,19),(19,19),(19,21),(12,21),(12,19),(10,19),(10,14)],fill='#364143')
+ d.rectangle((12,13,19,15),fill='#b5b6a3')
+ d.rectangle((13,16,14,17),fill='#df8e56');d.rectangle((17,16,18,17),fill='#df8e56')
+ d.line((13,20,18,20),fill='#6f7c7a')
+ for x,y in ((5,11),(25,11),(5,23),(25,23)):
+  d.rectangle((x,y,x+1,y+1),fill='#e3b688')
+ d.line((10,25,20,25),fill='#bf8660')
+ return im
+
+# Original chart-inspired compass face. Needle frames follow the vanilla compass_00 down,
+# _08 left, _16 up, _24 right mapping; this is the client dispatch, NOT a custom teleport.
+def survey_compass(frame):
+ im,d=sprite()
+ d.rounded_rectangle((2,4,29,29),radius=4,fill='#362c22')
+ d.polygon([(5,4),(11,3),(15,5),(22,3),(27,5),(28,25),(23,28),(17,26),(11,28),(5,26)],fill='#825b3e')
+ d.polygon([(6,5),(11,4),(15,6),(22,4),(26,6),(27,24),(23,26),(17,24),(11,26),(6,24)],fill='#d8b579')
+ d.polygon([(11,4),(15,6),(15,24),(11,26)],fill='#ac915d')
+ d.polygon([(15,6),(22,4),(23,26),(17,24)],fill='#e1c28c')
+ d.line((7,8,12,10,16,8,24,9),fill='#8c8f67')
+ d.line((7,22,10,20,12,21,16,19,23,22,25,21),fill='#777f5b')
+ d.ellipse((7,7,24,24),fill='#59412f')
+ d.ellipse((8,8,23,23),fill='#ac7c4b')
+ d.arc((8,8,23,23),165,315,fill='#ead09a',width=1)
+ d.ellipse((10,10,21,21),fill='#283736')
+ for x,y in ((15,9),(22,15),(15,22),(9,15)):d.point((x,y),fill='#edd4a2')
+ angle=2*math.pi*frame/32
+ dx,dy=-math.sin(angle),math.cos(angle)
+ cx,cy=15.5,15.5
+ pos=lambda a,b:(round(cx+dx*a-dy*b),round(cy+dy*a+dx*b))
+ d.polygon([pos(6,0),pos(0,2),pos(-5,0),pos(0,-2)],fill='#b9a17a')
+ d.polygon([pos(6,0),pos(0,2),pos(0,-2)],fill='#d34d40')
+ d.line([pos(5,0),pos(0,0)],fill='#f79b6d',width=1)
+ d.rectangle((15,15,16,16),fill='#f5dfb0')
+ return im
+
+def compass_dispatch(node):
+ # Preserve all original conditions/range properties including lodestone tracking and wobble.
+ if isinstance(node,list):return [compass_dispatch(x) for x in node]
+ if isinstance(node,dict):
+  out={k:compass_dispatch(v) for k,v in node.items()}
+  model=out.get('model')
+  if out.get('type')=='minecraft:model' and isinstance(model,str) and model.startswith('minecraft:item/compass_'):
+   frame=model.split('_')[-1]
+   assert frame.isdigit() and 0<=int(frame)<32
+   out['model']='volcano:item/relay_survey_compass_'+frame
+  return out
+ return node
+
 samples=[
  dict(id='dawn_clock',base='clock',key='volcano:dawn_clock_v1',receipt='2027元旦个人签到（仅新发放阶段的候选模型绑定）',name='2027 · 曙光纪念钟',accent='#D6B474',description='黄铜钟壳 / 暮蓝珐琅 / 破晓光',sprite=clock()),
  dict(id='foundry_badge',base='iron_nugget',key='volcano:foundry_badge_v1',receipt='MEMENTO_WORKSHOP_BADGE · 第5章冶炼工坊',name='冶炼工坊徽记',accent='#92A5A3',description='冲压钢齿 / 琥珀嵌边 / 工坊铁砧',sprite=badge())
@@ -125,7 +184,9 @@ samples=[
  dict(id='route_compass',base='compass',key='volcano:route_compass_v1',receipt='MEMENTO_ERA2_SUPPLY_MONUMENT',name='补给航线纪念罗盘',accent='#66B1B3',description='旧航路图 / 铜质指针',sprite=compass()),
  dict(id='frost_core',base='amethyst_shard',key='volcano:frost_core_v1',receipt='MEMENTO_FROST_CORE_TROPHY',name='寒霜核心陈列品',accent='#93D9E2',description='冰晶 / 金属固定环',sprite=frost()),
  dict(id='grid_meter',base='clock',key='volcano:grid_meter_v1',receipt='MEMENTO_GRID_EMBLEM',name='废土电网纪念仪表',accent='#9DBA73',description='搪瓷表盘 / 电压读数',sprite=meter()),
- dict(id='spring_lantern',base='lantern',key='volcano:spring_lantern_v1',receipt='春节独立签到候选（未启用）',name='团圆纪念灯',accent='#E49962',description='红铜灯身 / 暖金灯芯',sprite=lantern())
+ dict(id='spring_lantern',base='lantern',key='volcano:spring_lantern_v1',receipt='春节独立签到候选（未启用）',name='团圆纪念灯',accent='#E49962',description='红铜灯身 / 暖金灯芯',sprite=lantern()),
+ dict(id='foreman_badge',base='iron_nugget',key='volcano:foreman_badge_v1',receipt='boss-foreman',name='铁甲监工铭牌',accent='#CC895D',description='锈铜包边 / 铁质冲压铭牌',source_label='击退失控的工坊监工；有效贡献达10%，每个成功挑战窗口一件',scene='foreman_boss',sprite=foreman()),
+ dict(id='relay_survey_compass',base='compass',key='volcano:relay_survey_compass_v1',receipt='deep_relay',name='运输线调查罗盘',accent='#D4B776',description='折叠航图 / 动态原版指针',source_label='重返失联运输线 · 达标个人礼包内的指南针；同一周期只发一次',scene='deep_relay',dynamic_compass=True,sprite=survey_compass(20))
 ]
 
 def write(path,obj):
@@ -133,13 +194,15 @@ def write(path,obj):
 write(PACK/'pack.mcmeta',{'pack':{'description':'VOLCANO · 废土收藏','min_format':[104,0],'max_format':[104,0]}})
 bases={}
 for s in samples:
- t=PACK/'assets/volcano/textures/item'/f"{s['id']}.png";t.parent.mkdir(parents=True,exist_ok=True);s['sprite'].save(t)
- write(PACK/'assets/volcano/models/item'/f"{s['id']}.json",{'parent':'minecraft:item/generated','textures':{'layer0':f"volcano:item/{s['id']}"}})
+ frames=[(f"{s['id']}_{i:02d}",survey_compass(i)) for i in range(32)] if s.get('dynamic_compass') else [(s['id'],s['sprite'])]
+ for image_id,image in frames:
+  t=PACK/'assets/volcano/textures/item'/f"{image_id}.png";t.parent.mkdir(parents=True,exist_ok=True);image.save(t)
+  write(PACK/'assets/volcano/models/item'/f"{image_id}.json",{'parent':'minecraft:item/generated','textures':{'layer0':f"volcano:item/{image_id}"}})
  bases.setdefault(s['base'],[]).append(s)
  assert s['sprite'].size==(32,32) and s['sprite'].mode=='RGBA'
 for base,group in bases.items():
  old=vanilla[base]
- new=dict(old);new['model']={'type':'minecraft:select','property':'minecraft:custom_model_data','index':0,'cases':[{'when':s['key'],'model':{'type':'minecraft:model','model':f"volcano:item/{s['id']}"}} for s in group],'fallback':old['model']}
+ new=dict(old);new['model']={'type':'minecraft:select','property':'minecraft:custom_model_data','index':0,'cases':[{'when':s['key'],'model':compass_dispatch(old['model']) if s.get('dynamic_compass') else {'type':'minecraft:model','model':f"volcano:item/{s['id']}"}} for s in group],'fallback':old['model']}
  assert new['model']['fallback']==old['model']
  write(PACK/'assets/minecraft/items'/f"{base}.json",new)
 out=ROOT/'volcano-collectibles-26.4.1.zip'
@@ -149,36 +212,41 @@ with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) a
    i=zipfile.ZipInfo(f.relative_to(PACK).as_posix(),(2026,12,31,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED
    z.writestr(i,f.read_bytes())
 with zipfile.ZipFile(out) as z:
- assert z.testzip() is None and len(z.namelist())==1+2*len(samples)+len(bases)
+ assert z.testzip() is None and len(z.namelist())==1+2*(len(samples)-1+32)+len(bases)
  for base,group in bases.items():
   a=json.loads(z.read('assets/minecraft/items/'+base+'.json'));o=vanilla[base]
   assert a['model']['fallback']==o['model'] and [x['when'] for x in a['model']['cases']]==[s['key'] for s in group]
   assert {k:v for k,v in a.items() if k!='model'}=={k:v for k,v in o.items() if k!='model'}
+  if base=='compass':
+   case=next(c for c in a['model']['cases'] if c['when']=='volcano:relay_survey_compass_v1')
+   assert case['model']==compass_dispatch(o['model'])
+   assert all(f'assets/volcano/models/item/relay_survey_compass_{i:02d}.json' in z.namelist() for i in range(32))
 # Preview is optional; the runtime pack never requires fonts.
 if args.preview:
  fontpath='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
  def font(size,bold=False):
   return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc' if bold else fontpath,size,index=2)
- board=Image.new('RGB',(1260,1190),'#111618');d=ImageDraw.Draw(board)
+ board=Image.new('RGB',(1260,1260),'#111618');d=ImageDraw.Draw(board)
  d.text((36,25),'VOLCANO / 废土收藏',font=font(34,True),fill='#E7D5AD')
- d.text((38,76),'32×32 原创像素纹理 · 章节纪念物与节日藏品',font=font(19),fill='#A2A9A5')
+ d.text((38,76),'32×32 原创像素纹理 · 章节、节日及事件专属藏品',font=font(19),fill='#A2A9A5')
  for i,s in enumerate(samples):
-  x=36+(i%4)*300;y=130+(i//4)*488
-  d.rounded_rectangle((x,y,x+284,y+457),radius=10,fill='#202729',outline='#394143',width=1)
-  d.rectangle((x,y,x+284,y+4),fill=s['accent'])
-  d.rectangle((x+14,y+24,x+270,y+283),fill='#171d20')
-  for n in range(0,256,32):
-   d.line((x+16+n,y+25,x+16+n,y+280),fill='#1d2528');d.line((x+16,y+25+n,x+269,y+25+n),fill='#1d2528')
-  large=s['sprite'].resize((224,224),Image.Resampling.NEAREST)
-  board.paste(large,(x+30,y+41),large)
-  d.text((x+14,y+307),s['name'],font=font(20,True),fill=s['accent'])
-  d.text((x+14,y+346),s['description'],font=font(14),fill='#D1D7D2')
-  d.text((x+14,y+382),('节日候选' if i==6 else '原有奖励 · 外观增强'),font=font(15),fill='#8E9797')
- d.text((38,1120),'实际纹理放大预览 · 非游戏截图 · 原版模型完整保留',font=font(19),fill='#9BABA7')
+  x=36+(i%3)*400;y=130+(i//3)*363
+  d.rounded_rectangle((x,y,x+380,y+343),radius=10,fill='#202729',outline='#394143',width=1)
+  d.rectangle((x,y,x+380,y+4),fill=s['accent'])
+  d.rectangle((x+14,y+24,x+366,y+222),fill='#171d20')
+  for n in range(0,352,22):
+   d.line((x+16+n,y+25,x+16+n,y+221),fill='#1d2528')
+  for n in range(0,198,22):d.line((x+16,y+25+n,x+365,y+25+n),fill='#1d2528')
+  large=s['sprite'].resize((192,192),Image.Resampling.NEAREST)
+  board.paste(large,(x+94,y+27),large)
+  d.text((x+14,y+238),s['name'],font=font(20,True),fill=s['accent'])
+  d.text((x+14,y+271),s['description'],font=font(15),fill='#D1D7D2')
+  d.text((x+14,y+302),('事件新增 · 领取门槛见图鉴' if i>=7 else '节日候选' if i==6 else '原有奖励 · 外观增强'),font=font(15),fill='#8E9797')
+ d.text((38,1215),'实际纹理放大预览 · 非游戏截图 · 原版模型完整保留',font=font(19),fill='#9BABA7')
  board.save(ROOT/'VOLCANO-collectibles-expanded.png')
 doc={'version':version['id'],'pack_format':[104,0],'samples':[{k:v for k,v in s.items() if k!='sprite'} for s in samples],'zip_bytes':out.stat().st_size,'sha1':hashlib.sha1(out.read_bytes()).hexdigest(),'sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'fallback':'exact original client model JSON structure','scope':'optional inventory and display-frame visuals; no reward identity or game-rule modification'}
 doc['filename']=out.name
 if args.preview:
  preview=ROOT/'VOLCANO-collectibles-expanded.png'
- doc['preview']={'filename':preview.name,'sha256':hashlib.sha256(preview.read_bytes()).hexdigest()}
+ doc['preview']={'filename':preview.name,'sha256':hashlib.sha256(preview.read_bytes()).hexdigest(),'width':1260,'height':1260}
 write(ROOT/'manifest.json',doc);print(json.dumps(doc,ensure_ascii=False,indent=2))

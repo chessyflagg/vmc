@@ -19,13 +19,13 @@ import org.bukkit.event.player.PlayerJoinEvent;
 /** Production-only on-demand action dashboard. Native handlers own all actual game actions. */
 final class ActionDashboard implements Listener {
     enum Page { HOME,TASKS,DAILY,EVENTS,TECH,EQUIPMENT,INDUSTRIAL_ROUTES,AIRDROP,INFO }
-    enum Kind { PAGE,NAV,QUEST,EVENT,NEWYEAR_SIGNIN,WORLD_TRACK,FEATURE,LINK,INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO }
+    enum Kind { PAGE,NAV,QUEST,EVENT,WORKSHOP_DEFENSE,BOSS_CHALLENGE,NEWYEAR_SIGNIN,WORLD_TRACK,FEATURE,LINK,INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO }
     record Action(Kind kind,String key,int page) {}
     record WorldSummary(String title,String detail,boolean paused) {}
     record Snapshot(NativeQuestViews.View quests,List<Expansion.ActivityView> activities,
                     WorldSummary world,int pending,boolean ready,boolean land,boolean regions,boolean travel) {}
     private static final Set<String> NAV=Set.of("menu text","menu world","wq next","menu guide","menu land","menu regions",
-        "menu activities","menu rewards","menu travel","menu help","menu contribution","menu chapterrewards","menu collection","menu book","cmd","sfzh","sf guide","defcorelib catalog","wq titles","pets","ns");
+        "menu activities","menu rewards","menu travel","menu help","menu contribution","menu chapterrewards","menu collection","menu book","cmd","sfzh","sf guide","defcorelib catalog","wq titles","pets","ns","wq resource return","wq resource return-contact");
     private static final int[] CARDS={10,11,12,13,14,15,16,19,20,21,22,23,24,25,28,29,30,31,32,33,34};
     private final WastelandProgression plugin;
     private final NamespacedKey bookKey,bookIssued,trackKey;
@@ -121,11 +121,11 @@ final class ActionDashboard implements Listener {
     static <T> List<T> window(List<T> entries,int i){
         int start=Math.min(Math.max(0,i)*CARDS.length,entries.size());return List.copyOf(entries.subList(start,Math.min(entries.size(),start+CARDS.length)));
     }
-    static boolean resourceReadPage(Page page){return Set.of(Page.TASKS,Page.DAILY,Page.EVENTS,Page.TECH,Page.EQUIPMENT,Page.INDUSTRIAL_ROUTES,Page.INFO).contains(page);}
+    static boolean resourceReadPage(Page page){return Set.of(Page.HOME,Page.TASKS,Page.DAILY,Page.EVENTS,Page.TECH,Page.EQUIPMENT,Page.INDUSTRIAL_ROUTES,Page.INFO).contains(page);}
     private static boolean resourceReadAction(Action a){return switch(a.kind()){
         case PAGE->Page.valueOf(a.key())==Page.HOME||resourceReadPage(Page.valueOf(a.key()));
         case QUEST,EVENT,LINK->true;
-        case NAV->Set.of("menu text","cmd","sfzh","sf guide","defcorelib catalog").contains(a.key());
+        case NAV->Set.of("menu text","menu world","cmd","sfzh","sf guide","defcorelib catalog","wq resource return","wq resource return-contact").contains(a.key());
         case FEATURE->Set.of("feedback","sf_search","nick_lookup").contains(a.key());
         default->false;
     };}
@@ -140,7 +140,7 @@ final class ActionDashboard implements Listener {
         int pages=pageCount(size),i=Math.max(0,Math.min(index,pages-1));
         Holder h=new Holder(p,page,i);
         switch(page){
-            case HOME->home(h,p,data);
+            case HOME->{if(plugin.inResourceWorld(p))resourceHome(h);else home(h,p,data);}
             case TASKS->quests(h,personalCards(data.quests()),data.quests().ready());
             case DAILY->quests(h,dailyCards(data.quests()),data.quests().ready());
             case EVENTS->events(h,data,p);
@@ -148,7 +148,7 @@ final class ActionDashboard implements Listener {
         }
         footer(h,size,pages);
         if(plugin.inResourceWorld(p)){
-            card(h,0,Material.PAPER,"资源世界 · 仅查询",null,"任务提交和领奖请返回主世界");
+            card(h,0,Material.PAPER,"资源世界",null,"普通日常目标可累计；任务交接请返回主世界");
             h.actions.entrySet().removeIf(e->{if(resourceReadAction(e.getValue()))return false;h.inv.setItem(e.getKey(),null);return true;});
         }
         p.openInventory(h.inv);
@@ -165,6 +165,17 @@ final class ActionDashboard implements Listener {
         result.sort(Comparator.comparingInt((NativeQuestViews.Card c)->switch(c.state()){
             case ACTIVE->0;case AVAILABLE->1;case LOCKED->2;case COOLDOWN->3;case CLOSED->4;case DONE->5;
         }).thenComparing(c->c.quest().getId()));return List.copyOf(result);
+    }
+    private void resourceHome(Holder h){
+        card(h,4,Material.CLOCK,"资源世界 · "+plugin.resourceWorldStatus(),null,"采集、挖矿、探索","地图会定期重置，请带走物资");
+        card(h,10,Material.OAK_DOOR,"返回出发地点",nav("wq resource return"),"免费 · 5秒","位置不安全则返回联络员附近");
+        card(h,12,Material.COMPASS,"返回联络员附近",nav("wq resource return-contact"),"免费 · 5秒");
+        card(h,14,Material.BOOK,"当前世界任务",nav("menu world"),"查询进度；主世界完成");
+        card(h,16,Material.CHEST,"今日委托",page(Page.DAILY,0),"已接受的普通目标可在这里推进");
+        card(h,20,Material.WRITABLE_BOOK,"个人任务",page(Page.TASKS,0),"查看目标");
+        card(h,22,Material.REDSTONE,"活动与远征",page(Page.EVENTS,0),"查询活动；回主世界参与");
+        card(h,24,Material.IRON_PICKAXE,"科技指南",page(Page.TECH,0),"可查询科技及配方");
+        card(h,31,Material.PAPER,"帮助与反馈",page(Page.INFO,0),"规则与常用帮助");
     }
     private void home(Holder h,Player p,Snapshot d){
         var v=d.quests();
@@ -254,7 +265,7 @@ final class ActionDashboard implements Listener {
         if(a.complete())return a.qualified()?"已完成（领取期或状态限制）":"已完成，未达到个人领取条件";
         return a.open()?"开放中":"已关闭或暂停";
     }
-    static String activityCategory(Expansion.ActivityView a){return switch(a.category()){case "incident"->"突发事件";case "roam"->"流动旅人";case "defense"->"据点防守";case "weekly"->"每周委托";case "festival"->"节日活动";case "festival_personal"->"元旦签到";case "expedition"->"探索远征";case "exploration"->"探索";default->"世界活动";};}
+    static String activityCategory(Expansion.ActivityView a){return switch(a.category()){case "incident"->"突发事件";case "roam"->"流动旅人";case "defense"->"据点防守";case "boss"->"首领挑战";case "weekly"->"每周委托";case "festival"->"节日活动";case "festival_personal"->"元旦签到";case "expedition"->"探索远征";case "exploration"->"探索";default->"世界活动";};}
     static String activityClock(Expansion.ActivityView a,long now){
         String end="结束："+NativeQuestViews.at(a.end());if(!a.open())return end;
         long minutes=Math.max(0,(a.end()-now+59_999)/60_000);
@@ -263,9 +274,10 @@ final class ActionDashboard implements Listener {
     static String activityPersonalHint(Expansion.ActivityView a){
         if(NewYear2027.isView(a)&&a.open())return a.qualified()?"个人礼包资格已达标 · 完成后领取":"交付4份、击杀2只或两项现场登记可获个人礼包";
         if(a.goals().isEmpty()||(!a.goals().getFirst().id().startsWith("i2_")&&a.goals().stream().noneMatch(g->g.label().contains(" · 权重 ")))||!a.open())return "";
+        if((WirelessRescuePolicy.isView(a)||PreparedScenePolicy.of(a)!=null)&&!a.qualified())return "战斗贡献≥100/1000或实际交付4份可获个人礼包；其他真实贡献参与共享池";
         return a.qualified()?"个人礼包资格已达标，完成活动后领取":"个人礼包尚未达标；有效贡献仍按共享池结算";
     }
-    static boolean activityDonateActionable(Expansion.ActivityView a,Expansion.GoalView g){return a.open()&&!a.complete()&&!g.done()&&g.type().equals("donate")&&!a.category().equals("roam");}
+    static boolean activityDonateActionable(Expansion.ActivityView a,Expansion.GoalView g){var p=PreparedScenePolicy.of(a);if(p!=null)return g.type().equals("donate")&&p.actionable(a,g);return a.open()&&!a.complete()&&!g.done()&&g.type().equals("donate")&&!a.category().equals("roam")&&(!WirelessRescuePolicy.isView(a)||a.goals().stream().anyMatch(x->x.id().equals(WirelessRescuePolicy.COMBAT)&&x.done()));}
     static String activityGoalHint(Expansion.ActivityView a,Expansion.GoalView g){
         if(NewYear2027.isView(a)){
             String weight=" · 共享权重 "+NewYear2027.WEIGHTS.getOrDefault(g.id(),0)+"%";
@@ -281,6 +293,13 @@ final class ActionDashboard implements Listener {
         }
         if(g.done())return "已完成";
         if(!a.open()||a.complete())return "当前目标未开放";
+        var prepared=PreparedScenePolicy.of(a);if(prepared!=null)return prepared.hint(g);
+        if(WirelessRescuePolicy.isView(a)){
+            if(g.id().equals(WirelessRescuePolicy.SIGNAL))return "旧信号站8格内点击接通广播";
+            if(g.id().equals(WirelessRescuePolicy.COMBAT))return "20秒报名；优先击退能少量治疗同场敌人的医护感染者";
+            if(g.type().equals("donate"))return "清怪后在旧信号站8格内提交实物，可由同伴分担";
+            if(g.id().equals(WirelessRescuePolicy.EVAC))return "战斗与两类物资均完成后，有实际贡献者现场确认撤离";
+        }
         if(g.type().equals("donate"))return a.category().equals("roam")?"请在已知公共区域寻找旅人，交谈确认实物交付":"到补给站 (13,72,12) 实物提交";
         if(g.type().equals("npc"))return "寻找已知公共区域的流动旅人并交谈";
         if(g.type().equals("visit")){
@@ -312,11 +331,14 @@ final class ActionDashboard implements Listener {
         }
         var drop=HandbookFeatures.drop(p);
         if(drop.available())card(h,4,Material.CHEST,drop.count()>0?"空投已出现":"空投补给",page(Page.AIRDROP,0),drop.summary(),"状态、追踪及奖励预览");
-        if(publicEvents(d.activities()).isEmpty()){card(h,13,Material.PAPER,"暂无开放或可领奖活动",null,"后续活动将自动出现");return;}
+        var workshop=plugin.dashboardWorkshopDefense(p).orElse(null);
+        if(workshop!=null)card(h,5,Material.SHIELD,workshop.title(),new Action(Kind.WORKSHOP_DEFENSE,"",0),workshop.state(),workshop.location(),workshop.objective(),"独立活动，不是主线站防");
+        var boss=plugin.dashboardBoss(p).orElse(null);if(boss!=null)card(h,6,Material.IRON_SWORD,boss.title(),new Action(Kind.BOSS_CHALLENGE,"",0),boss.state(),boss.location(),boss.objective(),"独立可选挑战，每周两窗口");
+        if(publicEvents(d.activities()).isEmpty()){card(h,13,Material.PAPER,workshop==null&&boss==null?"暂无开放或可领奖活动":"暂无其他开放或可领奖活动",null,"后续活动将自动出现");return;}
         int j=0;
         for(var a:window(publicEvents(d.activities()),h.index)){
             String state=activityStatus(a);
-            Material icon=a.claimable()?Material.CHEST:switch(a.category()){case "incident"->Material.BELL;case "roam"->Material.SPYGLASS;case "defense"->Material.SHIELD;case "festival"->Material.WHITE_BANNER;default->Material.MAP;};
+            Material icon=a.claimable()?Material.CHEST:switch(a.category()){case "incident"->Material.BELL;case "roam"->Material.SPYGLASS;case "defense"->Material.SHIELD;case "boss"->Material.IRON_SWORD;case "festival"->Material.WHITE_BANNER;default->Material.MAP;};
             put(h,CARDS[j++],icon,a.title(),lines(activityCategory(a)+" · "+state,activityClock(a,System.currentTimeMillis()),
                 "领奖截止："+NativeQuestViews.at(a.end()+ExpansionLedger.GRACE),activityPersonalHint(a),"点击查看目标、奖励和参与方式"),new Action(Kind.EVENT,a.key(),0));
         }
@@ -580,6 +602,8 @@ final class ActionDashboard implements Listener {
                 case LINK->{if(Set.of("/","/guide/changelog.html","/guide/feedback.html").contains(a.key()))p.sendMessage(Component.text("点击打开网页").clickEvent(ClickEvent.openUrl(MenuPolicy.GUIDE_HOST+a.key())));}
                 case QUEST->{if(plugin.chapterDashboardData()!=null)worldMenu.quest(p,a.key());else onQuest(p,a.key());}
                 case EVENT->{if(plugin.chapterDashboardData()!=null)worldMenu.activity(p,a.key());else onActivity(p,a.key());}
+                case WORKSHOP_DEFENSE->worldMenu.workshopDefense(p);
+                case BOSS_CHALLENGE->worldMenu.bossChallenge(p);
                 case NEWYEAR_SIGNIN->p.performCommand("wq activities "+("spring".equals(a.key())?"spring":"newyear"));
                 case WORLD_TRACK->worldMenu.openTrackedWorld(p);
                 case INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO->industryAction(p,a);

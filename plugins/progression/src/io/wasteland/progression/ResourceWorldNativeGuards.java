@@ -23,8 +23,27 @@ final class ResourceWorldNativeGuards implements Listener {
  public void multiblock(MultiBlockCraftEvent e){if(service.isResourcePlayer(e.getPlayer()))e.setCancelled(true);}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
  public void waypoint(WaypointCreateEvent e){if(ResourceWorldService.isResource(e.getLocation().getWorld()))e.setCancelled(true);}
+ // Existing daily objectives are attached to their original quest and stage, never duplicated.
+ static boolean resourceDailyObjective(String id,me.pikamug.quests.enums.ObjectiveType kind,boolean finalStage,boolean locationBound){
+  return id!=null&&NativeDailyCouponService.DAILY.contains(id)&&!finalStage&&!locationBound&&kind!=null&&switch(kind){
+   case BREAK_BLOCK,CUT_BLOCK,CRAFT_ITEM,SMELT_ITEM,CATCH_FISH,KILL_MOB->true;
+   default->false;
+  };
+ }
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
- public void objective(BukkitQuesterPreUpdateObjectiveEvent e){if(Bukkit.isPrimaryThread()&&service.isResourcePlayer(e.getQuester().getPlayer()))e.setCancelled(true);}
+ public void objective(BukkitQuesterPreUpdateObjectiveEvent e){
+  if(!Bukkit.isPrimaryThread()||!service.isResourcePlayer(e.getQuester().getPlayer()))return;
+  e.setCancelled(true);
+  try{
+   var q=e.getQuest();var objective=e.getObjective();var u=e.getQuester();
+   Integer stage=q==null?null:u.getCurrentQuests().get(q);
+   if(stage==null||stage<0||stage>=q.getStages().size()||objective==null)return;
+   var st=q.getStage(stage);
+   boolean location=st==null||!st.getLocationsToReach().isEmpty()||!st.getLocationsToKillWithin().isEmpty()
+      ||!st.getItemDeliveryTargets().isEmpty()||!st.getNpcsToInteract().isEmpty()||!st.getNpcsToKill().isEmpty();
+   if(resourceDailyObjective(q.getId(),objective.getType(),stage==q.getStages().size()-1,location))e.setCancelled(false);
+  }catch(RuntimeException|LinkageError ignored){}
+ }
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
  public void questStart(BukkitQuesterPreStartQuestEvent e){if(Bukkit.isPrimaryThread()&&service.isResourcePlayer(e.getQuester().getPlayer())){e.setCancelled(true);e.getQuester().getPlayer().sendMessage("请返回主世界联络员附近或指定任务地点接取任务。");}}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)

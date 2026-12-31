@@ -492,3 +492,24 @@ defense:
   bonus-pool: {}
   coupons: 8
   display: SHIELD
+boss:
+  pack:
+    IRON_INGOT: 16
+    COPPER_INGOT: 12
+    COAL: 8
+    ARROW: 24
+    STRING: 8
+    GUNPOWDER: 6
+    COOKED_BEEF: 8
+    EXPERIENCE_BOTTLE: 10
+    IRON_NUGGET: 1
+  bonus-pool:
+    IRON_INGOT: 32
+    COPPER_INGOT: 24
+    REDSTONE: 12
+    BONE: 12
+    GUNPOWDER: 12
+    STRING: 12
+    EXPERIENCE_BOTTLE: 14
+  coupons: 8
+  display: IRON_NUGGET

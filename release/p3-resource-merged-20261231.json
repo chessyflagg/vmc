@@ -1,0 +1,23 @@
+{
+  "label": "20261231-p3-resource-merged-live",
+  "artifact": {
+    "name": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+    "sha256": "495b82023d052dc47712b5f9337caf66fb9aa9f2d601a423158e09d40f0d45b7",
+    "size": 3356898
+  },
+  "rollback": "Retain compatible reader after a new scene receipt; disable scene flags without overwriting durable ledgers. Northern and relay site gates require instance review.",
+  "tests": {
+    "a2_b1_pure": 192,
+    "a2_b1_synthetic_paper": 30,
+    "b23_pure": 36,
+    "b23_synthetic_paper": 34,
+    "p3_pure": 99,
+    "p3_synthetic_paper": 33,
+    "resource_policy": 91,
+    "resource_synthetic_paper": 11,
+    "resource_guide_projection": 8,
+    "guide_projection": "passed",
+    "real_client": "not tested"
+  },
+  "note": "Source-only release manifest. No proprietary dependencies, binaries or player state."
+}

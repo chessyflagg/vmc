@@ -150,3 +150,12 @@ resource-world:
   camp-z: 12.5
 # Optional A1 scene; v2 frozen ledger must keep compatible readers.
 special-supply-investigation-enabled: true
+# Optional scene expansion; northern site verification is instance-specific.
+special-wireless-rescue-enabled: true
+special-workshop-defense-enabled: true
+special-blackout-stabilization-enabled: true
+special-frost-sample-enabled: true
+special-frost-site-verified: false
+special-foreman-boss-enabled: true
+special-deep-relay-enabled: true
+special-relay-site-verified: false

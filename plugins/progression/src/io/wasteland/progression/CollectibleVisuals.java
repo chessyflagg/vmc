@@ -14,6 +14,8 @@ final class CollectibleVisuals {
         "MEMENTO_ERA2_SUPPLY_MONUMENT",new Visual(Material.COMPASS,"volcano:route_compass_v1"),
         "MEMENTO_FROST_CORE_TROPHY",new Visual(Material.AMETHYST_SHARD,"volcano:frost_core_v1"),
         "MEMENTO_GRID_EMBLEM",new Visual(Material.CLOCK,"volcano:grid_meter_v1"));
+    static boolean foremanBadge(Material material,ItemMeta meta){return material==Material.IRON_NUGGET&&set(meta,"volcano:foreman_badge_v1");}
+    static boolean relayCompass(Material material,ItemMeta meta){return material==Material.COMPASS&&set(meta,"volcano:relay_survey_compass_v1");}
     static boolean dawnClock(Material material,ItemMeta meta){return material==Material.CLOCK && set(meta,DAWN);}
     static boolean springLantern(Material material,ItemMeta meta){return material==Material.LANTERN && set(meta,"volcano:spring_lantern_v1");}
     static boolean memento(Material material,ItemMeta meta,String id){

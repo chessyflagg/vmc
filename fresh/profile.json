@@ -148,21 +148,21 @@
     {
       "source": "rules/event-rules.yml",
       "target": "plugins/WastelandProgression/event-rules.yml",
-      "sha256": "98fb23d3af022a3d956f7b7c170fbf10f79871f5c7db6cb437404f2a6147dcc7",
+      "sha256": "564fb309cb43e0be721fbe6b3634d35d7edfe59c05a6e6d17ba22e8b19c1aaa9",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
     {
       "source": "rules/expeditions.yml",
       "target": "plugins/WastelandProgression/expeditions.yml",
-      "sha256": "0ff2b1ad473d073f0058cb979751f9e95622dfe9a4efa523be665e0e973e2a9d",
+      "sha256": "b77160e4b4c1b3b08b64c4c348d9d107ff994bc6803fe0a8193909668fc8f871",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
     {
       "source": "rules/loop-rewards.yml",
       "target": "plugins/WastelandProgression/loop-rewards.yml",
-      "sha256": "6383767e0d73d94f824d4388ffc58e2b0b91362bfd40b4bf76760617295f5b3e",
+      "sha256": "b3aa43ed699754b9424cbd9ce7fe808311362203372049ddd431401778c17a33",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
@@ -190,7 +190,7 @@
     {
       "source": "fresh/configs/WastelandProgression/config.yml",
       "target": "plugins/WastelandProgression/config.yml",
-      "sha256": "79b027bb9eb2fcf70832a74bd78747034fa811e5a6fcd2d6f13ed1741a4f1336",
+      "sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
       "kind": "staged-config",
       "origin": "live gameplay settings, activation off, dates reset; resource world C4 gate and protection policy"
     },
