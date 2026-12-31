@@ -180,7 +180,7 @@ def events(d):
         doc+='<p>独立据点防守末波有一只装甲巡卫替代普通精英，数量不变。防守怪物不产生普通掉落或经验，也不重复计入世界、区域或其他活动击杀目标。请使用 <code>/menu events</code> 或 <code>/wq activities</code> 查看领奖。已结算防守沿用原快照规则。</p></section>'
     doc+='<section class="section" id="activity-rules"><h2>委托、节日与远征</h2><p>日常按北京时间每天轮换；世界周常与远征每周一开始新周期。周常物资和击杀任务可能根据上周参与人数调整为基础需求的1–3倍。每个突发事件机会间隔90分钟，满足安全和在线条件才开启，限时'+('45' if upgraded else '30')+'分钟。</p>'
     if upgraded:
-        doc+='<p>新版突发事件和巡回旅人个人礼包门槛：累计交付4份物资或击杀2只目标（单项不足时完成全量），或完成两个不同调查、科研、旅人互动目标。只完成一次调查的有效贡献仍可分共享物资，但不发个人礼包和附赠券。已有活动按开启时的快照结算。</p>'
+        doc+='<p>普通突发事件和巡回旅人个人礼包门槛：累计交付4份物资或击杀2只目标（单项不足时完成全量），或完成两个不同调查、科研、旅人互动目标。只完成一次调查的有效贡献仍可分共享物资，但不发个人礼包和附赠券。已有活动按开启时的快照结算。</p>'
     doc+='<p>'+('其他一般共享活动（新版元旦规则见下）' if upgraded else '共享活动')+'基础领奖资格：单目标交付4份物资、击杀2只目标、收割2株成熟作物、通过2个不同水域区块，或完成一次调查/科研（不足时完成全量）；活动完成且符合资格后可领取，结束后保留7天领奖窗口。</p>'
     if d.get('activity_bonus'):
         doc+='<p>新增共享物资池独立于基础奖励，除标注专属权重的活动外，每个目标等权，按实际有效贡献占比结算（各材料按比例取整、余量分配）。贡献≥1分但没有获得池内物资时可得面包×1。即使未达基础领奖门槛，也可以领到自己分到的额外物资；基础资格与7天领奖期限保留。个人可用 <code>/wq activities</code> 查看结算。已开启周期保留原奖励快照，以当前周期活动为准。</p>'
@@ -193,6 +193,8 @@ def events(d):
             if a.get('newyear'):
                 policy=d['newyear_policy'];signin=policy['pack'];rescue='<p>实际领取共享或个人物资者另附坐骑救援券 ×1。</p>' if d.get('newyear_rescue') else ''
                 doc+=f'<details class="quest" id="newyear2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>先接广播、筹备灯火与清剿感染者，最后在纪念碑登记。不依赖区域恢复或科技研究。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p><p>提交4份物资、击杀2只感染者或完成两项不同现场登记可拿个人礼包及附赠TPA/航线券。未达标的有效贡献仍按上列权重分享总池。</p>{bonus}{rescue}<p><b>独立签到：</b>活动期间到补给站 (13,72,12)，在游戏内 <code>/menu events</code> 点击「元旦个人签到」或 <code>/wq activities newyear</code>，一人一份曙光纪念钟 ×{signin["CLOCK"]}、烟花火箭 ×{signin["FIREWORK_ROCKET"]}；共享完成后仍可签到。1月4日 00:00 前签到，1月11日 00:00 前领取，不附资源池、经验或权益券。</p></details>'
+            elif a.get('id')=='supply_investigation':
+                doc+=f'<details class="quest" id="supply-investigation"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起 · 1–4人</span></summary><p>活动开放时，在 <code>/menu events</code> 追踪，前往旧信号站（36,72,36）。现场依次点击调查、报名战斗（20秒内可加入）、回收补给。战斗共3只感染者，其中1只装甲巡卫；限时4分钟。完成后由有战斗贡献的玩家在现场回收补给，7天内到联络员附近领奖。调查与回收必须主动点击，单纯到达不会结算。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>有效贡献可分享物资；战斗贡献达到10%，或完成调查与回收两个现场操作（回收者须有战斗贡献），可领个人礼包。事件怪不掉落普通战利品或经验，也不计入其他任务。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
             elif a.get('id')=='spring2027' and d.get('spring_policy'):
                 signin=d['spring_policy']
                 doc+=f'<details class="quest" id="spring2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>收获成熟作物、筹备面包和灯笼，到联络员附近登记。作物按不同位置计数。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}<p><b>个人签到：</b>在联络员附近 (13,72,12)，打开 <code>/menu events</code> 点击春节个人签到，或输入 <code>/wq activities spring</code>。独立领取团圆纪念灯 ×{signin["LANTERN"]}、烟花 ×{signin["FIREWORK_ROCKET"]}，无需等待共享完成。2月14日0点前签到，2月21日0点前领取。</p></details>'

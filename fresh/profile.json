@@ -148,7 +148,7 @@
     {
       "source": "rules/event-rules.yml",
       "target": "plugins/WastelandProgression/event-rules.yml",
-      "sha256": "4cef839d4c257e9cfd29508c48ba2280db5e6869459b92cbba0221c51cc3d54e",
+      "sha256": "98fb23d3af022a3d956f7b7c170fbf10f79871f5c7db6cb437404f2a6147dcc7",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
@@ -190,7 +190,7 @@
     {
       "source": "fresh/configs/WastelandProgression/config.yml",
       "target": "plugins/WastelandProgression/config.yml",
-      "sha256": "961dc5ca9dbd7f44c184b53774785c0ca16ec5d2faa65b35a9a76525241d618f",
+      "sha256": "79b027bb9eb2fcf70832a74bd78747034fa811e5a6fcd2d6f13ed1741a4f1336",
       "kind": "staged-config",
       "origin": "live gameplay settings, activation off, dates reset; resource world C4 gate and protection policy"
     },

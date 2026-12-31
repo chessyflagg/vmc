@@ -148,3 +148,5 @@ resource-world:
   camp-x: 13.5
   camp-y: 72
   camp-z: 12.5
+# Optional A1 scene; v2 frozen ledger must keep compatible readers.
+special-supply-investigation-enabled: true

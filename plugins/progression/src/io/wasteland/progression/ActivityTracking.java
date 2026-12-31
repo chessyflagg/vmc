@@ -92,7 +92,7 @@ final class ActivityTracking {
                 return describe("旅人所在区域",loc.getX(),loc.getZ(),here.getX(),here.getZ());
             }
             if(goal.type().equals("donate"))return describe("联络员附近",13,12,here.getX(),here.getZ());
-            String pos=goal.type().equals("visit")?goal.arg():goal.type().equals("kill")&&goal.arg().endsWith("_local")?c.goals().stream().filter(g->g.type().equals("visit")&&!finalCheckpoint(c,g)).map(ExpansionLedger.Goal::arg).findFirst().orElse(""):"";
+            String pos=Set.of("visit","action","combat").contains(goal.type())?goal.arg():goal.type().equals("kill")&&goal.arg().endsWith("_local")?c.goals().stream().filter(g->g.type().equals("visit")&&!finalCheckpoint(c,g)).map(ExpansionLedger.Goal::arg).findFirst().orElse(""):"";
             if(pos.isBlank())return "";
             if(query==null||!query.isBusinessAvailable())return "公共区域状态暂不可用";
             int[] a=Expansion.position(pos);var loc=new Location(p.getWorld(),a[0]+.5,a[1],a[2]+.5);

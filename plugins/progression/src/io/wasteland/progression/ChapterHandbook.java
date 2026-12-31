@@ -418,7 +418,7 @@ final class ChapterHandbook implements Listener {
             else if(current!=null&&current.open()&&!current.complete())x.getPersistentDataContainer().set(trackKey,org.bukkit.persistence.PersistentDataType.STRING,pin);
             else {x.sendMessage("§e活动已结束或暂停。");activity(x,id);return;}
             x.saveData();activity(x,id);
-        },"首页显示下一步与剩余时间",a.category().equals("incident")?"普通调查点到场自动登记，最终交接仍需点击":"替换当前固定任务，不影响任务进度");
+        },"首页显示下一步与剩余时间",a.goals().stream().anyMatch(g->Set.of("action","combat").contains(g.type()))?"现场行动每一步都需主动确认":a.category().equals("incident")?"普通调查点到场自动登记，最终交接仍需点击":"替换当前固定任务，不影响任务进度");
         if(a.open()&&!a.navigationHint().isBlank()){
             var places=TaskPlaces.activity(plugin,a);var place=places.isEmpty()?null:places.getFirst();
             card(h,15,Material.COMPASS,"前往目标",place==null?null:x->{var fresh=plugin.dashboardActivity(x,id);if(!plugin.inResourceWorld(x)&&fresh.isPresent()&&TaskPlaces.activity(plugin,fresh.get()).contains(place))place.navigate(x);else activity(x,id);},a.navigationHint(),place==null?"方向仅供指引，不会传送":place.text(),place==null?"":"点击设置普通指南针方向");
@@ -427,8 +427,8 @@ final class ChapterHandbook implements Listener {
             boolean active=a.open()&&!a.complete()&&!g.done();
             Consumer<Player> action=null;
             if(!plugin.inResourceWorld(p)&&ActionDashboard.activityDonateActionable(a,g))action=x->activityDonation(x,id,g);
-            else if(!plugin.inResourceWorld(p)&&active&&Set.of("visit","research").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
-            card(h,18+j++,g.done()?Material.LIME_DYE:g.type().equals("npc")?Material.NAME_TAG:g.type().equals("kill")?Material.IRON_SWORD:Material.PAPER,g.label(),action,g.count()+"/"+g.target(),ActionDashboard.activityGoalHint(a,g),action==null?"":g.type().equals("visit")?"点击登记（需实际到场）":"点击操作，遵守现场条件");
+            else if(!plugin.inResourceWorld(p)&&active&&Set.of("visit","research","action","combat").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
+            card(h,18+j++,g.done()?Material.LIME_DYE:g.type().equals("npc")?Material.NAME_TAG:Set.of("kill","combat").contains(g.type())?Material.IRON_SWORD:Material.PAPER,g.label(),action,g.count()+"/"+g.target(),ActionDashboard.activityGoalHint(a,g),action==null?"":g.type().equals("visit")?"点击登记（需实际到场）":"点击操作，遵守现场条件");
         }
         if(!plugin.inResourceWorld(p)&&a.claimable())card(h,40,Material.CHEST,a.complete()?"领取本活动奖励":"领取未完成补偿",x->nativeCommand(x,"wq activities claim "+id),"返回补给站领取；原生条件实时核验");
         card(h,45,Material.ARROW,"返回活动",x->nativeCommand(x,"menu events"));card(h,49,Material.PAPER,"刷新",x->activity(x,id));homeAt(h,53);display(p,h);

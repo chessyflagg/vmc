@@ -181,7 +181,7 @@ final class TaskPlaces {
             if(g.type().equals("donate"))return fixedCamp(plugin).stream().toList();
             if(g.type().equals("npc")||a.category().equals("roam"))return List.of(); // preserve search gameplay
             String world=plugin.getConfig().getString("world","wasteland");
-            String pos=g.type().equals("visit")?g.arg():g.type().equals("kill")&&g.arg().endsWith("_local")?a.goals().stream().filter(x->x.type().equals("visit")&&ActivityTracking.checkpointLabel(x.id()).isEmpty()).map(Expansion.GoalView::arg).findFirst().orElse(""):"";
+            String pos=Set.of("visit","action","combat").contains(g.type())?g.arg():g.type().equals("kill")&&g.arg().endsWith("_local")?a.goals().stream().filter(x->x.type().equals("visit")&&ActivityTracking.checkpointLabel(x.id()).isEmpty()).map(Expansion.GoalView::arg).findFirst().orElse(""):"";
             if(pos.isBlank())return List.of();
             int[] xyz=Expansion.position(pos);var w=Bukkit.getWorld(world);if(w==null)return List.of();
             var query=Bukkit.getServicesManager().load(RegionQueryService.class);if(query==null||!query.isBusinessAvailable())return List.of();

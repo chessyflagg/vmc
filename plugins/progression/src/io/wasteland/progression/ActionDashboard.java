@@ -287,6 +287,8 @@ final class ActionDashboard implements Listener {
             if(!ActivityTracking.checkpointLabel(g.id()).isEmpty())return "完成其余目标后，到现场点击登记";
             return a.category().equals("incident")?"实际抵达指定地点，点击登记；追踪后到场自动登记":"实际抵达指定地点，点击登记";
         }
+        if(g.type().equals("action"))return g.id().equals(SupplyInvestigationPolicy.CLUE)?"到旧信号站8格内点击调查":"先击退本场敌人，有战斗贡献后在现场点击回收";
+        if(g.type().equals("combat"))return "现场点击开始或加入20秒报名；有效伤害70%、击杀30%";
         if(g.type().equals("research"))return "完成实际研究并遵守地点要求，再点击登记";
         if(g.id().equals("i2_defend")&&g.type().equals("kill")&&g.arg().equals("defense-event")&&g.target()==1000)return "防守完成时按有效伤害70%、击杀30%结算";
         if(g.type().equals("kill")&&g.arg().endsWith("_local"))return "调查点64格内亲手击杀，由真实最后命中计入";

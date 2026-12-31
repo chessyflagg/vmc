@@ -1,7 +1,7 @@
-# Low-impact incidents, reuse regular apocalypse spawns; no extra monster spawning.
+# Ordinary incidents use regular apocalypse spawns; opt-in supply investigation uses the existing bounded activity lease.
 incidents:
   sos:
-    title: "无线电求救 · 失联补给"
+    title: "无线电求救 · 失联救援"
     era: 0
     reward: BREAD
     amount: 5
@@ -11,7 +11,10 @@ incidents:
       TORCH: 12
     goals:
       visit: {type: visit, arg: "36,72,36,8", target: 1}
+      rescue: {type: kill, arg: managed_local, target: 3}
       food: {type: donate, arg: BAKED_POTATO, target: 8}
+      medicine: {type: donate, arg: GLASS_BOTTLE, target: 4}
+      rescue_return_v3: {type: visit, arg: "13,72,12,10", target: 1}
   blackout:
     title: "断电事故 · 应急修复"
     era: 1
@@ -23,8 +26,11 @@ incidents:
       TORCH: 12
       EXPERIENCE_BOTTLE: 4
     goals:
+      inspect: {type: visit, arg: "36,72,36,8", target: 1}
       wire: {type: donate, arg: REDSTONE, target: 6}
       copper: {type: donate, arg: COPPER_INGOT, target: 4}
+      power: {type: research, arg: power, target: 1}
+      repair_confirm_v3: {type: visit, arg: "36,72,36,8", target: 1}
   patrol:
     title: "前哨警报 · 联合巡逻"
     era: 2
@@ -39,7 +45,8 @@ incidents:
       STRING: 8
     goals:
       inspect: {type: visit, arg: "36,72,36,8", target: 1}
-      defense: {type: kill, arg: managed, target: 6}
+      defense: {type: kill, arg: managed_local, target: 6}
+      patrol_recover_v3: {type: visit, arg: "36,72,36,8", target: 1}
   roadwatch:
     title: "营地巡查 · 失联路标"
     era: 0
@@ -54,7 +61,7 @@ incidents:
     goals:
       memorial: {type: visit, arg: "10,73,12,6", target: 1}
       signal: {type: visit, arg: "36,72,36,8", target: 1}
-      infected: {type: kill, arg: managed, target: 3}
+      infected: {type: kill, arg: managed_local, target: 4}
   frost_alert:
     title: "冰原告警 · 紧急调查"
     era: 2
@@ -67,5 +74,14 @@ incidents:
       EXPERIENCE_BOTTLE: 8
     goals:
       inspect: {type: visit, arg: "544,-5,-1168,30", target: 1}
-      infected: {type: kill, arg: frost, target: 2}
+      infected: {type: kill, arg: frost_local, target: 2}
       fuel: {type: donate, arg: COAL, target: 12}
+  supply_investigation:
+    title: "失联补给调查"
+    era: 0
+    reward: TORCH
+    amount: 8
+    goals:
+      clue: {type: action, arg: "36,72,36,8", target: 1}
+      intercept: {type: combat, arg: "36,72,36,12", target: 1000}
+      recover: {type: action, arg: "36,72,36,8", target: 1}

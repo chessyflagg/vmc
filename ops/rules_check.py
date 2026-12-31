@@ -14,8 +14,8 @@ def mapping(loader,node,deep=False):
     return out
 UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,mapping)
 
-def activity_weights():
-    path=ROOT/"plugins/progression/resources/activity-policy-v1.properties"
+def read_activity_weights(version):
+    path=ROOT/"plugins/progression/resources"/("activity-policy-"+version+".properties")
     table={}
     for line in path.read_text(encoding="utf-8").splitlines():
         line=line.strip()
@@ -23,7 +23,7 @@ def activity_weights():
         key,value=line.split("=",1)
         if key in table:raise ValueError(f"duplicate activity policy {key}")
         if key=="policy":
-            if value!="activity-v1":raise ValueError("unexpected activity policy version")
+            if value!="activity-"+version:raise ValueError("unexpected activity policy version")
             table[key]=value
             continue
         weights={}
@@ -35,6 +35,14 @@ def activity_weights():
         if sum(weights.values())!=100:raise ValueError(f"activity weights must sum to 100: {key}")
         table[key]=weights
     if "policy" not in table:raise ValueError("missing activity policy version")
+    del table["policy"]
+    return table
+
+def activity_weights():
+    table=read_activity_weights("v1")
+    v2=read_activity_weights("v2")
+    if set(table)&set(v2):raise ValueError("duplicate activity policy template across versions")
+    table.update(v2)
     checked=0
     for filename,section,category in (("rotation.yml","weekly","weekly"),("expeditions.yml","expeditions","expedition"),("event-rules.yml","incidents","incident")):
         data=yaml.load((ROOT/"rules"/filename).read_text(encoding="utf-8"),Loader=UniqueLoader)[section]

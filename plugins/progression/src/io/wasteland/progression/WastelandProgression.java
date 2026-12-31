@@ -411,6 +411,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
                 getLogger().info("[P3-Supply] coordinator enabled from current era "+(sl.currentEra()+1));
             }catch(Exception|LinkageError ex){supplyFault=true;getLogger().warning("[P3-Supply] coordinator unavailable: "+ex.getClass().getSimpleName());}
         }
+        if(expansion!=null&&regions!=null&&spawnBalance!=null)expansion.initializeSupplyInvestigation(regions,spawnBalance,this::productionSupplyInvestigationSafe);
         combatLoot=CombatLootService.startIfConfigured(this,xa,worldName,this::productionActive);
         if(expansion!=null&&getConfig().getBoolean("season-production-roaming-enabled",false))roamingEncounter=new NativeRoamingEncounter(this,expansion,worldName,sl::currentEra,this::productionSafeExpansionEvent);
         // P3-109: bind the verified C1-C8 real task cores to the single production activation context
@@ -555,6 +556,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         if(laterCombatSupport!=null){try{laterCombatSupport.close();}catch(RuntimeException ignored){}laterCombatSupport=null;}
     }
     private void closeProductionSeasonRuntime(){
+        if(expansion!=null)try{expansion.closeSupplyInvestigation();}catch(RuntimeException ex){getLogger().warning("Supply investigation close failed");}
         closeP4Supplement();
         p3PublicStatus=null;supplies=null;
         if(combatLoot!=null){combatLoot.close();combatLoot=null;}
@@ -626,6 +628,11 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         long[] timings=getServer().getTickTimes().clone();
         if(timings.length>0){Arrays.sort(timings);if(timings[Math.max(0,(int)Math.ceil(timings.length*.95)-1)]>40000000L)return false;}
         return true;
+    }
+    private boolean productionSupplyInvestigationSafe(){
+        return productionExpansionAllowed()&&productionDefenseEnvironmentSafe()
+                &&(productionDefense==null||!productionDefense.running())
+                &&(defense==null||!defense.running());
     }
     private boolean productionSafeDawn(){
         World w=getServer().getWorld(worldName);

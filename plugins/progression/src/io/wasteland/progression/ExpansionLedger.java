@@ -8,7 +8,7 @@ import static java.nio.file.StandardCopyOption.*;
 
 final class ExpansionLedger {
     record Goal(String id,String type,String arg,int target) {
-        Goal { token(id); if(!Set.of("donate","visit","kill","research","npc","harvest","boat").contains(type)||arg==null||arg.isBlank()||target<1||target>4096)throw new IllegalArgumentException("bad goal "+id); }
+        Goal { token(id); if(!Set.of("donate","visit","kill","research","npc","harvest","boat","action","combat").contains(type)||arg==null||arg.isBlank()||target<1||target>4096)throw new IllegalArgumentException("bad goal "+id); }
     }
     /**
      * Immutable per-cycle snapshot. The last three components are the optional v2 reward fields:
@@ -218,6 +218,7 @@ final class ExpansionLedger {
     }
     Map<String,Integer> failurePack(Cycle c,UUID owner,long now){
         if(owner==null||paused()||!ActivityPolicy.active(c)||now<c.end()||now>=c.end()+GRACE||complete(c)||!cycle(c.key()).filter(c::equals).isPresent()||Boolean.parseBoolean(p.getProperty(base(c.key())+"admin-paused","false"))||!receipt(c,owner.toString()).equals("NONE"))return Map.of();
+        if(SupplyInvestigationPolicy.isCycle(c)&&supplyState(c).equals("STARTED"))return Map.of();
         return ActivityPolicy.compensation(c,g->n(p,base(c.key())+"detail."+owner+"."+g.id()));
     }
     Optional<Cycle> failureCycle(Cycle source,UUID owner){return cycle(ActivityPolicy.privateKey(source,owner)).filter(ActivityPolicy::synthetic);}
@@ -281,7 +282,7 @@ final class ExpansionLedger {
         Map<String,Cycle> map=new HashMap<>();for(Cycle c:cycles())map.put(c.key,c);
         int[] total={0};Properties q=new Properties();q.putAll(p);
         for(Credit e:entries){Cycle c=map.get(e.key);if(c==null||!open(c,now,era)||e.amount<1)continue;
-            Goal g=goal(c,e.goal);if(g.type.equals("donate"))continue;
+            Goal g=goal(c,e.goal);if(Set.of("donate","action","combat").contains(g.type))continue;
             if(NewYear2027.isFinal(c,g)&&c.goals().stream().filter(other->!other.equals(g)).anyMatch(other->n(q,base(c.key)+"count."+other.id())<other.target()))continue;
             String b=base(c.key),ek=b+"event."+token(e.event);
             if(q.containsKey(ek))continue;int amount=Math.min(e.amount,g.target-n(q,b+"count."+g.id));
@@ -291,6 +292,40 @@ final class ExpansionLedger {
         return total[0];
     }
     int activePlayers(String prefix){Set<String> players=new HashSet<>();for(String key:p.stringPropertyNames())if(key.startsWith("cycle."+prefix)&&key.contains(".contrib."))players.add(key.substring(key.lastIndexOf('.')+1));return players.size();}
+    // Supply action phase transitions and battle evidence use explicit, canonical atomic commits.
+    private boolean supplyOpen(Cycle c,long now,int era){return SupplyInvestigationPolicy.isCycle(c)&&open(c,now,era)&&pending().isEmpty()&&cycle(c.key()).filter(c::equals).isPresent();}
+    int supplyPlayerPoints(Cycle c,UUID player){requireCanonical(c);return n(p,base(c.key())+"detail."+player+"."+SupplyInvestigationPolicy.COMBAT);}
+    String supplyState(Cycle c){requireCanonical(c);return p.getProperty(base(c.key())+"supply-state","NONE");}
+    UUID supplyEvent(Cycle c){requireCanonical(c);return UUID.fromString(p.getProperty(base(c.key())+"supply-event"));}
+    boolean supplyClue(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!supplyOpen(c,now,era)||owner==null||!supplyState(c).equals("NONE")||count(c,c.goals().get(0))!=0)return false;
+        commit(q->add(q,c,c.goals().get(0),owner.toString(),"supply-clue",1));return true;
+    }
+    boolean supplyStart(Cycle c,UUID eventId,long now,int era)throws IOException{
+        if(!supplyOpen(c,now,era)||eventId==null||!supplyState(c).equals("NONE")||count(c,c.goals().get(0))!=1||count(c,c.goals().get(1))!=0)return false;
+        commit(q->{q.setProperty(base(c.key())+"supply-state","STARTED");q.setProperty(base(c.key())+"supply-event",eventId.toString());});return true;
+    }
+    boolean supplyCombat(Cycle c,UUID eventId,String leaseId,SupplyInvestigationRound round,long now,int era)throws IOException{
+        if(!supplyOpen(c,now,era)||eventId==null||leaseId==null||leaseId.isBlank()||!supplyState(c).equals("STARTED")||!eventId.toString().equals(p.getProperty(base(c.key())+"supply-event"))||count(c,c.goals().get(1))!=0||round==null||!round.complete())return false;
+        var points=round.points();if(points.values().stream().mapToInt(Integer::intValue).sum()!=SupplyInvestigationPolicy.SCORE)throw new IllegalArgumentException("supply conservation");
+        commit(q->{String b=base(c.key());q.setProperty(b+"supply-state","CLEARED");q.setProperty(b+"supply-lease",leaseId);
+            round.kills.forEach((mob,player)->q.setProperty(b+"supply-kill."+mob,player.toString()));
+            round.damage.forEach((player,units)->q.setProperty(b+"supply-damage."+player,Integer.toString(units)));
+            points.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"supply-combat-"+player,n));});return true;
+    }
+    void supplyAbort(Cycle c,UUID eventId,boolean natural,SupplyInvestigationRound round,long now)throws IOException{
+        if(!SupplyInvestigationPolicy.isCycle(c)||!cycle(c.key()).filter(c::equals).isPresent()||!supplyState(c).equals("STARTED")||eventId==null||!eventId.toString().equals(p.getProperty(base(c.key())+"supply-event")))return;
+        // A safely interrupted battle is terminal for this slot, never compensated or replayed.
+        // On actual player timeout/withdrawal only, record bounded partial real combat, never >=1000.
+        boolean ordinary=natural&&!paused()&&pending().isEmpty();var partial=ordinary&&round!=null?round.partialPoints():Map.<UUID,Integer>of();
+        commit(q->{String b=base(c.key());q.setProperty(b+"supply-state","ABORTED");
+            if(!ordinary)q.setProperty(b+"admin-paused","true");
+            partial.forEach((player,n)->add(q,c,c.goals().get(1),player.toString(),"supply-partial-"+player,n));});
+    }
+    boolean supplyRecover(Cycle c,UUID owner,long now,int era)throws IOException{
+        if(!supplyOpen(c,now,era)||owner==null||!supplyState(c).equals("CLEARED")||count(c,c.goals().get(1))!=SupplyInvestigationPolicy.SCORE||n(p,base(c.key())+"detail."+owner+"."+c.goals().get(1).id())<=0||count(c,c.goals().get(2))!=0)return false;
+        commit(q->{add(q,c,c.goals().get(2),owner.toString(),"supply-recover",1);q.setProperty(base(c.key())+"supply-state","RECOVERED");});return true;
+    }
     void prune(long now)throws IOException{
         String pendingKey=pending().map(Tx::key).orElse("");
         Set<String> protectedCoupons=new HashSet<>();for(CouponPending cp:pendingCoupons())protectedCoupons.add(cp.cycleKey());

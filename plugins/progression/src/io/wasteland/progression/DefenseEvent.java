@@ -27,6 +27,7 @@ final class DefenseEvent implements Listener {
     static final NamespacedKey KEY=NamespacedKey.fromString("wastelandprogression:defense_event");
     static final ZoneId ZONE=ZoneId.of("Asia/Shanghai");
     static boolean owned(Entity e){return e.getPersistentDataContainer().has(KEY,PersistentDataType.STRING);}
+    private static boolean defenseOwned(Entity e){return owned(e)&&!SupplyInvestigation.owned(e);}
     /** Native completion port: old Expansion and the new season runtime both adapt to this seam. */
     interface CompletionPort{boolean confirm(Completion completion);}
     record Completion(UUID eventId,String cycleKey,RegionSnapshot site,DefensePlan.Round round,String leaseId,long startedAtMs,long completedAtMs,boolean coreBreached){}
@@ -84,7 +85,7 @@ final class DefenseEvent implements Listener {
         this.completionLogPrefix=Objects.requireNonNull(completionLogPrefix);this.completionFailureReason=Objects.requireNonNull(completionFailureReason);
         plugin.getServer().getPluginManager().registerEvents(this,plugin);
         // Loaded-only, remove only stale plugin-owned entities; non-persistent mobs normally do not survive.
-        for(World w:plugin.getServer().getWorlds())for(Zombie z:w.getEntitiesByClass(Zombie.class))if(owned(z))z.remove();
+        for(World w:plugin.getServer().getWorlds())for(Zombie z:w.getEntitiesByClass(Zombie.class))if(defenseOwned(z))z.remove();
         tickTask=plugin.getServer().getScheduler().runTaskTimer(plugin,this::tickSafely,20,20);
         plugin.getLogger().info("DEFENSE_READY public-core-only budget=1");
     }
@@ -311,7 +312,7 @@ final class DefenseEvent implements Listener {
                 if(mob.getEquipment()!=null)mob.getEquipment().clear();
                 if(elite)ArmoredSentinel.decorate(mob);
             });
-            if(z==null||!z.isValid()||!owned(z)||xa.getUtils().isManagedZombie(z)){if(z!=null&&owned(z))z.remove();return false;}
+            if(z==null||!z.isValid()||!defenseOwned(z)||xa.getUtils().isManagedZombie(z)){if(z!=null&&defenseOwned(z))z.remove();return false;}
             mobs.put(z.getUniqueId(),z);ids.add(z.getUniqueId());z.setTarget(target);
         }
         boolean advanced=round.next(ids);
@@ -327,13 +328,13 @@ final class DefenseEvent implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e){
         if(closed)return;
-        if(owned(e.getEntity())&&e.getTarget()!=null&&(!belongs(e.getEntity())||!(e.getTarget() instanceof Player p)||!participant(p)))e.setCancelled(true);
+        if(defenseOwned(e.getEntity())&&e.getTarget()!=null&&(!belongs(e.getEntity())||!(e.getTarget() instanceof Player p)||!participant(p)))e.setCancelled(true);
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void damage(EntityDamageByEntityEvent e){
         if(closed)return;
         Entity attacker=e.getDamager();if(attacker instanceof Projectile q&&q.getShooter() instanceof Entity a)attacker=a;
-        if(owned(attacker)&&(!belongs(attacker)||!(e.getEntity() instanceof Player p)||!participant(p)))e.setCancelled(true);
-        if(owned(e.getEntity())&&(!belongs(e.getEntity())||!(attacker instanceof Player p)||!participant(p)))e.setCancelled(true);
+        if(defenseOwned(attacker)&&(!belongs(attacker)||!(e.getEntity() instanceof Player p)||!participant(p)))e.setCancelled(true);
+        if(defenseOwned(e.getEntity())&&(!belongs(e.getEntity())||!(attacker instanceof Player p)||!participant(p)))e.setCancelled(true);
     }
     // Record only real, uncancelled participant hits, capped by the victim's remaining health.
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void contributionDamage(EntityDamageByEntityEvent e){
@@ -342,11 +343,11 @@ final class DefenseEvent implements Listener {
         if(!(attacker instanceof Player p)||!participant(p))return;
         round.recordDamage(z.getUniqueId(),p.getUniqueId(),Math.min(Math.max(0,e.getFinalDamage()),Math.max(0,z.getHealth())));
     }
-    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void changed(EntityChangeBlockEvent e){if(closed)return;if(owned(e.getEntity()))e.setCancelled(true);}
-    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void transform(EntityTransformEvent e){if(closed)return;if(owned(e.getEntity()))e.setCancelled(true);}
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void changed(EntityChangeBlockEvent e){if(closed)return;if(defenseOwned(e.getEntity()))e.setCancelled(true);}
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void transform(EntityTransformEvent e){if(closed)return;if(defenseOwned(e.getEntity()))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST) public void death(EntityDeathEvent e){
         if(closed)return;
-        var z=e.getEntity();if(!owned(z))return;e.getDrops().clear();e.setDroppedExp(0);
+        var z=e.getEntity();if(!defenseOwned(z))return;e.getDrops().clear();e.setDroppedExp(0);
         if(trackCore&&site!=null&&belongs(z)&&inCore(z.getLocation()))coreBreached=true;
         if(!belongs(z)||round==null)return;
         Player killer=z.getKiller();mobs.remove(z.getUniqueId());
@@ -357,5 +358,5 @@ final class DefenseEvent implements Listener {
         if(!participant(killer)||!round.killed(z.getUniqueId(),killer.getUniqueId())){round.aborted=true;return;}
         if(round.alive.isEmpty())nextWave=System.currentTimeMillis()+DefensePlan.NEXT_WAVE_MS;
     }
-    @EventHandler public void loaded(ChunkLoadEvent e){if(closed)return;if(!regions.isProtectedCoreChunk(e.getWorld().getName(),e.getChunk().getX(),e.getChunk().getZ()))return;for(Entity x:e.getChunk().getEntities())if(owned(x)&&!belongs(x))x.remove();}
+    @EventHandler public void loaded(ChunkLoadEvent e){if(closed)return;if(!regions.isProtectedCoreChunk(e.getWorld().getName(),e.getChunk().getX(),e.getChunk().getZ()))return;for(Entity x:e.getChunk().getEntities())if(defenseOwned(x)&&!belongs(x))x.remove();}
 }

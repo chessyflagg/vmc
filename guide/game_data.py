@@ -130,18 +130,24 @@ def spring_policy(game,progression_jar=None):
     if out['LANTERN']!=1 or not 1<=out['FIREWORK_ROCKET']<=64:raise ValueError('invalid spring pack')
     return out
 
-def activity_weights(game,progression_jar=None):
+def activity_weights(game,progression_jar=None,policy="activity-v1"):
     files=[Path(progression_jar)] if progression_jar is not None else list((game/'plugins').glob('WastelandProgression*.jar'))
     if len(files)!=1:return {}
     with zipfile.ZipFile(files[0]) as z:
-        if 'activity-policy-v1.properties' not in z.namelist():return {}
-        values=dict(line.split('=',1) for line in z.read('activity-policy-v1.properties').decode('ascii').splitlines() if line and not line.startswith('#'))
-    if values.pop('policy')!='activity-v1':raise ValueError('activity policy')
+        name=policy.replace('activity-','activity-policy-',1)+'.properties'
+        if name not in z.namelist():return {}
+        values=dict(line.split('=',1) for line in z.read(name).decode('ascii').splitlines() if line and not line.startswith('#'))
+    if values.pop('policy')!=policy:raise ValueError('activity policy')
     out={k:dict((a,int(b)) for a,b in (x.split(':',1) for x in v.split(','))) for k,v in values.items()}
     if any(sum(w.values())!=100 or min(w.values())<1 for w in out.values()):raise ValueError('activity weights')
     return out
 def event_label(kind,arg,goal_id=''):
     if goal_id in NEWYEAR_LABELS:return NEWYEAR_LABELS[goal_id]
+    phase=goal_id.removeprefix('i2_')
+    if kind=='action' and arg=='36,72,36,8':
+        if phase=='clue':return '在旧信号站（36,72,36）调查线索'
+        if phase=='recover':return '在现场回收补给'
+    if kind=='combat' and arg=='36,72,36,12' and phase=='intercept':return '报名并击退拦截感染者'
     final={'rescue_return_v3':'返回营地 · 撤离登记','repair_confirm_v3':'旧信号站 · 复核应急修复','patrol_recover_v3':'巡逻点 · 回收物资登记'}.get(goal_id.removeprefix('i2_'))
     if kind=='visit' and final:return final+'（完成其余目标后现场登记）' 
     if kind=='donate':return '交付 '+material(arg)
@@ -157,6 +163,10 @@ def event_label(kind,arg,goal_id=''):
     if kind=='harvest':return '收割成熟作物 '+material(arg)
     if kind=='boat':return '驾船通过不同水域区块'
     raise ValueError('unknown event kind')
+def public_event_progress(kind,count,target):
+    # The 1000 internal combat units are contribution accounting, not a kill target.
+    if kind=='combat' and target==1000:return int(count==target),1
+    return count,target
 def event_material(key,rich=False):
     return '研究经验瓶（21点）' if rich and key=='EXPERIENCE_BOTTLE' else material(key)
 def material_items(items):
@@ -349,12 +359,18 @@ def collect(game,progression_jar=None):
     defense_shared={event_material(k,True):int(n) for k,n in defense_reward.get('bonus-pool',{}).items()}
     ny_policy=newyear_policy(game,progression_jar)
     activity_policy=activity_weights(game,progression_jar) if flags.get("activity-policy-v1-enabled") is True else {}
+    special_investigation=flags.get('special-supply-investigation-enabled') is True
+    special_weights=activity_weights(game,progression_jar,'activity-v2') if special_investigation else {}
+    if special_investigation and 'incident.supply_investigation' not in special_weights:raise ValueError('special investigation policy unavailable')
     for cat,file,key in [('weekly','rotation.yml','weekly'),('festival','calendar.yml','festivals'),('expedition','expeditions.yml','expeditions'),('incident','event-rules.yml','incidents')]:
         for eid,v in y(w/file)[key].items():
-            v2=loop.get(key,{}).get(eid)
+            special=cat=='incident' and eid=='supply_investigation'
+            if special and not special_investigation:continue
+            v2=loop.get(key,{}).get('roadwatch' if special else eid)
             ny=cat=='festival' and eid=='newyear2027' and str(v.get('start'))=='2026-12-31' and str(v.get('end'))=='2027-01-04' and tuple((gid,g['type'],str(g['arg']),int(g['target'])) for gid,g in v['goals'].items())==NEWYEAR_GOALS
             if ny and not ny_policy:raise ValueError('newyear template without frozen policy')
-            policy_weights=activity_policy.get(cat+"."+eid,{})
+            policy_weights=(special_weights if special else activity_policy).get(cat+"."+eid,{})
+            if special and set(policy_weights)!=set(v['goals']):raise ValueError('special investigation goal weights')
             if v2:
                 reward='、'.join(f'{"2027曙光旗" if ny and k=="YELLOW_BANNER" else event_material(k,True)} ×{int(n)}' for k,n in v2.get('pack',{}).items())
                 if flags.get('loop-reward-coupons-enabled') is True and int(v2.get('coupons',0))>0:reward+=f'；TPA免冷却券 ×{int(v2["coupons"])}'
@@ -364,12 +380,13 @@ def collect(game,progression_jar=None):
                 bonus={event_material(k,True):int(n) for k,n in v2.get('bonus-pool',{}).items()}
             else:
                 reward=f'{material(v["reward"])} ×{v["amount"]}'
-                bonus={material(k):int(n) for k,n in v.get('bonus-pool',{}).items()} if activity_bonus else {}
-            events.append(dict(id=eid,category=cat,title=v['title'],era=int(v['era'])+1,start=v.get('start'),end=v.get('end'),reward=reward,bonus_pool=bonus,newyear=ny,goals=[dict(label=event_label(g['type'],str(g['arg']),gid)+('（仅在创建时有符合条件的在线玩家已解锁基础能源研究才计入该期目标）' if cat=='incident' and upgraded_events and g['type']=='research' else '')+(f'（共享权重{ny_policy["weights"][gid]}%）' if ny else (f'（未来周期基础权重{policy_weights[gid]}%）' if gid in policy_weights else '')),target=int(g['target'])) for gid,g in v['goals'].items()]))
+                base=v if not special else incident_rules['roadwatch']
+                bonus={material(k):int(n) for k,n in base.get('bonus-pool',{}).items()} if activity_bonus else {}
+            events.append(dict(id=eid,category=cat,title=v['title'],era=int(v['era'])+1,start=v.get('start'),end=v.get('end'),reward=reward,bonus_pool=bonus,newyear=ny,goals=[dict(label=event_label(g['type'],str(g['arg']),gid)+('（仅在创建时有符合条件的在线玩家已解锁基础能源研究才计入该期目标）' if cat=='incident' and upgraded_events and g['type']=='research' else '')+(f'（共享权重{ny_policy["weights"][gid]}%）' if ny else (f'（未来周期基础权重{policy_weights[gid]}%）' if gid in policy_weights else '')),target=public_event_progress(g['type'],0,int(g['target']))[1]) for gid,g in v['goals'].items()]))
     return dict(resource_world=resource_public(flags),travel_rules=travel_rules,chapter_reward_enabled=chapter_reward_enabled,farm_balance=farm_balance,chapter_pressure=chapter_pressure,activity_bonus=activity_bonus,defense_events=defense_events,upgraded_events=upgraded_events,defense_personal=defense_personal,defense_shared=defense_shared,death_rules=death_rules(game),chapters=chapters,fingerprint=fp,campaign_sha256=sha,quests=quests,difficulty=difficulty,
         infection={k:inf[k] for k in ['total-duration-seconds','silent-seconds','shield-blocks-infection','armor-reduction-per-piece','milk-pause-seconds','golden-apple-pause-seconds']},
         infection_stages=[dict(name=k,remaining=v['start-at-seconds-remaining'],effects=v.get('potion-effects',[])) for k,v in inf['stages'].items()],
-        medicines=medicines,events=events,newyear_policy=ny_policy,spring_policy=spring_policy(game,progression_jar),activity_policy=bool(activity_policy),instant_tpa=flags.get("instant-tpa-coupon-enabled") is True,instant_route=flags.get("instant-route-coupon-enabled") is True,newyear_rescue=flags.get("season-production-mount-recovery") is True,route_coupon_start=route_coupon_start,airdrop=dict(despawn=ad['drops']['despawn-seconds'],tiers=[dict(tier=k,lock=v['lock-seconds'],minimum=v['min-items'],maximum=v['max-items'],loot=[x for i in ad_loot.get(k,{}).get('items',[]) if (x:=airdrop_item(i)) is not None]) for k,v in ad['tiers'].items()]))
+        medicines=medicines,events=events,newyear_policy=ny_policy,spring_policy=spring_policy(game,progression_jar),activity_policy=bool(activity_policy),special_investigation=special_investigation,instant_tpa=flags.get("instant-tpa-coupon-enabled") is True,instant_route=flags.get("instant-route-coupon-enabled") is True,newyear_rescue=flags.get("season-production-mount-recovery") is True,route_coupon_start=route_coupon_start,airdrop=dict(despawn=ad['drops']['despawn-seconds'],tiers=[dict(tier=k,lock=v['lock-seconds'],minimum=v['min-items'],maximum=v['max-items'],loot=[x for i in ad_loot.get(k,{}).get('items',[]) if (x:=airdrop_item(i)) is not None]) for k,v in ad['tiers'].items()]))
 def validate_rank_rows(rows,era=False):
     if not isinstance(rows,list) or len(rows)>100:raise ValueError('invalid rankings')
     result=[]
@@ -496,7 +513,7 @@ def snapshot(game,static,now):
     assert exp.get('schema')=='1'
     allowed={(t['category'],t['title']) for t in static['events']}
     # SOS title changed; both frozen public titles remain eligible for export.
-    allowed.update({('incident','无线电求救 · 失联补给'),('incident','无线电求救 · 失联救援'),('festival','元旦 · 重启广播站'),('festival','元旦 · 废土第一束光')})
+    allowed.update({('incident','无线电求救 · 失联补给'),('incident','无线电求救 · 失联救援'),('festival','元旦 · 重启广播站'),('festival','元旦 · 废土第一束光'),('incident','失联补给调查')})
     for field,title in exp.items():
         if not (field.startswith('cycle.') and field.endswith('.title')):continue
         b=field[:-5];key=b[6:-1]
@@ -509,7 +526,13 @@ def snapshot(game,static,now):
         gids=exp[b+'goals'].split(',')
         ny_snapshot=cat=='festival' and key==NEWYEAR_KEY and start==int(datetime.datetime(2026,12,31,tzinfo=ZONE).timestamp()) and end==int(datetime.datetime(2027,1,4,tzinfo=ZONE).timestamp()) and int(exp[b+'era'])==0 and tuple((gid,exp[b+'goal.'+gid+'.type'],exp[b+'goal.'+gid+'.arg'],int(exp[b+'goal.'+gid+'.target'])) for gid in gids)==NEWYEAR_GOALS
         ny_policy=static.get('newyear_policy')
-        weighted=exp.get(b+'activity-policy')=='activity-v1'
+        version=exp.get(b+'activity-policy')
+        action_snapshot=version=='activity-v2'
+        if action_snapshot and (cat!='incident' or title!='失联补给调查' or gids!=['i2_clue','i2_intercept','i2_recover']):raise ValueError('invalid special investigation snapshot')
+        if action_snapshot:
+            schema=tuple((exp[b+'goal.'+gid+'.type'],exp[b+'goal.'+gid+'.arg'],int(exp[b+'goal.'+gid+'.target'])) for gid in gids)
+            if schema!=(('action','36,72,36,8',1),('combat','36,72,36,12',1000),('action','36,72,36,8',1)):raise ValueError('invalid special investigation goals')
+        weighted=version in ('activity-v1','activity-v2')
         frozen_weights=dict((k,int(v)) for k,v in (x.split(':',1) for x in exp.get(b+'activity-weights','').split(',') if x)) if weighted else {}
         if weighted and (set(frozen_weights)!=set(gids) or sum(frozen_weights.values())!=100 or min(frozen_weights.values())<1):raise ValueError('invalid frozen activity weights')
         if ny_snapshot and not ny_policy:raise ValueError('frozen newyear policy unavailable')
@@ -517,6 +540,7 @@ def snapshot(game,static,now):
             assert re.fullmatch('[A-Za-z0-9_-]{1,128}',gid)
             g=b+'goal.'+gid+'.';target=int(exp[g+'target']);n=int(exp.get(b+'count.'+gid,'0'))
             assert 0<=n<=target and target>0
+            n,target=public_event_progress(exp[g+'type'],n,target) if action_snapshot else (n,target)
             goals.append(dict(label=('寻找流动旅人并交谈' if exp[g+'type']=='npc' else event_label(exp[g+'type'],exp[g+'arg'],gid))+(f'（共享权重{ny_policy["weights"][gid]}%）' if ny_snapshot else (f'（共享权重{frozen_weights[gid]}%）' if weighted else '')),target=target,count=n))
         new_snapshot=ny_snapshot or weighted or (cat in ('incident','roam') and gids[0].startswith('i2_'))
         reward=f'{material(exp[b+"reward"])} ×{int(exp[b+"amount"])}'
@@ -544,10 +568,13 @@ def snapshot(game,static,now):
         if ny_snapshot:
             reward='个人礼包（交付4份、击杀2只或完成两项不同现场登记）：'+reward
             if static.get('newyear_rescue'):reward+='；实际领取共享或个人物资后附赠坐骑救援券 ×1'
+        elif action_snapshot:reward='个人礼包（有效战斗贡献达到10%，或完成调查和回收两个现场操作，回收须有战斗贡献）：'+reward+'；自然超时仅按有效投入有限补偿，无完整礼包及额外权益券；在联络员附近领奖。'
         elif weighted:reward='个人礼包（交付4份、击杀/采收/航行2次，或完成科研、两项调查等有效参与；冰矿远途到访另计）：'+reward+'；自然超时可按有效投入获得有限补偿，无完整礼包及额外权益券'
         elif new_snapshot:reward='个人礼包（交付4份、击杀2只或完成2项不同调查/科研/旅人互动，单项不足时完成全量）：'+reward
         elif cat in ('incident','roam'):reward='原周期规则（单次调查亦可达基础资格）：'+reward
-        active.append(dict(title=title,category=cat,end=end,claim_deadline=end+7*86400,state='done' if all(g['count']==g['target'] for g in goals) else 'paused' if exp.get('paused')=='true' or p.get('paused')=='true' or transition!='NONE' else 'open',reward=reward,goals=goals))
+        aborted=action_snapshot and exp.get(b+'supply-state')=='ABORTED'
+        if aborted:reward='本次现场行动已中止，不会重复生成敌人。'+reward
+        active.append(dict(title=title,category=cat,end=end,claim_deadline=end+7*86400,state='done' if all(g['count']==g['target'] for g in goals) else 'paused' if aborted or exp.get('paused')=='true' or p.get('paused')=='true' or transition!='NONE' else 'open',reward=reward,goals=goals))
     active.sort(key=lambda x:(x['end'],x['category'],x['title']))
     return dict(checked_at=int(now),state='ok',era=e+1 if e<4 else 4,finished=finished,paused=p.get('paused')=='true',transition=transition,chapters=out,history=history,eraRanks=era_ranks,events=active,weekday=datetime.datetime.fromtimestamp(now,ZONE).isoweekday())
 

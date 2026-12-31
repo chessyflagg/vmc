@@ -45,6 +45,7 @@ final class Expansion implements Listener {
     private final IntSupplier era;private final BooleanSupplier allowed,safeEvent;
     private final ExpansionLedger db;private final List<Template> weekly,expeditions,incidents;
     private final List<Festival> festivals;private final List<ExpansionLedger.Credit> queue=new ArrayList<>();
+    private SupplyInvestigation supplyInvestigation;
     private boolean fault;private long nextRefresh, nextPrune, nextTrackedVisit;private final Set<String> queued=new HashSet<>();
     private final boolean loopRewardsEnabled,couponGate;
     private final Map<String,Integer> defensePack;private final Map<String,Integer> defenseBonus;private final long defenseCoupons;private final String defenseDisplay;
@@ -114,6 +115,9 @@ final class Expansion implements Listener {
             ConfigurationSection d=lr.getConfigurationSection("defense");
             if(d!=null){dPack=readIntMap(d,"pack");dBonus=readIntMap(d,"bonus-pool");dCoupons=d.getLong("coupons",0L);dDisplay=d.getString("display","");validateRewardFields("defense",dPack,dCoupons,dDisplay);}
         }
+        var roadwatch=i.stream().filter(x->x.id.equals("roadwatch")).findFirst().orElse(null);
+        if(roadwatch!=null) i=i.stream().map(t->t.id.equals(SupplyInvestigationPolicy.TEMPLATE)
+                ?new Template(t.id,t.title,t.era,roadwatch.reward,roadwatch.amount,t.goals,roadwatch.bonusPool,roadwatch.pack,roadwatch.coupons,roadwatch.display):t).toList();
         weekly=List.copyOf(w);expeditions=List.copyOf(e);incidents=List.copyOf(i);festivals=List.copyOf(f);
         defensePack=dPack;defenseBonus=dBonus;defenseCoupons=dCoupons;defenseDisplay=dDisplay==null?"":dDisplay;
         db=new ExpansionLedger(plugin.getDataFolder().toPath().resolve("expansion.properties"));
@@ -125,6 +129,12 @@ final class Expansion implements Listener {
         plugin.getLogger().info("Expansion V2 loaded; event-upgrade-create="+EventUpgradePolicy.createV2()+"; "+weekly.size()+" weeklies, "+festivals.size()+" festivals, "+expeditions.size()+" expeditions, "+incidents.size()+" incidents"
                 +(loopRewardsEnabled?" [loop-rewards-v2 ON, coupons="+couponGate+"]":" [loop-rewards-v2 OFF]"));
     }
+    void initializeSupplyInvestigation(io.wasteland.progression.api.RegionQueryService regions,io.wasteland.progression.api.RegionSpawnBudget budget,BooleanSupplier safety){
+        try{supplyInvestigation=new SupplyInvestigation(plugin,xa,world,regions,budget,db,era,this::available,safety);}
+        catch(Exception|LinkageError ex){plugin.getLogger().warning("Supply investigation unavailable; old activities unchanged: "+ex.getClass().getSimpleName());}
+    }
+    void closeSupplyInvestigation(){if(supplyInvestigation!=null){supplyInvestigation.close();supplyInvestigation=null;}}
+    boolean supplyInvestigationRunning(){return supplyInvestigation!=null&&supplyInvestigation.running();}
     private YamlConfiguration load(String name)throws Exception{YamlConfiguration y=new YamlConfiguration();y.load(plugin.getDataFolder().toPath().resolve(name).toFile());return y;}
     private static Map<String,Integer> readIntMap(ConfigurationSection s,String key){
         TreeMap<String,Integer> out=new TreeMap<>();if(!s.contains(key))return out;
@@ -171,6 +181,7 @@ final class Expansion implements Listener {
         for(var g:t.goals){switch(g.type()){
             case "donate"->{if(g.arg().startsWith("sf:")){if(SlimefunItem.getById(g.arg().substring(3))==null)throw new IllegalArgumentException("missing sf item "+g.arg());}else if(Material.matchMaterial(g.arg())==null||!Material.matchMaterial(g.arg()).isItem()||Material.matchMaterial(g.arg()).isAir())throw new IllegalArgumentException("material "+g.arg());}
             case "visit"->{position(g.arg());if(g.target()!=1)throw new IllegalArgumentException("visit target");}
+            case "action","combat"->{if(!SupplyInvestigationPolicy.TEMPLATE.equals(t.id))throw new IllegalArgumentException("special event template");position(g.arg());}
             case "kill"->{if(!Set.of("managed","frost","managed_local","frost_local").contains(g.arg()))throw new IllegalArgumentException("kill type");}
             case "research"->{if(!Set.of("power").contains(g.arg())||g.target()!=1)throw new IllegalArgumentException("research type");}
             case "harvest"->{if(!Set.of("WHEAT","CARROTS","POTATOES","BEETROOTS").contains(g.arg())||g.target()>128)throw new IllegalArgumentException("harvest type");}
@@ -193,13 +204,13 @@ final class Expansion implements Listener {
     private ActivityView toView(ExpansionLedger.Cycle c,UUID playerId,long now){
         String uid=playerId.toString();
         boolean complete=db.complete(c);
-        boolean open=available()&&db.open(c,now,era.getAsInt());
+        boolean supply=SupplyInvestigationPolicy.isCycle(c);boolean open=available()&&db.open(c,now,era.getAsInt())&&(!supply||!db.supplyState(c).equals("ABORTED"));
         boolean qualified=db.qualified(c,uid);
         String receipt=db.receipt(c,uid);
         boolean failed=!complete&&db.claimableFailure(c,playerId,now);
         boolean claimable=failed||complete&&qualified&&receipt.equals("NONE")&&now<c.end()+ExpansionLedger.GRACE;
         if(failed){qualified=true;receipt=db.failureCycle(c,playerId).map(x->db.receipt(x,uid)).orElse("NONE");}
-        List<GoalView> goals=c.goals().stream().map(g->{int cnt=db.count(c,g);return new GoalView(g.id(),g.type(),goalText(g)+(ActivityPolicy.active(c)?" · 权重 "+c.weights().get(g.id())+"%":""),g.type().equals("npc")?"已知公共区域":g.arg(),cnt,g.target(),cnt>=g.target());}).toList();
+        List<GoalView> goals=c.goals().stream().map(g->{int cnt=db.count(c,g);return new GoalView(g.id(),g.type(),goalText(g)+(ActivityPolicy.active(c)?" · 权重 "+c.weights().get(g.id())+"%":""),g.type().equals("npc")?"已知公共区域":g.arg(),g.type().equals("combat")?(cnt>=g.target()?1:0):cnt,g.type().equals("combat")?1:g.target(),cnt>=g.target());}).toList();
         String bonusDisplay="";
         if(c.rich()){
             if(complete){var d=db.rewardDelivery(c,uid);bonusDisplay=deliveryText(c,d)+couponStatusText(c,uid);}
@@ -210,7 +221,12 @@ final class Expansion implements Listener {
         }
         if(failed)bonusDisplay="活动已结束 · 有限失败补偿："+materialList(db.failurePack(c,playerId,now))+"；不含权益券、完整礼包或纪念品";
         if(NewYear2027.isCycle(c)&&rescueGate.getAsBoolean()&&(!complete||qualified))bonusDisplay+=" · 实际领取共享或个人物资后另附坐骑救援券×1";
-        if(!failed&&routeCouponQuantity(c)>0&&(!complete||db.couponEligible(c,uid)))bonusDisplay+=" · 达个人保底后领奖附赠公共航线券×"+routeCouponQuantity(c); return new ActivityView(c.key(),c.title(),c.category(),c.start(),c.end(),c.era(),c.reward(),materialName(c.reward()),c.amount(),complete,open,qualified,claimable,receipt,goals,bonusDisplay,open&&available()?ActivityTracking.hint(c,goals,Bukkit.getPlayer(playerId),world):"");
+        if(!failed&&routeCouponQuantity(c)>0&&(!complete||db.couponEligible(c,uid)))bonusDisplay+=" · 达个人保底后领奖附赠公共航线券×"+routeCouponQuantity(c); return new ActivityView(c.key(),c.title(),c.category(),c.start(),c.end(),c.era(),c.reward(),materialName(c.reward()),c.amount(),complete,open,qualified,claimable,receipt,goals,bonusDisplay,open&&available()?activityNavigation(c,goals,playerId):"");
+    }
+    private String activityNavigation(ExpansionLedger.Cycle c,List<GoalView> goals,UUID owner){
+        String hint=ActivityTracking.hint(c,goals,Bukkit.getPlayer(owner),world);
+        if(SupplyInvestigationPolicy.isCycle(c)&&supplyInvestigation!=null){String state=supplyInvestigation.status(c);int points=db.supplyPlayerPoints(c,owner);if(points>0)state+=(state.isBlank()?"":" · ")+"个人战斗贡献 "+points+"/1000";if(!state.isBlank())return hint.isBlank()?state:hint+" · "+state;}
+        return hint;
     }
     List<ActivityView> visibleActivities(UUID playerId){
         long now=System.currentTimeMillis();int curEra=era.getAsInt();
@@ -257,7 +273,7 @@ final class Expansion implements Listener {
             if(!MenuPolicy.isValidToken(cycleKey)||!MenuPolicy.isValidToken(goalId)){p.sendMessage("§e无效的活动目标。");return;}
             var c=db.cycle(cycleKey).filter(v->visibleCycle(v,p.getUniqueId())).orElse(null);if(c==null){p.sendMessage("§e该活动已结束或不存在。");return;}
             var g=c.goals().stream().filter(x->x.id().equals(goalId)).findFirst().orElse(null);
-            if(g==null||!Set.of("visit","research").contains(g.type())){p.sendMessage("§e该目标无需手动登记。");return;}
+            if(g==null||!Set.of("visit","research","action","combat").contains(g.type())){p.sendMessage("§e该目标无需手动登记。");return;}
             report(p,c,g,System.currentTimeMillis());
         }catch(IllegalArgumentException e){p.sendMessage("§e"+e.getMessage());}
         catch(Exception e){fail(e);p.sendMessage("§c委托与远征异常，已暂停。");}
@@ -293,12 +309,12 @@ final class Expansion implements Listener {
     private boolean eligible(Player p){return p.getWorld().getName().equals(world)&&p.getGameMode()==GameMode.SURVIVAL&&!p.isOp();}
     private boolean hub(Player p){return near(p,"13,72,12,10");}
     private ExpansionLedger.Cycle make(String key,String category,Template t,long start,long end,int scale){
-        boolean incident=EventUpgradePolicy.createV2()&&category.equals("incident");
+        boolean special=SupplyInvestigationPolicy.TEMPLATE.equals(t.id);boolean incident=EventUpgradePolicy.createV2()&&category.equals("incident");
         boolean powerAvailable=!incident||hasEligiblePowerPlayer();
         List<ExpansionLedger.Goal> goals=t.goals.stream().filter(g->powerAvailable||!g.type().equals("research")).map(g->new ExpansionLedger.Goal(incident?"i2_"+g.id():g.id(),g.type(),g.arg(),Set.of("donate","kill").contains(g.type())?g.target()*scale:g.target())).toList();
         boolean v2=loopRewardsEnabled&&!t.pack.isEmpty();
         Map<String,Integer> bonus=v2?t.bonusPool:(plugin.getConfig().getBoolean("activity-bonus-enabled",false)?t.bonusPool:Map.of());
-        var c=new ExpansionLedger.Cycle(key,t.title,category,start,end,t.era,t.reward,t.amount,goals,bonus,v2?t.pack:Map.of(),v2?t.coupons:0L,v2?t.display:"");return activityPolicyEnabled()&&v2?ActivityPolicy.freeze(c,t.id):c;
+        var c=new ExpansionLedger.Cycle(key,t.title,category,start,end,t.era,t.reward,t.amount,goals,bonus,v2?t.pack:Map.of(),v2?t.coupons:0L,v2?t.display:"");return (special||activityPolicyEnabled()&&v2)?ActivityPolicy.freeze(c,t.id):c;
     }
     private Template select(List<Template> ts,long i){var a=ts.stream().filter(t->era.getAsInt()>=t.era).toList();return a.isEmpty()?null:a.get(Math.floorMod(i,a.size()));}
     private void refresh(long now)throws Exception{
@@ -328,7 +344,13 @@ final class Expansion implements Listener {
         long slot=Math.floorDiv(now,90*60000L);long slotStart=slot*90*60000L;
         boolean v2=EventUpgradePolicy.createV2();long incidentStart=v2?now:slotStart;int duration=v2?45:30;
         if(now-slotStart<duration*60000L&&safeEvent.getAsBoolean()&&plugin.getServer().getOnlinePlayers().stream().anyMatch(this::eligible)){
-            Template t=select(incidents,slot);if(t!=null&&db.create(make("incident-"+slot,"incident",t,incidentStart,incidentStart+duration*60000L,1)))plugin.getServer().broadcastMessage("§6【废土联络】§f"+t.title+" 开启，/menu events 查看及追踪（限时"+duration+"分钟）。");
+            var regular=incidents.stream().filter(x->!SupplyInvestigationPolicy.TEMPLATE.equals(x.id)).filter(x->era.getAsInt()>=x.era).toList();
+            Template t=select(regular,slot);
+            if(t!=null&&t.id.equals("roadwatch")&&era.getAsInt()==0&&loopRewardsEnabled&&activityPolicyEnabled()
+                    &&supplyInvestigation!=null&&supplyInvestigation.canOffer()&&SupplyInvestigationPolicy.chosen(slot,regular.size()))
+                t=incidents.stream().filter(x->x.id.equals(SupplyInvestigationPolicy.TEMPLATE)).findFirst().orElse(t);
+            if(t!=null&&db.create(make("incident-"+slot,"incident",t,incidentStart,incidentStart+duration*60000L,1)))
+                plugin.getServer().broadcastMessage("§6【废土联络】§f"+t.title+" 开启，/menu events 查看及追踪（限时"+duration+"分钟）。"+(t.id.equals(SupplyInvestigationPolicy.TEMPLATE)?" 旧信号站现场行动，单人可做，最多4人，约8–10分钟。":""));
         }
         if(now>=nextPrune){db.prune(now);nextPrune=now+DAY;}
         if(couponCoord!=null&&couponGate)couponCoord.reconcilePending();
@@ -353,6 +375,7 @@ final class Expansion implements Listener {
         }
     }
     private void tick(){
+        if(supplyInvestigation!=null)supplyInvestigation.tick(System.currentTimeMillis());
         if(!available()){queue.clear();queued.clear();return;}
         try {long now=System.currentTimeMillis();if(now>=nextRefresh){nextRefresh=now+60000L;refresh(now);}trackedVisits(now);
             if(!queue.isEmpty()){var copy=List.copyOf(queue);queue.clear();queued.clear();var before=db.cycles().stream().filter(db::complete).map(ExpansionLedger.Cycle::key).collect(java.util.stream.Collectors.toSet());int n=db.creditBatch(copy,now,era.getAsInt());if(n>0)for(var c:db.cycles())if(db.complete(c)&&!before.contains(c.key()))announce(c);}
@@ -371,19 +394,19 @@ final class Expansion implements Listener {
             boolean claimable=s instanceof Player p&&db.complete(c)&&db.qualified(c,p.getUniqueId().toString())&&db.receipt(c,p.getUniqueId().toString()).equals("NONE")&&now<c.end()+ExpansionLedger.GRACE;
             if(!(now>=c.start()&&now<c.end())&&!claimable)continue;
             if(era.getAsInt()<c.era())continue;
-            s.sendMessage("§e"+c.title()+" §7["+c.key()+"] "+(db.complete(c)?"§a已完成":"§f进行中"));
-            for(var g:c.goals()){String line=" - "+g.id()+" "+goalText(g)+" "+db.count(c,g)+"/"+g.target()+(NewYear2027.isCycle(c)?" · 共享权重"+NewYear2027.WEIGHTS.get(g.id())+"%":ActivityPolicy.active(c)?" · 共享权重"+c.weights().get(g.id())+"%":"");if(s instanceof Player && !db.complete(c)&&!Set.of("kill","npc","harvest","boat").contains(g.type())&&(!c.category().equals("roam")||Set.of("visit","research").contains(g.type()))){String command="/wq activities "+(g.type().equals("donate")?"donate "+c.key()+" "+g.id()+" 4":"report "+c.key()+" "+g.id());s.sendMessage(net.kyori.adventure.text.Component.text(line+" [点击填写命令]").clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command)));}else s.sendMessage("§7"+line);}
+            s.sendMessage("§e"+c.title()+" §7["+c.key()+"] "+(db.complete(c)?"§a已完成":SupplyInvestigationPolicy.isCycle(c)&&db.supplyState(c).equals("ABORTED")?"§7已中止":"§f进行中"));
+            for(var g:c.goals()){String line=" - "+g.id()+" "+goalText(g)+" "+(g.type().equals("combat")?(db.count(c,g)>=g.target()?"1/1":"0/1"):db.count(c,g)+"/"+g.target())+(NewYear2027.isCycle(c)?" · 共享权重"+NewYear2027.WEIGHTS.get(g.id())+"%":ActivityPolicy.active(c)?" · 共享权重"+c.weights().get(g.id())+"%":"");if(s instanceof Player && !db.complete(c)&&!Set.of("kill","npc","harvest","boat").contains(g.type())&&(!c.category().equals("roam")||Set.of("visit","research").contains(g.type()))){String command="/wq activities "+(g.type().equals("donate")?"donate "+c.key()+" "+g.id()+" 4":"report "+c.key()+" "+g.id());s.sendMessage(net.kyori.adventure.text.Component.text(line+" [点击填写命令]").clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(command)));}else s.sendMessage("§7"+line);}
             if(c.rich()){if(db.complete(c)&&s instanceof Player pp)s.sendMessage("§b个人分配："+deliveryText(c,db.rewardDelivery(c,pp.getUniqueId().toString()))+couponStatusText(c,pp.getUniqueId().toString()));else s.sendMessage("§7贡献礼包：保底物资"+(c.display().isEmpty()?"":"+纪念展示")+materialList(c,c.pack())+(c.coupons()>0?(ExpansionLedger.newContributionRules(c)?" · 达个人保底后附赠TPA券×":" · 附赠TPA券×")+c.coupons():""));}
             else if(!c.bonusPool().isEmpty()){if(db.complete(c)&&s instanceof Player pp)s.sendMessage("§b个人分配："+deliveryText(c,db.rewardDelivery(c,pp.getUniqueId().toString())));else s.sendMessage("§7共享额外奖励池："+materialList(c.bonusPool()));}
             s.sendMessage("§7活动截止："+NativeQuestViews.at(c.end())+" · 领奖截止："+NativeQuestViews.at(c.end()+ExpansionLedger.GRACE));
             if(routeCouponQuantity(c)>0&&(!(s instanceof Player player)||!db.complete(c)||db.couponEligible(c,player.getUniqueId().toString())))s.sendMessage("§7"+(ExpansionLedger.newContributionRules(c)?"达到个人保底后":"完成领取")+"另附公共航线券×"+routeCouponQuantity(c));
             if(claimable)s.sendMessage(net.kyori.adventure.text.Component.text("领取 "+c.title()+" 奖励 [点击填写命令]").clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand("/wq activities claim "+c.key())));
         }
-        s.sendMessage("§7基础领奖资格：普通活动按有效贡献分配；新世界事件/流动旅人/本期新版元旦交付4份、击杀2只、或完成两项不同调查/登记才有个人礼包及附赠券；防守贡献达到10%获个人礼包。");s.sendMessage("§7返回补给站 (13,72,12) 捐献/领取。/wq activities donate <活动ID> <目标> <数量>");
+        s.sendMessage("§7基础领奖资格：普通活动按有效贡献分配；新世界事件/流动旅人/本期新版元旦交付4份、击杀2只、或完成两项不同调查/登记才有个人礼包及附赠券；据点防守、失联补给调查战斗贡献达到10%获个人礼包。");s.sendMessage("§7返回补给站 (13,72,12) 捐献/领取。/wq activities donate <活动ID> <目标> <数量>");
         s.sendMessage("§7抵达指定地点或研究完成：/wq activities report <活动ID> <目标>");
     }
     static String materialName(String key){return switch(key){case "COBBLESTONE"->"圆石";case "BAKED_POTATO"->"烤马铃薯";case "GLASS_BOTTLE"->"玻璃瓶";case "IRON_INGOT"->"铁锭";case "COPPER_INGOT"->"铜锭";case "COAL"->"煤炭";case "OAK_PLANKS"->"橡木木板";case "REDSTONE"->"红石";case "BREAD"->"面包";case "TORCH"->"火把";case "LANTERN"->"灯笼";case "STONE_BRICKS"->"石砖";case "OAK_BOAT"->"橡木船";case "COOKED_BEEF"->"熟牛肉";case "CARVED_PUMPKIN"->"雕刻南瓜";case "BONE"->"骨头";case "GUNPOWDER"->"火药";case "ARROW"->"箭";case "STRING"->"线";case "EXPERIENCE_BOTTLE"->"经验瓶";case "GOLDEN_CARROT"->"金胡萝卜";case "IRON_PICKAXE"->"铁镐";case "IRON_AXE"->"铁斧";case "SHIELD"->"盾牌";case "FIREWORK_ROCKET"->"烟花火箭";case "ITEM_FRAME"->"物品展示框";case "LEATHER_CHESTPLATE"->"皮革外套";case "CAMPFIRE"->"营火";case "WHITE_BANNER"->"白色旗帜";case "YELLOW_BANNER"->"黄色旗帜";case "RED_BANNER"->"红色旗帜";case "GRAY_BANNER"->"灰色旗帜";case "GREEN_BANNER"->"绿色旗帜";case "ORANGE_BANNER"->"橙色旗帜";case "PURPLE_BANNER"->"紫色旗帜";case "COMPASS"->"指南针";case "CLOCK"->"时钟";case "LAPIS_LAZULI"->"青金石";case "AMETHYST_SHARD"->"紫水晶碎片";case "DIAMOND"->"钻石";case "sf:BASIC_CIRCUIT_BOARD"->"基础电路板 (Slimefun)";case "RAW_COPPER"->"粗铜";case "RAW_GOLD"->"粗金";case "HONEY_BOTTLE"->"蜂蜜瓶";case "SPIDER_EYE"->"蜘蛛眼";case "FERMENTED_SPIDER_EYE"->"发酵蜘蛛眼";case "GOLDEN_APPLE"->"金苹果";case "EMERALD"->"绿宝石";case "GOLD_INGOT"->"金锭";case "SPYGLASS"->"望远镜";default->key;};}
-    static String goalText(ExpansionLedger.Goal g){String festive=NewYear2027.goalLabel(g.id());if(!festive.isEmpty())return festive+(g.type().equals("visit")?" ("+g.arg()+")":"");return switch(g.type()){case "donate"->"交付 "+materialName(g.arg());case "visit"->(ActivityTracking.checkpointLabel(g.id()).isEmpty()?"调查":ActivityTracking.checkpointLabel(g.id()))+" · "+ActivityTracking.visitLocation(g.arg());case "kill"->ExpansionLedger.defenseScoreGoal(g)?"防守战斗贡献（击杀+有效伤害）":g.arg().equals("defense-event")?"击退防守事件感染者":g.arg().startsWith("frost")?"击败冻尸"+(g.arg().endsWith("_local")?"（调查地点附近）":""):"击败感染者"+(g.arg().endsWith("_local")?"（调查地点附近）":"");case "research"->"登记基础能源研究";case "npc"->"寻找流动旅人并交谈";case "harvest"->"收割成熟作物 · "+materialName(g.arg());case "boat"->"驾驶船只经过不同水域区块（自动记录）";default->g.type();};}
+    static String goalText(ExpansionLedger.Goal g){String action=SupplyInvestigationPolicy.label(g.id());if(!action.isEmpty()&&Set.of("action","combat").contains(g.type()))return action+" · "+ActivityTracking.visitLocation(g.arg());String festive=NewYear2027.goalLabel(g.id());if(!festive.isEmpty())return festive+(g.type().equals("visit")?" ("+g.arg()+")":"");return switch(g.type()){case "donate"->"交付 "+materialName(g.arg());case "visit"->(ActivityTracking.checkpointLabel(g.id()).isEmpty()?"调查":ActivityTracking.checkpointLabel(g.id()))+" · "+ActivityTracking.visitLocation(g.arg());case "kill"->ExpansionLedger.defenseScoreGoal(g)?"防守战斗贡献（击杀+有效伤害）":g.arg().equals("defense-event")?"击退防守事件感染者":g.arg().startsWith("frost")?"击败冻尸"+(g.arg().endsWith("_local")?"（调查地点附近）":""):"击败感染者"+(g.arg().endsWith("_local")?"（调查地点附近）":"");case "research"->"登记基础能源研究";case "npc"->"寻找流动旅人并交谈";case "harvest"->"收割成熟作物 · "+materialName(g.arg());case "boat"->"驾驶船只经过不同水域区块（自动记录）";default->g.type();};}
     private boolean accepts(ItemStack i,ExpansionLedger.Goal g){
         if(i==null||i.getType().isAir())return false;
         if(g.arg().startsWith("sf:")){SlimefunItem sf=SlimefunItem.getByItem(i);return sf!=null&&sf.getId().equals(g.arg().substring(3));}
@@ -583,6 +606,11 @@ final class Expansion implements Listener {
         p.saveData();if(!db.resolve(t.get().id(),true))throw new IllegalStateException("reward commit");p.sendMessage("§a已领取 "+c.title()+" 的贡献奖励。");
     }
     private void report(Player p,ExpansionLedger.Cycle c,ExpansionLedger.Goal g,long now)throws Exception{
+        if(Set.of("action","combat").contains(g.type())){
+            if(supplyInvestigation==null||!SupplyInvestigationPolicy.isCycle(c)){p.sendMessage("§e现场行动暂不可用。");return;}
+            boolean completed=db.complete(c);supplyInvestigation.act(p,c,g,now);
+            if(!completed&&db.complete(c))announce(c);return;
+        }
         if("roam".equals(c.category())){
             if(p.isOp()||!Set.of("visit","research").contains(g.type())||!roamFound(c)){p.sendMessage("§e请先找到流动旅人接取任务。");return;}
             if(g.type().equals("research")&&!nearRoam(p.getLocation(),c,6)){p.sendMessage("§e请在流动工程师身旁登记科技。");return;}

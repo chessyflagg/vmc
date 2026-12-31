@@ -1,0 +1,19 @@
+{
+  "label": "20261231-p2-a1-live",
+  "artifact": {
+    "name": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+    "sha256": "0fd35e2311b7261591ddb2b67ce20f34fe26eb4cfe31a1ef4d0de60e32be5846",
+    "size": 3263055
+  },
+  "rollback": "Disable special-supply-investigation-enabled in compatible jar; do not downgrade old reader once a v2 cycle exists; no player runtime overwritten.",
+  "tests": {
+    "pure_ledger_round_assertions": 21,
+    "paper_synthetic_assertions": 11,
+    "paper_version": "26.4.1-81",
+    "real_tcp_client": "not validated: existing cached client only supports <=26.1; handshake rejected",
+    "loaded_region_geometry": "read-only saved production terrain, 32 conservative anchor-excluded candidate positions",
+    "evidence": "qa-evidence/paper-assertions.txt",
+    "isolation_stopped": true
+  },
+  "note": "Source-only release manifest. No proprietary dependencies, binaries or player state."
+}

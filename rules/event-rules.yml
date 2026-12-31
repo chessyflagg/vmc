@@ -1,4 +1,4 @@
-# Low-impact incidents, reuse regular apocalypse spawns; no extra monster spawning.
+# Ordinary incidents use regular apocalypse spawns; opt-in supply investigation uses the existing bounded activity lease.
 incidents:
   sos:
     title: "无线电求救 · 失联救援"
@@ -76,3 +76,12 @@ incidents:
       inspect: {type: visit, arg: "544,-5,-1168,30", target: 1}
       infected: {type: kill, arg: frost_local, target: 2}
       fuel: {type: donate, arg: COAL, target: 12}
+  supply_investigation:
+    title: "失联补给调查"
+    era: 0
+    reward: TORCH
+    amount: 8
+    goals:
+      clue: {type: action, arg: "36,72,36,8", target: 1}
+      intercept: {type: combat, arg: "36,72,36,12", target: 1000}
+      recover: {type: action, arg: "36,72,36,8", target: 1}
