@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Volcano · 废土复兴</title>
+  <path d="M13 2H62V51L51 62H2V13Z" fill="#15191c"/>
+  <path d="M13 4H60V50L50 60H4V14Z" fill="none" stroke="#e8bf79" stroke-width="3"/>
+  <path d="M13 15H23L32 39L41 15H51L36 51H28Z" fill="#e8bf79"/>
+</svg>

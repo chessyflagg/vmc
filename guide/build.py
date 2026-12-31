@@ -27,7 +27,7 @@ def page(title,kind,content,demo=False):
     return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="description" content="废土复兴玩家手册：任务进度、奖励收藏、生存出行、科技与工具。">
-<title>{E(title)} · 废土复兴</title><link rel="stylesheet" href="/guide/assets/style.css?v={asset_version("style.css")}"><script defer src="/guide/assets/app.js?v={asset_version("app.js")}"></script></head>
+<title>{E(title)} · 废土复兴</title><link rel="icon" type="image/svg+xml" sizes="any" href="/guide/assets/favicon.svg?v={asset_version("favicon.svg")}"><link rel="stylesheet" href="/guide/assets/style.css?v={asset_version("style.css")}"><script defer src="/guide/assets/app.js?v={asset_version("app.js")}"></script></head>
 <body data-page="{kind}"{demo_attr}><a class="skip" href="#main">跳到正文</a><header class="site-header"><div><a class="brand" href="/guide-zh.html"><span class="brand-emblem" aria-hidden="true">V</span><span class="brand-copy"><b>废土复兴</b><small>VOLCANO · 生存手册</small></span></a>{navigation}</div></header>
 <main id="main" tabindex="-1">{demo_banner}{content}</main>
 <footer class="site-footer"><div><a href="/guide-zh.html">玩家手册</a><a href="/guide/commands.html">指令</a><a href="/guide/feedback.html">反馈</a><a href="/guide/changelog.html">更新</a><a href="/guide/admin.html">管理员指南</a><span>Java 26.4.1 · 亲友服</span></div></footer></body></html>'''
@@ -333,7 +333,7 @@ def generate(instance_root=None,demo=False):
         # Existing map links target '/', a real BlueMap page in production.
         pages['index.html']=render_page('地图不可用（演示）','tools',title('网页地图（演示）')+
             '<p>离线源码演示不包含实际地图或世界存档。</p><p><a href="/guide-zh.html">返回手册 →</a></p>')
-    files={**pages,'guide/assets/tech-index.json':tech_index,'guide/assets/style.css':(ROOT/'assets/style.css').read_text(),'guide/assets/app.js':(ROOT/'assets/app.js').read_text(),'guide/health.txt':'wasteland-guide-v1\n'}
+    files={**pages,'guide/assets/tech-index.json':tech_index,'guide/assets/favicon.svg':(ROOT/'assets/favicon.svg').read_text(encoding='utf-8'),'guide/assets/style.css':(ROOT/'assets/style.css').read_text(),'guide/assets/app.js':(ROOT/'assets/app.js').read_text(),'guide/health.txt':'wasteland-guide-v1\n'}
     pack_files={} if demo else collect_packs(asset_root/"packs")
     # Actual binary publication stays strict; only demo omits assets.
     plan=json.loads((C/'p3-plan.json').read_text(encoding='utf-8'))
