@@ -1,6 +1,6 @@
-ad4e08709a312ecf4b7747ed7aa426706d87cb616b258f0d330ae8b91f1d32f6  SHA256SUMS-v2.txt
+d3e549a1c47e5c39a8cb69a4e065d7587942bfcbe254070b4820bf7497c813c7  SHA256SUMS-v2.txt
 6efa1edb42ab8aed714d9c3440cd70c5fbdede0c201685653e81279fdabadb88  cdn-download-manifest.json
-1bedfd03e93227464460a7f44e4106d827d6a0fea30f05a110c5288a81aee945  client-packs-v2-lock.json
+355cbb450b56998b1ad252042c89f57a9c2606fbcaf3fa0582a6cd6b8557805e  client-packs-v2-lock.json
 7f886997a6f4f375b009874b8b501c86b209294f5b362bbe5968238174fbdc85  wasteland-fabric-26.4.1-immersive-v2.1.mrpack
 7a580727e14161b09a3834d9771e654d8b91a3a5aa2d8f71b4c9f1206d73bfb1  wasteland-fabric-26.4.1-immersive-v2.2.mrpack
 bea671d0374cfa53f8045255d0f7da9399c50956eb9d3cf1dc2e9ffbc30c38a2  wasteland-fabric-26.4.1-immersive-v2.mrpack
@@ -8,3 +8,6 @@ bea671d0374cfa53f8045255d0f7da9399c50956eb9d3cf1dc2e9ffbc30c38a2  wasteland-fabr
 b25acf83fd1db70c936c90112d6b7269c59bfa482b8a56ace5fd7ec37189d221  wasteland-fabric-26.4.1-standard-v2.mrpack
 4b19b25199d4c760e7ff875515ec71297f5bcf5c1e42e23ab8f437d916ce4a6f  wasteland-fabric-26.4.1-v1.mrpack
 d8a0608e492c13db8a80fa3fe0bfe6e29c1a9ecec1a3130e8ec516b120b9b905  wasteland-fabric-26.4.1-immersive-v2.3.mrpack
+8f2597e9f1cc9f5caa9ae91a146be26bec51fa55e8da2d1069ea40e84d69b09c  wasteland-fabric-26.4.1-light-v2.1.mrpack
+4775f0b1b0d4e4c41a122df0a1d1a52aa964673428427a5be1eb438477d4ed44  wasteland-fabric-26.4.1-standard-v2.1.mrpack
+bab8db37656ca4e348c86e4db11305dff5c0bcf1fdf8949e6f93441f0aeba90b  wasteland-fabric-26.4.1-immersive-v2.4.mrpack

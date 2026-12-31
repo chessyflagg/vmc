@@ -578,10 +578,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "approved public client config changelog",
-      "repo_sha256": "62945c6f72be4cc160c1d73feb624d8f73933c665bf7226671274cdd97067aaf",
-      "source_sha256": "62945c6f72be4cc160c1d73feb624d8f73933c665bf7226671274cdd97067aaf",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved public client guide and release notes",
+      "repo_sha256": "0f0bf8ddc51b9e4204b489ba6c697d588374a64e7a678080226d384b5755a870",
+      "source_sha256": "0f0bf8ddc51b9e4204b489ba6c697d588374a64e7a678080226d384b5755a870",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "guide/content/collectibles.json": {
       "origin": "approved player guide and original nine-model asset source",
@@ -668,10 +668,10 @@
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/content/start.html": {
-      "origin": "approved public client download guide",
-      "repo_sha256": "acca30ea43f2bec3919abbdfab8cb9d16e9ecc189db78485a1706108be246e54",
-      "source_sha256": "acca30ea43f2bec3919abbdfab8cb9d16e9ecc189db78485a1706108be246e54",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved public client guide and release notes",
+      "repo_sha256": "3db49063b6be3839798d45faff2aeeddde16e4287c79194034d15d97b7e3d20d",
+      "source_sha256": "3db49063b6be3839798d45faff2aeeddde16e4287c79194034d15d97b7e3d20d",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "guide/content/tech-intro.html": {
       "origin": "reviewed seven-item display delta",
@@ -1004,34 +1004,34 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "packs/BUILD-PACKS-VALIDATION.json": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "e0b0349a4e0da314a98802be3af2e2154e3b3d479627a74f311ee7db3926de61",
-      "source_sha256": "e0b0349a4e0da314a98802be3af2e2154e3b3d479627a74f311ee7db3926de61",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "ead093a3397067cbfc1ddbcdc5069d047aa94ee6ac1bc7f987bf59923e3e0333",
+      "source_sha256": "ead093a3397067cbfc1ddbcdc5069d047aa94ee6ac1bc7f987bf59923e3e0333",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/README-REBUILD.md": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "fb8983428307f51fa48a7b2b1f30519a9f5bd81a522051c405b4875cf39759c9",
-      "source_sha256": "fb8983428307f51fa48a7b2b1f30519a9f5bd81a522051c405b4875cf39759c9",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "7fcff7e186c0ea4b050cb2fbac39bca4e80c619653ec7bde0cf8d4c8dc95e39a",
+      "source_sha256": "7fcff7e186c0ea4b050cb2fbac39bca4e80c619653ec7bde0cf8d4c8dc95e39a",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/SHA256SUMS-v2.txt": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "ad4e08709a312ecf4b7747ed7aa426706d87cb616b258f0d330ae8b91f1d32f6",
-      "source_sha256": "ad4e08709a312ecf4b7747ed7aa426706d87cb616b258f0d330ae8b91f1d32f6",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "d3e549a1c47e5c39a8cb69a4e065d7587942bfcbe254070b4820bf7497c813c7",
+      "source_sha256": "d3e549a1c47e5c39a8cb69a4e065d7587942bfcbe254070b4820bf7497c813c7",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/SHA256SUMS.txt": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "8182745691b2dafce7294fd90f6c3642b94b1b9e22219ded7acadf6be4eb4ccc",
-      "source_sha256": "8182745691b2dafce7294fd90f6c3642b94b1b9e22219ded7acadf6be4eb4ccc",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "ad2dc977cd0e9b1e7d9982e8e64c214ac652908b2761d8e73d2ff38d2f4556f6",
+      "source_sha256": "ad2dc977cd0e9b1e7d9982e8e64c214ac652908b2761d8e73d2ff38d2f4556f6",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/build_packs.py": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "c06ec067ad7ac5f4857ce7cbefecd6b999281b439abf71e3d8c9d714152ddc29",
-      "source_sha256": "c06ec067ad7ac5f4857ce7cbefecd6b999281b439abf71e3d8c9d714152ddc29",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "df69731af79a63aead4ab76ecba02e0fb9f726e88fcbcfc0998d5a55321c5417",
+      "source_sha256": "df69731af79a63aead4ab76ecba02e0fb9f726e88fcbcfc0998d5a55321c5417",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/cdn-download-manifest.json": {
       "origin": "packs/cdn-download-manifest.json",
@@ -1040,16 +1040,16 @@
       "transform": "none"
     },
     "packs/client-packs-v2-lock.json": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "1bedfd03e93227464460a7f44e4106d827d6a0fea30f05a110c5288a81aee945",
-      "source_sha256": "1bedfd03e93227464460a7f44e4106d827d6a0fea30f05a110c5288a81aee945",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "355cbb450b56998b1ad252042c89f57a9c2606fbcaf3fa0582a6cd6b8557805e",
+      "source_sha256": "355cbb450b56998b1ad252042c89f57a9c2606fbcaf3fa0582a6cd6b8557805e",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/overrides-templates/README-WASTELAND.txt.tpl": {
-      "origin": "reviewed R07 export: packs/overrides-templates/README-WASTELAND.txt.tpl",
-      "repo_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
-      "source_sha256": "9545371ae488e4dbe4525cdfc286343006184156e46e1aaf0fe45acfd464d781",
-      "transform": "none"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "1f2c58db6fcb56d6ab3c619e8e49bf2bdcba9b7dbfaf8198032dd0e33a706a53",
+      "source_sha256": "1f2c58db6fcb56d6ab3c619e8e49bf2bdcba9b7dbfaf8198032dd0e33a706a53",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/overrides-templates/complementary-ores.properties": {
       "origin": "approved immersive v2.3 ore-light configuration-only revision",
@@ -1069,29 +1069,53 @@
       "source_sha256": "90d9a2e8088a7ee68cbf6518d5a2ba3eed012fc282c4ff8ab93bcc1548403cc1",
       "transform": "none"
     },
+    "packs/overrides-templates/neat-client.json5": {
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "b83e329da54e4ee84d66caebc1c8e41542b6d2f654e0bdf9219935e5ec7007b3",
+      "source_sha256": "b83e329da54e4ee84d66caebc1c8e41542b6d2f654e0bdf9219935e5ec7007b3",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+    },
+    "packs/overrides-templates/options-light.txt": {
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "5df418d0ff1769ac33458ebba9accf4584113191c413ec2561c362ee52bee1de",
+      "source_sha256": "5df418d0ff1769ac33458ebba9accf4584113191c413ec2561c362ee52bee1de",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+    },
     "packs/overrides-templates/options.txt": {
-      "origin": "reviewed R07 export: packs/overrides-templates/options.txt",
-      "repo_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
-      "source_sha256": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
-      "transform": "none"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "356015069adcccb30d62076fa2e9ae0e8e6dd403b050944808f5df8fdc1e9e1b",
+      "source_sha256": "356015069adcccb30d62076fa2e9ae0e8e6dd403b050944808f5df8fdc1e9e1b",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+    },
+    "packs/overrides-templates/xaero-entity-radar.json": {
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "95ec4a2c7a1a2ff9b87896779b4043fb732cbabad8370a79273b65bf8c4e2f4e",
+      "source_sha256": "95ec4a2c7a1a2ff9b87896779b4043fb732cbabad8370a79273b65bf8c4e2f4e",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/overrides-templates/xaero-minimap.cfg": {
-      "origin": "reviewed R07 export: packs/overrides-templates/xaero-minimap.cfg",
-      "repo_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
-      "source_sha256": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
-      "transform": "none"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "3b0edd1cddd6a1c831ba923d3f85113f48a699732dd4679e4568aef75d19b33b",
+      "source_sha256": "3b0edd1cddd6a1c831ba923d3f85113f48a699732dd4679e4568aef75d19b33b",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/overrides-templates/xaero-world-map.cfg": {
-      "origin": "reviewed R07 export: packs/overrides-templates/xaero-world-map.cfg",
-      "repo_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
-      "source_sha256": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
-      "transform": "none"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "f374ddb5e485aa90e27e9d8db71d927d1802c22e46b31224faaf4f2c5da714dc",
+      "source_sha256": "f374ddb5e485aa90e27e9d8db71d927d1802c22e46b31224faaf4f2c5da714dc",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/rebuild-release-v2.json": {
-      "origin": "approved immersive v2.3 ore-light configuration-only revision",
-      "repo_sha256": "71c8ef7b93bf934382863c44d45ff44d3c386184c57656bc090f70e10da35b06",
-      "source_sha256": "71c8ef7b93bf934382863c44d45ff44d3c386184c57656bc090f70e10da35b06",
-      "transform": "portable reviewed text; no third-party binaries or player data"
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "dc205c290192e71d74da1f58af29845c596cfb270dd13320ed14df264ab3c3ad",
+      "source_sha256": "dc205c290192e71d74da1f58af29845c596cfb270dd13320ed14df264ab3c3ad",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+    },
+    "packs/tests/ClientConfigCheck.java": {
+      "origin": "approved client QoL defaults; exact native codecs checked",
+      "repo_sha256": "f29f6c48c69252cbd4b3d28e8cd53f074a1c07bfc8ded2a1ae7e89b89496e5ec",
+      "source_sha256": "f29f6c48c69252cbd4b3d28e8cd53f074a1c07bfc8ded2a1ae7e89b89496e5ec",
+      "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/tools/reference/ResolvePack.java": {
       "origin": "packs/tools/ResolvePack.java",

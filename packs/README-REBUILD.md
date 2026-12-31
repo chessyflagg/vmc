@@ -1,6 +1,6 @@
 # R07 三档客户端整合包：当前发布重建入口
 
-本工具重建现有 v2/v2.3 .mrpack 的索引与文本覆盖项，不是新版发行审批或兼容性实测。无需联网、无需本地第三方模组，也不下载、内嵌或再次分发 JAR、材质包、光影包。当前指南实际入口：轻量 v2、标准 v2、沉浸 v2.3（旧 v1/v2/v2.2 保留历史，不覆盖）。
+本工具重建现有 v2.1/v2.4 .mrpack 的索引与文本覆盖项，不是新版发行审批或兼容性实测。无需联网、无需本地第三方模组，也不下载、内嵌或再次分发 JAR、材质包、光影包。当前指南实际入口：轻量 v2.1、标准 v2.1、沉浸 v2.4（旧 v1/v2/v2.2 保留历史，不覆盖）。
 
 ## 用法
 
@@ -17,13 +17,13 @@
 ## 数据源与配置
 
 - client-packs-v2-lock.json：唯一依赖元数据，基线+level≤档位的模块；网址、SHA1/SHA512、版本、大小不抄成第二份锁。
-- rebuild-release-v2.json：包标题、摘要、README替换项、动态光档位及17个审核内容成员的SHA；防历史候选脚本复写现行版。
-- overrides-templates/：7份公开文本/配置模板，共用README、LambDynamicLights、Xaero小地图/世界地图、options、Iris。无真实IP、服务器连接记录、账户、地图缓存、玩家存档或第三方二进制；连接地址向服主索取。
-- verify_lock.py：原有31项锁验证；tools/reference/build-packs.ps1 / render-guide.js / ResolvePack.java 只是历史参考，不是当前 v2.3 打包入口。
+- rebuild-release-v2.json：包标题、摘要、README替换项、动态光档位及22个审核内容成员的SHA；防历史候选脚本复写现行版。
+- overrides-templates/：10份公开文本/配置模板，共用README、LambDynamicLights、Xaero小地图/世界地图、options、Iris。无真实IP、服务器连接记录、账户、地图缓存、玩家存档或第三方二进制；连接地址向服主索取。
+- verify_lock.py：原有31项锁验证；tools/reference/build-packs.ps1 / render-guide.js / ResolvePack.java 只是历史参考，不是当前 v2.4 打包入口。
 
 外部素材仍使用官方 Modrinth 下载清单：Subtly Glowing Ores 1.21.9（标准/沉浸），Complementary Reimagined r5.10.1（沉浸）。项目、版本、URL、SHA、大小详见唯一锁；没有许可证授权判断，也不提交二进制到仓库。如需再次分发二进制须核对上游许可证。
 
-沉浸档 Iris 启用原 Complementary 光影。v2.3 的 shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt 仅设置 GLOWING_ORE_MASTER=2、COLORED_LIGHTING=128（最低4区块），其余画质仍为作者默认；客户端视觉不改变实际服务器光照。标准及轻量无 shader；标准/沉浸默认关闭实体雷达、洞穴地图和地图传送。为完全复现发布字节，轻量、标准旧README中“沉浸版默认关闭”的历史句子未改（这两档实际不含光影）；正式后续修订时可同步文案，不影响沉浸v2.2配置及当前网页。
+沉浸档 Iris 启用原 Complementary 光影。v2.3 的 shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt 仅设置 GLOWING_ORE_MASTER=2、COLORED_LIGHTING=128（最低4区块），其余画质仍为作者默认；客户端视觉不改变实际服务器光照。标准及轻量无 shader；标准/沉浸 v2.1/v2.4 默认为仅近处玩家与公开具名NPC雷达，洞穴地图、地图传送及怪物雷达关闭；远程标记接收开关预设启用但必须有服务端合法同步。为完全复现发布字节，轻量、标准旧README中“沉浸版默认关闭”的历史句子未改（这两档实际不含光影）；正式后续修订时可同步文案，不影响沉浸v2.2配置及当前网页。
 
 ## 原版重建验证（2026-12-29；v2.2 历史结果）
 
@@ -40,6 +40,13 @@
 ## v2.3 配置修订（2026-12-31）
 
 仅改变沉浸档版本/README和新增两个光影参数；31项依赖清单完全相同。现行三档17个内容成员与参考ZIP逐字节检查一致，未启动真人图形客户端；4区块追踪可能影响性能，玩家可关闭。旧 v2.2 保留。
+
+## 三档体验配置修订（2026-12-31）
+
+- 31项外部依赖、Java/Fabric及作者默认光影画质保持不变。三档统一F8语音静音，解决 M 世界地图和语音静音默认按键冲突；轻量档也预设中文界面。
+- Xaero profile 外置 `entity_radar_categories/default.cfg.json` 由同一模板维护：根范围限制玩家/村民且默认隐藏，玩家分类打开，村民仅开放公开任务NPC精确名称。玩家头像默认展示，名字按Tab；公开NPC显示名称。客户端不会探知未加载实体。若新增公开NPC，审核名称后更新模板；不把未来未公开地点写入客户端。洞穴地图、怪物雷达及地图传送仍关，远程位置接收开关不等于服务器已经共享。
+- Neat 使用原生 `neat-client.json5`，保留敌对与首领血条，关闭透墙血条、友方/玩家血条、冗余百分比和调试文字。Jade默认保持。
+- 锁定版本的Xaero Gson与Neat Jankson实际配置解码/回写及默认配置保留检查12项通过；三档22成员重建字节完全匹配。没有完整图形客户端实测。可参考 tests/ClientConfigCheck.java，用本地已验证的Xaero、Cloth Config、Neat和Gson JAR编译运行；测试不需要登录或读取用户存档。完整真人客户端体验由玩家反馈确认。远程同步仍为独立服务端候选，不能把启动兼容证明等同于真实追踪成功。
 
 ## 后续升级顺序
 

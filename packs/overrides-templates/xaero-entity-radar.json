@@ -1,0 +1,34 @@
+{
+  "hardInclude": "anything",
+  "includeList": [],
+  "includeListInSuperCategory": true,
+  "excludeMode": "ALL_BUT",
+  "excludeList": ["minecraft:player", "minecraft:villager"],
+  "name": "gui.xaero_entity_category_root",
+  "protection": true,
+  "settingOverrides": {"displayed": false, "icons": 2.0, "names": 0.0, "entityNumber": 32.0, "renderOverMinimapFrame": 0.0},
+  "subCategories": [
+    {
+      "hardInclude": "players",
+      "includeList": [],
+      "includeListInSuperCategory": true,
+      "excludeMode": "ONLY",
+      "excludeList": [],
+      "name": "gui.xaero_entity_category_players",
+      "protection": true,
+      "settingOverrides": {"displayed": true, "icons": 2.0, "names": 1.0, "renderOrder": 6.0},
+      "subCategories": []
+    },
+    {
+      "hardInclude": "nothing",
+      "includeList": ["minecraft:villager"],
+      "includeListInSuperCategory": true,
+      "excludeMode": "ALL_BUT",
+      "excludeList": ["custom-name;营地工程师", "custom-name;战地医官"],
+      "name": "公开任务NPC",
+      "protection": false,
+      "settingOverrides": {"displayed": true, "icons": 2.0, "names": 2.0, "color": 14.0, "renderOrder": 5.0},
+      "subCategories": []
+    }
+  ]
+}

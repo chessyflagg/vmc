@@ -1,2 +1,3 @@
 lang:zh_cn
 resourcePacks:["vanilla","file/Subtly Glowing Ores 1.21.9.zip"]
+key_key.mute_microphone:key.keyboard.f8

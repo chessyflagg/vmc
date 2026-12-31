@@ -36,6 +36,18 @@ def current_entries(lock,spec,level,tier):
     entries["overrides/config/lambdynlights.toml"]=rendered_row(read_text("lambdynlights.toml.tpl"),cfg)
     if level>=1:
         entries["overrides/config/xaero/minimap/profiles/default.cfg"]=read_text("xaero-minimap.cfg").encode("utf-8")
+        radar=read_text("xaero-entity-radar.json")
+        r=json.loads(radar)
+        require(r["excludeMode"]=="ALL_BUT" and r["excludeList"]==["minecraft:player","minecraft:villager"]
+                and r["settingOverrides"]["displayed"] is False and len(r["subCategories"])==2,
+                "local radar must fail closed outside selected players and public named villagers")
+        require(r["subCategories"][0]["hardInclude"]=="players" and
+                r["subCategories"][1]["includeList"]==["minecraft:villager"] and
+                r["subCategories"][1]["excludeMode"]=="ALL_BUT" and
+                r["subCategories"][1]["excludeList"]==["custom-name;营地工程师","custom-name;战地医官"],
+                "named NPC allowlist drift")
+        entries["overrides/config/xaero/minimap/profiles/entity_radar_categories/default.cfg.json"]=radar.encode("utf-8")
+        entries["overrides/config/neat-client.json5"]=read_text("neat-client.json5").encode("utf-8")
         entries["overrides/config/xaero/world-map/profiles/default.cfg"]=read_text("xaero-world-map.cfg").encode("utf-8")
         options=read_text("options.txt")
         # A reviewed resourcepack is a download manifest entry, not binary content in overrides.
@@ -44,6 +56,8 @@ def current_entries(lock,spec,level,tier):
             any(e["path"]=="resourcepacks/"+p.removeprefix("file/") for e in selected) for p in packs[1:]),
             "default resourcepack not present in locked files")
         entries["overrides/options.txt"]=options.encode("utf-8")
+    else:
+        entries["overrides/options.txt"]=read_text("options-light.txt").encode("utf-8")
     if tier=="immersive":
         iris=read_text("iris.properties")
         props=dict(l.split("=",1) for l in iris.splitlines() if l and not l.startswith("#"))

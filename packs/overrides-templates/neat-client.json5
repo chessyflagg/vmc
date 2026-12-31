@@ -1,0 +1,10 @@
+{
+  "maxDistance": 18,
+  "maxDistanceWithoutLineOfSight": 0,
+  "showOnPassive": false,
+  "showOnPlayers": false,
+  "showOnHostile": true,
+  "showOnBosses": true,
+  "showPercentage": false,
+  "enableDebugInfo": false
+}

@@ -1,42 +1,42 @@
 {
-  "lock_sha256": "1bedfd03e93227464460a7f44e4106d827d6a0fea30f05a110c5288a81aee945",
+  "lock_sha256": "355cbb450b56998b1ad252042c89f57a9c2606fbcaf3fa0582a6cd6b8557805e",
   "official_entries": 31,
   "packs": [
     {
       "tier": "light",
-      "file": "wasteland-fabric-26.4.1-light-v2.mrpack",
-      "version": "26.4.1-light-v2",
+      "file": "wasteland-fabric-26.4.1-light-v2.1.mrpack",
+      "version": "26.4.1-light-v2.1",
       "locked_files": 12,
-      "member_count": 3,
+      "member_count": 4,
       "all_member_sha256_match": true,
       "reference_bytes_match": true,
-      "original_zip_sha256": "498552ccfe0d59fe6580c314aed2490c40c589507e44f5ebe59f9c129dee1fd0",
-      "rebuilt_zip_sha256": "3a58834872f39f631dcd9672e3baf95df702f128f3c1154a3ef44179b8e7d8b1",
-      "rebuilt_size": 3575
+      "original_zip_sha256": "8f2597e9f1cc9f5caa9ae91a146be26bec51fa55e8da2d1069ea40e84d69b09c",
+      "rebuilt_zip_sha256": "8f2597e9f1cc9f5caa9ae91a146be26bec51fa55e8da2d1069ea40e84d69b09c",
+      "rebuilt_size": 3825
     },
     {
       "tier": "standard",
-      "file": "wasteland-fabric-26.4.1-standard-v2.mrpack",
-      "version": "26.4.1-standard-v2",
+      "file": "wasteland-fabric-26.4.1-standard-v2.1.mrpack",
+      "version": "26.4.1-standard-v2.1",
       "locked_files": 25,
-      "member_count": 6,
-      "all_member_sha256_match": true,
-      "reference_bytes_match": true,
-      "original_zip_sha256": "b25acf83fd1db70c936c90112d6b7269c59bfa482b8a56ace5fd7ec37189d221",
-      "rebuilt_zip_sha256": "3ead5b1958f24c342468a0c3b06afc94a1f8ffb8227244f47c49aa93d6b9ede8",
-      "rebuilt_size": 6443
-    },
-    {
-      "tier": "immersive",
-      "file": "wasteland-fabric-26.4.1-immersive-v2.3.mrpack",
-      "version": "26.4.1-immersive-v2.3",
-      "locked_files": 31,
       "member_count": 8,
       "all_member_sha256_match": true,
       "reference_bytes_match": true,
-      "original_zip_sha256": "d8a0608e492c13db8a80fa3fe0bfe6e29c1a9ecec1a3130e8ec516b120b9b905",
-      "rebuilt_zip_sha256": "d8a0608e492c13db8a80fa3fe0bfe6e29c1a9ecec1a3130e8ec516b120b9b905",
-      "rebuilt_size": 7934
+      "original_zip_sha256": "4775f0b1b0d4e4c41a122df0a1d1a52aa964673428427a5be1eb438477d4ed44",
+      "rebuilt_zip_sha256": "4775f0b1b0d4e4c41a122df0a1d1a52aa964673428427a5be1eb438477d4ed44",
+      "rebuilt_size": 7557
+    },
+    {
+      "tier": "immersive",
+      "file": "wasteland-fabric-26.4.1-immersive-v2.4.mrpack",
+      "version": "26.4.1-immersive-v2.4",
+      "locked_files": 31,
+      "member_count": 10,
+      "all_member_sha256_match": true,
+      "reference_bytes_match": true,
+      "original_zip_sha256": "bab8db37656ca4e348c86e4db11305dff5c0bcf1fdf8949e6f93441f0aeba90b",
+      "rebuilt_zip_sha256": "bab8db37656ca4e348c86e4db11305dff5c0bcf1fdf8949e6f93441f0aeba90b",
+      "rebuilt_size": 9088
     }
   ],
   "runtime_verified": false

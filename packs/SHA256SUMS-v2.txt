@@ -1,3 +1,3 @@
-498552ccfe0d59fe6580c314aed2490c40c589507e44f5ebe59f9c129dee1fd0  wasteland-fabric-26.4.1-light-v2.mrpack
-b25acf83fd1db70c936c90112d6b7269c59bfa482b8a56ace5fd7ec37189d221  wasteland-fabric-26.4.1-standard-v2.mrpack
-d8a0608e492c13db8a80fa3fe0bfe6e29c1a9ecec1a3130e8ec516b120b9b905  wasteland-fabric-26.4.1-immersive-v2.3.mrpack
+8f2597e9f1cc9f5caa9ae91a146be26bec51fa55e8da2d1069ea40e84d69b09c  wasteland-fabric-26.4.1-light-v2.1.mrpack
+4775f0b1b0d4e4c41a122df0a1d1a52aa964673428427a5be1eb438477d4ed44  wasteland-fabric-26.4.1-standard-v2.1.mrpack
+bab8db37656ca4e348c86e4db11305dff5c0bcf1fdf8949e6f93441f0aeba90b  wasteland-fabric-26.4.1-immersive-v2.4.mrpack
