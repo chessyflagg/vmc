@@ -14,6 +14,42 @@ def mapping(loader,node,deep=False):
     return out
 UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,mapping)
 
+def activity_weights():
+    path=ROOT/"plugins/progression/resources/activity-policy-v1.properties"
+    table={}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line=line.strip()
+        if not line or line.startswith("#"):continue
+        key,value=line.split("=",1)
+        if key in table:raise ValueError(f"duplicate activity policy {key}")
+        if key=="policy":
+            if value!="activity-v1":raise ValueError("unexpected activity policy version")
+            table[key]=value
+            continue
+        weights={}
+        for pair in value.split(","):
+            goal,weight=pair.split(":",1)
+            n=int(weight)
+            if not goal or n<1 or n>100 or goal in weights:raise ValueError(f"invalid activity weight {key}.{goal}")
+            weights[goal]=n
+        if sum(weights.values())!=100:raise ValueError(f"activity weights must sum to 100: {key}")
+        table[key]=weights
+    if "policy" not in table:raise ValueError("missing activity policy version")
+    checked=0
+    for filename,section,category in (("rotation.yml","weekly","weekly"),("expeditions.yml","expeditions","expedition"),("event-rules.yml","incidents","incident")):
+        data=yaml.load((ROOT/"rules"/filename).read_text(encoding="utf-8"),Loader=UniqueLoader)[section]
+        for template,row in data.items():
+            key=f"{category}.{template}"
+            goals=row["goals"]
+            if set(table.get(key,{}))!=set(goals):
+                raise ValueError(f"activity goal/weight keys differ: {key}")
+            if any(type(g.get("target")) is not int or g["target"]<1 for g in goals.values()):
+                raise ValueError(f"invalid activity target: {key}")
+            checked+=1
+        extra={k for k in table if k.startswith(category+".")}-{f"{category}.{k}" for k in data}
+        if extra:raise ValueError(f"orphan activity weights: {sorted(extra)}")
+    print(f"ACTIVITY_WEIGHTS_OK {checked} authored templates")
+
 def main():
     paths=sorted((ROOT/"rules").glob("*.yml"))
     for p in paths:
@@ -33,5 +69,6 @@ def main():
     for key,deps in chapters.items():
         if not deps.issubset(chapters) or any(x>=key for x in deps):raise ValueError(f"invalid chapter prerequisite {key}")
     if not {k for k,_ in goals}.issubset(chapters):raise ValueError("unknown chapter in goal")
+    activity_weights()
     print(f"RULES_OK {len(paths)} YAML files, {len(chapters)} chapter rows, {len(goals)} goals")
 if __name__=="__main__":main()
