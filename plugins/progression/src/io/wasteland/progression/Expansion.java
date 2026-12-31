@@ -45,7 +45,7 @@ final class Expansion implements Listener {
     private final IntSupplier era;private final BooleanSupplier allowed,safeEvent;
     private final ExpansionLedger db;private final List<Template> weekly,expeditions,incidents;
     private final List<Festival> festivals;private final List<ExpansionLedger.Credit> queue=new ArrayList<>();
-    private boolean fault;private long nextRefresh, nextPrune;private final Set<String> queued=new HashSet<>();
+    private boolean fault;private long nextRefresh, nextPrune, nextTrackedVisit;private final Set<String> queued=new HashSet<>();
     private final boolean loopRewardsEnabled,couponGate;
     private final Map<String,Integer> defensePack;private final Map<String,Integer> defenseBonus;private final long defenseCoupons;private final String defenseDisplay;
     private LoopRewardCoupons couponCoord;
@@ -178,7 +178,7 @@ final class Expansion implements Listener {
         }}
     }
     static int[] position(String s){String[] a=s.split(",");if(a.length!=4)throw new IllegalArgumentException("position");int[] p=Arrays.stream(a).mapToInt(Integer::parseInt).toArray();if(p[3]<1||p[3]>40)throw new IllegalArgumentException("radius");return p;}
-    boolean near(Player p,String pos){int[] a=position(pos);return p.getLocation().distanceSquared(new Location(p.getWorld(),a[0]+.5,a[1],a[2]+.5))<=a[3]*a[3];}
+    boolean near(Player p,String pos){var l=p.getLocation();return ActivityTracking.inRange(position(pos),l.getX(),l.getY(),l.getZ());}
     static long start(LocalDate d){return d.atStartOfDay(ZONE).toInstant().toEpochMilli();}
     static LocalDate monday(LocalDate d){return d.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));}
     boolean dailyAllowed(){return available();}
@@ -333,9 +333,27 @@ final class Expansion implements Listener {
         if(couponCoord!=null&&couponGate)couponCoord.reconcilePending();
     }
     private void fail(Exception e){if(!fault)plugin.getLogger().log(Level.SEVERE,"Expansion paused; eras untouched",e);fault=true;queue.clear();queued.clear();}
+    /** Opt-in only: one ordinary incident and its next unfinished arrival per player.
+     * No chunk loads, no additional scheduler, no passive or final checkpoint credit. */
+    private void trackedVisits(long now)throws Exception{
+        if(now<nextTrackedVisit)return;
+        nextTrackedVisit=now+5000L;
+        var key=new NamespacedKey(plugin,ActivityTracking.TRACK_KEY);
+        for(Player p:plugin.getServer().getOnlinePlayers()){
+            if(!p.isOnline()||p.isDead()||!eligible(p))continue;
+            String tracked=ActivityTracking.trackedCycle(p.getPersistentDataContainer().get(key,org.bukkit.persistence.PersistentDataType.STRING));
+            if(tracked.isEmpty())continue;
+            var c=db.cycle(tracked).filter(v->visibleCycle(v,p.getUniqueId())&&db.open(v,now,era.getAsInt())).orElse(null);
+            if(c==null)continue;
+            var g=ActivityTracking.trackedVisit(c,goal->db.count(c,goal));
+            if(g==null||!near(p,g.arg()))continue;
+            // Existing report reuses the exact current-cycle, time, eligibility and dedup checks.
+            report(p,c,g,now);
+        }
+    }
     private void tick(){
         if(!available()){queue.clear();queued.clear();return;}
-        try {long now=System.currentTimeMillis();if(now>=nextRefresh){nextRefresh=now+60000L;refresh(now);}
+        try {long now=System.currentTimeMillis();if(now>=nextRefresh){nextRefresh=now+60000L;refresh(now);}trackedVisits(now);
             if(!queue.isEmpty()){var copy=List.copyOf(queue);queue.clear();queued.clear();var before=db.cycles().stream().filter(db::complete).map(ExpansionLedger.Cycle::key).collect(java.util.stream.Collectors.toSet());int n=db.creditBatch(copy,now,era.getAsInt());if(n>0)for(var c:db.cycles())if(db.complete(c)&&!before.contains(c.key()))announce(c);}
         }catch(Exception e){fail(e);}
     }
@@ -364,7 +382,7 @@ final class Expansion implements Listener {
         s.sendMessage("§7抵达指定地点或研究完成：/wq activities report <活动ID> <目标>");
     }
     static String materialName(String key){return switch(key){case "COBBLESTONE"->"圆石";case "BAKED_POTATO"->"烤马铃薯";case "GLASS_BOTTLE"->"玻璃瓶";case "IRON_INGOT"->"铁锭";case "COPPER_INGOT"->"铜锭";case "COAL"->"煤炭";case "OAK_PLANKS"->"橡木木板";case "REDSTONE"->"红石";case "BREAD"->"面包";case "TORCH"->"火把";case "LANTERN"->"灯笼";case "STONE_BRICKS"->"石砖";case "OAK_BOAT"->"橡木船";case "COOKED_BEEF"->"熟牛肉";case "CARVED_PUMPKIN"->"雕刻南瓜";case "BONE"->"骨头";case "GUNPOWDER"->"火药";case "ARROW"->"箭";case "STRING"->"线";case "EXPERIENCE_BOTTLE"->"经验瓶";case "GOLDEN_CARROT"->"金胡萝卜";case "IRON_PICKAXE"->"铁镐";case "IRON_AXE"->"铁斧";case "SHIELD"->"盾牌";case "FIREWORK_ROCKET"->"烟花火箭";case "ITEM_FRAME"->"物品展示框";case "LEATHER_CHESTPLATE"->"皮革外套";case "CAMPFIRE"->"营火";case "WHITE_BANNER"->"白色旗帜";case "YELLOW_BANNER"->"黄色旗帜";case "RED_BANNER"->"红色旗帜";case "GRAY_BANNER"->"灰色旗帜";case "GREEN_BANNER"->"绿色旗帜";case "ORANGE_BANNER"->"橙色旗帜";case "PURPLE_BANNER"->"紫色旗帜";case "COMPASS"->"指南针";case "CLOCK"->"时钟";case "LAPIS_LAZULI"->"青金石";case "AMETHYST_SHARD"->"紫水晶碎片";case "DIAMOND"->"钻石";case "sf:BASIC_CIRCUIT_BOARD"->"基础电路板 (Slimefun)";case "RAW_COPPER"->"粗铜";case "RAW_GOLD"->"粗金";case "HONEY_BOTTLE"->"蜂蜜瓶";case "SPIDER_EYE"->"蜘蛛眼";case "FERMENTED_SPIDER_EYE"->"发酵蜘蛛眼";case "GOLDEN_APPLE"->"金苹果";case "EMERALD"->"绿宝石";case "GOLD_INGOT"->"金锭";case "SPYGLASS"->"望远镜";default->key;};}
-    static String goalText(ExpansionLedger.Goal g){String festive=NewYear2027.goalLabel(g.id());if(!festive.isEmpty())return festive+(g.type().equals("visit")?" ("+g.arg()+")":"");return switch(g.type()){case "donate"->"交付 "+materialName(g.arg());case "visit"->ActivityTracking.checkpointLabel(g.id()).isEmpty()?"调查 "+g.arg():ActivityTracking.checkpointLabel(g.id())+" ("+g.arg()+")";case "kill"->ExpansionLedger.defenseScoreGoal(g)?"防守战斗贡献（击杀+有效伤害）":g.arg().equals("defense-event")?"击退防守事件感染者":g.arg().startsWith("frost")?"击败冻尸"+(g.arg().endsWith("_local")?"（调查地点附近）":""):"击败感染者"+(g.arg().endsWith("_local")?"（调查地点附近）":"");case "research"->"登记基础能源研究";case "npc"->"寻找流动旅人并交谈";case "harvest"->"收割成熟作物 · "+materialName(g.arg());case "boat"->"驾驶船只经过不同水域区块（自动记录）";default->g.type();};}
+    static String goalText(ExpansionLedger.Goal g){String festive=NewYear2027.goalLabel(g.id());if(!festive.isEmpty())return festive+(g.type().equals("visit")?" ("+g.arg()+")":"");return switch(g.type()){case "donate"->"交付 "+materialName(g.arg());case "visit"->(ActivityTracking.checkpointLabel(g.id()).isEmpty()?"调查":ActivityTracking.checkpointLabel(g.id()))+" · "+ActivityTracking.visitLocation(g.arg());case "kill"->ExpansionLedger.defenseScoreGoal(g)?"防守战斗贡献（击杀+有效伤害）":g.arg().equals("defense-event")?"击退防守事件感染者":g.arg().startsWith("frost")?"击败冻尸"+(g.arg().endsWith("_local")?"（调查地点附近）":""):"击败感染者"+(g.arg().endsWith("_local")?"（调查地点附近）":"");case "research"->"登记基础能源研究";case "npc"->"寻找流动旅人并交谈";case "harvest"->"收割成熟作物 · "+materialName(g.arg());case "boat"->"驾驶船只经过不同水域区块（自动记录）";default->g.type();};}
     private boolean accepts(ItemStack i,ExpansionLedger.Goal g){
         if(i==null||i.getType().isAir())return false;
         if(g.arg().startsWith("sf:")){SlimefunItem sf=SlimefunItem.getByItem(i);return sf!=null&&sf.getId().equals(g.arg().substring(3));}
@@ -570,9 +588,18 @@ final class Expansion implements Listener {
         }
         if(ActivityTracking.finalCheckpoint(c,g)&&!ActivityTracking.priorDone(c.goals(),g,other->db.count(c,other))){p.sendMessage("§e先完成活动的其余目标，再到现场登记。");return;}
         boolean ok=switch(g.type()){case "visit"->near(p,g.arg());case "research"->PlayerProfile.find(p).map(profile->profile.getResearches().stream().anyMatch(r->WastelandProgression.POWER.contains(r.getKey().getKey()))).orElse(false);default->false;};
-        if(!ok){p.sendMessage("§e未满足调查地点/科技条件。");return;}
+        if(!ok){
+            if(g.type().equals("visit")){var l=p.getLocation();p.sendMessage("§e"+ActivityTracking.visitLocation(g.arg())+"；"+ActivityTracking.visitDistance("当前位置",position(g.arg()),l.getX(),l.getY(),l.getZ()));}
+            else p.sendMessage("§e尚未完成所需基础能源研究，请在科技指南查看。");
+            return;
+        }
         int n=db.creditBatch(List.of(new ExpansionLedger.Credit(c.key(),g.id(),p.getUniqueId().toString(),"report-"+g.id()+"-"+p.getUniqueId(),1)),now,era.getAsInt());
-        p.sendMessage(n>0?"§a已登记。":"§e已登记、已完成或活动不可用。");if(n>0&&db.complete(c)){
+        if(n>0){
+            p.sendMessage("§a已登记："+goalText(g));
+            var next=c.goals().stream().filter(other->db.count(c,other)<other.target()).findFirst().orElse(null);
+            if(next!=null)p.sendMessage("§e下一目标："+goalText(next)+" · "+db.count(c,next)+"/"+next.target());
+        }else p.sendMessage("§e已登记、已完成或活动不可用。");
+        if(n>0&&db.complete(c)){
             if(NewYear2027.isFinal(c,g))try{p.getWorld().spawnParticle(Particle.END_ROD,p.getLocation().add(0,1.5,0),24,1.3,0.8,1.3,0.02);}catch(RuntimeException|LinkageError ignored){}
             announce(c);
         }

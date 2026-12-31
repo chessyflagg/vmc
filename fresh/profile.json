@@ -176,7 +176,7 @@
     {
       "source": "rules/rotation.yml",
       "target": "plugins/WastelandProgression/rotation.yml",
-      "sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
+      "sha256": "c1c2453529a88910bc97eed0fd0d25c179e570e45fc01c7c3fc0a2b9234de1b3",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },

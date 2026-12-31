@@ -32,7 +32,7 @@ final class ActionDashboard implements Listener {
     private final ChapterHandbook worldMenu;
     ActionDashboard(WastelandProgression p){
         plugin=p;bookKey=new NamespacedKey(p,"survivor_handbook_v1");bookIssued=new NamespacedKey(p,"survivor_handbook_issued_v1");
-        trackKey=new NamespacedKey(p,"survivor_handbook_track_v1");
+        trackKey=new NamespacedKey(p,ActivityTracking.TRACK_KEY);
         worldMenu=new ChapterHandbook(p);Bukkit.getPluginManager().registerEvents(worldMenu,p);
     }
     boolean handleMenuShortcut(Player p,String raw){
@@ -283,7 +283,10 @@ final class ActionDashboard implements Listener {
         if(!a.open()||a.complete())return "当前目标未开放";
         if(g.type().equals("donate"))return a.category().equals("roam")?"请在已知公共区域寻找旅人，交谈确认实物交付":"到补给站 (13,72,12) 实物提交";
         if(g.type().equals("npc"))return "寻找已知公共区域的流动旅人并交谈";
-        if(g.type().equals("visit"))return ActivityTracking.checkpointLabel(g.id()).isEmpty()?"实际抵达指定地点，点击登记":"完成其他目标后，实际抵达现场登记";
+        if(g.type().equals("visit")){
+            if(!ActivityTracking.checkpointLabel(g.id()).isEmpty())return "完成其余目标后，到现场点击登记";
+            return a.category().equals("incident")?"实际抵达指定地点，点击登记；追踪后到场自动登记":"实际抵达指定地点，点击登记";
+        }
         if(g.type().equals("research"))return "完成实际研究并遵守地点要求，再点击登记";
         if(g.id().equals("i2_defend")&&g.type().equals("kill")&&g.arg().equals("defense-event")&&g.target()==1000)return "防守完成时按有效伤害70%、击杀30%结算";
         if(g.type().equals("kill")&&g.arg().endsWith("_local"))return "调查点64格内亲手击杀，由真实最后命中计入";
@@ -361,7 +364,9 @@ final class ActionDashboard implements Listener {
                 wrapLore(next.statusText()).forEach(part->summary.add(t(part,NamedTextColor.GRAY)));
                 next.lines().stream().filter(x->x.startsWith("缺：")).findFirst().ifPresent(x->wrapLore(x).forEach(part->summary.add(t(part,NamedTextColor.GRAY))));
             }
-            put(h,4,Material.COMPASS,"个人工业进度",summary,null);
+            Action nextAction=next!=null&&next.claimable()?new Action(Kind.INDUSTRY_CLAIM,next.milestone().id(),0):null;
+            if(nextAction!=null)summary.add(t("点击领取当前补给（每项仅一次）",NamedTextColor.GREEN));
+            put(h,4,Material.COMPASS,"个人工业进度",summary,nextAction);
             var costs=new ArrayList<String>();
             for(String key:List.of("copper_wire","gilded_iron","electric_motor","cargo_basics","cargo_nodes")){
                 Integer cost=P4IndustryMilestones.actualResearchCost(key);
@@ -389,9 +394,9 @@ final class ActionDashboard implements Listener {
             put(h,slot++,icon,m.title(),lore,action);
         }
         card(h,34,Material.COMPASS,"登记当前工坊",new Action(Kind.INDUSTRY_REGISTER,"",0),
-            "站在自己或已获授权的工坊内","登记附近合法机器后，真实加工才可计入");
+            "站在本人或可信领地内（水平8格、高低6格）","靠近合法机器点击登记；随后亲自放入原料");
         card(h,35,Material.CHEST,"核验首次自动取料",new Action(Kind.INDUSTRY_CARGO,"",0),
-            "在已登记的同频货运线路旁开始核验","按游戏提示完成真实转运");
+            "先登记含管理器、同频输入/输出节点的工坊","输入节点贴机器，输出节点贴箱，避免漏斗","核验60秒内不要手动操作机器或箱子");
     }
     private void industrialRoutes(Holder h,Player p){
         card(h,4,Material.ARROW,"返回科技指南",page(Page.TECH,0));
@@ -506,6 +511,11 @@ final class ActionDashboard implements Listener {
         if(!Bukkit.isPrimaryThread()||e.getQuester()==null||e.getQuest()==null)return;
         Player p=Bukkit.getPlayer(e.getQuester().getUUID());
         if(p!=null&&e.getQuest().getId().equals(trackedId(p))){clearTrack(p);p.saveData();p.sendMessage("§a已完成固定任务："+e.getQuest().getName());}
+        if(p!=null&&"vol22".equals(e.getQuest().getId())&&!p.isOp()&&p.getGameMode()==GameMode.SURVIVAL&&p.hasPermission(MenuPolicy.PERM_MENU)){
+            var industry=plugin.industryMilestones();
+            if(industry!=null&&industry.enabled())p.sendMessage(Component.text("工程师：本次委托完成，别忘了领取工业里程碑补给。 ")
+                .append(Component.text("[打开科技指南]").color(NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/menu tech"))));
+        }
     }
     void refreshPinnedWorld(){
         for(Player p:Bukkit.getOnlinePlayers()){

@@ -69,10 +69,24 @@ def quest_daily_overview(d):
         out+=f'<ul data-overview-day="{day}" hidden>'+''.join('<li>'+E(q['name'])+'</li>' for q in items)+'</ul>'
     return out+'<p><a class="action-link" href="/guide/quests.html#today-list">查看今日目标和奖励 →</a></p><p class="small">游戏内 /menu today 查看本人可接情况。</p></article>'
 
+def scarce_daily_sources(d):
+    """Use the same live quest reward list, not a second hand-maintained reward table."""
+    rows=[]
+    for material in ('线','火药','蜘蛛眼','骨头'):
+        entries=[]
+        for q in d['quests']:
+            day=q.get('weekday')
+            if not day:continue
+            for reward in q['rewards']:
+                if reward.startswith(material+' ×'):
+                    entries.append(f'<li>{E(DAYS[day-1])} · <a href="#quest-{E(q["id"])}">{E(q["name"])}</a> · {E(reward)}</li>')
+        if entries:rows.append('<h3>'+E(material)+'</h3><ul>'+''.join(entries)+'</ul>')
+    return disclosure('按稀缺材料找每日委托','<p>按当前任务奖励生成；仅列有该材料奖励的每日委托，并非一次领取全部。实际领取条件见游戏内 /menu today。也可查看 <a href="/guide/mechanics.html">僵尸资源战利品</a>。</p>'+''.join(rows)) if rows else ''
+
 def quests(d):
     groups=['个人剧情']+DAYS
     doc=subnav('quests')+'''<section class="section" id="today-list"><h2>今日委托（北京时间）</h2><p id="today-quests">等待读取今天的轮值；也可按下方星期分类浏览。</p><p class="small">每天三项；是否可接及本人领取状态以游戏内 <code>/menu today</code> 为准。</p><div id="today-quest-cards" class="today-quest-grid"></div></section>
-<section class="section"><h2>任务索引</h2><p><code>/menu tasks</code> 查看个人任务，<code>/menu today</code> 查看当日委托。</p><details class="focus-fold"><summary>接取方式与轮值规则</summary><div class="focus-fold-body"><p>个人剧情和每日委托独立于世界主线。<code>/quests list</code> 仍可使用；<code>/wq next</code> 专用于世界目标。接取任务后按游戏内日志完成；已接任务可跨日完成。</p></div></details>
+'''+scarce_daily_sources(d)+'''<section class="section"><h2>任务索引</h2><p><code>/menu tasks</code> 查看个人任务，<code>/menu today</code> 查看当日委托。</p><details class="focus-fold"><summary>接取方式与轮值规则</summary><div class="focus-fold-body"><p>个人剧情和每日委托独立于世界主线。<code>/quests list</code> 仍可使用；<code>/wq next</code> 专用于世界目标。接取任务后按游戏内日志完成；已接任务可跨日完成。</p></div></details>
 <div class="tools"><label>搜索任务<input id="filter-q" type="search" placeholder="任务名、目标、材料" autocomplete="off"></label><label>分类<select id="filter-group"><option value="">全部分类</option>'''+''.join(f'<option>{g}</option>' for g in groups)+'''</select></label><button type="button" id="clear-filter">清除</button></div><p id="result-count" class="small" role="status">''' + str(len(d['quests'])) + ''' 项任务</p><p id="empty" hidden class="empty">没有匹配的任务。</p><div id="filter-list" class="quest-list">'''
     partitions={}
     for q in d['quests']:
@@ -141,7 +155,7 @@ def world(d):
     for i,h in enumerate(HONORS,1):doc+=f'<li data-honor="{i}">时代 {i} · {h}：<span>等待同步</span></li>'
     return doc+'</ol></section><section class="section" id="regions"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域进度同步。</p><p>探索区域、完成阶段目标、领取公共奖励。未发现区域的节点和目标不公开。详细任务在游戏内 <code>/menu regions</code> 查看；已恢复且经过设施校验的据点，有对应设施功能。<a href="/guide/events.html">了解据点防守</a>。</p><div id="world-regions" class="quest-list"></div></section>'
 def events(d):
-    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">共享活动以游戏内 <code>/wq activities</code> 为准；不预告随机结果。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
+    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">在 <code>/menu events</code> 选择突发事件并追踪，普通调查点真实到场后自动登记；也可在目标卡点击登记。最终交接、提交、科研及其他活动仍按实际目标操作。共享进度以游戏内为准。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
     rows=[]
     for p in d['difficulty']:
         b=p['bloodmoon_multipliers'];rows.append([f'时代 {p["era"]}','开启' if p['bloodmoon'] else '关闭',f'{p["bloodmoon_days"]} 游戏日',*(f'{b[k]:g}×' for k in ['health','damage','speed','horde-size'])])

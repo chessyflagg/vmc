@@ -1,5 +1,5 @@
 {
-  "description": "Audited portable maintenance sources through NPC, teleport and SlimeTinker display update 2026-12-31; excludes runtime/player data and manifest itself.",
+  "description": "Audited portable maintenance sources through weekly, tracked arrival and industrial guidance 2026-12-31; excludes runtime/player data and manifest itself.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -140,10 +140,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "NPC and teleport/SlimeTinker release status",
-      "repo_sha256": "20ee65ee784c427cbe94fa1d8b6cbf297f6c25920bd19ecab61da1abe0ad8c2f",
-      "source_sha256": "20ee65ee784c427cbe94fa1d8b6cbf297f6c25920bd19ecab61da1abe0ad8c2f",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
+      "origin": "release validation summary",
+      "repo_sha256": "bf959ecb020d71eba98f958cca5139190565972d1ff91b02c940584e27dfe2e1",
+      "source_sha256": "bf959ecb020d71eba98f958cca5139190565972d1ff91b02c940584e27dfe2e1",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -500,10 +500,10 @@
       "transform": "fresh instance only; no runtime player state; resource world and storage maintenance integration"
     },
     "fresh/profile.json": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "c4bac802bba4ad3602a86bf8906b9607b1b7bfd6cd14e6c09c475240269443da",
-      "source_sha256": "7201f6e91ee7562df55480bab5c0f108f907e65d502eee065365a963ed6ffb2c",
-      "transform": "fresh instance only; no runtime player state; resource world and storage maintenance integration"
+      "origin": "reviewed new-server static manifest rehash",
+      "repo_sha256": "87e438fe0e2017d4455ffd051f04db0163adb3ae85dea0704b68dc8046cd5352",
+      "source_sha256": "87e438fe0e2017d4455ffd051f04db0163adb3ae85dea0704b68dc8046cd5352",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "fresh/profile_check.py": {
       "origin": "reviewed fresh-server static template/source",
@@ -578,10 +578,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "player-facing change log",
-      "repo_sha256": "b2d754e7ff6e811cf7975f1f56dde58ca4cf24ae34e2adcb7c599a11f83c0536",
-      "source_sha256": "b2d754e7ff6e811cf7975f1f56dde58ca4cf24ae34e2adcb7c599a11f83c0536",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
+      "origin": "player-facing update log",
+      "repo_sha256": "e46997f5cab05a84915f4f1be661a603773edfe09fca16a4725283b62ae24d79",
+      "source_sha256": "e46997f5cab05a84915f4f1be661a603773edfe09fca16a4725283b62ae24d79",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "guide/content/combat-salvage.json": {
       "origin": "guide/content/combat-salvage.json",
@@ -614,10 +614,10 @@
       "transform": "public static rules projection (reference); no runtime status"
     },
     "guide/content/industrial-start.json": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
-      "source_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "shared portable industrial guidance",
+      "repo_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
+      "source_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "guide/content/mechanical-index.tsv": {
       "origin": "guide/content/mechanical-index.tsv",
@@ -692,10 +692,10 @@
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/game_pages.py": {
-      "origin": "reviewed teleport QOL candidate source",
-      "repo_sha256": "06a0580c2bed8b89b04fdfc8e4ee3a6d9dfe2529c4e5fda52029c9f60bde191e",
-      "source_sha256": "06a0580c2bed8b89b04fdfc8e4ee3a6d9dfe2529c4e5fda52029c9f60bde191e",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
+      "origin": "reviewed sanitized guide source",
+      "repo_sha256": "2e611c6d1cba50bda0b8adb0e1bad0405e38d432267fd26cfb62c10179f95556",
+      "source_sha256": "2e611c6d1cba50bda0b8adb0e1bad0405e38d432267fd26cfb62c10179f95556",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "guide/httpd.conf": {
       "origin": "guide/httpd.conf",
@@ -1190,10 +1190,10 @@
       "transform": "no server runtime/player state or third-party binary"
     },
     "plugins/progression/resources/activity-policy-v1.properties": {
-      "origin": "maintained-source-next.zip:progression/resources/activity-policy-v1.properties",
-      "repo_sha256": "f7aab868d2a4ac7dc0d1c25ac6c1007a3558a3b445279fa9aed84e82cf5961e5",
-      "source_sha256": "f7aab868d2a4ac7dc0d1c25ac6c1007a3558a3b445279fa9aed84e82cf5961e5",
-      "transform": "none"
+      "origin": "reviewed future-weekly weights",
+      "repo_sha256": "7b6560bdf187f62e8037e2923d0d03ebad32fcadb6794bc3e3b85d79ba266a3f",
+      "source_sha256": "7b6560bdf187f62e8037e2923d0d03ebad32fcadb6794bc3e3b85d79ba266a3f",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/resources/calendar.yml": {
       "origin": "maintained-source-next.zip:progression/resources/calendar.yml",
@@ -1262,10 +1262,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/industrial-start.json": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
-      "source_sha256": "d235a1f72b31738437609423ace561ab2145ef1f1dc9b7158b07105b57901e16",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "shared portable industrial guidance",
+      "repo_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
+      "source_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/resources/loop-rewards.yml": {
       "origin": "maintained-source-next.zip:progression/resources/loop-rewards.yml",
@@ -1340,10 +1340,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/rotation.yml": {
-      "origin": "maintained-source-next.zip:progression/resources/rotation.yml",
-      "repo_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
-      "source_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
-      "transform": "none"
+      "origin": "reviewed future-weekly goals",
+      "repo_sha256": "c1c2453529a88910bc97eed0fd0d25c179e570e45fc01c7c3fc0a2b9234de1b3",
+      "source_sha256": "c1c2453529a88910bc97eed0fd0d25c179e570e45fc01c7c3fc0a2b9234de1b3",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/resources/skin-gallery-v1.json": {
       "origin": "maintained-source-next.zip:progression/resources/skin-gallery-v1.json",
@@ -1352,10 +1352,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ActionDashboard.java": {
-      "origin": "reviewed NPC handoff and dashboard source",
-      "repo_sha256": "803dd9d3228108326b1e69e90f2c72c3c7285f30ffafc02331050b7011f7390d",
-      "source_sha256": "803dd9d3228108326b1e69e90f2c72c3c7285f30ffafc02331050b7011f7390d",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
+      "origin": "reviewed tracked-arrival and industry navigation source",
+      "repo_sha256": "e9dce29dab179e9b41f2db190342184ca300b9f9f8057acdee87cb7ec73e0940",
+      "source_sha256": "e9dce29dab179e9b41f2db190342184ca300b9f9f8057acdee87cb7ec73e0940",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ActivityPolicy.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActivityPolicy.java",
@@ -1364,10 +1364,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ActivityTracking.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ActivityTracking.java",
-      "repo_sha256": "a4fc4e886b2c12c8a1e9fe3722662fce8237c75ddb29948e805770d77fa813c1",
-      "source_sha256": "a4fc4e886b2c12c8a1e9fe3722662fce8237c75ddb29948e805770d77fa813c1",
-      "transform": "none"
+      "origin": "reviewed tracked-arrival and industry navigation source",
+      "repo_sha256": "f9444ef1fbbaad8086d31c7e724ea279f64f2f332116059de586c017aaeb1b20",
+      "source_sha256": "f9444ef1fbbaad8086d31c7e724ea279f64f2f332116059de586c017aaeb1b20",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/BoatRouteTracker.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/BoatRouteTracker.java",
@@ -1412,10 +1412,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterHandbook.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "5ed4c867456c4ece94a10624539ab1e68e117205d90fe3f4c573cafb7a1e81ca",
-      "source_sha256": "5ed4c867456c4ece94a10624539ab1e68e117205d90fe3f4c573cafb7a1e81ca",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "reviewed tracked-arrival and industry navigation source",
+      "repo_sha256": "12246f1d58c0a3b7daa284fcfa1a30b39cb96f0578d938b6b41831c25c93bf2c",
+      "source_sha256": "12246f1d58c0a3b7daa284fcfa1a30b39cb96f0578d938b6b41831c25c93bf2c",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterPressure.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterPressure.java",
@@ -1502,10 +1502,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/Expansion.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Expansion.java",
-      "repo_sha256": "9c56db9b06e2e2dc0c0d611b329e65742f467b3819aca41ca9f70bbe5460e324",
-      "source_sha256": "9c56db9b06e2e2dc0c0d611b329e65742f467b3819aca41ca9f70bbe5460e324",
-      "transform": "none"
+      "origin": "reviewed tracked-arrival and industry navigation source",
+      "repo_sha256": "262250d24601b77348415c8370abbdbcb10602261cbfc7d2dfe531ba461bd6b0",
+      "source_sha256": "262250d24601b77348415c8370abbdbcb10602261cbfc7d2dfe531ba461bd6b0",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ExpansionLedger.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ExpansionLedger.java",
@@ -2042,10 +2042,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/TaskPlaces.java": {
-      "origin": "reviewed NPC handoff and dashboard source",
-      "repo_sha256": "3dc8c10a6655237f92ee55f86abc783850d2b3f3e605733efcec14a61cb8e393",
-      "source_sha256": "3dc8c10a6655237f92ee55f86abc783850d2b3f3e605733efcec14a61cb8e393",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
+      "origin": "reviewed tracked-arrival and industry navigation source",
+      "repo_sha256": "7a53fd7a6a2d22de1b4445660d5558f1cc355d2376a6a0ff8661da4bd2fd18f9",
+      "source_sha256": "7a53fd7a6a2d22de1b4445660d5558f1cc355d2376a6a0ff8661da4bd2fd18f9",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/TechBoxNativeGateway.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/TechBoxNativeGateway.java",
@@ -2874,6 +2874,12 @@
       "repo_sha256": "f2254bbe96bae4076d0e9f0f525d168a5884d3e17f4190d6a002497a79aad5f6",
       "source_sha256": "f2254bbe96bae4076d0e9f0f525d168a5884d3e17f4190d6a002497a79aad5f6",
       "transform": "none"
+    },
+    "plugins/progression/tests/DEArrivalCheck.java": {
+      "origin": "synthetic activity arrival policy test",
+      "repo_sha256": "b1854e89a869634784f64c560d6cecbef06995f21e8efce4295acfcfce8d23c3",
+      "source_sha256": "b1854e89a869634784f64c560d6cecbef06995f21e8efce4295acfcfce8d23c3",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "plugins/progression/tests/DailyCouponPolicyRegression.java": {
       "origin": "maintained-source-next.zip:progression/tests/DailyCouponPolicyRegression.java",
@@ -3728,10 +3734,10 @@
       "transform": "none"
     },
     "rules/rotation.yml": {
-      "origin": "rules/rotation.yml",
-      "repo_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
-      "source_sha256": "f3ecdc4e9002c32fdd72d6b9aba9718e579aa1d7fd2738bacc961867b4f4943b",
-      "transform": "none"
+      "origin": "reviewed future-weekly goals",
+      "repo_sha256": "c1c2453529a88910bc97eed0fd0d25c179e570e45fc01c7c3fc0a2b9234de1b3",
+      "source_sha256": "c1c2453529a88910bc97eed0fd0d25c179e570e45fc01c7c3fc0a2b9234de1b3",
+      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
     },
     "tools/activity_summary.py": {
       "origin": "maintainer export reuse-20261229:tools/activity_summary.py",

@@ -10,6 +10,7 @@ weekly:
       COAL: 8
     goals:
       route: {type: visit, arg: "36,72,36,8", target: 1}
+      infected: {type: kill, arg: managed, target: 6}
       building: {type: donate, arg: COBBLESTONE, target: 32}
   relief:
     title: "战地医疗补给"
@@ -22,7 +23,8 @@ weekly:
       IRON_INGOT: 6
     goals:
       food: {type: donate, arg: BAKED_POTATO, target: 16}
-      bottle: {type: donate, arg: GLASS_BOTTLE, target: 12}
+      bottle: {type: donate, arg: GLASS_BOTTLE, target: 8}
+      infected: {type: kill, arg: managed, target: 4}
   grid:
     title: "供电网络重建"
     era: 1
@@ -49,7 +51,8 @@ weekly:
       BREAD: 8
     goals:
       coal: {type: donate, arg: COAL, target: 20}
-      wood: {type: donate, arg: OAK_PLANKS, target: 32}
+      wood: {type: donate, arg: OAK_PLANKS, target: 24}
+      handoff: {type: visit, arg: "13,72,12,10", target: 1}
   research:
     title: "工业原料订单"
     era: 1
