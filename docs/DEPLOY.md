@@ -6,6 +6,13 @@
 
 ## 发布流程
 
+### GitHub 构建
+
+PR 和 main 更新会自动运行 Checks。修改静态默认配置后，先检查具体差异，再运行 `python fresh/profile_check.py --refresh` 更新清单；CI 不代替维护者更新 hash。
+
+在 GitHub [Actions](https://github.com/chessyflagg/vmc/actions) 中选择 **Build candidate → Run workflow → main**，可手动构建演示指南和三档客户端整合包。成功后在该次运行的 Artifacts 下载结果，包含原有 `candidate-manifest.json`（来源 commit、文件 SHA256、大小），保留 7 天。该流程不会构建完整服务端插件、读取线上实例、发布 GitHub Release 或连接正式服；真实实例指南和含授权依赖的插件继续在本机按下列步骤构建。
+
+
 所有示例在维护仓库根目录运行；Python 3.11+。GitHub 下载用各自的账户 SSH 授权，部署主机使用单仓专用密钥：建议只拉取的主机用 read-only key，需要从受控维护工作区提交更新才保留 write key。不要将私钥、授权文件、真实主机参数加入 Git。初次可用 `git clone git@github.com:chessyflagg/vmc.git`。若使用专用非默认密钥，仅在本地仓库设 core.sshCommand 或 GIT_SSH_COMMAND；核实 GitHub 官方主机指纹，不关闭主机校验。
 
 ### 1. 同步源码（不触碰正式服）
@@ -59,7 +66,7 @@ driver 是管理员单独审核的本地 Python 文件（不从被审 PR 自动�
 | 校验 | 对本次变化做代表性检查，启动、日志、规则版本、玩家可见页面；检查失败时停止，必要时停用功能或执行已审核回退 |
 | 收尾 | 记录实际 commit、制品SHA、上线时间、备份位置与兼容约束；保留现行和最近有效发布点 |
 
-优先仅手工执行经核实的版本专用发布脚本。自动化可以检查远端、构建候选、报告差异，但不允许自动把合并结果推到正式服。若未来 CI 确有价值，先做源码/离线验证，不授予生产 SSH 权限。
+优先仅手工执行经核实的版本专用发布脚本。自动化可以检查远端、构建候选、报告差异，但不允许自动把合并结果推到正式服。GitHub CI 仅负责源码/离线验证和手动候选构建，不授予生产 SSH 权限。
 
 阅读 [维护 SOP](MAINTENANCE-SOP.md)、[备份清单](BACKUP-MANIFEST.md)、[实施状态](IMPLEMENTATION-STATUS.md)、[构建说明](../build/README.md)。
 
