@@ -615,9 +615,9 @@
     },
     "guide/content/game-data.json": {
       "origin": "approved P0–P1 candidate source",
-      "repo_sha256": "7930cc7f3eadba49654d69e7cc437973c9fd7cbb5395c78e79c3b5f84409ffbd",
+      "repo_sha256": "3403580b45309684cb2576177d62e67939c629fd8649d9c5648f78f576bed76e",
       "source_sha256": "7930cc7f3eadba49654d69e7cc437973c9fd7cbb5395c78e79c3b5f84409ffbd",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "transform": "portable reviewed source; compact JSON matching previous format; excludes live records and third-party binaries"
     },
     "guide/content/industrial-start.json": {
       "origin": "shared portable industrial guidance",
