@@ -34,7 +34,7 @@ def resource_shape(name, data):
             check(isinstance(model,dict) and set(model)=={"categories","researches","recipes","names","lore","itemNames","itemLore","titles"},"Invalid static text fields")
             return {"fields":len(model)}
         if name=="commands.json":
-            check(isinstance(model,list) and len(model)==143 and all(isinstance(x,dict) and {"role","group","command","title","description","keywords","common"} <= set(x) for x in model),"Invalid command catalog shape")
+            check(isinstance(model,list) and 1<=len(model)<=500 and all(isinstance(x,dict) and {"role","group","command","title","description","keywords"} <= set(x) for x in model) and len({(x["role"],x["command"]) for x in model})==len(model),"Invalid command catalog shape")
             return {"rows":len(model)}
         if name=="fastmachines-search.json":
             check(isinstance(model,list) and len(model)==19 and all(isinstance(x,dict) and {"id","cn","en"} <= set(x) for x in model),"Invalid search catalog shape")
@@ -144,6 +144,11 @@ def main():
         if not a.compile_only:
             # Only explicit resources; never copy an old full resource tree.
             for n in m["repo_resources"]: shutil.copyfile(folder/n,classes/n)
+            for n,rel in m.get("generated_resources",{}).items():
+                f=(ROOT/rel).resolve()
+                check(ROOT in f.parents and f.is_file() and Path(n).name==n,"Unsafe generated resource")
+                data=f.read_bytes();resource_shape(n,data);(classes/n).write_bytes(data)
+                row.setdefault("generated_resources",{})[n]={"source":rel,"sha256":digest(data)}
             row["private_resources"]={}
             for n,data in priv[name].items():
                 (classes/n).write_bytes(data)
@@ -156,7 +161,7 @@ def main():
                 check(m["main_class"] in z.namelist(),"Main class missing")
                 meta=z.read("plugin.yml").decode("utf-8")
                 check(any(l.strip()=="name: "+m["plugin"] for l in meta.splitlines()),"Plugin metadata mismatch")
-                check(set(m["repo_resources"])|set(m["private_resources"]) <= set(z.namelist()),"Missing resources")
+                check(set(m["repo_resources"])|set(m["private_resources"])|set(m.get("generated_resources",{})) <= set(z.namelist()),"Missing resources")
             row["jar"]=j.name;row["sha256"]=sha(j)
             if a.reference:
                 ref=a.reference/m["reference_name"]

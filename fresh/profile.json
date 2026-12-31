@@ -368,6 +368,20 @@
       "sha256": "802ca4f94cbd8f45b7d47830651e14283a890ff7e3740adf922d23d5d145ec6b",
       "kind": "safe-service-default",
       "origin": "new instance local network default; owner explicitly configures public service"
+    },
+    {
+      "source": "fresh/configs/XaeroTracker/config.yml",
+      "target": "plugins/XaeroTracker/config.yml",
+      "sha256": "d83209bd98d2628feebcd2e62e8ee841a741a06a54ca2275b12a8acdf529fb28",
+      "kind": "staged-config",
+      "origin": "approved same-world Xaero tracker, existing map ids preserved"
+    },
+    {
+      "source": "guide/content/p3-commands.json",
+      "target": "guide/content/p3-commands.json",
+      "sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
+      "kind": "static-catalog",
+      "origin": "canonical public player command catalog"
     }
   ],
   "requires_runtime_validation": [

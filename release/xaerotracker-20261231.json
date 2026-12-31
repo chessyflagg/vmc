@@ -1,0 +1,13 @@
+{
+  "artifact": {
+    "file": "XaeroTracker-1.4.0-all.jar",
+    "sha256": "4634426bad47da153b49690db5d90e0db6d4294ce25f6f42cf8d0bab112f6573"
+  },
+  "configuration": {
+    "should-send-level-id": false,
+    "sync-cooldown": 750,
+    "only-sync-same-world": true
+  },
+  "isolated_protocol_checks": 13,
+  "real_client_render": "not yet tested"
+}

@@ -1,0 +1,7 @@
+{
+  "core_sha256": "82177629535d0fc21d7171080464c36cfa54f386783665ad28358622d302ab19",
+  "locale_sha256": "28d40766c4bf8375da55019e37ddc9049e1018e3ddd8085a8438077cb4ebc584",
+  "source_catalog_sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
+  "pure_checks": 25,
+  "purpose": "presentation and command catalog only; native rules and durable ledgers unchanged"
+}

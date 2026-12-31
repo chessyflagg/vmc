@@ -33,7 +33,7 @@ python3 build/build-extras.py --jdk /path/to/jdk25 --deps /path/to/locked-deps -
 
 ## 3. 资料归属与维护规则
 
-- GuideLocale 必须匹配当前 `static-text.json`、`fastmachines-search.json` 和 `commands.json`。锁为正式制品的已知快照；仓库旧版 locale/guide/commands.json 不作该制品的构建输入，避免静默回退。运行时额外依赖 SlimefunLegacyTranslation 的 `locales/zh_cn.json`、`english.generated.json`、`reference.json`；本入口不生成/分发这些第三方及派生词典。
+- GuideLocale 的 `static-text.json` 与 `fastmachines-search.json` 仍为有授权的锁定词库；`commands.json` 直接由 `guide/content/p3-commands.json` 打包生成。正式服务有同一公开清单时按修改时间读取，缺失或非法使用最后有效快照。运行时额外依赖 SlimefunLegacyTranslation 的 `locales/zh_cn.json`、`english.generated.json`、`reference.json`；本入口不生成/分发这些第三方及派生词典。
 - MechanicalLocale 需要完整 213 行、5列的机械词典 `mechanical-zh.tsv`；内容按现有授权的本地资源锁入包，不复制到私库。未来新词表须核清许可，审查资源内容、格式和哈希，不能以空字典假装正式构建。
 - 若要调试 locale 逻辑且资源许可/来源尚未核实，只使用 compile-only；该模式无 JAR，不宣称可加载。
 - `--verify` 中 TPGuard 运行 CampState 边界/持久化 roundtrip 合成样本；Locale 包含 resource SHA 与结构验证；不进行真实 Paper 加载、玩家交互或第三方 UI 验收。改逻辑、依赖版本及资源格式时仍需代表性隔离运行，权限和原生交互边界按已有维护 SOP 处理。

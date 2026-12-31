@@ -3,7 +3,7 @@
 
 ## 目录
 - content/start.html、play.html、admin.html：对应玩家/管理员文案。
-- content/commands.json：唯一命令清单（权限、分类、命令、标题、描述、搜索词）。
+- content/p3-commands.json：当前正式赛季命令源（分类、命令、标题、描述、搜索词、常用顺序）；content/commands.json 仅为旧版回退。
 - content/tech.tsv：科技名称索引，更新插件或汉化后按实际启用物品重新导出；tech-intro.html 为玩法/发展路线，tech-sources.html 保留项目出处。
 - content/changelog.json：玩家可见变更；日期为北京时间，最新在前。
 - assets/style.css、app.js：共用样式、检索、复制、状态轮询。
@@ -82,7 +82,7 @@ Cloudflare Tunnel 为远程管理：将同一 hostname 的路径正则 ^/(guide-
 
 ## P3 同源玩法与命令维护
 - content/p3-plan.json 由实际16章冻结规则和已批准奖励目录导出，含共享池/个人保底/分档/盲盒权重及保底。发布须与游戏插件 p3-season/public-plan.json 逐字一致，目录 SHA 与当前赛季 pin 一致。不能手工改公开奖量。
-- content/p3-commands.json 是 P3 玩家/管理员常用与完整索引，和 WastelandGuideLocale JAR 内 commands.json 同源；新增命令或权限变动同时核对实际非OP可执行能力。
+- content/p3-commands.json 同时供网页和游戏内 /cmd 使用；常用顺序 commonOrder 一致，分类支持翻页。语言插件 JAR 内 commands.json 从此源构建，正式服务器优先读取此文件。原生权限及手册白名单决定实际可执行能力；更新清单不等于开放权限。
 - 新状态 p3-public-world.json 由游戏每分钟投影；缺失/过期/目录不匹配显示不可用，不回退旧赛季。
 - 改动任务、奖励、难度、区域、交通、权限、客户端或插件版本时，同步实际规则导出、玩家指令索引、公告/变更日志，保持地图和既有服务路由不变。
 

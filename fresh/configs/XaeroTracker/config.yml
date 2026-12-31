@@ -1,0 +1,3 @@
+should-send-level-id: false
+sync-cooldown: 750
+only-sync-same-world: true

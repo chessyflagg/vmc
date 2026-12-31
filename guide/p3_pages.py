@@ -591,7 +591,7 @@ def travel_page(d=None):
         safety=(('可转动视角，离开原方块取消；' if t.get('movement_strict')=='BLOCK' else '移动取消；') if t.get('cancel_on_move') else '')+('受伤取消；' if t.get('cancel_on_damage') else '')
         normal+=f'<article><h3>队友互传</h3><p><code>/tpa 玩家</code> 请求，<code>/tpaccept</code> 同意；{t["tpa_timeout"]}秒请求期限、{t["tpa_warmup"]}秒前摇、成功后{t["tpa_cooldown"]}秒冷却。{safety}同维度并遵守领地保护。</p></article>'
     else:normal+='<article><h3>队友互传</h3>'+cmd('/tpa <玩家名>')+cmd('/tpaccept')+'</article>'
-    normal+='<article><h3>设置营地与回家</h3>'+cmd('/sethome')+cmd('/home')+'</article><article><h3>原生领地传送点</h3>'+cmd('/claim warps')+cmd('/claim publicwarps')+'</article><article><h3>安全脱困</h3>'+cmd('/claim unstuck')+'</article></div><p class="small">普通传送不等于免等待；权限与实际结果由原生机制核验。<a href="/guide/mechanics.html#territory-tpa">领地及队友传送细则</a></p></section>'
+    normal+='<article><h3>设置营地与回家</h3>'+cmd('/sethome')+cmd('/home')+'</article><article><h3>原生领地传送点</h3>'+cmd('/claim warps')+cmd('/claim publicwarps')+'</article><article><h3>安全脱困</h3>'+cmd('/claim unstuck')+'</article></div><p class="small">普通传送不等于免等待；权限与实际结果由原生机制核验。<a href="/guide/mechanics.html#territory-tpa">领地及队友传送细则</a> · <a href="/guide/tools.html#player-locator">在地图上找队友</a></p></section>'
     intro='<nav class="page-jumps" aria-label="交通常用入口"><a href="#travel-normal">普通传送</a><a href="#travel">权益券</a><a href="#voucher-tpa">TPA券</a><a href="#voucher-home">营地券</a><a href="#voucher-coord">坐标券</a><a href="#voucher-route">公共航线券</a></nav>'
     vouchers='''<section id="travel" class="section"><h2>权益券怎么用</h2><p>游戏内 <code>/menu travel</code> 汇总余额、已亲访站点状态和用法；未亲访或未探明站点不显示名称与位置。<code>/cmd common</code>、<code>/cmd full</code> 可查指令索引。</p>
 <div class="voucher-grid">

@@ -325,7 +325,7 @@
       "name": "WastelandGuideLocale",
       "version": "1.1.8-p3-command-candidate",
       "file": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
-      "sha256": "f4a038b26a8eeb3c151c29d5629bdd6311aef2ca2173cd877ddd61fa34f14682",
+      "sha256": "28d40766c4bf8375da55019e37ddc9049e1018e3ddd8085a8438077cb4ebc584",
       "requires": [
         "Slimefun",
         "JustEnoughGuide",
@@ -334,7 +334,8 @@
       ],
       "source": "repository locale/guide",
       "kind": "project-source",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "sha256_scope": "reviewed release artifact; source builds may differ in ZIP serialization"
     },
     {
       "name": "WastelandMechanicalLocale",
@@ -352,7 +353,7 @@
       "name": "WastelandProgression",
       "version": "1.0.0-p3-final-candidate",
       "file": "WastelandProgression-1.0.0-p3-rev5-release.jar",
-      "sha256": "5d72625c4ecf6f8f281d860135aca154948e6f4c390c5cac574459d716f461a8",
+      "sha256": "82177629535d0fc21d7171080464c36cfa54f386783665ad28358622d302ab19",
       "requires": [
         "xApocalypse",
         "Quests",
@@ -361,7 +362,7 @@
       "source": "repository plugins/progression",
       "kind": "project-source",
       "redistribution": "not-bundled; verify license",
-      "sha256_scope": "historical authorized release reference; not rebuilt candidate SHA",
+      "sha256_scope": "reviewed release artifact; source builds may differ in ZIP serialization",
       "fresh_requires_source_build": true
     },
     {
@@ -445,6 +446,21 @@
         "url": "https://repo.onarandombox.com/content/groups/public/org/mvplugins/multiverse/core/multiverse-core/5.9.0/multiverse-core-5.9.0.jar",
         "size": 4648725,
         "match": "official Maven artifact, exact SHA256 and size pinned"
+      }
+    },
+    {
+      "name": "XaeroTracker",
+      "version": "1.4.0",
+      "file": "XaeroTracker-1.4.0-all.jar",
+      "sha256": "4634426bad47da153b49690db5d90e0db6d4294ce25f6f42cf8d0bab112f6573",
+      "requires": [],
+      "source": "https://github.com/inf-mc/XaeroTracker",
+      "kind": "external",
+      "redistribution": "not-bundled; upstream MIT",
+      "download": {
+        "url": "https://github.com/inf-mc/XaeroTracker/releases/download/v1.4.0/XaeroTracker-1.4.0-all.jar",
+        "size": 21504,
+        "match": "official tagged release, locally verified SHA256 and exact size"
       }
     }
   ]

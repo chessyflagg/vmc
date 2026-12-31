@@ -6,7 +6,8 @@
     "title": "中文指令速查",
     "description": "查看玩家指令分类。输入 /cmd 加命令或中文关键词可查询用法。",
     "keywords": "帮助 指令 查询 命令 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 2
   },
   {
     "role": "玩家",
@@ -105,7 +106,7 @@
     "title": "查看空投状态",
     "description": "查看当前落点、解锁和剩余时间。",
     "keywords": "空投 补给 状态",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -114,7 +115,7 @@
     "title": "追踪空投",
     "description": "原生指南针导航附近空投。",
     "keywords": "空投 导航",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -141,7 +142,7 @@
     "title": "认领脚下区块",
     "description": "认领当前区块，扩建时站在相邻未认领区块。额度及位置由原生插件核验。",
     "keywords": "领地 圈地 扩建",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -150,7 +151,7 @@
     "title": "批量认领 3×3",
     "description": "以当前区块为中心尝试认领周围9格区块；受剩余额度、重叠和原生规则限制。",
     "keywords": "批量 圈地 扩建",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -177,7 +178,7 @@
     "title": "领地地图",
     "description": "查看脚下与周边的原生区块地图。",
     "keywords": "领地 地图 范围",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -204,7 +205,7 @@
     "title": "新建领地传送点",
     "description": "站在自己的领地内填写传送点名称。公开/私有由传送点管理设置，额度以游戏内为准。",
     "keywords": "设置 创建 传送点",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -222,7 +223,7 @@
     "title": "公共传送点",
     "description": "查看玩家公开的领地传送点；权限与传送条件仍由原插件判断。",
     "keywords": "公共 传送点",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -231,7 +232,7 @@
     "title": "安全脱困",
     "description": "由原生插件寻找安全的附近野外位置。",
     "keywords": "脱困 卡住",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -402,7 +403,7 @@
     "title": "设置显示昵称",
     "description": "第一次免费，此后每24小时可修改；支持2–12个汉字、英文字母、数字或下划线。登录名与玩家数据不变。",
     "keywords": "改名 昵称 朋友 名字 common",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -447,7 +448,8 @@
     "title": "向队友发传送请求",
     "description": "输入队友昵称或原登录名（Tab提示两者）。普通请求仍需对方同意、冷却180秒及5秒前摇；/tpa 玩家 fast 可主动使用一张TPA券，冷却结束也可使用，对方同意且安全检查通过后即刻传送；双方交战后10秒内不可使用权益券，成功才扣券，同维度与领地限制不变。",
     "keywords": "队友 传送 TP common 常用 昵称 原名",
-    "common": true
+    "common": true,
+    "commonOrder": 3
   },
   {
     "role": "玩家",
@@ -492,7 +494,8 @@
     "title": "提交反馈",
     "description": "例：/feedback 任务进度没有更新。内容匿名公示，默认待处理；请勿提交个人信息。",
     "keywords": "投诉 建议 BUG 问题 报告 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 10
   },
   {
     "role": "管理员",
@@ -609,7 +612,7 @@
     "title": "皮肤库",
     "description": "打开原生皮肤库；选择皮肤只改变外观。",
     "keywords": "外观 皮肤",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -636,7 +639,7 @@
     "title": "设置个人营地",
     "description": "本人主世界领地内设置唯一营地。前5次免费，之后55点经验或营地重设券。",
     "keywords": "营地 家 设置 经验 common 常用",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -645,7 +648,8 @@
     "title": "返回个人营地",
     "description": "回家免费、只能同维度；站稳10秒，移动或受伤取消。成功后冷却5分钟；领地失去所有权时不能返回。",
     "keywords": "营地 回家 传送 冷却 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 4
   },
   {
     "role": "玩家",
@@ -663,7 +667,8 @@
     "title": "幸存者手册",
     "description": "打开行动面板，直接显示当前世界目标、个人行动、今日委托、活动和待领奖励。/menu text 使用文字版。",
     "keywords": "开始 主线 手册 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 1
   },
   {
     "role": "玩家",
@@ -672,14 +677,14 @@
     "title": "领取幸存者手册",
     "description": "免费补领手册。手持对空或普通方块右键打开；对箱子等交互方块蹲下右键。",
     "keywords": "手册 书 快捷",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
     "group": "入门",
     "command": "/menu guide",
-    "title": "个人行动引导",
-    "description": "根据个人进度逐步了解原生功能。",
+    "title": "个人行动指引",
+    "description": "查看个人生存、领地与科技行动建议；世界任务请使用 /menu world。",
     "keywords": "新手 教学",
     "common": false
   },
@@ -687,16 +692,16 @@
     "role": "玩家",
     "group": "任务",
     "command": "/menu activities",
-    "title": "今日行动",
-    "description": "查看今日个人委托和当前世界事件。",
+    "title": "活动与远征（兼容入口）",
+    "description": "与 /menu events 打开同一页面。查看突发事件、周常、远征、节日和首领。",
     "keywords": "日常 周常 节日 远征 common 常用",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
     "group": "任务",
     "command": "/wq next",
-    "title": "世界主线下一步",
+    "title": "当前世界主线下一步",
     "description": "现场目标、开放材料和真实设备订单；不是个人任务。",
     "keywords": "主线 进度",
     "common": false
@@ -804,10 +809,11 @@
     "role": "玩家",
     "group": "奖励",
     "command": "/menu rewards",
-    "title": "奖励中心",
-    "description": "直接查看个人共享奖励、选奖档位、权益券和待领旧赛季回执。",
+    "title": "待领奖励",
+    "description": "查看个人待领回执；固定奖励可直接领，任选奖励需确认，历史记录独立查看。",
     "keywords": "奖励 待领 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 7
   },
   {
     "role": "玩家",
@@ -903,8 +909,8 @@
     "role": "玩家",
     "group": "交通",
     "command": "/menu travel",
-    "title": "权益券交通",
-    "description": "查看本人交通券余额、已亲访公共站点中文名称与待加载/锁定原因，以及坐标券用法；未亲访/隐藏站点不显示。",
+    "title": "出行与权益券",
+    "description": "队友传送与定位、营地和公共传送点、资源世界、公共航线及权益券。",
     "keywords": "航线 传送 确认",
     "common": false
   },
@@ -942,7 +948,8 @@
     "title": "领地快捷管理",
     "description": "查看原生额度、圈地扩建、领地地图、公共与本人传送点和安全脱困。",
     "keywords": "领地 common 常用",
-    "common": true
+    "common": true,
+    "commonOrder": 9
   },
   {
     "role": "玩家",
@@ -1068,7 +1075,8 @@
     "title": "世界进度总览",
     "description": "打开当前章节面板，查看阶段目标、贡献榜、奖励和历史。",
     "keywords": "世界 进度 章节 时代 总览 world",
-    "common": false
+    "common": true,
+    "commonOrder": 6
   },
   {
     "role": "玩家",
@@ -1111,7 +1119,7 @@
     "group": "任务",
     "command": "/menu tasks",
     "title": "个人任务",
-    "description": "查看已接、可接、前置与已完成任务，选择任务查看奖励和目标。",
+    "description": "优先查看进行中与可接取任务；已完成和未解锁内容可在任务记录中查询。",
     "keywords": "任务 个人 剧情",
     "common": false
   },
@@ -1120,16 +1128,17 @@
     "group": "任务",
     "command": "/menu today",
     "title": "今日委托",
-    "description": "查看今天开放委托、奖励、冷却及跨日仍在途任务。",
+    "description": "查看当天的个人日常委托和已接委托。与限时全服活动不同。",
     "keywords": "日常 每日 委托",
-    "common": false
+    "common": true,
+    "commonOrder": 5
   },
   {
     "role": "玩家",
     "group": "任务",
     "command": "/menu events",
     "title": "活动与远征",
-    "description": "查看开放活动、领取截止、个人资格及奖励。",
+    "description": "查看可参与活动、目标、奖励、截止时间及领取条件。",
     "keywords": "周常 远征 节日 活动",
     "common": false
   },
@@ -1146,7 +1155,7 @@
     "role": "玩家",
     "group": "奖励",
     "command": "/menu contribution",
-    "title": "章节贡献榜",
+    "title": "本章贡献排行",
     "description": "查看本章有效贡献者、本人分数、10/35分档及目标明细。",
     "keywords": "贡献 贡献榜 排行 10分 35分",
     "common": false
@@ -1173,8 +1182,8 @@
     "role": "玩家",
     "group": "任务",
     "command": "/menu track off",
-    "title": "取消任务追踪",
-    "description": "取消首页固定的个人任务或世界目标；跨登录保留。",
+    "title": "取消固定任务",
+    "description": "取消在手册首页固定的任务或活动，不会放弃任务；与普通指南针、玩家雷达无关。",
     "keywords": "任务 追踪 取消",
     "common": false
   },
@@ -1191,7 +1200,7 @@
     "role": "玩家",
     "group": "任务",
     "command": "/menu ranks",
-    "title": "本章贡献排行",
+    "title": "本章贡献排行（快捷入口）",
     "description": "查看当前章节的全服贡献与时代榜。",
     "keywords": "排名 贡献 排行",
     "common": false
@@ -1203,7 +1212,7 @@
     "title": "管理领地传送点",
     "description": "选择已设置的传送点，可公开、私有、移动、换图标或删除。",
     "keywords": "传送点 公开 私有",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -1239,16 +1248,16 @@
     "title": "空投补给",
     "description": "查看当前空投状态、追踪和原生奖池预览。",
     "keywords": "空投补给",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
     "group": "入门",
     "command": "/menu info",
     "title": "帮助与资讯",
-    "description": "提交反馈、查看公示、公告、地图、指令与补领手册。",
+    "description": "地图定位、公告与更新、反馈、中文指令及补领手册。",
     "keywords": "帮助与资讯",
-    "common": true
+    "common": false
   },
   {
     "role": "玩家",
@@ -1284,6 +1293,106 @@
     "title": "领取工业里程碑奖励",
     "description": "查看 /wq industry 或 /menu tech，达成条件后领取一次性奖励。",
     "keywords": "工业 科技 里程碑 工坊 物流 领取工业里程碑奖励",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "客户端",
+    "command": "/xt toggleTracked",
+    "title": "切换远距离位置共享",
+    "description": "标准探索版和光影沉浸版支持同世界玩家地图定位。输入一次关闭远程共享，再输入一次恢复；附近本地实体雷达不受该开关控制。",
+    "keywords": "队友 地图 定位 共享 隐私 追踪",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "传送",
+    "command": "/tpa <玩家名> fast",
+    "title": "使用TPA券即时传送",
+    "description": "对方同意且通过原安全检查后立即传送；成功才扣券。战斗冷却及同世界规则仍适用。",
+    "keywords": "好友 权益券 快速传送",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "交通",
+    "command": "/wq resource",
+    "title": "资源世界",
+    "description": "查看开放状态、规则、下次重置及出入入口。",
+    "keywords": "采矿 资源世界 重置 策略",
+    "common": true,
+    "commonOrder": 8
+  },
+  {
+    "role": "玩家",
+    "group": "交通",
+    "command": "/wq resource navigate",
+    "title": "导航至联络员",
+    "description": "在主世界设置指南针方向，前往联络员附近的资源世界入口。",
+    "keywords": "采矿 资源世界 导航 联络员",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "交通",
+    "command": "/wq resource enter",
+    "title": "进入资源世界",
+    "description": "联络员或本人已登记营地附近的自有领地内，开放后通过安全检查即可免费进入。",
+    "keywords": "采矿 资源世界 进入",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "交通",
+    "command": "/wq resource return",
+    "title": "返回出发地点",
+    "description": "免费返回原出发地点；不安全时回联络员附近，战斗中不得逃离。",
+    "keywords": "采矿 资源世界 返回",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "交通",
+    "command": "/wq resource return-contact",
+    "title": "返回联络员附近",
+    "description": "主动选择返回主世界联络员附近，仍需通过战斗及传送安全检查。",
+    "keywords": "采矿 资源世界 返回 联络员",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "客户端",
+    "command": "M",
+    "title": "打开世界地图",
+    "description": "标准探索版与光影沉浸版打开大地图；查看同世界玩家和路标。",
+    "keywords": "地图 路标 按键 语音",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "客户端",
+    "command": "Y",
+    "title": "小地图设置",
+    "description": "打开 Xaero 小地图设置。",
+    "keywords": "地图 路标 按键 语音",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "客户端",
+    "command": "U",
+    "title": "路标列表",
+    "description": "查看或管理 Xaero 已有路标。",
+    "keywords": "地图 路标 按键 语音",
+    "common": false
+  },
+  {
+    "role": "玩家",
+    "group": "客户端",
+    "command": "F8",
+    "title": "切换麦克风静音",
+    "description": "本服三档整合包的默认麦克风静音键。",
+    "keywords": "地图 路标 按键 语音",
     "common": false
   }
 ]

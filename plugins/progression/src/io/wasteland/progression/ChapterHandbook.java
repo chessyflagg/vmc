@@ -370,8 +370,9 @@ final class ChapterHandbook implements Listener {
             .filter(c->c.quest().getId().equals(id)).findFirst().orElse(null);
     }
     private static String questBack(String id){return NativeDailyCouponService.DAILY.contains(id)?"menu today":"menu tasks";}
-    void quest(Player p,String id){
-        var q=questCard(p,id);if(q==null){nativeCommand(p,questBack(id));return;}
+    void quest(Player p,String id){quest(p,id,x->nativeCommand(x,questBack(id)));}
+    void quest(Player p,String id,Consumer<Player> back){
+        var q=questCard(p,id);if(q==null){back.accept(p);return;}
         View h=new View(p,q.quest().getName());
         String desc=org.bukkit.ChatColor.stripColor(q.quest().getDescription());
         card(h,4,Material.WRITABLE_BOOK,q.quest().getName(),null,q.status(),desc,q.hint());
@@ -390,20 +391,20 @@ final class ChapterHandbook implements Listener {
             card(h,40,Material.COMPASS,"完整原生目标与地点",x->{x.closeInventory();plugin.dashboardQuestObjectives(x,id);});
             var locations=TaskPlaces.personal(plugin,p,id);
             if(!locations.isEmpty()){var place=locations.getFirst();
-                card(h,38,Material.COMPASS,"导航至公开目标",x->{if(!plugin.inResourceWorld(x)&&TaskPlaces.personal(plugin,x,id).contains(place))place.navigate(x);else quest(x,id);},place.text(),"普通指南针红针指向目标，不传送。");}
+                card(h,38,Material.COMPASS,"导航至公开目标",x->{if(!plugin.inResourceWorld(x)&&TaskPlaces.personal(plugin,x,id).contains(place))place.navigate(x);else quest(x,id,back);},place.text(),"普通指南针红针指向目标，不传送。");}
 
         }
         if(q.state()==NativeQuestViews.State.AVAILABLE&&q.quest() instanceof me.pikamug.quests.quests.BukkitQuest b){
             if(plugin.inResourceWorld(p))card(h,37,Material.PAPER,"请返回主世界接取",null,b.getNpcStart()!=null?"NPC："+Objects.toString(b.getNpcStartName(),"任务指定NPC"):"按原有领取条件接取");
             else if(b.getNpcStart()==null&&b.getBlockStart()==null)
                 card(h,37,Material.LIME_DYE,"接取任务",x->{
-                    var fresh=questCard(x,id);if(fresh==null||fresh.state()!=NativeQuestViews.State.AVAILABLE){quest(x,id);return;}
+                    var fresh=questCard(x,id);if(fresh==null||fresh.state()!=NativeQuestViews.State.AVAILABLE){quest(x,id,back);return;}
                     nativeCommand(x,"quests take "+fresh.quest().getName());
                 },"遵守原生前置条件和每日限制");
             else card(h,37,Material.NAME_TAG,"领取地点",null,b.getNpcStart()!=null?"NPC："+Objects.toString(b.getNpcStartName(),"任务指定NPC"):"请前往该任务指定地点");
         }
         if(!plugin.inResourceWorld(p)&&(q.state()==NativeQuestViews.State.AVAILABLE||q.state()==NativeQuestViews.State.ACTIVE))card(h,42,Material.COMPASS,id.equals(p.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"取消固定任务":"固定任务",x->nativeCommand(x,id.equals(x.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING))?"menu track off":"menu track "+id),"固定在首页；再次登录仍保留");
-        card(h,45,Material.ARROW,"返回任务列表",x->nativeCommand(x,questBack(id)));card(h,49,Material.PAPER,"刷新",x->quest(x,id));homeAt(h,53);
+        card(h,45,Material.ARROW,"返回任务列表",back);card(h,49,Material.PAPER,"刷新",x->quest(x,id,back));homeAt(h,53);
         display(p,h);
     }
     void bossChallenge(Player p){
@@ -472,16 +473,26 @@ final class ChapterHandbook implements Listener {
         card(h,45,Material.ARROW,"取消",x->activity(x,id));display(p,h);
     }
     private static String status(io.wasteland.progression.season.SeasonModels.ReceiptStatus s){return switch(s){case AVAILABLE->"可领取";case DONE->"已领取";case IN_FLIGHT->"待核对";case EMPTY->"无奖励";};}
+    static boolean directReceipt(HandbookRewardView.Row r){
+        if(r.status()!=io.wasteland.progression.season.SeasonModels.ReceiptStatus.AVAILABLE||r.available()<1||r.options().size()!=1)return false;
+        var option=r.options().getFirst();
+        if(!Set.of("领取","领取成长、展示及附带权益").contains(option.name()))return false;
+        String cmd=option.command();
+        return cmd.matches("wq claim [A-Za-z0-9_:-]+")||cmd.matches("wq activities claim [A-Za-z0-9_:-]+")||cmd.matches("wq region claim [A-Za-z0-9_:-]+ [A-Za-z0-9_:-]+")||cmd.equals("wq loot");
+    }
     private void rewardCenter(Player p,boolean history,int offset){
-        var all=plugin.dashboardRewards(p);var rows=all.stream().filter(r->history||r.status()!=io.wasteland.progression.season.SeasonModels.ReceiptStatus.DONE).toList();
+        var all=plugin.dashboardRewards(p);var rows=all.stream().filter(r->history||r.status()!=io.wasteland.progression.season.SeasonModels.ReceiptStatus.DONE).sorted(Comparator.comparingInt(r->directReceipt(r)?0:r.available()>0?1:2)).toList();
         View h=new View(p,history?"奖励中心 · 记录":"奖励中心 · 待领取");
         int count=all.stream().mapToInt(HandbookRewardView.Row::available).sum();
         card(h,4,Material.CHEST,count+" 份可领取",null,"包含章节、历史补偿、活动、区域和战利品","待核对的奖励不会自动发放");
         int start=Math.min(Math.max(0,offset),Math.max(0,(rows.size()-1)/GRID.length))*GRID.length;
         for(int i=start;i<Math.min(rows.size(),start+GRID.length);i++){
             var r=rows.get(i);var detail=new ArrayList<Component>();detail.add(Component.text(r.source()+" · "+status(r.status())));detail.addAll(r.detail());
-            rich(h,GRID[i-start],r.available()>0?Material.CHEST:r.status()==io.wasteland.progression.season.SeasonModels.ReceiptStatus.IN_FLIGHT?Material.CLOCK:Material.GRAY_DYE,r.title(),
-                x->rewardDetail(x,r.key(),history,offset),detail);
+            boolean direct=directReceipt(r);
+            if(direct)detail.add(Component.text("点击直接领取此份固定奖励",NamedTextColor.GREEN));
+            else if(r.available()>0)detail.add(Component.text("点击查看详情与领取选项",NamedTextColor.AQUA));
+            rich(h,GRID[i-start],r.available()>0?Material.CHEST:r.status()==io.wasteland.progression.season.SeasonModels.ReceiptStatus.IN_FLIGHT?Material.CLOCK:Material.GRAY_DYE,(direct?"领取 · ":"")+r.title(),
+                x->{if(direct)redeemReward(x,r.key(),r.options().getFirst().command(),history,offset,true);else rewardDetail(x,r.key(),history,offset);},detail);
         }
         home(h);card(h,46,Material.BOOK,history?"仅查看待领":"查看全部记录",x->rewardCenter(x,!history,0));
         if(start>0)card(h,47,Material.ARROW,"上一页",x->rewardCenter(x,history,offset-1));if(start+GRID.length<rows.size())card(h,51,Material.ARROW,"下一页",x->rewardCenter(x,history,offset+1));
@@ -504,32 +515,43 @@ final class ChapterHandbook implements Listener {
         View h=new View(p,"确认领取");
         rich(h,13,Material.CHEST,option.name(),null,option.detail());
         card(h,21,Material.LIME_DYE,"确认领取",x->{
-            var fresh=plugin.dashboardRewards(x).stream().filter(row->row.key().equals(key)&&row.options().stream().anyMatch(o->o.command().equals(command))).findFirst();
-            if(fresh.isEmpty()){rewardCenter(x,history,offset);return;}
-            nativeCommand(x,command);
-            Bukkit.getScheduler().runTaskLater(plugin,()->{if(allowed(x)&&x.getOpenInventory().getTopInventory().getType()==InventoryType.CRAFTING)rewardCenter(x,history,offset);},2L);
+            redeemReward(x,key,command,history,offset,false);
         },"选奖一经领取不可更改；实际资格由原生奖励服务核验");
         card(h,23,Material.RED_DYE,"取消",x->rewardDetail(x,key,history,offset));display(p,h);
     }
+    private void redeemReward(Player p,String key,String command,boolean history,int offset,boolean fixedOnly){
+        var fresh=plugin.dashboardRewards(p).stream().filter(row->row.key().equals(key)&&row.options().stream().anyMatch(o->o.command().equals(command))).findFirst();
+        if(fresh.isEmpty()||(fixedOnly&&!directReceipt(fresh.get()))){rewardCenter(p,history,offset);return;}
+        nativeCommand(p,command);
+        Bukkit.getScheduler().runTaskLater(plugin,()->{if(allowed(p)&&p.getOpenInventory().getTopInventory().getType()==InventoryType.CRAFTING)rewardCenter(p,history,offset);},2L);
+    }
     private void travel(Player p,int offset){
-        View h=new View(p,"交通 · 队友与航线");
+        View h=new View(p,"出行 · 队友与公共航线");
         var bal=plugin.dashboardBalances(p);var detail=bal.entrySet().stream().<Component>map(e->Component.text(e.getKey().displayNameZh()+" ×"+e.getValue())).toList();
         rich(h,4,Material.PAPER,"账户权益余额",null,detail);
         card(h,0,Material.RED_BED,"返回个人营地",x->nativeCommand(x,"home"),"遵守原有冷却和维度规则");
         feature(h,p,1,Material.OAK_FENCE,"claim_warps");feature(h,p,2,Material.MAP,"claim_public");feature(h,p,6,Material.ENDER_EYE,"claim_unstuck");
         card(h,7,Material.COMPASS,"坐标券",x->nativeCommand(x,"wq travel"),"坐标需要自由输入，成功才扣券");
         card(h,3,Material.IRON_PICKAXE,"资源世界",x->nativeCommand(x,"wq resource"),plugin.resourceWorldStatus(),"联络员或本人营地附近免费进入；地图定期重置");
+        card(h,5,Material.COMPASS,"地图定位",x->{x.closeInventory();x.sendMessage(Component.text("按 M 查看地图 · 点击打开队友定位指南").clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl(MenuPolicy.GUIDE_HOST+"/guide/tools.html#player-locator")));},"同一世界的在线玩家；标准/沉浸版","/xt toggleTracked 切换共享");
         card(h,8,Material.SADDLE,"坐骑厩",x->nativeCommand(x,"ns storage"));
-        var peers=Bukkit.getOnlinePlayers().stream().filter(x->!x.getUniqueId().equals(p.getUniqueId())).toList();
+        var peers=Bukkit.getOnlinePlayers().stream().filter(x->!x.getUniqueId().equals(p.getUniqueId())).sorted(Comparator.comparing((Player x)->!x.getWorld().equals(p.getWorld())).thenComparing(Player::getName)).toList();
         var routes=plugin.dashboardRoutes(p);
-        int total=peers.size()+routes.size(),start=Math.min(Math.max(0,offset),Math.max(0,(total-1)/GRID.length))*GRID.length,j=0;
-        for(int i=start;i<Math.min(total,start+GRID.length);i++){
-            if(i<peers.size()){Player peer=peers.get(i);UUID target=peer.getUniqueId();card(h,GRID[j++],Material.ENDER_PEARL,"队友 · "+plugin.friendlyPlayerName(target,peer.getName()),x->{
-                var current=Bukkit.getPlayer(target);if(current!=null)nativeCommand(x,"tpa "+current.getName());else travel(x,offset);
-            },"提交传送请求，仍需对方同意");}
-            else{var r=routes.get(i-peers.size());card(h,GRID[j++],r.ready()?Material.MAP:Material.PAPER,r.labelZh(),x->routeConfirm(x,r.routeId(),offset),r.detailZh(),"点击查看并确认");}
+        int pages=Math.max(1,Math.max((peers.size()+8)/9,(routes.size()+25)/26)),pg=Math.min(Math.max(0,offset),pages-1);
+        int ps=pg*9,rs=pg*26;
+        for(int i=ps;i<Math.min(ps+9,peers.size());i++){
+            Player peer=peers.get(i);UUID target=peer.getUniqueId();boolean same=peer.getWorld().equals(p.getWorld());
+            card(h,9+i-ps,same?Material.ENDER_PEARL:Material.GRAY_DYE,"队友 · "+plugin.friendlyPlayerName(target,peer.getName()),same?x->{
+                var current=Bukkit.getPlayer(target);if(current!=null&&current.getWorld().equals(x.getWorld()))nativeCommand(x,"tpa "+current.getName());else travel(x,pg);
+            }:null,same?"点击发出TPA请求；需对方同意":"不在同一世界 · 不可传送");
         }
-        home(h);if(start>0)card(h,46,Material.ARROW,"上一页",x->travel(x,offset-1));if(start+GRID.length<total)card(h,52,Material.ARROW,"下一页",x->travel(x,offset+1));card(h,49,Material.PAPER,"刷新",x->travel(x,offset));display(p,h);
+        if(peers.isEmpty())card(h,13,Material.PAPER,"暂无其他在线玩家",null);
+        card(h,18,Material.MAP,"公共航线",null,"已访问站点；需权益券及安全检查");
+        for(int i=rs;i<Math.min(rs+26,routes.size());i++){
+            var r=routes.get(i);card(h,19+i-rs,r.ready()?Material.MAP:Material.PAPER,r.labelZh(),x->routeConfirm(x,r.routeId(),pg),r.detailZh(),"点击查看并确认");
+        }
+        if(routes.isEmpty())card(h,22,Material.PAPER,"暂无可搭乘站点",null,"先亲访登记公开站点");
+        home(h);if(pg>0)card(h,46,Material.ARROW,"上一页",x->travel(x,pg-1));if(pg+1<pages)card(h,52,Material.ARROW,"下一页",x->travel(x,pg+1));card(h,49,Material.PAPER,"刷新",x->travel(x,pg));display(p,h);
     }
     private void routeConfirm(Player p,String routeId,int offset){
         var r=plugin.dashboardRoutes(p).stream().filter(v->v.routeId().equals(routeId)).findFirst().orElse(null);

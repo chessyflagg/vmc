@@ -53,8 +53,7 @@ def command_list(commands,role):
         return '<section class="section search-section"><h2>管理员命令</h2>'+controls+'<div id="filter-list" class="command-list">'+''.join(render_row(x) for x in rows)+'</div><p id="toast" class="small" role="status"></p></section>'
     result='<section class="section search-section"><h2>搜索指令</h2>'+controls
     common=[x for x in rows if x.get('common')]
-    by_command={x['command']:x for x in common}
-    quick=[by_command[k] for k in ('/menu','/cmd','/menu activities','/menu rewards','/menu land','/home') if k in by_command]
+    quick=sorted(common,key=lambda x:x.get('commonOrder',999))[:10]
     result+='<div id="command-quick-panel"><h3>最常用</h3><div class="focus-command-grid">'+''.join('<article><strong>'+E(x['title'])+'</strong><div class="cmdline"><code>'+E(x['command'])+'</code><button type="button" data-copy="'+E(x['command'])+'" aria-label="复制 '+E(x['title'])+'">复制</button></div></article>' for x in quick)+'</div></div>'
     result+='<h3>完整玩家命令索引</h3><p class="small">按分类展开；也可直接搜索中文关键词、指令或用途。</p><div id="filter-list" class="command-list">'
     for group in groups:
@@ -290,7 +289,9 @@ def generate(instance_root=None,demo=False):
             elif demo:raise ValueError('demo public reward plan does not bind to its policy')
 
     cmds=data('p3-commands.json' if game.get('p3_plan') else 'commands.json');logs=data('changelog.json')
-    if game.get("resource_world"):cmds+=game_data.resource_commands()
+    if game.get("resource_world"):
+        known={x["command"] for x in cmds}
+        cmds += [x for x in game_data.resource_commands() if x["command"] not in known]
     assert cmds and logs and all(x['role'] in ('玩家','管理员') and x['command'] and x['title'] for x in cmds)
     assert len({(x['role'],x['command']) for x in cmds})==len(cmds)
     assert all(len(x['date'])==10 and x['changes'] for x in logs)
@@ -316,7 +317,7 @@ def generate(instance_root=None,demo=False):
         home+='<section id="home-activity" class="section home-activity"><div class="home-activity-heading"><h2>正在进行的活动</h2><a id="home-event-link" href="/guide/events.html#active-periods">查看事件与活动 →</a></div><p id="event-fresh" class="small">正在同步活动状态。</p><div id="active-events" data-summary="true"></div></section>'
     common_links=(('个人任务与每日委托','/guide/quests.html'),('科技查询','/tech-zh.html#index'),('领地与传送','/guide/mechanics.html#territory-tpa'),('网页地图','/'),('常用指令','/guide/commands.html'),('整合包下载','/guide/start.html#client'))
     home+='<section class="focus-common" aria-label="常用功能"><h2>常用功能</h2><div class="focus-common-grid">'+''.join(f'<a class="focus-common-link" href="{E(href)}">{E(label)}<span class="link-arrow" aria-hidden="true">→</span></a>' for label,href in common_links)+'</div></section>'
-    more_links=(('世界主线','/guide/world.html'),('全部奖励与收藏','/guide/rewards.html'),('区域复兴任务','/guide/regions.html'),('生存规则','/guide/mechanics.html'),('加入服务器','/guide/start.html#join'),('问题反馈','/guide/feedback.html'))
+    more_links=(('世界主线','/guide/world.html'),('全部奖励与收藏','/guide/rewards.html'),('区域复兴任务','/guide/regions.html'),('生存规则','/guide/mechanics.html'),('队友定位','/guide/tools.html#player-locator'),('问题反馈','/guide/feedback.html'))
     more_directory='<div class="focus-more-grid">'+''.join(f'<a class="focus-more-link" href="{E(href)}">{E(label)}<span class="link-arrow" aria-hidden="true">→</span></a>' for label,href in more_links)+'</div>'
     home+=game_pages.disclosure('更多玩法',more_directory)
     p3_start=read("start.html");p3_play=read("play.html");admin=read("admin.html")
@@ -338,7 +339,7 @@ def generate(instance_root=None,demo=False):
       'guide/changelog.html':render_page('更新日志','tools',title('更新日志')+changes(logs)),
       'guide/feedback.html':render_page('反馈公示','tools',title('反馈公示','游玩问题与建议')+read('feedback.html')),
       'guide/tools.html':render_page('地图、指令与反馈','tools',title('地图、指令与反馈','地图、命令、反馈与服务器更新')+
-          '<div class="entry-grid">'+''.join(card(*x) for x in [('网页地图','查看已探索地图和标记','/'),('命令速查','按中文关键词查询玩家用法','/guide/commands.html'),('公开反馈','查看反馈处理进度（提交请在游戏内）','/guide/feedback.html'),('更新日志','最近的玩法和规则调整','/guide/changelog.html')])+'</div><section class="section"><h2>游戏反馈</h2><div class="cmdline"><code>/feedback 内容</code><button type="button" data-copy="/feedback ">复制游戏内反馈指令</button></div></section>'),
+          '<div class="entry-grid">'+''.join(card(*x) for x in [('网页地图','查看已探索地图和标记','/'),('队友定位','游戏内地图与位置共享','/guide/tools.html#player-locator'),('命令速查','按中文关键词查询玩家用法','/guide/commands.html'),('公开反馈','查看反馈处理进度（提交请在游戏内）','/guide/feedback.html'),('更新日志','最近的玩法和规则调整','/guide/changelog.html')])+'</div>'+read('tracker.html')+'<section class="section"><h2>游戏反馈</h2><div class="cmdline"><code>/feedback 内容</code><button type="button" data-copy="/feedback ">复制游戏内反馈指令</button></div></section>'),
       'tech-zh.html':render_page('科技索引','tech',title('科技索引',f'{len(rows)} 项中英物品与发展路线')+tech_jumps+tech_table(rows,tech_index_url)+industrial+supplement+read('tech-intro.html')),
       'guide/tech-index-all.html':render_page('完整科技索引','tech',title('完整科技索引',f'{len(rows)} 项中英物品名称')+tech_full_table(rows)),
     }

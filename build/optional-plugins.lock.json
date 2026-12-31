@@ -56,12 +56,14 @@
         "plugin.yml"
       ],
       "private_resources": {
-        "commands.json": "e6b5fa267162f1d31a727930c21d059d94eda436e42b5af57b51b28a617b033c",
         "fastmachines-search.json": "9dfec2cbbf75a71d0074cda146d0d196661e8f0ac4a038ed0a17106b577ee525",
         "static-text.json": "342ac06b8e698221bb48feb5d3280bb1bb07bca953da9bb30b8ea58697e30603"
       },
       "reference_name": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
-      "reference_sha256": "f4a038b26a8eeb3c151c29d5629bdd6311aef2ca2173cd877ddd61fa34f14682"
+      "reference_sha256": "28d40766c4bf8375da55019e37ddc9049e1018e3ddd8085a8438077cb4ebc584",
+      "generated_resources": {
+        "commands.json": "guide/content/p3-commands.json"
+      }
     },
     "mechanical-locale": {
       "plugin": "WastelandMechanicalLocale",

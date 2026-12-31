@@ -38,10 +38,10 @@
       "transform": "documented portable backup and restore utilities; resource world and storage maintenance integration"
     },
     "build/OPTIONAL-PLUGINS.md": {
-      "origin": "reviewed P1 export: build/OPTIONAL-PLUGINS.md",
-      "repo_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
-      "source_sha256": "d2a32f1fe4c4744815b31d82511617405cdb0b5a03970a499820f83986f42840",
-      "transform": "none"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "479cd2ef0b400dbbf6cc5ba6642f91d5d630ff4ed78d5cbd191a9a53acaea890",
+      "source_sha256": "479cd2ef0b400dbbf6cc5ba6642f91d5d630ff4ed78d5cbd191a9a53acaea890",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "build/README.md": {
       "origin": "maintainer export export:build/README.md",
@@ -50,10 +50,10 @@
       "transform": "none; resource world and storage maintenance integration"
     },
     "build/build-extras.py": {
-      "origin": "reviewed P1 export: build/build-extras.py",
-      "repo_sha256": "641834628019e73082a1e1eccdefab3d3f3c749f347cc24096fd8a6554363cf5",
-      "source_sha256": "bb732e3bdfb7bf392f72fae00899bf2745ff4a9431a39cd8353d652d66536b9a",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "0e605a9083b991839bf20b29bd6dfae32b1ffe39a7b22b43f6802753aa949305",
+      "source_sha256": "0e605a9083b991839bf20b29bd6dfae32b1ffe39a7b22b43f6802753aa949305",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "build/build.py": {
       "origin": "maintainer export export:build/build.py",
@@ -68,10 +68,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "build/optional-plugins.lock.json": {
-      "origin": "reviewed P1 export: build/optional-plugins.lock.json",
-      "repo_sha256": "3bdaa69c16538755ef45002db85bce2a1479f46c70ecc26a4fdb2499b5c7703c",
-      "source_sha256": "6f3db795e6e444244425d9df2c6c833356a36b4e89597398faf6bdd3712b9450",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "8535568114c5305e3b0cc9f2705e8a3ba9f849dcf289a69b1e1a0f502030a30a",
+      "source_sha256": "8535568114c5305e3b0cc9f2705e8a3ba9f849dcf289a69b1e1a0f502030a30a",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "build/tests/ActivityPolicySmoke.java": {
       "origin": "maintainer export export:build/tests/ActivityPolicySmoke.java",
@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "released xApocalypse name overlay dependency lock",
-      "repo_sha256": "e140d313c838a962c29a9cef0e060085352e26b42227080916844be2e6e18208",
-      "source_sha256": "e140d313c838a962c29a9cef0e060085352e26b42227080916844be2e6e18208",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "6d48f4b16f3e383f78fc95ce03de06694b170386e7eb153da5cbd7d74e90be12",
+      "source_sha256": "6d48f4b16f3e383f78fc95ce03de06694b170386e7eb153da5cbd7d74e90be12",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -133,6 +133,12 @@
       "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
       "transform": "documentation: concise navigation and practical usage"
     },
+    "docs/ENTRY-UX-20261231.md": {
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "fc084f31a905dbbbf67b3285aaee007815571f8a7e45efa60665b031c0bb3b03",
+      "source_sha256": "fc084f31a905dbbbf67b3285aaee007815571f8a7e45efa60665b031c0bb3b03",
+      "transform": "portable source only; no live records or private dictionaries"
+    },
     "docs/FRESH-SERVER-ROADMAP.md": {
       "origin": "maintenance portability and state exclusion",
       "repo_sha256": "04cb5ec3a4198906dba42c5c7e37c0e1ded0a3382f95bf65fb81f280cc62ad19",
@@ -140,10 +146,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "approved combined scene and resource maintenance summary",
-      "repo_sha256": "364f59c5d7c1e63209a343780b0839ce82d0ea5df54fa7bcf085b84fdbb53896",
-      "source_sha256": "364f59c5d7c1e63209a343780b0839ce82d0ea5df54fa7bcf085b84fdbb53896",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "034a12c5aeda50a71df9a2d9d03a1de9dd5d585bb7eb2ccea02a92ceed3faa45",
+      "source_sha256": "034a12c5aeda50a71df9a2d9d03a1de9dd5d585bb7eb2ccea02a92ceed3faa45",
+      "transform": "portable source; no private records or jars"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -463,6 +469,12 @@
       "source_sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
+    "fresh/configs/XaeroTracker/config.yml": {
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "d83209bd98d2628feebcd2e62e8ee841a741a06a54ca2275b12a8acdf529fb28",
+      "source_sha256": "d83209bd98d2628feebcd2e62e8ee841a741a06a54ca2275b12a8acdf529fb28",
+      "transform": "portable source; no private records or jars"
+    },
     "fresh/configs/server.properties": {
       "origin": "reviewed fresh-server static template/source",
       "repo_sha256": "1ca928de339b87c8a305d71b3f56257a01a3ce71d84cb8f4889b31764b3ce1d6",
@@ -500,10 +512,10 @@
       "transform": "fresh instance only; no runtime player state; resource world and storage maintenance integration"
     },
     "fresh/profile.json": {
-      "origin": "reviewed fresh static manifest",
-      "repo_sha256": "dc7075451c20f56729d0807e2a71956b4ccafdf95de793d6b3eabb146b72ae99",
-      "source_sha256": "dc7075451c20f56729d0807e2a71956b4ccafdf95de793d6b3eabb146b72ae99",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "ffd6842f03ece9ce995ed67524694177c9f6b9691ea65bd98a124c76d55d1f60",
+      "source_sha256": "ffd6842f03ece9ce995ed67524694177c9f6b9691ea65bd98a124c76d55d1f60",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "fresh/profile_check.py": {
       "origin": "reviewed fresh-server static template/source",
@@ -542,10 +554,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "guide/README.md": {
-      "origin": "reviewed P1 export: guide/README.md",
-      "repo_sha256": "1a0c4e2b9886f30109a45da71f8b9973429311b8504703e1a442785c39022737",
-      "source_sha256": "1a0c4e2b9886f30109a45da71f8b9973429311b8504703e1a442785c39022737",
-      "transform": "none"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "730cb3f5ad77da312a32459512607a047fa8b1a90cf122ce49ba830b996f482d",
+      "source_sha256": "730cb3f5ad77da312a32459512607a047fa8b1a90cf122ce49ba830b996f482d",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "guide/UX-MAINTENANCE.md": {
       "origin": "guide/UX-MAINTENANCE.md",
@@ -566,10 +578,10 @@
       "transform": "shared guide action affordance and start-page flow"
     },
     "guide/build.py": {
-      "origin": "approved P0–P1 candidate source",
-      "repo_sha256": "556f2c081a361e7a4fa5906ee650e3467a5d181cea11abf8944275352df56253",
-      "source_sha256": "556f2c081a361e7a4fa5906ee650e3467a5d181cea11abf8944275352df56253",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "74147974df4ac0ed7f92ba794bdb01599524864b40079725321cf17b8bca4f65",
+      "source_sha256": "74147974df4ac0ed7f92ba794bdb01599524864b40079725321cf17b8bca4f65",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "guide/content/admin.html": {
       "origin": "guide/content/admin.html",
@@ -578,10 +590,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "approved public client guide and release notes",
-      "repo_sha256": "0f0bf8ddc51b9e4204b489ba6c697d588374a64e7a678080226d384b5755a870",
-      "source_sha256": "0f0bf8ddc51b9e4204b489ba6c697d588374a64e7a678080226d384b5755a870",
-      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "592f9b594aaa56bde8d864abd48c9e01dbb050e57f88f66a76c6fb34737ac9b5",
+      "source_sha256": "592f9b594aaa56bde8d864abd48c9e01dbb050e57f88f66a76c6fb34737ac9b5",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "guide/content/collectibles.json": {
       "origin": "approved player guide and original nine-model asset source",
@@ -596,10 +608,10 @@
       "transform": "none"
     },
     "guide/content/commands.json": {
-      "origin": "guide/content/commands.json",
-      "repo_sha256": "16c7ea87aba01db56aa14ffb8d02bba86907d41f3fec41af0741cc6bd824c332",
-      "source_sha256": "b950495f1be12348aeee8a7145ac90427cea8cddce9cf44b7ff795fa3e5986b7",
-      "transform": "none"
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "559cc77146af99e2715958a51b02c09af7aaff4d05c44fa154835368212c3c44",
+      "source_sha256": "559cc77146af99e2715958a51b02c09af7aaff4d05c44fa154835368212c3c44",
+      "transform": "portable source; no private records or jars"
     },
     "guide/content/fastmachines-index.tsv": {
       "origin": "guide/content/fastmachines-index.tsv",
@@ -632,10 +644,10 @@
       "transform": "none"
     },
     "guide/content/p3-commands.json": {
-      "origin": "deployed/guide/content/p3-commands.json",
-      "repo_sha256": "4b2853cfcf3cf365ab67ae0bbbf5973be748f808c973c979ae5e1e5ba49c4c83",
-      "source_sha256": "07256828bdc5921f15bb1f05d6c6a7e758c001c4772caba6080b0be3eb791d02",
-      "transform": "none"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
+      "source_sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "guide/content/p3-plan.json": {
       "origin": "guide/content/p3-plan.json",
@@ -668,10 +680,10 @@
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "guide/content/start.html": {
-      "origin": "approved public client guide and release notes",
-      "repo_sha256": "3db49063b6be3839798d45faff2aeeddde16e4287c79194034d15d97b7e3d20d",
-      "source_sha256": "3db49063b6be3839798d45faff2aeeddde16e4287c79194034d15d97b7e3d20d",
-      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "1ac562290e1b070c2f0a7440905c05596f3848e95485c2e897b2dc0cfe00b6ba",
+      "source_sha256": "1ac562290e1b070c2f0a7440905c05596f3848e95485c2e897b2dc0cfe00b6ba",
+      "transform": "portable source; no private records or jars"
     },
     "guide/content/tech-intro.html": {
       "origin": "reviewed seven-item display delta",
@@ -690,6 +702,12 @@
       "repo_sha256": "2a7fa067ca56ba4aba49ee00dcad1dcc3a3ccca6e1551df43403d21ab82cae44",
       "source_sha256": "2265c4eb9cc3496ddcca85cc88b987abdfd767d7fb67bdcb6cd28c1dc884fbd1",
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
+    },
+    "guide/content/tracker.html": {
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "7403e8e015fe6ee57a0d3d8fb4e2d02c2fac632a495ccbfd2c4127fd776faec6",
+      "source_sha256": "7403e8e015fe6ee57a0d3d8fb4e2d02c2fac632a495ccbfd2c4127fd776faec6",
+      "transform": "portable source; no private records or jars"
     },
     "guide/game_data.py": {
       "origin": "approved resource-world player guide, portable content retained",
@@ -716,10 +734,10 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "approved resource-world player guide, portable content retained",
-      "repo_sha256": "ac2dc4cb61aca705fea86b471f69d3989a762ba2dbf0b7199b8f3dbd9d9f53b9",
-      "source_sha256": "ac2dc4cb61aca705fea86b471f69d3989a762ba2dbf0b7199b8f3dbd9d9f53b9",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "246ff1c15a2808f8c97b3a3962db22b301d311029c148eafbdcddaacbfac4fb7",
+      "source_sha256": "246ff1c15a2808f8c97b3a3962db22b301d311029c148eafbdcddaacbfac4fb7",
+      "transform": "portable source; no private records or jars"
     },
     "guide/p4_policy_projection.py": {
       "origin": "guide/p4_policy_projection.py",
@@ -763,11 +781,17 @@
       "source_sha256": "6e0e9847cd56f4e628cd52644f91a2c95e741d5038a032e3f6e704f55473ce61",
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
+    "locale/guide/CommandCatalogQA.java": {
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "64ad04a793de7edbe1aed29c9c84dea33234d2943073e11cb328fc89c8abb1be",
+      "source_sha256": "64ad04a793de7edbe1aed29c9c84dea33234d2943073e11cb328fc89c8abb1be",
+      "transform": "portable source only; no live records or private dictionaries"
+    },
     "locale/guide/CommandHelp.java": {
-      "origin": "reviewed P1 export: locale/guide/CommandHelp.java",
-      "repo_sha256": "5d100b327fab7fa40823d306684cbcc26e929c5e807e6936151a4a04f0eada0a",
-      "source_sha256": "5d100b327fab7fa40823d306684cbcc26e929c5e807e6936151a4a04f0eada0a",
-      "transform": "none"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "134ee89c0528be0d61b060abcc57d659b628c8138e217a13a000e520cbdd88c8",
+      "source_sha256": "2579d21abb3f240ff0110b7320e867984c8c11dd738838b2136c48c59475c010",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "locale/guide/GuideLocale.java": {
       "origin": "reviewed P1 export: locale/guide/GuideLocale.java",
@@ -1310,10 +1334,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "plugins/progression/resources/handbook-actions.json": {
-      "origin": "maintained-source-next.zip:progression/resources/handbook-actions.json",
-      "repo_sha256": "30ec651612df201fc9a45899f016c3dda2620fa603b8977f80b75f6adc78aaec",
-      "source_sha256": "30ec651612df201fc9a45899f016c3dda2620fa603b8977f80b75f6adc78aaec",
-      "transform": "none"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "a637eefbb5722848345c8f959099febc68212a65bbbdcb6852efc016e58c0fcb",
+      "source_sha256": "a637eefbb5722848345c8f959099febc68212a65bbbdcb6852efc016e58c0fcb",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "plugins/progression/resources/industrial-start.json": {
       "origin": "shared portable industrial guidance",
@@ -1412,10 +1436,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ActionDashboard.java": {
-      "origin": "approved resource-world experience; compatible shared ledgers",
-      "repo_sha256": "4499e92c4226a25be0ff10b12fdd47b48f02d84de2594d083bcb7847f1cb2284",
-      "source_sha256": "4499e92c4226a25be0ff10b12fdd47b48f02d84de2594d083bcb7847f1cb2284",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "448ef888ae10474a85b2624984a3e941350a92d08eed193d25313f9e562ccadb",
+      "source_sha256": "448ef888ae10474a85b2624984a3e941350a92d08eed193d25313f9e562ccadb",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "plugins/progression/src/io/wasteland/progression/ActivityPolicy.java": {
       "origin": "approved merged scene source",
@@ -1508,10 +1532,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterHandbook.java": {
-      "origin": "approved resource-world experience; compatible shared ledgers",
-      "repo_sha256": "69329ab8464197ce0f54f90842f1f8ec3162c46fac8b0d8b55d17c31199a2997",
-      "source_sha256": "69329ab8464197ce0f54f90842f1f8ec3162c46fac8b0d8b55d17c31199a2997",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "e39bcf55bfedcf2a0e843a1bdcd6baea8b4c91262204048c0c6076e2c3189ba0",
+      "source_sha256": "e39bcf55bfedcf2a0e843a1bdcd6baea8b4c91262204048c0c6076e2c3189ba0",
+      "transform": "portable source only; no live records or private dictionaries"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterPressure.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterPressure.java",
@@ -3097,6 +3121,12 @@
       "source_sha256": "8c2f4e639af0b07533f48db8773f7c51bfb708b402c5905732b575419a5ab507",
       "transform": "none"
     },
+    "plugins/progression/tests/EntryUXQA.java": {
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "69bc849990359093263515eb2cb29dd71c34ab28cfadfe6d4f39c77e8f362368",
+      "source_sha256": "69bc849990359093263515eb2cb29dd71c34ab28cfadfe6d4f39c77e8f362368",
+      "transform": "portable source only; no live records or private dictionaries"
+    },
     "plugins/progression/tests/EraRankTransportPolicyTest.java": {
       "origin": "maintained-source-next.zip:progression/tests/EraRankTransportPolicyTest.java",
       "repo_sha256": "15b6741813b1800b8b3e73973c143815bf2aa60d8b9bbef0bdcb51419c818523",
@@ -3948,6 +3978,18 @@
       "repo_sha256": "e5c3377d58e9352578a6fe1dc18caaa1c65581c6f0789b8fe8b7c0edb868c0fe",
       "source_sha256": "e5c3377d58e9352578a6fe1dc18caaa1c65581c6f0789b8fe8b7c0edb868c0fe",
       "transform": "portable reviewed source; excludes live records and third-party binaries"
+    },
+    "release/player-entry-ux-20261231.json": {
+      "origin": "approved player entry and shared command catalog",
+      "repo_sha256": "5e25a0528eb43a62d520f8e88d1dfc23406dc1e470bac989dcb8d78e037013a5",
+      "source_sha256": "5e25a0528eb43a62d520f8e88d1dfc23406dc1e470bac989dcb8d78e037013a5",
+      "transform": "portable source only; no live records or private dictionaries"
+    },
+    "release/xaerotracker-20261231.json": {
+      "origin": "approved tracker guide/configuration and dependency pin",
+      "repo_sha256": "67d086ff94cd8cd3aaf64ee8847765cec760f2a4b06861710dfae1355f8674f6",
+      "source_sha256": "67d086ff94cd8cd3aaf64ee8847765cec760f2a4b06861710dfae1355f8674f6",
+      "transform": "portable source; no private records or jars"
     },
     "rules/calendar.yml": {
       "origin": "approved P0–P1 candidate source",
