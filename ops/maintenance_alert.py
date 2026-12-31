@@ -26,7 +26,19 @@ def mc_ok(root):
         n = json.loads(p.stdout)['players']['online']
         return isinstance(n,int) and n>=0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError): return False
-def observe(root, state, now, check=mc_ok):
+def host_cleanup_issue(path,now):
+    if path is None:return ""
+    d=read(path);jobs=d.get('jobs',{})
+    if not isinstance(jobs,dict):return '主机清理状态暂不可读取，请检查维护入口。'
+    labels={'docker-cache':('Docker构建缓存',9*24),'astrbot-cache':('AstrBot临时缓存',48),'napcat-cache':('NapCat媒体缓存',48)}
+    issues=[]
+    for k,(label,hours) in labels.items():
+        j=jobs.get(k,{})
+        ts=epoch(j.get('checked_at') or d.get('checked_at'))
+        if j.get('consecutive_failures',0)>=2:issues.append(label+'连续失败')
+        elif not j or not ts or age(ts,now)>hours:issues.append(label+'检查超期')
+    return '主机维护：'+'；'.join(issues)+'。请使用 maintain status 查看。' if issues else ''
+def observe(root, state, now, check=mc_ok, host_status=None):
     meta=root/'.maintenance'; out={}
     free=shutil.disk_usage(root).free
     cap=read(meta/'capacity.json')
@@ -51,6 +63,8 @@ def observe(root, state, now, check=mc_ok):
         out.setdefault('remote','异地备份持续失败，请检查本地 remote-status.json。')
     res=read(meta/'resource-world-maintenance-health.json')
     if res.get('alert') is True: out['resource']='资源世界自动重置遇到阻塞，请查看维护健康状态。'
+    issue=host_cleanup_issue(host_status,now)
+    if issue:out['host-cleanup']=issue
     return out
 def send(cfg, body):
     # HTTP is bound to container loopback. Secret travels via stdin, not argv/logs.
@@ -73,7 +87,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=pathlib.Path,default=pathlib.Path(__file__).resolve().parent)
     p.add_argument('--config',type=pathlib.Path,default=pathlib.Path.home()/'.config/vmc-alert/napcat.json')
-    p.add_argument('--test-send',action='store_true');p.add_argument('--preview',action='store_true')
+    p.add_argument('--test-send',action='store_true');p.add_argument('--preview',action='store_true');p.add_argument('--host-status',type=pathlib.Path,help='optional local host maintenance summary')
     args=p.parse_args();os.umask(0o077);root=args.root.resolve()
     meta=root/'.maintenance';meta.mkdir(exist_ok=True)
     if args.test_send:
@@ -83,7 +97,7 @@ def main():
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return
         path=meta/'alert-status.json';state=read(path);now=time.time()
-        current=observe(root,state,now); prev=state.get('sent',{})
+        current=observe(root,state,now,host_status=args.host_status); prev=state.get('sent',{})
         state.update(checked_at=dt.datetime.now().astimezone().isoformat(),current=current)
         new,recovered=changes(prev,current)
         if args.preview:
@@ -91,7 +105,7 @@ def main():
         if new or recovered:
             if now>=state.get('retry_after',0):
                 lines=['【废土复兴·维护通知】']+new
-                labels={'disk':'磁盘','cold':'本地冷备','remote':'异地备份','b2':'B2容量','mc':'MC服务','resource':'资源世界'}
+                labels={'disk':'磁盘','cold':'本地冷备','remote':'异地备份','b2':'B2容量','mc':'MC服务','resource':'资源世界','host-cleanup':'主机清理'}
                 lines+=['已恢复：'+labels.get(k,k) for k in recovered]
                 try:
                     mid=send(read(args.config),'\n'.join(lines))

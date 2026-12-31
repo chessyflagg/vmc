@@ -51,6 +51,8 @@ crontab -l | grep VMC_ALERT
 3,13,23,33,43,53 * * * * /usr/bin/python3 -B /path/to/instance/maintenance_alert.py --root /path/to/instance >/dev/null 2>&1 # VMC_ALERT
 ```
 
+如维护者已有独立的主机清理状态 JSON，可通过可选参数 `--host-status /path/to/cleanup-status.json` 汇总连续失败及超期检查；未配置时保持原MC通知行为。该文件只包含任务状态、时间戳和聚合结果，不含任何凭据或真实文件内容。
+
 测试消息须由维护者确认收到。若未收到，先确认 NapCat QQ 登录和私聊可达，再检查容器内 HTTP 端口、配置权限、token、`alert-status.json` 中的 checked_at 和 delivery。通知与 MC 同主机：宿主机掉电、断网或 NapCat 离线时无法保证发送；本地状态仍保留（宿主运行时），恢复后按状态重试。需要检测整机离线时另配外部监控；本方案不依赖聊天助手、不访问 B2、不改变游戏状态，不启用自动付费或数据清理。若不再需要通知，移除带 VMC_ALERT 标记的 cron 行，并在 NapCat 网络配置中关闭专用 HTTP 接口。
 
 ## 配置 Backblaze B2
