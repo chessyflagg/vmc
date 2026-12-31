@@ -40,19 +40,19 @@
     {
       "tier": "immersive",
       "title": "光影沉浸版",
-      "file": "wasteland-fabric-26.4.1-immersive-v2.2.mrpack",
-      "version": "26.4.1-immersive-v2.2",
+      "file": "wasteland-fabric-26.4.1-immersive-v2.3.mrpack",
+      "version": "26.4.1-immersive-v2.3",
       "files": 31,
       "mods": 29,
       "resourcepacks": 1,
       "shaderpacks": 1,
       "download_bytes": 36941145.0,
-      "size": 7672,
-      "sha256": "7a580727e14161b09a3834d9771e654d8b91a3a5aa2d8f71b4c9f1206d73bfb1",
-      "sha1": "b98b063b75119b0d2a42d5bfccde83b1be703c22",
-      "status": "published initial version; dependencies verified, graphical QA not completed",
-      "shader_default": "enabled; upstream native defaults",
-      "previous_version": "wasteland-fabric-26.4.1-immersive-v2.1.mrpack"
+      "size": 7934,
+      "sha256": "d8a0608e492c13db8a80fa3fe0bfe6e29c1a9ecec1a3130e8ec516b120b9b905",
+      "sha1": "c9016d9f37ee405c5d641c6e62a09e42074bd89b",
+      "status": "approved configuration-only revision; dependency lock unchanged; graphical QA not completed",
+      "shader_default": "enabled; upstream native quality plus Glowing Ores ON and Advanced Color Tracing 4 chunks (client-side only)",
+      "previous_version": "wasteland-fabric-26.4.1-immersive-v2.2.mrpack"
     }
   ],
   "baseline": [

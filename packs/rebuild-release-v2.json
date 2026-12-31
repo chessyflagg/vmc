@@ -30,19 +30,20 @@
       }
     },
     "immersive": {
-      "name": "废土复兴 · 光影沉浸版（v2.2）",
+      "name": "废土复兴 · 光影沉浸版（v2.3）",
       "summary": "标准版加光影、连贯材质、角色动画与环境音效",
-      "pack_heading": "废土复兴 · 光影沉浸版 · v2.2",
-      "shader_instruction": "沉浸版：默认启用 Complementary 光影，画质采用光影包作者的默认配置；如帧率不足，可在视频设置关闭光影或调整档位。若不适，先关闭光影与声音增强。",
+      "pack_heading": "废土复兴 · 光影沉浸版 · v2.3",
+      "shader_instruction": "沉浸版：默认启用 Complementary 光影及矿石环境光，彩色光照为最低4区块，其他画质采用作者默认配置。若帧率下降，先关闭 Advanced Color Tracing（矿石仍可微光），或关闭光影与声音增强。",
       "light_mode": "fancy",
       "member_sha256": {
-        "modrinth.index.json": "25213711fa6ab842129b7a8f87775f7a7b92388586cea7ecb5290bcaeb9d278a",
-        "overrides/README-WASTELAND.txt": "19f1a5245221e4f9d8f75f7fa2f49e2bd6d582f213b08bfd8c4b10281d52c7bd",
+        "modrinth.index.json": "b326603fcf33cd0148b3c63ae56e6ba2becd0cd4a59be79b942e4f51e4ce4a55",
+        "overrides/README-WASTELAND.txt": "fa8d90a626d8c19666616bb80983700222303b68209cb4d76f736035e992dcef",
         "overrides/config/lambdynlights.toml": "98e557b4b04b98a3cffe2fcc686794bb007e86efcb8305295b1ce5b341640a17",
         "overrides/config/xaero/minimap/profiles/default.cfg": "953aef8aa45c9b80a70f412b6bc2b245a96271978c3c84a562c054d55b6f2c78",
         "overrides/config/xaero/world-map/profiles/default.cfg": "b05d3385ced8d83b015d79bf1be256e724cf813bbf24e0733a4a7031123b9b7b",
         "overrides/options.txt": "dd437290c53e6cc94292b387feee55d347209086970d7d427b150aaf18981739",
-        "overrides/config/iris.properties": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478"
+        "overrides/config/iris.properties": "7966686d72372b327f9d0a3b217d293f0c414200112889a5259402cec3a62478",
+        "overrides/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt": "ae0d206589e60351c71f76831de7e870a1b20beeb4822a190bd9eb5f6ada70a5"
       }
     }
   }

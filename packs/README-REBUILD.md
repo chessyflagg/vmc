@@ -1,6 +1,6 @@
 # R07 三档客户端整合包：当前发布重建入口
 
-本工具重建现有 v2/v2.2 .mrpack 的索引与文本覆盖项，不是新版发行审批或兼容性实测。无需联网、无需本地第三方模组，也不下载、内嵌或再次分发 JAR、材质包、光影包。当前指南实际入口：轻量 v2、标准 v2、沉浸 v2.2（旧 v1/v2 保留历史，不覆盖）。
+本工具重建现有 v2/v2.3 .mrpack 的索引与文本覆盖项，不是新版发行审批或兼容性实测。无需联网、无需本地第三方模组，也不下载、内嵌或再次分发 JAR、材质包、光影包。当前指南实际入口：轻量 v2、标准 v2、沉浸 v2.3（旧 v1/v2/v2.2 保留历史，不覆盖）。
 
 ## 用法
 
@@ -17,15 +17,15 @@
 ## 数据源与配置
 
 - client-packs-v2-lock.json：唯一依赖元数据，基线+level≤档位的模块；网址、SHA1/SHA512、版本、大小不抄成第二份锁。
-- rebuild-release-v2.json：包标题、摘要、README替换项、动态光档位及16个审核内容成员的SHA；防历史候选脚本复写现行版。
-- overrides-templates/：6份公开文本/配置模板，共用README、LambDynamicLights、Xaero小地图/世界地图、options、Iris。无真实IP、服务器连接记录、账户、地图缓存、玩家存档或第三方二进制；连接地址向服主索取。
-- verify_lock.py：原有31项锁验证；tools/reference/build-packs.ps1 / render-guide.js / ResolvePack.java 只是历史参考，不是当前 v2.2 打包入口。
+- rebuild-release-v2.json：包标题、摘要、README替换项、动态光档位及17个审核内容成员的SHA；防历史候选脚本复写现行版。
+- overrides-templates/：7份公开文本/配置模板，共用README、LambDynamicLights、Xaero小地图/世界地图、options、Iris。无真实IP、服务器连接记录、账户、地图缓存、玩家存档或第三方二进制；连接地址向服主索取。
+- verify_lock.py：原有31项锁验证；tools/reference/build-packs.ps1 / render-guide.js / ResolvePack.java 只是历史参考，不是当前 v2.3 打包入口。
 
 外部素材仍使用官方 Modrinth 下载清单：Subtly Glowing Ores 1.21.9（标准/沉浸），Complementary Reimagined r5.10.1（沉浸）。项目、版本、URL、SHA、大小详见唯一锁；没有许可证授权判断，也不提交二进制到仓库。如需再次分发二进制须核对上游许可证。
 
-沉浸档 Iris 仅启用 enableShaders=true、shaderPack=ComplementaryReimagined_r5.10.1.zip，无 shaderpacks/*.zip.txt 自定义画质覆盖，使用作者默认画质。标准及轻量无 shader；标准/沉浸默认关闭实体雷达、洞穴地图和地图传送。为完全复现发布字节，轻量、标准旧README中“沉浸版默认关闭”的历史句子未改（这两档实际不含光影）；正式后续修订时可同步文案，不影响沉浸v2.2配置及当前网页。
+沉浸档 Iris 启用原 Complementary 光影。v2.3 的 shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt 仅设置 GLOWING_ORE_MASTER=2、COLORED_LIGHTING=128（最低4区块），其余画质仍为作者默认；客户端视觉不改变实际服务器光照。标准及轻量无 shader；标准/沉浸默认关闭实体雷达、洞穴地图和地图传送。为完全复现发布字节，轻量、标准旧README中“沉浸版默认关闭”的历史句子未改（这两档实际不含光影）；正式后续修订时可同步文案，不影响沉浸v2.2配置及当前网页。
 
-## 本次实测（2026-12-29）
+## 原版重建验证（2026-12-29；v2.2 历史结果）
 
 从已审核仓库锁重建一次，31项官方外部清单校验通过；三档参考包原始SHA均匹配锁，成员数、路径、索引 JSON 和覆盖文本逐字节相同：
 
@@ -36,6 +36,10 @@
 | 沉浸 v2.2 | 31 | 7 | 完全相同 | 不同 |
 
 共16/16成员 byte-match，无资源/JAR捆绑。参考和重建整体SHA见 BUILD-PACKS-VALIDATION.json；ZIP压缩器、时间戳等封装不同，不意味着原正式包应替换。此次不下载、不修改网页、不启动客户端、未验证帧率/光影渲染与第三方文件当前可用性；过往依赖解析结果非本次图形联测。
+
+## v2.3 配置修订（2026-12-31）
+
+仅改变沉浸档版本/README和新增两个光影参数；31项依赖清单完全相同。现行三档17个内容成员与参考ZIP逐字节检查一致，未启动真人图形客户端；4区块追踪可能影响性能，玩家可关闭。旧 v2.2 保留。
 
 ## 后续升级顺序
 

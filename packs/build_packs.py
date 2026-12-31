@@ -47,12 +47,17 @@ def current_entries(lock,spec,level,tier):
     if tier=="immersive":
         iris=read_text("iris.properties")
         props=dict(l.split("=",1) for l in iris.splitlines() if l and not l.startswith("#"))
-        # Only enabling the selected official shader, no preset override .txt.
+        # Keep author preset; only the two user-approved ore lighting options are overridden.
         require(set(props)=={"enableShaders","shaderPack"} and props["enableShaders"]=="true",
             "immersive shader must be ON with author default parameters")
         require(any(e["path"]=="shaderpacks/"+props["shaderPack"] for e in selected),
             "selected shader missing from locked files")
         entries["overrides/config/iris.properties"]=iris.encode("utf-8")
+        ore=read_text("complementary-ores.properties")
+        settings=dict(l.split("=",1) for l in ore.splitlines() if l and not l.startswith("#"))
+        require(settings=={"GLOWING_ORE_MASTER":"2","COLORED_LIGHTING":"128"},
+            "ore lighting override must be restricted to glowing ores ON and lowest 4-chunk tracing")
+        entries["overrides/shaderpacks/"+props["shaderPack"]+".txt"]=ore.encode("utf-8")
     else:require(not any(e["path"].startswith("shaderpacks/") for e in selected),"unexpected shader in this tier")
     # Every safe text member explicitly generated, nothing copied from the local instance.
     require(all(not PurePosixPath(n).is_absolute() and ".." not in PurePosixPath(n).parts
