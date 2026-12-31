@@ -36,7 +36,7 @@
 
 - WastelandProgression：resource-world.enabled: true、min-chapter: 4、radius: 1500、reset-days: 14、auto-reset: true。核对营地安全坐标。
 - xApocalypse 的 enabled-worlds 加入 vmc_resource；LandClaimPlugin 的 claiming.blockWorld 加入 vmc_resource。
-- 玩家在联络员附近32格内使用 /wq resource enter 进入，/wq resource navigate 指南针导航，/wq resource return 返回，/wq resource 查看实际状态。传送5秒等待中移动、受击、攻击或其他传送会取消。手册只读任务、活动、科技、帮助入口可用，提交领奖须回主世界。入口8格小范围拒绝敌对生物刷出及战斗，维持外围怪物机制。正常退出资源世界再上线回联络员附近；战斗断线记录当前 epoch，未重置且世界可用时保持原位置并重新施加10秒冷却；世界重置或关闭后安全回主世界。死亡及物品由现有规则处理。
+- 玩家在联络员附近32格内使用 /wq resource enter 进入，/wq resource navigate 指南针导航，/wq resource return 返回，/wq resource 查看实际状态。传送5秒等待时可转动视角、在0.3格内轻微移动；超过范围、受击、攻击或其他传送会取消。手册只读任务、活动、科技、帮助入口可用，提交领奖须回主世界。入口8格小范围拒绝敌对生物刷出及战斗，维持外围怪物机制。正常退出资源世界再上线回联络员附近；战斗断线记录当前 epoch，未重置且世界可用时保持原位置并重新施加10秒冷却；世界重置或关闭后安全回主世界。死亡及物品由现有规则处理。
 - 重置前带走物资，禁止在资源世界建立长期营地或存储。主世界及其他维度不在重置范围。
 
 维护者将 ops/resource_reset.py 放入已配置的 Linux live 实例，确认对应备份目录及 Restic work。它依赖既有 backup.py/tmux/status.py、backup-config.json 中正确的 live.expected_host，且只操作固定资源维度。没有生产 launcher 的 fresh 初始化只部署插件和配置，不设置 cron；须先配置和验证 live 适配器。
@@ -53,10 +53,10 @@ C4 解锁且全服空闲后，唯一宿主调度器可首次开辟资源世界�
 
 ## 故障与人工维护
 
-plugins/WastelandProgression/resource-state.json 可查看 epoch、seed、UID、状态及下次重置时间。发生 FAILED/RESETTING 或未知维护请求时，不盲目删除或重复发起重置；核对日志、维护请求/结果与同周期本地冷备。出现异地恢复标记时保持闭锁，按[资源备份恢复](RESOURCE-BACKUP.md)说明明确执行重建并检查回营地。失败未解决之前，不开放资源入口。
+plugins/WastelandProgression/resource-state.json 可查看 epoch、seed、UID、状态及下次重置时间。发生 FAILED/RESETTING 或未知维护请求时，不盲目删除或重复发起重置；核对日志、维护请求/结果与同周期本地冷备。出现异地恢复标记时保持闭锁，按[资源备份恢复](RESOURCE-BACKUP.md)说明明确执行重建并检查返回联络员附近。失败未解决之前，不开放资源入口。
 
 首次引入、升级 Paper/插件兼容、B2 额度告警、真正需要永久世界回收及灾难恢复由维护者处理；常规仅关注异常，无需每日检查。
 
 ### Multiverse 首次导入既有主世界的注意事项
 
-首次启用时可能自动调整原有维度的出生点。在导入前记录永久维度原始出生点；如发生调整，按已记录原值恢复，并将三个永久维度的 adjust-spawn 设置为 false。对原有重生机制不应由 Multiverse 接管的实例，关闭 default-respawn-in-overworld、default-respawn-within-same-world、enforce-respawn-at-world-spawn；资源世界仍由自定义资源模块负责回营地。核对各维度实际原值和配置，不应盲目设为某一坐标。首次正式上线已完成真实创建及OPEN状态核验；真人体验和首次周期自动重置仍按运行情况观察。
+首次启用时可能自动调整原有维度的出生点。在导入前记录永久维度原始出生点；如发生调整，按已记录原值恢复，并将三个永久维度的 adjust-spawn 设置为 false。对原有重生机制不应由 Multiverse 接管的实例，关闭 default-respawn-in-overworld、default-respawn-within-same-world、enforce-respawn-at-world-spawn；资源世界仍由自定义资源模块负责返回联络员附近。核对各维度实际原值和配置，不应盲目设为某一坐标。首次正式上线已完成真实创建及OPEN状态核验；真人体验和首次周期自动重置仍按运行情况观察。

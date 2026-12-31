@@ -15,7 +15,7 @@
 | `keep` | 保留的完整备份数量，示例配置为 1（无配置时工具默认 2） |
 | `profile` | `vmc` 校验完整末世服及网页清单；`instance` 用于独立或未安装网页的服务器 |
 | `mode` | `offline` 手动停服后备份；`live` 使用已有 Linux tmux 冷备适配 |
-| `schedule_hours` / `schedule_minute` | 自动备份的时间，默认 04:05、05:05、06:05、07:05 |
+| `schedule_hours` / `schedule_minute` | 自动备份的时间，示例 04:05、05:05、06:05、07:05，加 11:05、14:05、17:05 空服补偿窗口 |
 | `min_free_gib` | 最低剩余空间（GiB） |
 | `extra_paths` | 额外备份的实例相对路径，不包括备份目录本身 |
 | `live` | 当前实例 tmux socket/session、游戏端口及可选主机校验 |
@@ -34,7 +34,7 @@ python ops/backup.py --config /path/to/server/backup-config.json paths
 python ops/backup.py --config /path/to/server/backup-config.json create --stopped
 ```
 
-Linux 已有与 VMC 一致的 `status.py`、`start.sh`、tmux 及 watchdog 时，可用 `mode: live`。命令使用原有冷备过程：确认无人在线、控制台未被占用 → 保存并正常停服 → 归档及校验 → 恢复原进程 → 校验保留点后按数量轮换。如果有玩家在线，不强制停服。
+Linux 已有与 VMC 一致的 `status.py`、`start.sh`、tmux 及 watchdog 时，可用 `mode: live`。命令使用原有冷备过程：确认无人在线、控制台未被占用 → 保存并正常停服 → 归档及校验 → 恢复原进程 → 校验保留点后按数量轮换。如果有玩家在线，不强制停服。当日已有 SHA256 校验通过的维护冷备也计入每日一次，无需再次停服。
 
 ```sh
 python ops/backup.py --config /path/to/server/backup-config.json create

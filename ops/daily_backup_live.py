@@ -34,10 +34,21 @@ def send(text):
  run(TMUX+['send-keys','-t',p,'Enter'],check=True)
 def own_hold(token):return H.exists() and H.read_text()==token
 def interrupted(signum,frame):raise InterruptedError('backup interrupted')
+def completed_today(directory,last,now):
+ # A maintenance/manual archive also counts, after its SHA-256 is verified.
+ today=now.replace('-','')
+ backups=sorted_backups(directory)
+ if not backups or today not in backups[0].name:return False
+ latest=backups[0]
+ if last.exists() and last.read_text().strip()==now and latest.with_name(latest.name+'.sha256').is_file():
+  return True
+ if not verified(latest):return False
+ last.write_text(now+'\n')
+ return True
 def daily(manual=False):
  now=time.strftime('%F')
  last=M/'last-backup-date'
- if not manual and last.exists() and last.read_text().strip()==now:say('SKIP completed today');return
+ if not manual and completed_today(D,last,now):say('SKIP verified backup already exists today');return
  if H.exists():say('SKIP manual stop/maintenance');return
  if status()!=0 or not active():say('SKIP player online or server not reachable');return
  if console_attached():say('SKIP interactive console attached');return
