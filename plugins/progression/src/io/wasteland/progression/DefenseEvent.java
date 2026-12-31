@@ -307,13 +307,16 @@ final class DefenseEvent implements Listener {
                 // Standalone only: one final-wave elite replaces a normal zombie; never adds a spawn.
                 boolean elite=EventUpgradePolicy.createV2()&&!trackCore&&round.wave+1==round.plan.waves()&&ids.isEmpty();
                 if(elite){var hp=mob.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);if(hp!=null){double base=hp.getBaseValue();hp.setBaseValue(Math.min(40,base*1.5));mob.setHealth(Math.min(40,hp.getValue()));}}
-                mob.customName(Component.text(elite?"据点精英袭击者":"据点袭击者",NamedTextColor.RED));mob.setCustomNameVisible(true);
+                mob.customName(Component.text(elite?"装甲巡卫":"据点袭击者",NamedTextColor.RED));mob.setCustomNameVisible(true);
                 if(mob.getEquipment()!=null)mob.getEquipment().clear();
+                if(elite)ArmoredSentinel.decorate(mob);
             });
             if(z==null||!z.isValid()||!owned(z)||xa.getUtils().isManagedZombie(z)){if(z!=null&&owned(z))z.remove();return false;}
             mobs.put(z.getUniqueId(),z);ids.add(z.getUniqueId());z.setTarget(target);
         }
-        return round.next(ids);
+        boolean advanced=round.next(ids);
+        if(advanced&&EventUpgradePolicy.createV2()&&!trackCore&&round.wave==round.plan.waves())notifyMembers("§6末波装甲巡卫已出现！重甲、行动较慢，请集中火力。");
+        return advanced;
     }
     private boolean belongs(Entity entity){return token!=null&&token.equals(entity.getPersistentDataContainer().get(KEY,PersistentDataType.STRING));}
     private static UUID lastPlayerDamagerId(EntityDamageEvent event){

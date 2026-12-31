@@ -118,6 +118,18 @@ def newyear_policy(game,progression_jar=None):
     pack={k.removeprefix('pack.'):int(v) for k,v in values.items() if k.startswith('pack.')}
     if set(weights)!={g[0] for g in NEWYEAR_GOALS} or sum(weights.values())!=100 or min(weights.values())<1 or set(pack)!={'CLOCK','FIREWORK_ROCKET'} or pack['CLOCK']!=1 or not 1<=pack['FIREWORK_ROCKET']<=64 or len(values)!=6:raise ValueError('invalid newyear policy')
     return dict(weights=weights,pack=pack)
+def spring_policy(game,progression_jar=None):
+    files=[Path(progression_jar)] if progression_jar is not None else list((game/'plugins').glob('WastelandProgression*.jar'))
+    if len(files)!=1:return {}
+    with zipfile.ZipFile(files[0]) as z:
+        name='spring-2027-v1.properties'
+        if name not in z.namelist():return {}
+        values=dict(line.split('=',1) for line in z.read(name).decode('ascii').splitlines() if line and not line.startswith('#'))
+    if set(values)!={'pack.LANTERN','pack.FIREWORK_ROCKET'}:raise ValueError('invalid spring policy')
+    out={k[5:]:int(v) for k,v in values.items()}
+    if out['LANTERN']!=1 or not 1<=out['FIREWORK_ROCKET']<=64:raise ValueError('invalid spring pack')
+    return out
+
 def activity_weights(game,progression_jar=None):
     files=[Path(progression_jar)] if progression_jar is not None else list((game/'plugins').glob('WastelandProgression*.jar'))
     if len(files)!=1:return {}
@@ -135,6 +147,7 @@ def event_label(kind,arg,goal_id=''):
     if kind=='donate':return '交付 '+material(arg)
     if kind=='visit':
         p=arg.split(',')
+        if p[:3]==['11','72','13']:return '联络员附近（11,72,13）'
         if p[:3]==['10','73','12']:return '调查营地纪念碑（10,73,12）'
         if p[:3]==['36','72','36']:return '调查信号站（36,72,36）'
         if p[:3]==['544','-5','-1168']:return '调查冰封矿井（544,-5,-1168）'
@@ -356,7 +369,7 @@ def collect(game,progression_jar=None):
     return dict(resource_world=resource_public(flags),travel_rules=travel_rules,chapter_reward_enabled=chapter_reward_enabled,farm_balance=farm_balance,chapter_pressure=chapter_pressure,activity_bonus=activity_bonus,defense_events=defense_events,upgraded_events=upgraded_events,defense_personal=defense_personal,defense_shared=defense_shared,death_rules=death_rules(game),chapters=chapters,fingerprint=fp,campaign_sha256=sha,quests=quests,difficulty=difficulty,
         infection={k:inf[k] for k in ['total-duration-seconds','silent-seconds','shield-blocks-infection','armor-reduction-per-piece','milk-pause-seconds','golden-apple-pause-seconds']},
         infection_stages=[dict(name=k,remaining=v['start-at-seconds-remaining'],effects=v.get('potion-effects',[])) for k,v in inf['stages'].items()],
-        medicines=medicines,events=events,newyear_policy=ny_policy,activity_policy=bool(activity_policy),instant_tpa=flags.get("instant-tpa-coupon-enabled") is True,instant_route=flags.get("instant-route-coupon-enabled") is True,newyear_rescue=flags.get("season-production-mount-recovery") is True,route_coupon_start=route_coupon_start,airdrop=dict(despawn=ad['drops']['despawn-seconds'],tiers=[dict(tier=k,lock=v['lock-seconds'],minimum=v['min-items'],maximum=v['max-items'],loot=[x for i in ad_loot.get(k,{}).get('items',[]) if (x:=airdrop_item(i)) is not None]) for k,v in ad['tiers'].items()]))
+        medicines=medicines,events=events,newyear_policy=ny_policy,spring_policy=spring_policy(game,progression_jar),activity_policy=bool(activity_policy),instant_tpa=flags.get("instant-tpa-coupon-enabled") is True,instant_route=flags.get("instant-route-coupon-enabled") is True,newyear_rescue=flags.get("season-production-mount-recovery") is True,route_coupon_start=route_coupon_start,airdrop=dict(despawn=ad['drops']['despawn-seconds'],tiers=[dict(tier=k,lock=v['lock-seconds'],minimum=v['min-items'],maximum=v['max-items'],loot=[x for i in ad_loot.get(k,{}).get('items',[]) if (x:=airdrop_item(i)) is not None]) for k,v in ad['tiers'].items()]))
 def validate_rank_rows(rows,era=False):
     if not isinstance(rows,list) or len(rows)>100:raise ValueError('invalid rankings')
     result=[]

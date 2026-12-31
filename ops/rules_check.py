@@ -48,7 +48,29 @@ def activity_weights():
             checked+=1
         extra={k for k in table if k.startswith(category+".")}-{f"{category}.{k}" for k in data}
         if extra:raise ValueError(f"orphan activity weights: {sorted(extra)}")
+    festival=yaml.load((ROOT/"rules/calendar.yml").read_text(encoding="utf-8"),Loader=UniqueLoader)["festivals"]
+    for key,weights in table.items():
+        if not key.startswith("festival."):continue
+        name=key.split(".",1)[1]
+        if name not in festival or set(weights)!=set(festival[name]["goals"]):raise ValueError(f"festival goal/weight keys differ: {key}")
+        checked+=1
     print(f"ACTIVITY_WEIGHTS_OK {checked} authored templates")
+
+def monster_profiles():
+    from decimal import Decimal
+    profiles=yaml.load((ROOT/"rules/difficulty-profiles.yml").read_text(encoding="utf-8"),Loader=UniqueLoader)
+    fresh=yaml.load((ROOT/"fresh/configs/xApocalypse/config.yml").read_text(encoding="utf-8"),Loader=UniqueLoader)["zombie-classes"]
+    expected={"SWARMER","TANK","RUNNER","NURSE","SPITTER","SCORCHED","PSYCHOPATH","FROST","WEBBER","BURSTER","MINER"}
+    for era in range(1,5):
+        weights=profiles[f"era-{era}"]["apocalypse"]["zombie-classes"]["weights"]
+        if set(weights)!=expected or sum(Decimal(str(v)) for v in weights.values())!=1 or any(not 0<=v<=1 for v in weights.values()):
+            raise ValueError(f"invalid monster weights era {era}")
+        if weights["MINER"]!=0 or weights["WEBBER"]!=0:
+            raise ValueError("block-changing variants require a separately approved protection implementation")
+        if era==1 and weights!=fresh["weights"]:raise ValueError("fresh first era monster weights diverged")
+    if fresh["miner"]["breakables"] or fresh["webber"]["web_count"]!=0 or fresh["burster"]["break_blocks"]:
+        raise ValueError("block-changing monster safeguard not configured")
+    print("MONSTER_PROFILES_OK 4 eras, fresh weights and block safety")
 
 def main():
     paths=sorted((ROOT/"rules").glob("*.yml"))
@@ -70,5 +92,6 @@ def main():
         if not deps.issubset(chapters) or any(x>=key for x in deps):raise ValueError(f"invalid chapter prerequisite {key}")
     if not {k for k,_ in goals}.issubset(chapters):raise ValueError("unknown chapter in goal")
     activity_weights()
+    monster_profiles()
     print(f"RULES_OK {len(paths)} YAML files, {len(chapters)} chapter rows, {len(goals)} goals")
 if __name__=="__main__":main()

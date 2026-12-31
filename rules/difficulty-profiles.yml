@@ -28,9 +28,9 @@ era-1:
         SPITTER: 0.0
         BURSTER: 0.0
         WEBBER: 0.0
-        RUNNER: 0.0
-        SWARMER: 0.96
-        TANK: 0.0
+        RUNNER: 0.05
+        SWARMER: 0.88
+        TANK: 0.03
       runner:
         speed: 0.25
       psychopath:
@@ -73,14 +73,14 @@ era-2:
       weights:
         FROST: 0.04
         PSYCHOPATH: 0.01
-        MINER: 0.02
+        MINER: 0.0
         SCORCHED: 0.01
         NURSE: 0.03
         SPITTER: 0.03
         BURSTER: 0.0
-        WEBBER: 0.01
+        WEBBER: 0.0
         RUNNER: 0.05
-        SWARMER: 0.78
+        SWARMER: 0.81
         TANK: 0.02
       runner:
         speed: 0.3
@@ -124,14 +124,14 @@ era-3:
       weights:
         FROST: 0.04
         PSYCHOPATH: 0.02
-        MINER: 0.03
+        MINER: 0.0
         SCORCHED: 0.03
         NURSE: 0.05
         SPITTER: 0.05
         BURSTER: 0.01
-        WEBBER: 0.03
+        WEBBER: 0.0
         RUNNER: 0.1
-        SWARMER: 0.61
+        SWARMER: 0.67
         TANK: 0.03
       runner:
         speed: 0.34
@@ -175,14 +175,14 @@ era-4:
       weights:
         FROST: 0.04
         PSYCHOPATH: 0.03
-        MINER: 0.03
+        MINER: 0.0
         SCORCHED: 0.04
         NURSE: 0.07
         SPITTER: 0.07
         BURSTER: 0.02
-        WEBBER: 0.03
+        WEBBER: 0.0
         RUNNER: 0.18
-        SWARMER: 0.46
+        SWARMER: 0.52
         TANK: 0.03
       runner:
         speed: 0.38

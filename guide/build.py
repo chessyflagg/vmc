@@ -249,6 +249,20 @@ def generate(instance_root=None,demo=False):
         game,first=demo_game()
     else:
         game=game_data.collect(instance)
+    collectible_manifest=C/'collectibles.json'
+    collectible_files={}
+    if collectible_manifest.is_file():
+        manifest=json.loads(collectible_manifest.read_text(encoding='utf-8'))
+        if manifest['version']!='26.4.1' or manifest['pack_format']!=[104,0]:raise ValueError('collectible pack version')
+        if demo:
+            game['collectibles']=manifest
+        elif (asset_root/'collectibles'/manifest['filename']).is_file():
+            for name,digest,maximum in ((manifest['filename'],manifest['sha256'],256*1024),(manifest['preview']['filename'],manifest['preview']['sha256'],512*1024)):
+                if not re.fullmatch(r'[A-Za-z0-9_.-]+',name):raise ValueError('collectible asset name')
+                raw=(asset_root/'collectibles'/name).read_bytes()
+                if not 0<len(raw)<=maximum or hashlib.sha256(raw).hexdigest()!=digest:raise ValueError('collectible asset checksum')
+                collectible_files['guide/assets/collectibles/'+name]=raw
+            game['collectibles']=manifest
     render_page=lambda t,k,c: page(t,k,c,demo=demo)
     if (C/"p3-plan.json").is_file():
         import p3_pages
@@ -335,6 +349,7 @@ def generate(instance_root=None,demo=False):
             '<p>离线源码演示不包含实际地图或世界存档。</p><p><a href="/guide-zh.html">返回手册 →</a></p>')
     files={**pages,'guide/assets/tech-index.json':tech_index,'guide/assets/favicon.svg':(ROOT/'assets/favicon.svg').read_text(encoding='utf-8'),'guide/assets/style.css':(ROOT/'assets/style.css').read_text(),'guide/assets/app.js':(ROOT/'assets/app.js').read_text(),'guide/health.txt':'wasteland-guide-v1\n'}
     pack_files={} if demo else collect_packs(asset_root/"packs")
+    pack_files.update(collectible_files)
     # Actual binary publication stays strict; only demo omits assets.
     plan=json.loads((C/'p3-plan.json').read_text(encoding='utf-8'))
     gallery=plan.get('skinGallery')

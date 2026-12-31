@@ -71,7 +71,7 @@ final class DifficultyProfiles {
         a.put("zombie-classes.psychopath.speed-bonus",new double[]{0,.03,.05,.08}[i]);
         a.put("zombie-classes.veteran.attack-bonus",new double[]{0,1,2,4}[i]);
         String[] keys={"SWARMER","TANK","RUNNER","NURSE","SPITTER","SCORCHED","PSYCHOPATH","FROST","WEBBER","BURSTER","MINER"};
-        double[][] weights={{.96,0,0,0,0,0,0,.04,0,0,0},{.78,.02,.05,.03,.03,.01,.01,.04,.01,0,.02},{.61,.03,.10,.05,.05,.03,.02,.04,.03,.01,.03},{.46,.03,.18,.07,.07,.04,.03,.04,.03,.02,.03}};
+        double[][] weights={{.88,.03,.05,0,0,0,0,.04,0,0,0},{.81,.02,.05,.03,.03,.01,.01,.04,0,0,0},{.67,.03,.10,.05,.05,.03,.02,.04,0,.01,0},{.52,.03,.18,.07,.07,.04,.03,.04,0,.02,0}};
         for(int n=0;n<keys.length;n++)a.put("zombie-classes.weights."+keys[n],weights[i][n]);
         a.put("bloodmoon.enabled",i>0);
         a.put("bloodmoon.interval-days",30);

@@ -177,14 +177,14 @@ def events(d):
             doc+='<p><b>整场共享物资池：</b>'+E('、'.join(f'{k} ×{v}' for k,v in d['defense_shared'].items()))+'</p>'
         else:
             doc+=table(['时代','铁锭（1–4人）','火把','熟牛肉','研究经验瓶（21点）' if d.get('defense_personal') else '经验瓶'],[[f'时代 {i+1}',f'{10+i*6}–{16+i*6}',16+i*8,8+i*4,4+i*3] for i in range(4)])+'<p class="small">上表是整场共享物资池，不是每人奖励；参与人数影响铁锭总量及每波怪物数。</p>'
-        doc+='<p>防守怪物不产生普通掉落或经验，也不重复计入世界、区域或其他活动击杀目标。请使用 <code>/menu events</code> 或 <code>/wq activities</code> 查看领奖。已结算防守沿用原快照规则。</p></section>'
+        doc+='<p>独立据点防守末波有一只装甲巡卫替代普通精英，数量不变。防守怪物不产生普通掉落或经验，也不重复计入世界、区域或其他活动击杀目标。请使用 <code>/menu events</code> 或 <code>/wq activities</code> 查看领奖。已结算防守沿用原快照规则。</p></section>'
     doc+='<section class="section" id="activity-rules"><h2>委托、节日与远征</h2><p>日常按北京时间每天轮换；世界周常与远征每周一开始新周期。周常物资和击杀任务可能根据上周参与人数调整为基础需求的1–3倍。每个突发事件机会间隔90分钟，满足安全和在线条件才开启，限时'+('45' if upgraded else '30')+'分钟。</p>'
     if upgraded:
         doc+='<p>新版突发事件和巡回旅人个人礼包门槛：累计交付4份物资或击杀2只目标（单项不足时完成全量），或完成两个不同调查、科研、旅人互动目标。只完成一次调查的有效贡献仍可分共享物资，但不发个人礼包和附赠券。已有活动按开启时的快照结算。</p>'
     doc+='<p>'+('其他一般共享活动（新版元旦规则见下）' if upgraded else '共享活动')+'基础领奖资格：单目标交付4份物资、击杀2只目标、收割2株成熟作物、通过2个不同水域区块，或完成一次调查/科研（不足时完成全量）；活动完成且符合资格后可领取，结束后保留7天领奖窗口。</p>'
     if d.get('activity_bonus'):
         doc+='<p>新增共享物资池独立于基础奖励，除标注专属权重的活动外，每个目标等权，按实际有效贡献占比结算（各材料按比例取整、余量分配）。贡献≥1分但没有获得池内物资时可得面包×1。即使未达基础领奖门槛，也可以领到自己分到的额外物资；基础资格与7天领奖期限保留。个人可用 <code>/wq activities</code> 查看结算。已开启周期保留原奖励快照，以当前周期活动为准。</p>'
-    if d.get('activity_policy'):doc+='<p>未来新版周常、远征、突发和旅人按冻结目标权重结算，科技条件不足时选择可完成的委托。自然超时且有实际投入者可领取有限补偿：普通实物捐献约返还一半；合格战斗或调查另按实际进度、最多正常共享池20%分配低阶补给，无完整礼包、纪念物或额外权益券。旧周期和元旦保持原规则。</p>'
+    if d.get('activity_policy'):doc+='<p>未来新版周常、远征、突发和旅人按冻结目标权重结算，科技条件不足时选择可完成的委托。自然超时且有实际投入者可领取有限补偿：普通实物捐献约返还一半；合格战斗或调查另按实际进度、最多正常共享池20%分配低阶补给，无完整礼包、纪念物或额外权益券。旧周期和元旦保持原规则；春节新周期也采用冻结权重。</p>'
     for cat in ('festival','weekly','expedition','incident'):
         doc+=f'<h3>{CATEGORIES[cat]}</h3>'
         for a in [x for x in d['events'] if x['category']==cat]:
@@ -193,6 +193,9 @@ def events(d):
             if a.get('newyear'):
                 policy=d['newyear_policy'];signin=policy['pack'];rescue='<p>实际领取共享或个人物资者另附坐骑救援券 ×1。</p>' if d.get('newyear_rescue') else ''
                 doc+=f'<details class="quest" id="newyear2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>先接广播、筹备灯火与清剿感染者，最后在纪念碑登记。不依赖区域恢复或科技研究。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p><p>提交4份物资、击杀2只感染者或完成两项不同现场登记可拿个人礼包及附赠TPA/航线券。未达标的有效贡献仍按上列权重分享总池。</p>{bonus}{rescue}<p><b>独立签到：</b>活动期间到补给站 (13,72,12)，在游戏内 <code>/menu events</code> 点击「元旦个人签到」或 <code>/wq activities newyear</code>，一人一份曙光纪念钟 ×{signin["CLOCK"]}、烟花火箭 ×{signin["FIREWORK_ROCKET"]}；共享完成后仍可签到。1月4日 00:00 前签到，1月11日 00:00 前领取，不附资源池、经验或权益券。</p></details>'
+            elif a.get('id')=='spring2027' and d.get('spring_policy'):
+                signin=d['spring_policy']
+                doc+=f'<details class="quest" id="spring2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>收获成熟作物、筹备面包和灯笼，到联络员附近登记。作物按不同位置计数。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}<p><b>个人签到：</b>在联络员附近 (13,72,12)，打开 <code>/menu events</code> 点击春节个人签到，或输入 <code>/wq activities spring</code>。独立领取团圆纪念灯 ×{signin["LANTERN"]}、烟花 ×{signin["FIREWORK_ROCKET"]}，无需等待共享完成。2月14日0点前签到，2月21日0点前领取。</p></details>'
             else:
                 doc+=f'<details class="quest"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>基础奖励：</b>{E(a["reward"])}</p>{bonus}</details>' 
     return doc+'</section></div></details>'
@@ -201,7 +204,7 @@ def make_pages(d,page,title,demo=False):
         import p3_pages
         plan=d['p3_plan']; rules=mechanics(d).replace('四个时代的世界篇章完成后，合格贡献者申请推进；在安全黎明切换。最终时代完成后保持第四档。','完成同一时代的四章主线后，在安全黎明推进；最终时代完成后保持第四档。')
         return {'guide/mechanics.html':page('生存、领地与传送','survival',title('生存、领地与传送','感染、防护、领地与交通')+'<nav class="subnav"><a href="/guide/mechanics.html" aria-current="page">生存机制</a><a href="/guide/travel.html">营地、领地传送与权益券</a></nav><nav class="page-jumps" aria-label="生存常用入口"><a href="#infection">感染治疗</a><a href="#death">死亡规则</a><a href="#territory-tpa">圈地与脱困</a><a href="/guide/travel.html#travel-normal">普通传送</a><a href="#difficulty">刷怪参数</a></nav>'+rules+p3_pages.mechanics_extra()),
-                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan,demo=demo)),
+                'guide/rewards.html':page('奖励与收藏','rewards',title('奖励与收藏','世界奖池、个人选奖、坐骑与纪念外观')+p3_pages.rewards_page(plan,demo=demo,collectibles=d.get("collectibles"))),
                 'guide/travel.html':page('交通与权益券','survival',title('交通与权益券','营地、领地、TPA与公共航线')+'<nav class="subnav"><a href="/guide/mechanics.html">生存机制</a><a href="/guide/travel.html" aria-current="page">营地、领地传送与权益券</a></nav>'+p3_pages.travel_page(d)),
                 'guide/regions.html':page('区域复兴任务','play',title('区域复兴任务','已发现的公共区域、任务与设施')+subnav('regions')+p3_pages.regions_page()),
                 'guide/quests.html':page('个人任务与每日委托','play',title('个人任务与每日委托',f'{len(d["quests"])} 项个人任务与轮值委托')+quests(d)),

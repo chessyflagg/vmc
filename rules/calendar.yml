@@ -45,6 +45,7 @@ festivals:
       wheat: {type: harvest, arg: WHEAT, target: 32}
       carrots: {type: harvest, arg: CARROTS, target: 16}
       feast: {type: donate, arg: BREAD, target: 16}
+      lanterns: {type: donate, arg: LANTERN, target: 6}
       home: {type: visit, arg: "11,72,13,8", target: 1}
 
   qingming2027:

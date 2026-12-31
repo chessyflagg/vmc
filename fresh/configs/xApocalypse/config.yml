@@ -89,9 +89,9 @@ zombie-settings:
 zombie-classes:
   enabled: true
   weights:
-    SWARMER: 0.96
-    TANK: 0.0
-    RUNNER: 0.0
+    SWARMER: 0.88
+    TANK: 0.03
+    RUNNER: 0.05
     NURSE: 0.0
     SPITTER: 0.0
     SCORCHED: 0.0
@@ -135,7 +135,7 @@ zombie-classes:
     slowness_level: 2
     duration_ticks: 100
   webber:
-    web_count: 3
+    web_count: 0
     cleanup_delay_seconds: 2
   burster:
     fuse_ticks: 30
@@ -149,11 +149,7 @@ zombie-classes:
     tower-min-height: 1.5
     tower-max-height: 4.0
     tower-horizontal-range: 3.0
-    breakables:
-    - DIRT
-    - GRASS_BLOCK
-    - COARSE_DIRT
-    - GRAVEL
+    breakables: []
   veteran:
     permanent: true
     attack-bonus: 0.0

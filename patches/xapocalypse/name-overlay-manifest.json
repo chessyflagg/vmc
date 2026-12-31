@@ -1,0 +1,8 @@
+{
+  "base": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+  "candidate": "4a313dd960507add40f41a798addc6751537b89b13cce47ee6ec1976e904f78a",
+  "changed_class": "com/deleted/xapocalypse/xApocalypseUtils.class",
+  "changed_class_sha256": "acad6d68b4fca36b4ce5a980e1a5346be43562f9fc9b898e518bed64dad081fd",
+  "changed_constants": 14,
+  "bytecode_unchanged": true
+}

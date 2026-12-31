@@ -532,7 +532,17 @@ def chapter_reward_detail(c,plan,mr,tm):
     s+=disclosure('纪念、收藏与章节成果',collections)
     return s
 
-def rewards_page(plan,demo=False):
+def collectible_gallery(manifest,demo=False):
+    if not manifest:return ''
+    rows=manifest['samples']
+    # All names/IDs come from the asset manifest, not a second reward table.
+    body='<p>收藏品外观是可选的，不改变已获奖励、资格或游戏数值。普通钟和指南针保留原版指示；纪念款的图案固定，适合背包或展示框陈列。</p><ul>'+''.join(f'<li><strong>{E(r["name"])}</strong> · {E(r["description"])}</li>' for r in rows)+'</ul>'
+    if demo:body+='<p class="small">源码演示不附资源包。正式服另行提供已校验的版本。</p>'
+    else:
+        body+=f'<p><a class="action-link primary-action" href="/guide/assets/collectibles/{E(manifest["filename"])}">下载收藏品资源包（可选）</a> · {manifest["zip_bytes"]/1024:.1f} KiB</p><p>把 ZIP 原样放入客户端 resourcepacks 目录，游戏设置 → 资源包 → 启用即可。不安装也能正常游玩。</p><details><summary>查看实际纹理预览</summary><img loading="lazy" width="1260" height="1190" src="/guide/assets/collectibles/{E(manifest["preview"]["filename"])}" alt="七件废土主题原创收藏品" style="max-width:100%;height:auto"></details>'
+    return '<section class="section" id="collectible-art"><h2>收藏品外观资源包</h2>'+body+'</section>'
+
+def rewards_page(plan,demo=False,collectibles=None):
     from game_pages import ERAS,disclosure
     mr=mount_rewards(plan)
     tm=task_bottles(plan)
@@ -557,6 +567,7 @@ def rewards_page(plan,demo=False):
     s+='</section>'
     for label,content in [('时代排名与限定坐骑',rank_mount_bonus(mr)),('坐骑奖励与使用',mount_rules(mr)),('主题外观',skin_gallery(plan,demo=demo))]:
         if content:s+=disclosure(label,content)
+    if collectibles:s+=disclosure('主题藏品与可选材质',collectible_gallery(collectibles,demo=demo))
     if not mr or not mr.get('rankMounts'):s+='<p id="rank-mounts">时代坐骑尚未启用。</p>'
     if not mr or not mr.get('mounts'):s+='<p id="mount-rules">章节坐骑尚未启用。</p>'
     if not plan.get('skinGallery'):s+='<p id="appearance">主题皮肤尚未启用。</p>'

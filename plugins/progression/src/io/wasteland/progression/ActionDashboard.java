@@ -302,6 +302,12 @@ final class ActionDashboard implements Listener {
             boolean claimed=own!=null&&own.receipt().equals("DONE");
             card(h,3,Material.CLOCK,"元旦个人签到 · "+(claimed?"已领取":own==null?"未签到":"待领奖"),claimed?null:new Action(Kind.NEWYEAR_SIGNIN,"",0),"到补给站签到 · 共享活动完成后也可参与","纪念钟×1、烟花×"+NewYear2027.SIGN_PACK.get("FIREWORK_ROCKET")+" · 一人一份","1月4日0点前签到；1月11日0点前领取");
         }
+        var spring=d.activities().stream().filter(a->a.key().equals(Spring2027.personalKey(p.getUniqueId()))&&a.category().equals(NewYear2027.PERSONAL)).findFirst().orElse(null);
+        boolean springWindow=Spring2027.within(now)&&d.activities().stream().anyMatch(Spring2027::isView);
+        if(springWindow||spring!=null&&spring.claimable()){
+            boolean claimed=spring!=null&&spring.receipt().equals("DONE");
+            card(h,3,Material.LANTERN,"春节个人签到 · "+(claimed?"已领取":spring==null?"未签到":"待领奖"),claimed?null:new Action(Kind.NEWYEAR_SIGNIN,"spring",0),"到联络员附近签到 · 共享完成后也可参与",FestivalSignIn.SPRING.award()+" · 一人一份","2月14日0点前签到；2月21日0点前领取");
+        }
         var drop=HandbookFeatures.drop(p);
         if(drop.available())card(h,4,Material.CHEST,drop.count()>0?"空投已出现":"空投补给",page(Page.AIRDROP,0),drop.summary(),"状态、追踪及奖励预览");
         if(publicEvents(d.activities()).isEmpty()){card(h,13,Material.PAPER,"暂无开放或可领奖活动",null,"后续活动将自动出现");return;}
@@ -572,7 +578,7 @@ final class ActionDashboard implements Listener {
                 case LINK->{if(Set.of("/","/guide/changelog.html","/guide/feedback.html").contains(a.key()))p.sendMessage(Component.text("点击打开网页").clickEvent(ClickEvent.openUrl(MenuPolicy.GUIDE_HOST+a.key())));}
                 case QUEST->{if(plugin.chapterDashboardData()!=null)worldMenu.quest(p,a.key());else onQuest(p,a.key());}
                 case EVENT->{if(plugin.chapterDashboardData()!=null)worldMenu.activity(p,a.key());else onActivity(p,a.key());}
-                case NEWYEAR_SIGNIN->p.performCommand("wq activities newyear");
+                case NEWYEAR_SIGNIN->p.performCommand("wq activities "+("spring".equals(a.key())?"spring":"newyear"));
                 case WORLD_TRACK->worldMenu.openTrackedWorld(p);
                 case INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO->industryAction(p,a);
                 default->{}

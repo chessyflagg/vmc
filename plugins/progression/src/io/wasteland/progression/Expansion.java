@@ -317,7 +317,8 @@ final class Expansion implements Listener {
         }
         for(Festival f:festivals)if(!date.isBefore(f.start)&&date.isBefore(f.end)&&era.getAsInt()>=f.template.era){
             var festive=make("festival-"+f.template.id+"-"+f.start,"festival",f.template,start(f.start),start(f.end),1);
-            if(db.create(festive)&&NewYear2027.isCycle(festive))plugin.getServer().broadcastMessage("§6【迎新广播】§f元旦·废土第一束光已开启！/menu events 查看共享活动或到补给站领取个人签到纪念。北京时间1月4日0点截止。");
+            if(db.create(festive)){if(NewYear2027.isCycle(festive))plugin.getServer().broadcastMessage("§6【迎新广播】§f元旦·废土第一束光已开启！/menu events 查看共享活动或到补给站领取个人签到纪念。北京时间1月4日0点截止。");
+                else if(Spring2027.isCycle(festive))plugin.getServer().broadcastMessage("§6【春节】§f团圆营地已开启！/menu events 可查看共享活动，联络员附近可个人签到。北京时间2月14日0点截止。");}
         }
         for(Template t:expeditions)if(era.getAsInt()>=t.era){
             boolean gated=t.goals.stream().anyMatch(g->g.type().equals("research"));
@@ -362,7 +363,7 @@ final class Expansion implements Listener {
         long now=System.currentTimeMillis();s.sendMessage("§6══ 废土指挥部 · 委托与远征 ══");
         if(s instanceof Player p&&plugin instanceof WastelandProgression wp)wp.daily(p);
         if(fault||db.paused())s.sendMessage("§c委托与远征已暂停。");
-        if(s instanceof Player&&NewYear2027.within(now)&&db.cycle(NewYear2027.KEY).filter(NewYear2027::isCycle).isPresent())s.sendMessage("§6新年个人签到：到补给站后 /wq activities newyear（共享完成后也可签到）");
+        if(s instanceof Player)for(var festival:FestivalSignIn.values())if(festival.within(now)&&db.cycle(festival.sharedKey()).filter(festival::valid).isPresent())s.sendMessage("§6"+festival.title()+"个人签到：到联络员附近 /wq activities "+festival.command()+"（共享完成后也可签到）");
         for(var c:db.cycles()){
             if(!visibleCycle(c,s instanceof Player player?player.getUniqueId():null))continue;
             boolean failed=s instanceof Player p&&db.claimableFailure(c,p.getUniqueId(),now);
@@ -428,6 +429,7 @@ final class Expansion implements Listener {
     }
     static String materialList(Map<String,Integer> m){return String.join("、",m.entrySet().stream().map(e->materialName(e.getKey())+" ×"+e.getValue()).toList());}
     private static String materialList(ExpansionLedger.Cycle c,Map<String,Integer> m){
+        if(Spring2027.personalStyle(c))return String.join("、",m.entrySet().stream().map(e->(e.getKey().equals("LANTERN")?"团圆纪念灯":materialName(e.getKey()))+" ×"+e.getValue()).toList());
         if(!NewYear2027.isCycle(c)&&!NewYear2027.personalStyle(c))return materialList(m);
         return String.join("、",m.entrySet().stream().map(e->(e.getKey().equals("EXPERIENCE_BOTTLE")?"研究经验瓶（21点）":e.getKey().equals("YELLOW_BANNER")?"2027曙光旗":e.getKey().equals("CLOCK")?"2027曙光纪念钟":materialName(e.getKey()))+" ×"+e.getValue()).toList());
     }
@@ -479,10 +481,15 @@ final class Expansion implements Listener {
             banner.lore(List.of(net.kyori.adventure.text.Component.text("废土第一束光 · 2027元旦贡献纪念"),net.kyori.adventure.text.Component.text("限本期获得 · 无管理权限")));
             item.setItemMeta(banner);return;
         }
+        if(Spring2027.personalStyle(c)&&item.getType()==Material.LANTERN){
+            meta.displayName(net.kyori.adventure.text.Component.text("2027 · 团圆纪念灯",net.kyori.adventure.text.format.NamedTextColor.GOLD).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
+            meta.lore(List.of(net.kyori.adventure.text.Component.text("春节 · 团圆营地"),net.kyori.adventure.text.Component.text("签到纪念藏品 · 建议置于展示框展示")));
+            CollectibleVisuals.springLantern(item.getType(),meta);item.setItemMeta(meta);return;
+        }
         if(NewYear2027.personalStyle(c)&&item.getType()==Material.CLOCK){
             meta.displayName(net.kyori.adventure.text.Component.text("2027 · 曙光纪念钟",net.kyori.adventure.text.format.NamedTextColor.GOLD).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
             meta.lore(List.of(net.kyori.adventure.text.Component.text("荒原的第一声迎新广播 · 2027元旦"),net.kyori.adventure.text.Component.text("签到纪念藏品 · 无管理权限")));
-            meta.setEnchantmentGlintOverride(true);item.setItemMeta(meta);return;
+            meta.setEnchantmentGlintOverride(true);CollectibleVisuals.dawnClock(item.getType(),meta);item.setItemMeta(meta);return;
         }
         meta.displayName(net.kyori.adventure.text.Component.text(c.title()+(c.category().equals("defense")?" · 防守纪念":" · 活动纪念"),net.kyori.adventure.text.format.NamedTextColor.GOLD).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
         String date=LocalDate.ofInstant(Instant.ofEpochMilli(c.start()),ZONE).toString();
@@ -604,17 +611,17 @@ final class Expansion implements Listener {
             announce(c);
         }
     }
-    private void newYearSignIn(Player p,long now)throws Exception{
-        if(!p.isOnline()||p.isDead()||!eligible(p)||!hub(p)){p.sendMessage("§e请在主世界生存模式前往补给站 (13,72,12) 签到。");return;}
-        UUID owner=p.getUniqueId();var own=db.cycle(NewYear2027.personalKey(owner)).orElse(null);
+    private void festivalSignIn(Player p,long now,FestivalSignIn festival)throws Exception{
+        if(!p.isOnline()||p.isDead()||!eligible(p)||!hub(p)){p.sendMessage("§e请在主世界生存模式前往联络员附近 (13,72,12) 签到。");return;}
+        UUID owner=p.getUniqueId();var own=db.cycle(festival.personalKey(owner)).orElse(null);
         if(own==null){
-            var shared=db.cycle(NewYear2027.KEY).orElse(null);
-            if(!NewYear2027.isCycle(shared)||!NewYear2027.within(now)){p.sendMessage("§e新年签到窗口未开启或已经结束。");return;}
-            if(!db.createCompletedNewYearSignIn(shared,owner,now,era.getAsInt())){p.sendMessage("§e签到暂不可用，请稍后重试。");return;}
-            own=db.cycle(NewYear2027.personalKey(owner)).orElseThrow();p.sendMessage("§a已完成2027元旦个人签到，纪念钟及烟花×"+NewYear2027.SIGN_PACK.get("FIREWORK_ROCKET")+"可领取；共享活动结束后也能签到。");
+            var shared=db.cycle(festival.sharedKey()).orElse(null);
+            if(!festival.valid(shared)||!festival.within(now)){p.sendMessage("§e"+festival.title()+"签到窗口未开启或已经结束。");return;}
+            if(!db.createCompletedFestivalSignIn(festival,shared,owner,now,era.getAsInt())){p.sendMessage("§e签到暂不可用，请稍后重试。");return;}
+            own=db.cycle(festival.personalKey(owner)).orElseThrow();p.sendMessage("§a已完成"+festival.title()+"个人签到，"+festival.award()+"可领取；共享活动结束后也能签到。");
         }
-        if(!own.equals(NewYear2027.personalCycle(owner))){p.sendMessage("§e签到记录不一致，请联系管理核对。");return;}
-        if(db.receipt(own,owner.toString()).equals("DONE")){p.sendMessage("§a你已领取新年签到纪念物。");return;}
+        if(!own.equals(festival.personalCycle(owner))){p.sendMessage("§e签到记录不一致，请联系管理核对。");return;}
+        if(db.receipt(own,owner.toString()).equals("DONE")){p.sendMessage("§a你已领取"+festival.title()+"签到纪念物。");return;}
         claim(p,own,now);
     }
     boolean command(CommandSender s,String[] a){
@@ -627,7 +634,7 @@ final class Expansion implements Listener {
             }
             if(!available()||!(s instanceof Player p)||!eligible(p)){s.sendMessage("§c当前无法参与。请在主世界使用生存模式，确认活动已开启。");return true;}
             long now=System.currentTimeMillis();
-            if(a.length==2&&a[1].equals("newyear")){newYearSignIn(p,now);return true;}
+            if(a.length==2)for(var festival:FestivalSignIn.values())if(a[1].equals(festival.command())){festivalSignIn(p,now,festival);return true;}
             if(a.length<3)throw new IllegalArgumentException("缺少活动ID");
             var c=db.cycle(a[2]).filter(v->visibleCycle(v,p.getUniqueId())).orElseThrow(()->new IllegalArgumentException("活动不存在"));
             if(a[1].equals("claim")){claim(p,c,now);return true;}
@@ -702,7 +709,7 @@ final class Expansion implements Listener {
         }
     }
     List<String> complete(CommandSender s,String[] a){
-        if(a.length==2){var x=new ArrayList<>(List.of("status","donate","report","claim"));if(s instanceof Player player&&(NewYear2027.within(System.currentTimeMillis())||db.cycle(NewYear2027.personalKey(player.getUniqueId())).filter(c->System.currentTimeMillis()<c.end()+ExpansionLedger.GRACE).isPresent()))x.add("newyear");if(s instanceof ConsoleCommandSender)x.addAll(List.of("admin","pause","resume","resolve"));return x.stream().filter(v->v.startsWith(a[1])).toList();}
+        if(a.length==2){var x=new ArrayList<>(List.of("status","donate","report","claim"));if(s instanceof Player player)for(var festival:FestivalSignIn.values())if(festival.within(System.currentTimeMillis())||db.cycle(festival.personalKey(player.getUniqueId())).filter(c->System.currentTimeMillis()<c.end()+ExpansionLedger.GRACE).isPresent())x.add(festival.command());if(s instanceof ConsoleCommandSender)x.addAll(List.of("admin","pause","resume","resolve"));return x.stream().filter(v->v.startsWith(a[1])).toList();}
         if(a.length==3)return db.cycles().stream().filter(c->visibleCycle(c,s instanceof Player player?player.getUniqueId():null)).filter(c->(System.currentTimeMillis()<c.end()||a[1].equals("claim")&&System.currentTimeMillis()<c.end()+ExpansionLedger.GRACE)&&c.key().startsWith(a[2])).map(ExpansionLedger.Cycle::key).toList();
         if(a.length==4)return db.cycle(a[2]).filter(c->visibleCycle(c,s instanceof Player player?player.getUniqueId():null)).map(c->c.goals().stream().filter(g->g.id().startsWith(a[3])).map(ExpansionLedger.Goal::id).toList()).orElse(List.of());return List.of();
     }

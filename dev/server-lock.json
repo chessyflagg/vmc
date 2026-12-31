@@ -426,7 +426,7 @@
       "name": "xApocalypse",
       "version": "1.8.0",
       "file": "xApocalypse-1.8.0-volcano.jar",
-      "sha256": "2635c001f6058a2617b71aad6dfe1b3117050219f53a83824c9e02a15ba72b0a",
+      "sha256": "4a313dd960507add40f41a798addc6751537b89b13cce47ee6ec1976e904f78a",
       "requires": [],
       "source": "patches/xapocalypse/README.md (GPL-3.0-only original: https://modrinth.com/plugin/xapocalypse/version/1.8.0)",
       "kind": "patched-upstream",

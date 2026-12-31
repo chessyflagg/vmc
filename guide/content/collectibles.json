@@ -1,0 +1,82 @@
+{
+  "version": "26.4.1",
+  "pack_format": [
+    104,
+    0
+  ],
+  "samples": [
+    {
+      "id": "dawn_clock",
+      "base": "clock",
+      "key": "volcano:dawn_clock_v1",
+      "receipt": "2027元旦个人签到（仅新发放阶段的候选模型绑定）",
+      "name": "2027 · 曙光纪念钟",
+      "accent": "#D6B474",
+      "description": "黄铜钟壳 / 暮蓝珐琅 / 破晓光"
+    },
+    {
+      "id": "foundry_badge",
+      "base": "iron_nugget",
+      "key": "volcano:foundry_badge_v1",
+      "receipt": "MEMENTO_WORKSHOP_BADGE · 第5章冶炼工坊",
+      "name": "冶炼工坊徽记",
+      "accent": "#92A5A3",
+      "description": "冲压钢齿 / 琥珀嵌边 / 工坊铁砧"
+    },
+    {
+      "id": "signal_radio",
+      "base": "clock",
+      "key": "volcano:signal_radio_v1",
+      "receipt": "MEMENTO_FIRST_SIGNAL_RADIO",
+      "name": "第一束信号纪念钟",
+      "accent": "#D0A65C",
+      "description": "橄榄绿电台 / 黄铜旋钮"
+    },
+    {
+      "id": "route_compass",
+      "base": "compass",
+      "key": "volcano:route_compass_v1",
+      "receipt": "MEMENTO_ERA2_SUPPLY_MONUMENT",
+      "name": "补给航线纪念罗盘",
+      "accent": "#66B1B3",
+      "description": "旧航路图 / 铜质指针"
+    },
+    {
+      "id": "frost_core",
+      "base": "amethyst_shard",
+      "key": "volcano:frost_core_v1",
+      "receipt": "MEMENTO_FROST_CORE_TROPHY",
+      "name": "寒霜核心陈列品",
+      "accent": "#93D9E2",
+      "description": "冰晶 / 金属固定环"
+    },
+    {
+      "id": "grid_meter",
+      "base": "clock",
+      "key": "volcano:grid_meter_v1",
+      "receipt": "MEMENTO_GRID_EMBLEM",
+      "name": "废土电网纪念仪表",
+      "accent": "#9DBA73",
+      "description": "搪瓷表盘 / 电压读数"
+    },
+    {
+      "id": "spring_lantern",
+      "base": "lantern",
+      "key": "volcano:spring_lantern_v1",
+      "receipt": "春节独立签到候选（未启用）",
+      "name": "团圆纪念灯",
+      "accent": "#E49962",
+      "description": "红铜灯身 / 暖金灯芯"
+    }
+  ],
+  "zip_bytes": 9359,
+  "sha1": "abda25756e5e5b3f107ff3c4ed0e286e1e8e3fea",
+  "sha256": "c2f37f8b4854d7d84ffa29539fb9dd220532fc1067a3ff22d43042b46945b805",
+  "fallback": "exact original client model JSON structure",
+  "scope": "optional inventory and display-frame visuals; no reward identity or game-rule modification",
+  "filename": "volcano-collectibles-26.4.1.zip",
+  "preview": {
+    "filename": "VOLCANO-collectibles-expanded.png",
+    "sha256": "d4c74d9b7b6da7c8b528a37bb9092b7dbe05adc9c018c7056631f368b91184bd"
+  }
+}

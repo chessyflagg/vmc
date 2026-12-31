@@ -1,0 +1,20 @@
+{
+  "label": "20261231-p0p1-live",
+  "note": "Approved production artifact hashes; historical release/baseline.json remains unchanged. Source excludes binaries and player data.",
+  "artifacts": [
+    {
+      "artifact": "xApocalypse-1.8.0-volcano.jar",
+      "sha256": "4a313dd960507add40f41a798addc6751537b89b13cce47ee6ec1976e904f78a",
+      "size": 597461
+    },
+    {
+      "artifact": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+      "sha256": "7180d4f8d01a64dbe4f82fd4b8f2b1b780e7570622aca14751cde06aa00efd52",
+      "size": 3223240
+    }
+  ],
+  "optional_resource_pack": {
+    "filename": "volcano-collectibles-26.4.1.zip",
+    "sha256": "c2f37f8b4854d7d84ffa29539fb9dd220532fc1067a3ff22d43042b46945b805"
+  }
+}

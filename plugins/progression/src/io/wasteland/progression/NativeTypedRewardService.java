@@ -1779,6 +1779,7 @@ public final class NativeTypedRewardService implements AutoCloseable {
             meta.setEnchantmentGlintOverride(true);
             meta.getPersistentDataContainer().set(mementoIdKey, PersistentDataType.STRING, mementoId);
             meta.getPersistentDataContainer().set(mementoReceiptKey, PersistentDataType.STRING, receiptId);
+            CollectibleVisuals.memento(stack.getType(),meta,mementoId);
             stack.setItemMeta(meta);
         }
         return stack;

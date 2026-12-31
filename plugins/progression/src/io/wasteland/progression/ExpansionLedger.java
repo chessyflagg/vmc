@@ -209,9 +209,12 @@ final class ExpansionLedger {
     }
     /** New Year check-in is born complete with its owner credit, in one native commit. */
     boolean createCompletedNewYearSignIn(Cycle shared,UUID owner,long now,int era)throws IOException{
-        if(owner==null||paused()||pending().isPresent()||!NewYear2027.isCycle(shared)||!NewYear2027.within(now)||era<shared.era()||!cycle(shared.key()).filter(shared::equals).isPresent())return false;
-        Cycle c=NewYear2027.personalCycle(owner);if(cycle(c.key()).isPresent())return false;
-        commit(q->{writeCycle(q,c);add(q,c,c.goals().getFirst(),owner.toString(),"newyear-signin-v1",1);});cache=null;return true;
+        return createCompletedFestivalSignIn(FestivalSignIn.NEWYEAR,shared,owner,now,era);
+    }
+    boolean createCompletedFestivalSignIn(FestivalSignIn festival,Cycle shared,UUID owner,long now,int era)throws IOException{
+        if(festival==null||owner==null||paused()||pending().isPresent()||!festival.valid(shared)||!festival.within(now)||era<shared.era()||!cycle(shared.key()).filter(shared::equals).isPresent())return false;
+        Cycle c=festival.personalCycle(owner);if(cycle(c.key()).isPresent())return false;
+        commit(q->{writeCycle(q,c);add(q,c,c.goals().getFirst(),owner.toString(),festival.proof(),1);});cache=null;return true;
     }
     Map<String,Integer> failurePack(Cycle c,UUID owner,long now){
         if(owner==null||paused()||!ActivityPolicy.active(c)||now<c.end()||now>=c.end()+GRACE||complete(c)||!cycle(c.key()).filter(c::equals).isPresent()||Boolean.parseBoolean(p.getProperty(base(c.key())+"admin-paused","false"))||!receipt(c,owner.toString()).equals("NONE"))return Map.of();

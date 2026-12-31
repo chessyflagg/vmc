@@ -31,7 +31,7 @@ final class NewYear2027 {
     static boolean isFinal(ExpansionLedger.Cycle c,ExpansionLedger.Goal g){return isCycle(c)&&GOALS.getLast().equals(g);}
     static String personalKey(UUID owner){return "ny27-signin-"+UUID.nameUUIDFromBytes(("wasteland-newyear2027-signin-v1|"+owner).getBytes(StandardCharsets.UTF_8));}
     static boolean privateCategory(ExpansionLedger.Cycle c){return PERSONAL.equals(c.category());}
-    static boolean visibleTo(ExpansionLedger.Cycle c,UUID owner){return !privateCategory(c)||(owner!=null&&c.key().equals(personalKey(owner)));}
+    static boolean visibleTo(ExpansionLedger.Cycle c,UUID owner){return !privateCategory(c)||(owner!=null&&(c.key().equals(personalKey(owner))||c.key().equals(Spring2027.personalKey(owner))));}
     static ExpansionLedger.Cycle personalCycle(UUID owner){return new ExpansionLedger.Cycle(personalKey(owner),PERSONAL_TITLE,PERSONAL,START,END,0,"CLOCK",1,List.of(new ExpansionLedger.Goal(SIGN,"visit",HUB,1)),Map.of(),SIGN_PACK,0,"CLOCK");}
     static boolean personalStyle(ExpansionLedger.Cycle c){return privateCategory(c)&&c.start()==START&&c.end()==END&&c.goals().equals(List.of(new ExpansionLedger.Goal(SIGN,"visit",HUB,1)))&&c.display().equals("CLOCK")&&c.pack().equals(SIGN_PACK);}
     static String goalLabel(String key){return switch(key){case LIAISON->"接收迎新广播（联络员）";case LANTERN->"点亮营地 · 提交灯笼";case PATROL->"巡夜守护 · 击败感染者";case DAWN->"纪念碑 · 曙光宣告";case SIGN->"补给站新年签到";default->"";};}

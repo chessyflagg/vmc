@@ -127,7 +127,7 @@
     {
       "source": "rules/calendar.yml",
       "target": "plugins/WastelandProgression/calendar.yml",
-      "sha256": "2c76cad1454b0179c3cdc5c60d0a658de7327b32f1a874de11001fdd62db21fe",
+      "sha256": "fd9523dcf898ed682bf70187fdc4cee34a7db7bf5084b70548bedd1626e8a306",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
@@ -141,7 +141,7 @@
     {
       "source": "rules/difficulty-profiles.yml",
       "target": "plugins/WastelandProgression/difficulty-profiles.yml",
-      "sha256": "541601685bbfd56a8fbdfccff12bf3263e0661ac6d97fb5de866050deaba581b",
+      "sha256": "e4877c4e3a97127b6a213f5ca29e8248c9f574a7b2535e36c3d80ec4753fd52f",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
@@ -211,7 +211,7 @@
     {
       "source": "fresh/configs/xApocalypse/config.yml",
       "target": "plugins/xApocalypse/config.yml",
-      "sha256": "f0b502d1adbc288d9abdcdf9ff96da975d23e7c03deca23cdd24161d40d911c5",
+      "sha256": "dad3ee3c6b84b3d1e0a3579f95a0119d80576f8c464fff07e7dde6a5bf08d7d0",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded; resource world C5 gate and protection policy"
     },
