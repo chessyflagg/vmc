@@ -197,7 +197,7 @@
     {
       "source": "fresh/configs/Quests/storage/quests.yml",
       "target": "plugins/Quests/storage/quests.yml",
-      "sha256": "57af0373ef510a5454a544339727bfebc3be6a082dbe98685be01ba365f9415c",
+      "sha256": "a0273326e633b404f7fa4e24cf5204fab4247ab037c988952f9a81f943da99da",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },
@@ -225,7 +225,7 @@
     {
       "source": "fresh/configs/Slimefun/Researches.yml",
       "target": "plugins/Slimefun/Researches.yml",
-      "sha256": "855ada532818fd68a91afae2f6a80ee8d833b9645a77b92f607e7432affd9d8b",
+      "sha256": "4622df621136cfabc50f8909bc84f10226aec3540f96829144cbb7b5edfddeec",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },
@@ -267,7 +267,7 @@
     {
       "source": "fresh/configs/TPHandler/config.yml",
       "target": "plugins/TPHandler/config.yml",
-      "sha256": "a8c42ce53db31762cee6eb93e4c8394552cd6092f2b68c07949f3c49c81fde16",
+      "sha256": "2c4294c8dfa0f81dbb2b955e27d03a507d10ba10a0d54d5d935d1c03b9288abf",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },
