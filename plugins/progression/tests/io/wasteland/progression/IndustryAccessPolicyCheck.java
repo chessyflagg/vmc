@@ -9,8 +9,8 @@ public class IndustryAccessPolicyCheck {
   var d=P4SupplementData.data();check(d!=null,"valid embedded spec");check(d.milestones().size()==6,"six stable receipts");
   check(d.milestones().stream().mapToInt(m->m.rewards().xp()).sum()==945,"XP conserved");
   check(d.milestone("workshop_prep_2").rewards().xp()==210,"XP moved earlier");check(d.milestone("auto_processing_4").rewards().xp()==105,"later XP remains");
-  check(d.milestone("workshop_prep_2").rewards().items().stream().filter(i->i.id().equals("ELECTRIC_MOTOR")).findFirst().orElseThrow().amount()==4,"motor four");
-  check(d.milestone("workshop_prep_2").rewards().items().stream().filter(i->i.id().equals("HEATING_COIL")).findFirst().orElseThrow().amount()==5,"coils five");
+  check(d.milestone("workshop_prep_2").rewards().items().stream().filter(i->i.id().equals("ELECTRIC_MOTOR")).findFirst().orElseThrow().amount()==5,"motor five");
+  check(d.milestone("workshop_prep_2").rewards().items().stream().filter(i->i.id().equals("HEATING_COIL")).findFirst().orElseThrow().amount()==6,"coils six");
   check(d.milestone("workshop_prep_1").questId().equals("vol22"),"optional quest receipt preserved");
   check(d.milestone("workshop_prep_2").research().equals(List.of("copper_wire","electric_motor","gilded_iron")),"core research");
   check(d.milestone("cargo_starter").research().equals(List.of("cargo_basics","cargo_nodes")),"cargo research");

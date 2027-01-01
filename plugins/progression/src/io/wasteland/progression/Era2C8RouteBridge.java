@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.Optional;
 
 /**
  * Thin public adapter around the already-verified P1 {@link BoatRouteTracker}.
@@ -150,6 +151,12 @@ public final class Era2C8RouteBridge {
         return tracker.currentCheckpointIndex(regionId, routeGoalKey, playerId);
     }
 
+    public synchronized Optional<CheckpointInput> nextCheckpoint(UUID playerId){
+        int index=currentRouteCheckpointIndex(playerId)+1;
+        if(index<0||index>=routeSpec.checkpoints().size())return Optional.empty();
+        var c=routeSpec.checkpoints().get(index);
+        return Optional.of(new CheckpointInput(c.x(),c.y(),c.z(),c.radius()));
+    }
     private static BoatRouteTracker.Sample toTrackerSample(RouteSample s) {
         return new BoatRouteTracker.Sample(
                 s.playerId(), s.playerName(), s.worldName(),

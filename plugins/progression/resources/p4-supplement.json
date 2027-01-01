@@ -205,7 +205,7 @@
         "electric_motor",
         "gilded_iron"
       ],
-      "note": "三项研究齐全即可领，不要求工程师委托或通电。配件支持第一套电网，仍需自己取得其他合成材料。",
+      "note": "三项研究齐全即可领，不要求工程师委托或通电。配件支持首套电网和加工设备；其余合成材料及机器研究仍需自行完成。",
       "rewards": {
         "xp": 210,
         "items": [
@@ -218,19 +218,19 @@
           {
             "kind": "SLIMEFUN",
             "id": "ELECTRIC_MOTOR",
-            "amount": 4,
+            "amount": 5,
             "name": "电动机"
           },
           {
             "kind": "SLIMEFUN",
             "id": "HEATING_COIL",
-            "amount": 5,
+            "amount": 6,
             "name": "加热线圈"
           },
           {
             "kind": "SLIMEFUN",
             "id": "GILDED_IRON",
-            "amount": 4,
+            "amount": 8,
             "name": "镀金铁"
           }
         ]
@@ -241,11 +241,11 @@
       "step": 2,
       "title": "首次通电",
       "icon": "REDSTONE_LAMP",
-      "requirement": "在自己／明确可信工坊，煤发电机、能源调节器和电炉/碎矿机组成真实连接的电网并完成一次合法加工",
+      "requirement": "本人/可信工坊，或本人担任第5/6章生产代表的官方公共工坊，真实同网并完成一次合法加工",
       "requirementType": "proof_power",
       "questId": "",
       "research": [],
-      "note": "需先在工坊登记当前机器；旧有真实运转证据同样只发一次。",
+      "note": "需先在工坊登记当前机器；旧有真实运转证据同样只发一次。 公共工坊须先登记生产代表，再登记个人工坊，由本人投入材料；不自动补发历史产量。",
       "rewards": {
         "xp": 210,
         "items": [

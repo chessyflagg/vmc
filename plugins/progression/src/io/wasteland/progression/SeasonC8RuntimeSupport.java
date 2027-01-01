@@ -54,6 +54,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Optional;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -648,6 +649,10 @@ final class SeasonC8RuntimeSupport implements AutoCloseable {
         }
     }
 
+    Optional<TaskPlaces.Place> nextRouteCheckpoint(Player p){
+        if(p==null||!c8PlayerAllowed(p)||engine==null||!routeGoalOpen||!world.equals(p.getWorld().getName()))return Optional.empty();
+        return engine.nextRouteCheckpoint(p.getUniqueId()).map(c->new TaskPlaces.Place("东岸航线 · 下一检查点",world,c.x(),c.y(),c.z()));
+    }
     private void sampleBoatFor(Era2C8Engine eng, Player p, long now) {
         if (p == null) return;
         UUID id = p.getUniqueId();
@@ -1275,6 +1280,12 @@ final class SeasonC8RuntimeSupport implements AutoCloseable {
                         "【可选】独立站防零核心损伤（核心侵入或缺少真实证据则不计）", NamedTextColor.GRAY));
                 default -> line = line.append(Component.text("按当前目标提示完成。", NamedTextColor.GRAY));
             }
+            if(g.operationKind()==GoalOperation.BOAT_ROUTE_RUN){
+                var point=nextRouteCheckpoint(player);
+                if(point.isPresent())line=line.append(Component.text(" · 下一检查点 "+point.get().coords(),NamedTextColor.AQUA));
+            }
+            String guidance=MidgameGuide.hint(plugin,g.goalId(),"");
+            if(!guidance.isBlank())line=line.append(Component.text(" · "+guidance,NamedTextColor.GRAY));
             player.sendMessage(line);
         }
         if (ledger.pendingDonationTx().isPresent()) {

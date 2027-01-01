@@ -713,6 +713,27 @@ public final class NativeEra1C1Service implements Listener {
                 || ledger.isGoalOpen(5,io.wasteland.progression.era2.Era2C5Models.GOAL_TEAM_GRINDER_BATCH)
                 || ledger.isGoalOpen(6,io.wasteland.progression.era2.Era2C6Models.GOAL_TEAM_COAL_GEN_ORDER));
     }
+    boolean releaseProductionTeam(Player p){
+        if(!productionMode||p==null)return false;
+        if(ledger.isChapterOpen(5)&&c5Support!=null)return c5Support.releaseProductionTeam(p);
+        if(ledger.isChapterOpen(6)&&c6Support!=null)return c6Support.releaseProductionTeam(p);
+        return false;
+    }
+    boolean publicIndustryProofAllowed(Location loc,UUID id){
+        if(!productionMode||loc==null||loc.getWorld()==null||id==null||!Bukkit.isPrimaryThread())return false;
+        UUID rep=ledger.isChapterOpen(5)&&c5Support!=null?c5Support.chapterProductionRepresentative()
+                :ledger.isChapterOpen(6)&&c6Support!=null?c6Support.chapterProductionRepresentative():null;
+        if(!id.equals(rep))return false;
+        // Fixed published slots only. Neither arbitrary unclaimed land nor unrelated machines accepted.
+        for(String key:List.of("season-production-c5-team-furnace","season-production-c5-team-grinder",
+                "season-production-c6-coal-generator","season-production-c6-energy-regulator")){
+            var spec=Era1C4WiringPolicy.parseTeamFacility(plugin.getConfig().getString(key));
+            if(spec!=null&&spec.world().equals(loc.getWorld().getName())&&spec.x()==loc.getBlockX()
+                    &&spec.y()==loc.getBlockY()&&spec.z()==loc.getBlockZ())
+                return ProductionFacilityTeam.isValidFacility(plugin,spec,id);
+        }
+        return false;
+    }
     boolean registerProductionTeam(Player p) {
         if(!productionMode||p==null)return false;
         if(ledger.isChapterOpen(5)&&c5Support!=null)return c5Support.registerProductionTeam(p);
@@ -1560,7 +1581,7 @@ public final class NativeEra1C1Service implements Listener {
         if ("defense".equals(selector) || "hold".equals(selector) || "c4_defense_hold".equals(selector)
                 || "furnace".equals(selector) || "team_order".equals(selector)
                 || "terminal".equals(selector) || "confirm".equals(selector)) {
-            p.sendMessage(Component.text("第 4 章站防/团队电炉/终验只接受真实 Root Runtime 回调、真实 Slimefun 成功事件或登记 NPC 交互，"
+            p.sendMessage(Component.text("第 4 章站防、冶炼与终验仅接受实际防守、真实冶炼或登记 NPC 交互，"
                     + "不接受命令伪事件。", NamedTextColor.RED));
             return;
         }
@@ -1731,7 +1752,14 @@ public final class NativeEra1C1Service implements Listener {
         C4Result res = engine.completeRelayVerify(
                 p.getUniqueId(), pre.scope(), w.getName(), rx, ry, rz, scanned);
         if (res.credited()) notifyC4Progress(p, res);
-        else p.sendMessage(Component.text("【第 4 章·中继设施】" + res.message(), NamedTextColor.YELLOW));
+        else {
+            p.sendMessage(Component.text("【第 4 章·中继设施】" + res.message(), NamedTextColor.YELLOW));
+            var goal=engine.c4GoalsById().get(Era1C4Engine.GOAL_VERIFY_RELAY_FACILITY);
+            if(goal!=null)for(var req:goal.facilityComponents().entrySet()){
+                int missing=req.getValue()-scanned.getOrDefault(req.getKey(),0);
+                if(missing>0)p.sendMessage(Component.text("缺少 "+missing+" × ").append(Component.translatable(vanillaTranslationKey(req.getKey()))));
+            }
+        }
     }
 
     /** Loaded-only same-scope relay block scan (all chunks verified loaded by caller before this runs). */
@@ -2081,7 +2109,7 @@ public final class NativeEra1C1Service implements Listener {
         for (GoalMetadata g : c4Engine.currentlyOpenC4Goals()) {
             int cur = ledger.goalCount(4, g.goalId());
             Component line = Component.text("  • ", NamedTextColor.GOLD)
-                    .append(Component.text(Era1C4Engine.goalDisplayName(g.goalId()), g.mandatory() ? NamedTextColor.WHITE : NamedTextColor.AQUA))
+                    .append(Component.text(MidgameGuide.title(plugin,g.goalId(),Era1C4Engine.goalDisplayName(g.goalId())), g.mandatory() ? NamedTextColor.WHITE : NamedTextColor.AQUA))
                     .append(Component.text(" (" + cur + "/" + g.target() + ") ", NamedTextColor.GREEN));
             if (g.operationKind() == OperationKind.DELIVER && g.itemMaterial() != null) {
                 String alias = Era1C4Engine.shortDonateAlias(g.goalId());
@@ -2126,13 +2154,13 @@ public final class NativeEra1C1Service implements Listener {
                                 .clickEvent(ClickEvent.runCommand("/wq verify relay"))
                                 .hoverEvent(HoverEvent.showText(Component.text("在冻结中继设施公共区或本人领地内只读核验实际方块", NamedTextColor.YELLOW))));
             } else if (g.operationKind() == OperationKind.TEAM_PRODUCTION_ORDER) {
-                String facility = c4TeamFacility != null
+                String facility = MidgameGuide.vanilla(plugin) ? MidgameGuide.hint(plugin,g.goalId(),"") : c4TeamFacility != null
                         ? "在登记电炉 ("+c4TeamFacility.x()+","+c4TeamFacility.y()+","+c4TeamFacility.z()+") 实际完成一次冶炼"
                         : "冶炼工坊暂未开放";
                 line = line.append(Component.text("团队冶炼："
                         + facility, NamedTextColor.GRAY));
             } else if (g.operationKind() == OperationKind.CONTROLLED_DEFENSE_EVENT) {
-                line = line.append(Component.text("前往信号站，完成两波据点防守。 ", NamedTextColor.GRAY)).append(Component.text("[查看防守]",NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/wq defense status")));
+                line = line.append(Component.text("前往东南应急哨站，完成两波据点防守。 ", NamedTextColor.GRAY)).append(Component.text("[查看防守]",NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand("/wq defense status")));
             } else if (g.operationKind() == OperationKind.DEFENSE_BONUS_CONDITION) {
                 line = line.append(Component.text("可选：防守期间守住核心，避免感染者接近", NamedTextColor.GRAY));
             } else if (g.operationKind() == OperationKind.NPC_INTERACT) {

@@ -471,11 +471,14 @@ final class SeasonC5RuntimeSupport implements Listener, AutoCloseable {
      * Builds explicit team registrations ONLY from operator config + live main-thread block storage + real
      * same-claim ownership. No online-player count, nearby player or async event field can influence it.
      */
+    UUID chapterProductionRepresentative(){return productionMode?productionTeam.representative():null;}
+    boolean releaseProductionTeam(Player p){
+        return productionMode&&c5PlayerAllowed(p)&&productionTeam.releaseWhenIdle(plugin,p,List.of(furnaceFacility,grinderFacility),inbound.isEmpty());
+    }
     boolean registerProductionTeam(Player p) {
         if(!productionMode||!c5PlayerAllowed(p)||( !ledger.isGoalOpen(5,Era2C5Models.GOAL_TEAM_FURNACE_BATCH)
                 && !ledger.isGoalOpen(5,Era2C5Models.GOAL_TEAM_GRINDER_BATCH)))return false;
-        if(!productionTeam.register(plugin,p,List.of(furnaceFacility,grinderFacility)))return false;
-        inbound.clear();return true;
+        return productionTeam.registerWhenIdle(plugin,p,List.of(furnaceFacility,grinderFacility),inbound.isEmpty());
     }
     private Map<String, C5MachineRegistration> buildTeamRegistrations(Era2C5Engine eng) {
         UUID teamRepresentative=productionMode?productionTeam.representative():this.teamRepresentative;
@@ -810,6 +813,8 @@ final class SeasonC5RuntimeSupport implements Listener, AutoCloseable {
                 line = line.append(Component.text(signoff
                         ? "完成全部前置后右键营地工程师签收" : "右键营地工程师接取任务", NamedTextColor.GRAY));
             }
+            String guidance=MidgameGuide.hint(plugin,g.goalId(),"");
+            if(!guidance.isBlank())line=line.append(Component.text(" · "+guidance,NamedTextColor.GRAY));
             p.sendMessage(line);
         }
         sendPendingWarningIfAny(p);

@@ -43,7 +43,7 @@ final class P3PublicStatusWriter {
                 int n=g.get("target").getAsInt(), stage=g.get("stage").getAsInt();if(!k.matches("[a-zA-Z0-9_-]{1,128}")||!ids.add(k)||n<1||n>4096||stage<1||stage>16)throw new IllegalArgumentException("goal identity");
                 String goalTitle=g.get("title").getAsString();
                 if(goalTitle.isBlank()||goalTitle.length()>180||goalTitle.codePoints().anyMatch(Character::isISOControl)||goalTitle.contains("§"))throw new IllegalArgumentException("goal label");
-                goals.add(new Goal(k,n,stage,g.get("mandatory").getAsBoolean(),goalTitle,g.get("operation").getAsString(),g.get("weight").getAsInt(),g.has("itemMaterial")?g.get("itemMaterial").getAsString():""));
+                goals.add(new Goal(k,n,stage,g.get("mandatory").getAsBoolean(),MidgameGuide.title(plugin,k,goalTitle),g.get("operation").getAsString(),g.get("weight").getAsInt(),g.has("itemMaterial")?g.get("itemMaterial").getAsString():""));
             }if(goals.isEmpty())throw new IllegalArgumentException("empty goals");list.add(new Chapter(id,title,era,List.copyOf(goals)));
         }
         if(nums.size()!=16)throw new IllegalArgumentException("incomplete plan");list.sort(Comparator.comparingInt(Chapter::id));chapters=List.copyOf(list);

@@ -569,6 +569,10 @@ public final class Era2C8Engine {
      * (water, exact vessel UUID, BlockShips, swap, jump/teleport, corridor, timeout, ordered CPs).
      * A coordinate-coupon flag explicitly clears any partial session and is rejected.
      */
+    public Optional<Era2C8RouteBridge.CheckpointInput> nextRouteCheckpoint(UUID player){
+        if(player==null||!ledger.isChapterOpen(Era2C8Models.CHAPTER_ID)||!ledger.isGoalOpen(Era2C8Models.CHAPTER_ID,Era2C8Models.GOAL_BOAT_ROUTE_RUN))return Optional.empty();
+        return routeBridge.nextCheckpoint(player);
+    }
     public C8Result onBoatRouteSample(
             UUID player,
             RouteSample sample,

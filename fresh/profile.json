@@ -190,7 +190,7 @@
     {
       "source": "fresh/configs/WastelandProgression/config.yml",
       "target": "plugins/WastelandProgression/config.yml",
-      "sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
+      "sha256": "26590c3cfbe9ab065e325362426cec739b46b482a3be18bdd0d2672821185f5c",
       "kind": "staged-config",
       "origin": "live gameplay settings, activation off, dates reset; resource world C4 gate and protection policy"
     },
@@ -379,7 +379,7 @@
     {
       "source": "guide/content/p3-commands.json",
       "target": "guide/content/p3-commands.json",
-      "sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
+      "sha256": "f0a72f9dfa941d9fd7b2ac0ebe42fc3ae5d7603707e82ef5eb2764235e1c66f8",
       "kind": "static-catalog",
       "origin": "canonical public player command catalog"
     }

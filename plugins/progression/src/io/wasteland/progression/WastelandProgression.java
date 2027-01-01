@@ -581,6 +581,12 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     boolean p4SupplementPlayerAllowed(Player p){
         return p!=null&&p4SupplementRuntimeActive()&&(!seasonActivation.isQa()||seasonActivation.actorPolicy().allowsPlayerAction(p.getUniqueId(),p.isOp()));
     }
+    java.util.Optional<TaskPlaces.Place> nextC8Checkpoint(Player p){
+        return seasonC8Support==null||inResourceWorld(p)?java.util.Optional.empty():seasonC8Support.nextRouteCheckpoint(p);
+    }
+    boolean publicIndustryProofAllowed(org.bukkit.Location loc,UUID id){
+        return nativeEra1C1!=null&&productionActive()&&nativeEra1C1.publicIndustryProofAllowed(loc,id);
+    }
     P4IndustryMilestones industryMilestones(){
         return p4SupplementRuntimeActive()&&p4Industry!=null&&p4Industry.enabled()?p4Industry:null;
     }
@@ -1081,7 +1087,16 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
                 else {nativeSeasonRewards.handlePlayerClaimCommand(s,a);if(s instanceof Player p&&nativeTypedRewards!=null)nativeTypedRewards.reconcileOptionalBountyCoupons(p);}
                 return true;
             }
-            case "team"->{if(s instanceof Player p && nativeEra1C1!=null && productionActive() && nativeEra1C1.registerProductionTeam(p))s.sendMessage("已登记为本次生产订单代表。请在登记设施完成实际生产。");else s.sendMessage("未登记：请在当前生产订单开放时靠近真实登记设备，确认领地或公共设施权限。");return true;}
+            case "team"->{
+                if(a.length>1&&a[1].equalsIgnoreCase("release")){
+                    if(s instanceof Player p&&nativeEra1C1!=null&&productionActive()&&nativeEra1C1.releaseProductionTeam(p))
+                        s.sendMessage("已释放生产代表。请等待5秒，下一位可在同一工坊登记。");
+                    else s.sendMessage("未释放：仅第5/6章当前代表可操作；靠近真实设备、取走原料及产物，等待机器和订单完全空闲后重试。");
+                }else if(s instanceof Player p&&nativeEra1C1!=null&&productionActive()&&nativeEra1C1.registerProductionTeam(p))
+                    s.sendMessage("已登记为生产订单代表。请亲自完成实际生产；第5/6章可在设备空闲时释放代表。");
+                else s.sendMessage("未登记：请靠近当前章节合法设备；第5/6章交接前须清空材料、产物并等待停机，上一位在线时请其先释放代表；若刚释放，请等待5秒。");
+                return true;
+            }
             case "landstatus"->{if(nativeTypedRewards!=null && nativeTypedRewards.isLandRuntimeAvailable())nativeTypedRewards.landStatus(s,a);else s.sendMessage("领地奖励暂不可用。");return true;}
             case "era-rank"->{if(nativeTypedRewards!=null)nativeTypedRewards.handleEraRankCommand(s,a);return true;}
             case "history","titles","contributions"->{if(s instanceof Player p&&nativeTypedRewards!=null)nativeTypedRewards.handleHonors(p,op,a);return true;}
@@ -1163,6 +1178,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         String sub=a[0].toLowerCase(Locale.ROOT);
         if(sub.equals("resource")&&a.length==2&&resourceWorld!=null)return List.of("enter","return","return-contact","status","navigate").stream().filter(x->x.startsWith(p)).toList();
         boolean playerTaskEligible=s instanceof Player pl&&productionMenuPlayerEligible(pl.getUniqueId());
+        if(sub.equals("team")&&a.length==2&&playerTaskEligible)return List.of("release").stream().filter(x->x.startsWith(p)).toList();
         if(sub.equals("industry")&&industryMilestones()!=null&&(console(s)||playerTaskEligible))return industryMilestones().tabComplete(s,a);
         if(sub.equals("mount")&&nativeTypedRewards!=null&&(playerTaskEligible||console(s)))return nativeTypedRewards.mountComplete(s,a);
         if(sub.equals("activities")&&expansion!=null)try{return expansion.complete(s,a);}catch(RuntimeException ex){return List.of();}

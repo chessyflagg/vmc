@@ -257,6 +257,7 @@ p4-supplement:
 
 # Approved immutable revision for unopened chapters only (operator explicitly enables rollout).
 p4-world-reward-v4-enabled: false
+p4-world-reward-midgame-enabled: false
 p4-world-reward-v4-base-for-future: false
 qa-p4-world-reward-v4-enabled: false
 qa-p4-world-reward-v4-base-for-future: false

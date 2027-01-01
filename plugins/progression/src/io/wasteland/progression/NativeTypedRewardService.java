@@ -1186,7 +1186,9 @@ public final class NativeTypedRewardService implements AutoCloseable {
             boolean rev=plugin.getConfig().getBoolean(productionPlayers?"p4-world-reward-v4-enabled":"qa-p4-world-reward-v4-enabled",false);
             boolean baseFuture=plugin.getConfig().getBoolean(productionPlayers?"p4-world-reward-v4-base-for-future":"qa-p4-world-reward-v4-base-for-future",false);
             if(rev&&baseFuture)throw new IllegalStateException("conflicting P4 revision release direction");
-            if(rev){int next=sl.activateP4WorldRevision(P4WorldRewardPolicy.loadRevision());plugin.getLogger().info("[P4-World] approved revision available from unopened chapter "+next);}
+            boolean midgame=plugin.getConfig().getBoolean(productionPlayers?"p4-world-reward-midgame-enabled":"qa-p4-world-reward-midgame-enabled",false);
+            if(midgame&&(!rev||baseFuture))throw new IllegalStateException("conflicting P4 midgame revision direction");
+            if(rev){int next=sl.activateP4WorldRevision(midgame?P4WorldRewardPolicy.loadMidgameRevision():P4WorldRewardPolicy.loadRevision());plugin.getLogger().info("[P4-World] approved revision available from unopened chapter "+next);}
             else if(baseFuture){boolean changed=sl.p4BaseForFuture();if(changed)plugin.getLogger().info("[P4-World] base policy selected for future only; bound chapters unchanged");}
         }catch(Exception|LinkageError ex){
             throw new IllegalStateException("P4 world reward policy could not be bound safely",ex);

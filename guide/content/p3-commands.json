@@ -756,8 +756,8 @@
     "group": "任务",
     "command": "/wq team",
     "title": "生产代表登记",
-    "description": "靠近本章合法登记设备领取实际生产订单代表资格。",
-    "keywords": "设备 科技 生产",
+    "description": "靠近本章合法设备登记生产代表；第5/6章设备和订单空闲后可用 /wq team release 释放，5秒后接班。",
+    "keywords": "设备 科技 生产 交接 释放 代表",
     "common": false
   },
   {

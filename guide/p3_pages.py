@@ -294,6 +294,7 @@ def skin_gallery(plan,demo=False):
         s+=f'<li><strong>{E(row["name"])}</strong> · {E(row["description"])} <a href="/guide/assets/skins/{E(filename)}">下载PNG</a><br><code>/skin url {E(url)}</code></li>'
     return s+'</ul><p class="small">皮肤文件为64×64经典模型；可在已有皮肤功能中使用文件URL。</p></section>'
 def goal_detail(g):
+    if g.get("midgame_hint"):return g["midgame_hint"]
     details=[]
     for k in ('itemMaterial','blockMaterial','slimefunMachineId'):
         if g.get(k):details.append(name(g[k]))

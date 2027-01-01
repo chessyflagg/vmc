@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "approved regional restoration and regional weekly candidate",
-      "repo_sha256": "dc75bbac3348d54144625aa3b49f4c6241d9e372a4581b94e02f48a4b6864c77",
-      "source_sha256": "6f0e23c3f35ebecd5bacb15c9dde4a395cad456d830d6e8ec49bc1fd133490dd",
-      "transform": "reviewed released artifact digest; binary not included"
+      "origin": "approved midgame P0",
+      "repo_sha256": "0bff0ce93dba0d42dcfec1d22a27033531f59fc83b8fc46a6fab6b8a9ca5f8fd",
+      "source_sha256": "aa10c1de184b4b8661e7c435cd386ba3307a84673e04a160e516dfd046fb52e0",
+      "transform": "reviewed artifact digest; binary excluded"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -482,10 +482,10 @@
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "fresh/configs/WastelandProgression/config.yml": {
-      "origin": "explicit activation and instance-specific north and relay site gates",
-      "repo_sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
+      "origin": "approved midgame P0",
+      "repo_sha256": "26590c3cfbe9ab065e325362426cec739b46b482a3be18bdd0d2672821185f5c",
       "source_sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "transform": "reusable source or rules, no live state"
     },
     "fresh/configs/XaeroTracker/config.yml": {
       "origin": "approved tracker guide/configuration and dependency pin",
@@ -530,16 +530,16 @@
       "transform": "fresh instance only; no runtime player state; resource world and storage maintenance integration"
     },
     "fresh/profile.json": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "ffd6842f03ece9ce995ed67524694177c9f6b9691ea65bd98a124c76d55d1f60",
+      "origin": "approved midgame P0",
+      "repo_sha256": "550b9d638d0e4aa9ff5276e8edda1e0175c7eedcc5749c19843457831152ad89",
       "source_sha256": "ffd6842f03ece9ce995ed67524694177c9f6b9691ea65bd98a124c76d55d1f60",
-      "transform": "portable source only; no live records or private dictionaries"
+      "transform": "reusable source or rules, no live state"
     },
     "fresh/profile_check.py": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "94aaf6a383e0f144f87692f2049437e7f8a51ea14bf5b57252a26aca27ec7529",
+      "origin": "approved midgame P0",
+      "repo_sha256": "cdbcf0d5998214cb83115509e9a07d33dd2350ff16e3e499d3c39159a6157dd4",
       "source_sha256": "94aaf6a383e0f144f87692f2049437e7f8a51ea14bf5b57252a26aca27ec7529",
-      "transform": "fresh instance only; no runtime player state"
+      "transform": "reusable source or rules, no live state"
     },
     "fresh/scene.py": {
       "origin": "reviewed fresh-server static template/source",
@@ -596,10 +596,10 @@
       "transform": "shared guide action affordance and start-page flow"
     },
     "guide/build.py": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "74147974df4ac0ed7f92ba794bdb01599524864b40079725321cf17b8bca4f65",
-      "source_sha256": "74147974df4ac0ed7f92ba794bdb01599524864b40079725321cf17b8bca4f65",
-      "transform": "portable source only; no live records or private dictionaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "4fd3e781575e6c4a0053bbec08b6a2a7ea61bf57162e6a252ab4af4caa1e4d9c",
+      "source_sha256": "1fc07c65126a91af3a2b41410fab44829f17e703043128802b6e8886da7215d6",
+      "transform": "preserve portable demo and actual instance modes"
     },
     "guide/content/admin.html": {
       "origin": "guide/content/admin.html",
@@ -608,10 +608,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "approved regional restoration and regional weekly candidate",
-      "repo_sha256": "16d1daf79872b133f8dec890d2873579f54b7b57e7117ad146d173cd807dea7e",
-      "source_sha256": "16d1daf79872b133f8dec890d2873579f54b7b57e7117ad146d173cd807dea7e",
-      "transform": "portable source; no live records or third-party binaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "0f3980df9005a1e580b620e2ad4a2b1e8ac25aaeed1514a0256a5e38460f9d98",
+      "source_sha256": "0f3980df9005a1e580b620e2ad4a2b1e8ac25aaeed1514a0256a5e38460f9d98",
+      "transform": "reusable source or rules, no live state"
     },
     "guide/content/collectibles.json": {
       "origin": "approved player guide and original nine-model asset source",
@@ -662,10 +662,10 @@
       "transform": "none"
     },
     "guide/content/p3-commands.json": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
-      "source_sha256": "09e2010a77b2d5ef40ad105757eab1e1475f2952df8246ca00b345311e252707",
-      "transform": "portable source only; no live records or private dictionaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "f0a72f9dfa941d9fd7b2ac0ebe42fc3ae5d7603707e82ef5eb2764235e1c66f8",
+      "source_sha256": "f0a72f9dfa941d9fd7b2ac0ebe42fc3ae5d7603707e82ef5eb2764235e1c66f8",
+      "transform": "reusable source or rules, no live state"
     },
     "guide/content/p3-plan.json": {
       "origin": "guide/content/p3-plan.json",
@@ -674,10 +674,16 @@
       "transform": "none"
     },
     "guide/content/p4-supplement.json": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
-      "source_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "approved midgame P0",
+      "repo_sha256": "4fa63dee98969bb28ebe93208f7b5cbe71efe8fff6d3e1aec5391751111d75d3",
+      "source_sha256": "4fa63dee98969bb28ebe93208f7b5cbe71efe8fff6d3e1aec5391751111d75d3",
+      "transform": "reusable source or rules, no live state"
+    },
+    "guide/content/p4-world-reward-policy-v4-midgame.json": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
+      "source_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
+      "transform": "reusable source or rules, no live state"
     },
     "guide/content/p4-world-reward-policy-v4.json": {
       "origin": "guide/content/p4-world-reward-policy-v4.json",
@@ -728,10 +734,10 @@
       "transform": "portable source; no private records or jars"
     },
     "guide/game_data.py": {
-      "origin": "approved regional restoration and regional weekly candidate",
-      "repo_sha256": "192b9db932a8da2e01efd0a419100e521a51c58c5a11fc6b7bc4c4ef4b1bc2a3",
-      "source_sha256": "192b9db932a8da2e01efd0a419100e521a51c58c5a11fc6b7bc4c4ef4b1bc2a3",
-      "transform": "scope-only patch on portable guide; no live player data"
+      "origin": "approved midgame P0",
+      "repo_sha256": "98b3ab7192237fc3c3dc2d6bf02f42ba1a77edc0f4e706bc88ceb37198ff41d9",
+      "source_sha256": "68111cda4d3c019d75f4ed1a9e582321aa0f9235b2da2c29dc6dd54541e3cd46",
+      "transform": "scope-only patch; portable instance"
     },
     "guide/game_pages.py": {
       "origin": "approved regional restoration and regional weekly candidate",
@@ -752,16 +758,16 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "approved regional restoration and regional weekly candidate",
-      "repo_sha256": "b02b3b39a4dc9e1691e82ff82c22f3bc4195a7e80928e598e3f44436511e69df",
-      "source_sha256": "0f08b97516f48953923078c59d42a794db157fdd24c6314388b5a1b6c2d37647",
-      "transform": "scope-only patch on portable guide; no live player data"
+      "origin": "approved midgame P0",
+      "repo_sha256": "25a5247a072d67f0b21cc34cf22b454069fd6704df6ca96ac189b7f62cec6471",
+      "source_sha256": "2ee2ea08dca06553f58dd353a3896c31da7733fc65b66ec86b3517dc9b0411d3",
+      "transform": "reusable source or rules, no live state"
     },
     "guide/p4_policy_projection.py": {
-      "origin": "guide/p4_policy_projection.py",
-      "repo_sha256": "e129266f0ceaef822123e9381b79daefc4e5533f752f4753b9d5d7d93855cd02",
-      "source_sha256": "e129266f0ceaef822123e9381b79daefc4e5533f752f4753b9d5d7d93855cd02",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "f0a05b8f2d412514ceaf92d7c537e950b350b37bdc867f651f66a94a1c1ea168",
+      "source_sha256": "f0a05b8f2d412514ceaf92d7c537e950b350b37bdc867f651f66a94a1c1ea168",
+      "transform": "reusable source or rules, no live state"
     },
     "guide/refresh_status.py": {
       "origin": "guide/refresh_status.py",
@@ -1316,10 +1322,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/config.yml": {
-      "origin": "explicit activation and instance-specific north and relay site gates",
-      "repo_sha256": "3cff8738f551d979eaecb28e8e9acebece206503dc07291ddbc8d6c1aa8255e3",
+      "origin": "approved midgame P0",
+      "repo_sha256": "c58c399178d0dd0c137c8622bec777fd68549c076e6a977bbe4528eb1df43768",
       "source_sha256": "3cff8738f551d979eaecb28e8e9acebece206503dc07291ddbc8d6c1aa8255e3",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/resources/daily-coupon-policy.properties": {
       "origin": "maintained-source-next.zip:progression/resources/daily-coupon-policy.properties",
@@ -1369,6 +1375,12 @@
       "source_sha256": "b3aa43ed699754b9424cbd9ce7fe808311362203372049ddd431401778c17a33",
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
+    "plugins/progression/resources/midgame-guide.properties": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "002f38d6f184e3c313d72c172d850f050ae1991ab4d8dedbd75b369d34fca580",
+      "source_sha256": "002f38d6f184e3c313d72c172d850f050ae1991ab4d8dedbd75b369d34fca580",
+      "transform": "reusable source or rules, no live state"
+    },
     "plugins/progression/resources/mount-rewards-v1.json": {
       "origin": "maintained-source-next.zip:progression/resources/mount-rewards-v1.json",
       "repo_sha256": "98d506fd598f237c92d0d9b4b803f5c00555981a08f4270e461b82e00b0834a8",
@@ -1406,10 +1418,16 @@
       "transform": "none"
     },
     "plugins/progression/resources/p4-supplement.json": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
-      "source_sha256": "48499b61c791570b97581f70e2c8fd64e1ce6b67e61245ada67cbf38813851c4",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "approved midgame P0",
+      "repo_sha256": "4fa63dee98969bb28ebe93208f7b5cbe71efe8fff6d3e1aec5391751111d75d3",
+      "source_sha256": "4fa63dee98969bb28ebe93208f7b5cbe71efe8fff6d3e1aec5391751111d75d3",
+      "transform": "reusable source or rules, no live state"
+    },
+    "plugins/progression/resources/p4-world-reward-policy-v4-midgame.json": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
+      "source_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/resources/p4-world-reward-policy-v4.json": {
       "origin": "maintained-source-next.zip:progression/resources/p4-world-reward-policy-v4.json",
@@ -1550,10 +1568,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterHandbook.java": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "e39bcf55bfedcf2a0e843a1bdcd6baea8b4c91262204048c0c6076e2c3189ba0",
-      "source_sha256": "e39bcf55bfedcf2a0e843a1bdcd6baea8b4c91262204048c0c6076e2c3189ba0",
-      "transform": "portable source only; no live records or private dictionaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "d8e7cec2a33709e008c9633028d5bb35acf63fd47ab35c92dc77c11ce7e8d0d9",
+      "source_sha256": "d8e7cec2a33709e008c9633028d5bb35acf63fd47ab35c92dc77c11ce7e8d0d9",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/ChapterPressure.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ChapterPressure.java",
@@ -1628,10 +1646,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/Era2C8RouteBridge.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/Era2C8RouteBridge.java",
-      "repo_sha256": "5dc9723a72dca3ddb238199e13a46c34811e79315a08346d4d21b4e881a4aa2e",
-      "source_sha256": "5dc9723a72dca3ddb238199e13a46c34811e79315a08346d4d21b4e881a4aa2e",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "0f64539c2feab183688cb9e4f63d8957a7f5bcd55b51e099b2883aa72882c8e9",
+      "source_sha256": "0f64539c2feab183688cb9e4f63d8957a7f5bcd55b51e099b2883aa72882c8e9",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/EventRewardPool.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/EventRewardPool.java",
@@ -1801,6 +1819,12 @@
       "source_sha256": "b3afcc8026f7f74420abd28c9fb713518c895a944c99bc177356effec98810c2",
       "transform": "neutral instance guide URL"
     },
+    "plugins/progression/src/io/wasteland/progression/MidgameGuide.java": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "04e96a4b0d4867e48bf17b66569acb7b61a6d2a951bcaafb4e02de894832ee4c",
+      "source_sha256": "04e96a4b0d4867e48bf17b66569acb7b61a6d2a951bcaafb4e02de894832ee4c",
+      "transform": "reusable source or rules, no live state"
+    },
     "plugins/progression/src/io/wasteland/progression/MultiverseResourceAdapter.java": {
       "origin": "reviewed portable source / maintenance candidate",
       "repo_sha256": "2ad6301fd86be29151cbb0cedc4da652b67f9d5490f64d2099a378bbc06dd051",
@@ -1814,10 +1838,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/NativeEra1C1Service.java": {
-      "origin": "reviewed NPC handoff and dashboard source",
-      "repo_sha256": "e7724463ce1ea1f305112636170f5cffb2a883e276c6bc3f31b9b2948578018f",
-      "source_sha256": "e961db10f83c5b7b8b0bc5eaca080ec08fed2e269d5b39a5fa0919dce8de3dbb",
-      "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries; preserved existing CRLF line endings"
+      "origin": "approved midgame P0",
+      "repo_sha256": "0f8fbea9e93aaa3af1fd0c6114bc6f77ae8d3e21b34329542585bee3a5b6d436",
+      "source_sha256": "0f8fbea9e93aaa3af1fd0c6114bc6f77ae8d3e21b34329542585bee3a5b6d436",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/NativeLandRewardService.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/NativeLandRewardService.java",
@@ -1874,10 +1898,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/NativeTypedRewardService.java": {
-      "origin": "approved P0–P1 candidate source",
-      "repo_sha256": "c9785d1316d3fd055e015ba67f61a49bdf0d5e3e3ff21673870e39a500ec5bbd",
-      "source_sha256": "c9785d1316d3fd055e015ba67f61a49bdf0d5e3e3ff21673870e39a500ec5bbd",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "ddebe95999204793cdb1bcf646307cfcb2b7d35c499fe3d54f88785cfa8e0955",
+      "source_sha256": "ddebe95999204793cdb1bcf646307cfcb2b7d35c499fe3d54f88785cfa8e0955",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/NewYear2027.java": {
       "origin": "approved P0–P1 candidate source",
@@ -1946,10 +1970,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/P3PublicStatusWriter.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "41ddd23832c50185a0a8b588d353225ca7778814df4aad6fe57194cbf42aec98",
-      "source_sha256": "41ddd23832c50185a0a8b588d353225ca7778814df4aad6fe57194cbf42aec98",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "approved midgame P0",
+      "repo_sha256": "a10f89611e95d1da6917ebfb223c1ef9ffd9660367281711db05e035529ca7ef",
+      "source_sha256": "a10f89611e95d1da6917ebfb223c1ef9ffd9660367281711db05e035529ca7ef",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/P4CombatEnhancements.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4CombatEnhancements.java",
@@ -1970,10 +1994,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/P4IndustryMilestones.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "25eda1b929f204740c69549d9fef034df4377f49836c32358c28640924915cc6",
-      "source_sha256": "25eda1b929f204740c69549d9fef034df4377f49836c32358c28640924915cc6",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "approved midgame P0",
+      "repo_sha256": "fdf8e3119063ceeb703bd497c8aa20b254bdea980cbcc1924b5e77a0c08060b1",
+      "source_sha256": "fdf8e3119063ceeb703bd497c8aa20b254bdea980cbcc1924b5e77a0c08060b1",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/P4LandClaimProtectionBridge.java",
@@ -2000,10 +2024,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ProductionFacilityTeam.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ProductionFacilityTeam.java",
-      "repo_sha256": "5bac724769792675cd9131933af3a880599b7168a469f429b682e036007e3ea8",
-      "source_sha256": "5bac724769792675cd9131933af3a880599b7168a469f429b682e036007e3ea8",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "224d7db7e39a3ca259d9d4bda1f824556d1bb2fcd4c5acc8a616f0bf9d82c15a",
+      "source_sha256": "224d7db7e39a3ca259d9d4bda1f824556d1bb2fcd4c5acc8a616f0bf9d82c15a",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/ProductionSeasonSharedRuntime.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/ProductionSeasonSharedRuntime.java",
@@ -2132,10 +2156,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC5RuntimeSupport.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC5RuntimeSupport.java",
-      "repo_sha256": "828358be2f649736091f7a5279ad36152b2df829d4bd5b4d082ff3e60598f1b1",
-      "source_sha256": "828358be2f649736091f7a5279ad36152b2df829d4bd5b4d082ff3e60598f1b1",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "622cfeb403b6d2031f05999e9caca36b5d6d47dfbd852f7806ef3313ddab4258",
+      "source_sha256": "622cfeb403b6d2031f05999e9caca36b5d6d47dfbd852f7806ef3313ddab4258",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC6MachineBridge.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC6MachineBridge.java",
@@ -2144,10 +2168,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC6RuntimeSupport.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC6RuntimeSupport.java",
-      "repo_sha256": "3f8b90c4f08b25d28bf7be546a804eddc50862997c1d978f6478119ffe0e7f7b",
-      "source_sha256": "3f8b90c4f08b25d28bf7be546a804eddc50862997c1d978f6478119ffe0e7f7b",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "7e6ec01ab2e1399aeaabc8b0fcf11143caa145765b601bd08d94481e97addd44",
+      "source_sha256": "7e6ec01ab2e1399aeaabc8b0fcf11143caa145765b601bd08d94481e97addd44",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC7MedicalBridge.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC7MedicalBridge.java",
@@ -2174,10 +2198,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC8RuntimeSupport.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC8RuntimeSupport.java",
-      "repo_sha256": "3d616e17c1cd1cf7e8369e1d27fff57dfeb44b7b5dfe71a54946740872cb13d9",
-      "source_sha256": "3d616e17c1cd1cf7e8369e1d27fff57dfeb44b7b5dfe71a54946740872cb13d9",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "b89973630c38739b93007279b523e33d5c661cd0fabaed24e50192643b6fbafb",
+      "source_sha256": "b89973630c38739b93007279b523e33d5c661cd0fabaed24e50192643b6fbafb",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/SeasonC8SharedRuntime.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/SeasonC8SharedRuntime.java",
@@ -2270,10 +2294,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/WastelandProgression.java": {
-      "origin": "approved resource-world experience; compatible shared ledgers",
-      "repo_sha256": "8e8abd3963a9d93ebf3f890dca2b8ed229e44f5e479d1857a26f1b282b599af2",
-      "source_sha256": "8e8abd3963a9d93ebf3f890dca2b8ed229e44f5e479d1857a26f1b282b599af2",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved midgame P0",
+      "repo_sha256": "9a959ea71976794473a03900f01c2beaed0917414289f56145ca0aa613fd3cb8",
+      "source_sha256": "9a959ea71976794473a03900f01c2beaed0917414289f56145ca0aa613fd3cb8",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/WirelessRescuePolicy.java": {
       "origin": "approved merged scene source",
@@ -2540,10 +2564,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/era2/Era2C8Engine.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Engine.java",
-      "repo_sha256": "0a49bcf69749d2273bec22267d0d8922b8700645da90f8929695278f7eb310af",
-      "source_sha256": "0a49bcf69749d2273bec22267d0d8922b8700645da90f8929695278f7eb310af",
-      "transform": "none"
+      "origin": "approved midgame P0",
+      "repo_sha256": "4a6b90f287e7495e050f4d5a59c3fb4bf2d2a659f5f05879436ac8701e672cc8",
+      "source_sha256": "4a6b90f287e7495e050f4d5a59c3fb4bf2d2a659f5f05879436ac8701e672cc8",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/era2/Era2C8Evidence.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/era2/Era2C8Evidence.java",
@@ -2828,10 +2852,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java": {
-      "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java",
-      "repo_sha256": "118fe5b54c27474885d973cffd48bed8e131459e3077d10dc07bd080e4a76691",
-      "source_sha256": "30d3a75f97694b4c8c2122824f65e43c58606bf14b47a054f327cbb64a058ef9",
-      "transform": "fresh profile compatible initialization / documentation"
+      "origin": "approved midgame P0",
+      "repo_sha256": "3af21474849841e747082e54369fc0140c338544633cec08e79d727e292209f2",
+      "source_sha256": "3af21474849841e747082e54369fc0140c338544633cec08e79d727e292209f2",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardState.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardState.java",
@@ -3608,10 +3632,16 @@
       "transform": "none"
     },
     "plugins/progression/tests/io/wasteland/progression/IndustryAccessPolicyCheck.java": {
-      "origin": "reviewed industrial access source / contributor tools",
-      "repo_sha256": "df3a622bce1dc69d18a823b1060f75adf0e720e81186e73b55eec99da91e2f24",
+      "origin": "approved midgame P0",
+      "repo_sha256": "82fe50438f0b2826bb30667c7a4e48e0027d81a7363795b003774d69ca69789d",
       "source_sha256": "df3a622bce1dc69d18a823b1060f75adf0e720e81186e73b55eec99da91e2f24",
-      "transform": "no server runtime/player state or third-party binary"
+      "transform": "reusable source or rules, no live state"
+    },
+    "plugins/progression/tests/io/wasteland/progression/MidgameRouteTest.java": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "cce8190e9d61580144743b77584ed71b36e254d85d06ea7f2f11c28192c990a3",
+      "source_sha256": "cce8190e9d61580144743b77584ed71b36e254d85d06ea7f2f11c28192c990a3",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/tests/io/wasteland/progression/ResourceUxCheck.java": {
       "origin": "reviewed resource world UX source / contributor tools",
@@ -3810,6 +3840,12 @@
       "repo_sha256": "3cef69e617ade215b880a4afa57614b59594e0d9e913544d1d453ad7ed1ab13e",
       "source_sha256": "3cef69e617ade215b880a4afa57614b59594e0d9e913544d1d453ad7ed1ab13e",
       "transform": "none"
+    },
+    "plugins/progression/tests/io/wasteland/progression/season/MidgameRewardRevisionTest.java": {
+      "origin": "approved midgame P0",
+      "repo_sha256": "80619e0a95b173e7536829715f3da4a01c19e1fbc0da77622f5b9815c85ebe13",
+      "source_sha256": "80619e0a95b173e7536829715f3da4a01c19e1fbc0da77622f5b9815c85ebe13",
+      "transform": "reusable source or rules, no live state"
     },
     "plugins/progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java": {
       "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java",

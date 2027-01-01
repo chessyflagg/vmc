@@ -230,7 +230,7 @@ def demo_game():
     resources=ROOT.parent/'plugins/progression/resources'
     if (ROOT.parent/'rules/campaign.tsv').read_bytes()!=(resources/'campaign.tsv').read_bytes():
         raise ValueError('demo campaign source/resource mismatch')
-    for n in ('p4-world-reward-policy.json','p4-world-reward-policy-v4.json','p4-supplement.json','industrial-start.json'):
+    for n in ('p4-world-reward-policy.json','p4-world-reward-policy-v4.json','p4-world-reward-policy-v4-midgame.json','p4-supplement.json','industrial-start.json'):
         if (C/n).read_bytes()!=(resources/n).read_bytes():
             raise ValueError('demo guide/game rule mismatch: '+n)
     # Only the archived rule revision boundary is retained, not its actual freeze/status.
@@ -266,14 +266,20 @@ def generate(instance_root=None,demo=False):
     if (C/"p3-plan.json").is_file():
         import p3_pages
         game["p3_plan"]=p3_pages.load(C/"p3-plan.json")
+        for chapter in game["p3_plan"]["chapters"]:
+            for goal in chapter["goals"]:
+                info=game.get('midgame_guide',{})
+                if goal['id']+'.title' in info:goal['title']=info[goal['id']+'.title']
+                if goal['id']+'.hint' in info:goal['midgame_hint']=info[goal['id']+'.hint']
         # Same projection and digest checks for both real and deliberately synthetic previews.
         p4path=C/"p4-world-reward-policy.json"
         v4path=C/"p4-world-reward-policy-v4.json"
+        midgame_path=C/"p4-world-reward-policy-v4-midgame.json"
         statuspath=instance/"plugins/WastelandProgression/p3-public-world.json"
         current=None
         if demo and p4path.is_file() and first is not None:
             base_sha=hashlib.sha256(p4path.read_bytes()).hexdigest()
-            revision_sha=hashlib.sha256(v4path.read_bytes()).hexdigest() if v4path.is_file() else base_sha
+            revision_sha=hashlib.sha256(midgame_path.read_bytes()).hexdigest() if midgame_path.is_file() else (hashlib.sha256(v4path.read_bytes()).hexdigest() if v4path.is_file() else base_sha)
             plan=game["p3_plan"]
             # All chapters are hypothetical locked previews; no actual progress or rank is loaded.
             current={"p4PolicySha":base_sha,"catalogSha256":plan["catalogSha256"],
@@ -284,7 +290,7 @@ def generate(instance_root=None,demo=False):
             current=json.loads(statuspath.read_text(encoding="utf-8"))
         if current is not None:
             from p4_policy_projection import project
-            if project(game["p3_plan"],current,p4path.read_bytes(),v4path.read_bytes() if v4path.is_file() else None):
+            if project(game["p3_plan"],current,p4path.read_bytes(),v4path.read_bytes() if v4path.is_file() else None,midgame_path.read_bytes() if midgame_path.is_file() else None):
                 p3_pages.NAMES.update(game["p3_plan"].get("p4_gear_names",{}))
             elif demo:raise ValueError('demo public reward plan does not bind to its policy')
 

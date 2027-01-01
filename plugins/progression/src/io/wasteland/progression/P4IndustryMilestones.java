@@ -524,7 +524,7 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
             }
         }
         if (found.isEmpty())
-            return "附近 8 格内没有可登记的已授权科技机器（需在本人或可信领地的已加载区块内）。";
+            return "附近8格内没有可登记的已授权科技机器。请在本人/可信领地，或先登记为第5/6章公共工坊生产代表。";
         if (found.size() > MAX_WORKSHOP_BLOCKS)
             return "附近机器超过 " + MAX_WORKSHOP_BLOCKS + " 台，请靠近目标机器后再登记。";
         List<BlockRef> blocks = List.copyOf(found);
@@ -584,7 +584,8 @@ final class P4IndustryMilestones implements Listener, AutoCloseable {
             int x = loc.getBlockX(), z = loc.getBlockZ();
             if (!loc.getWorld().isChunkLoaded(x >> 4, z >> 4)) return false;
             ClaimProfile claim = api.getClaimAt(world, x >> 4, z >> 4);
-            if (claim == null || claim.isAdminClaim()) return false;
+            if (claim == null) return plugin instanceof WastelandProgression wp&&wp.publicIndustryProofAllowed(loc,player);
+            if (claim.isAdminClaim()) return false;
             return api.isOwner(claim, player) || api.isMember(claim, player) || api.isTrusted(claim, player);
         } catch (RuntimeException | LinkageError ex) {
             return false;

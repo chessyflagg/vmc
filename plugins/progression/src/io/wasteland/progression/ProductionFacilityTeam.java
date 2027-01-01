@@ -15,6 +15,62 @@ import java.util.*;
 final class ProductionFacilityTeam {
     record Registration(UUID representative,long registeredAt) {}
     private volatile Registration registration;
+    private long handoffAfter;
+    // Do not change C4's existing legacy registration path. C5/C6 call the bounded idle handoff.
+    boolean registerWhenIdle(JavaPlugin plugin,Player player,List<TeamFacilitySpec> facilities,boolean queueEmpty){
+        if(!Bukkit.isPrimaryThread()||player==null)return false;
+        UUID id=player.getUniqueId();var current=registration;
+        if(current!=null&&current.representative().equals(id))return onSite(plugin,player,facilities);
+        if(!queueEmpty||!onSite(plugin,player,facilities)||!idle(plugin,facilities,id))return false;
+        long now=System.currentTimeMillis();
+        if(current!=null){
+            var prev=Bukkit.getPlayer(current.representative());
+            if(prev!=null&&prev.isOnline())return false;
+            // Offline representative releases lazily. A second attempt after the drain interval is required.
+            registration=null;handoffAfter=now+5000L;return false;
+        }
+        if(now<handoffAfter)return false;
+        return register(plugin,player,facilities);
+    }
+    boolean releaseWhenIdle(JavaPlugin plugin,Player player,List<TeamFacilitySpec> facilities,boolean queueEmpty){
+        if(!Bukkit.isPrimaryThread()||player==null||!player.getUniqueId().equals(representative())
+                ||!queueEmpty||!onSite(plugin,player,facilities)||!idle(plugin,facilities,player.getUniqueId()))return false;
+        registration=null;handoffAfter=System.currentTimeMillis()+5000L;return true;
+    }
+    private static boolean onSite(JavaPlugin plugin,Player p,List<TeamFacilitySpec> facilities){
+        if(facilities.isEmpty())return false;
+        boolean near=false;var l=p.getLocation();
+        for(var f:facilities){
+            if(!isValidFacility(plugin,f,p.getUniqueId()))return false;
+            if(l.getWorld()!=null&&f.world().equals(l.getWorld().getName())&&l.distanceSquared(new Location(l.getWorld(),f.x()+.5,f.y()+.5,f.z()+.5))<=64)near=true;
+        }
+        return near;
+    }
+    private static boolean idle(JavaPlugin plugin,List<TeamFacilitySpec> facilities,UUID id){
+        try{
+            for(var f:facilities){
+                if(!isValidFacility(plugin,f,id))return false;
+                var world=Bukkit.getWorld(f.world());var loc=new Location(world,f.x(),f.y(),f.z());
+                var item=io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem.getById(f.machineId());
+                // The regulator is not a processing machine; only its exact registered identity is needed.
+                if("ENERGY_REGULATOR".equals(f.machineId()))continue;
+                int[] inputs,outputs;
+                if(item instanceof me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.AContainer m){
+                    if(m.getMachineProcessor().getOperation(loc)!=null)return false;
+                    inputs=m.getInputSlots();outputs=m.getOutputSlots();
+                }else if(item instanceof me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.AGenerator m){
+                    if(m.getMachineProcessor().getOperation(loc)!=null)return false;
+                    inputs=m.getInputSlots();outputs=m.getOutputSlots();
+                }else return false;
+                var menu=com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils.getMenu(loc);
+                if(menu==null)return false;
+                for(int[] slots:List.of(inputs,outputs))for(int i:slots){
+                    var stack=menu.getItemInSlot(i);if(stack!=null&&!stack.getType().isAir()&&stack.getAmount()>0)return false;
+                }
+            }
+            return true;
+        }catch(RuntimeException|LinkageError ex){return false;}
+    }
     UUID representative(){var r=registration;return r==null?null:r.representative();}
     Set<UUID> members(){UUID u=representative();return u==null?Set.of():Set.of(u);}
     boolean accepts(long observed){var r=registration;return r!=null&&observed>r.registeredAt();}

@@ -175,7 +175,7 @@ final class ChapterHandbook implements Listener {
     private void goal(Player p,int ch,P3PublicStatusWriter.Goal g){
         var d=data();View h=new View(p,g.title());
         boolean active=d.open(ch)&&d.goalOpen(ch,g.id());
-        card(h,4,icon(g.operation(),g.material()),g.title(),null,"阶段 "+g.stage(),hint(g.operation()),active?"当前开放":"当前不可操作");
+        card(h,4,icon(g.operation(),g.material()),g.title(),null,"阶段 "+g.stage(),MidgameGuide.hint(plugin,g.id(),hint(g.operation())),active?"当前开放":"当前不可操作");
         d.optionalBounty(ch).filter(b->b.goal().equals(g.id())).ifPresent(b->{var list=new ArrayList<Component>(HandbookRewardView.items(b.items()));
             list.add(Component.text("航线券 ×"+b.routeCoupons()));list.add(Component.text(b.teamGoal().isEmpty()?"每个有效单位":"全队固定池，按有效击杀权重分配"));list.add(Component.text("可选目标完成或章末结算；不计主线贡献。"));
             rich(h,8,Material.CHEST,"额外悬赏",null,list);});
@@ -197,7 +197,16 @@ final class ChapterHandbook implements Listener {
                 nativeCommand(x,"wq "+(g.operation().equals("FIELD_NODE_VISIT")?"report":"verify")+" "+g.id());
             },"必须在真实地点满足原生条件。");
         }
-        if(active&&g.operation().equals("TEAM_PRODUCTION_ORDER"))card(h,20,Material.CRAFTING_TABLE,"现场登记生产订单",x->nativeCommand(x,"wq team"),"需真实设施和开放订单");
+        if(active&&ch==8&&g.id().equals("c8_boat_route_run")){
+            plugin.nextC8Checkpoint(p).ifPresent(point->card(h,21,Material.COMPASS,"导航至下一航线检查点",x->plugin.nextC8Checkpoint(x).ifPresentOrElse(q->q.navigate(x),()->goal(x,ch,g)),point.text(),"只设置指南针，不传送"));
+        }
+        if(active&&g.operation().equals("TEAM_PRODUCTION_ORDER")){
+            card(h,20,Material.CRAFTING_TABLE,"现场登记生产订单",x->nativeCommand(x,"wq team"),"需真实设施和开放订单");
+            if(ch==5||ch==6){
+                card(h,21,Material.OAK_DOOR,"释放生产代表",x->nativeCommand(x,"wq team release"),"清空材料与产物、机器空闲后释放；5秒后下一位可登记");
+                card(h,23,Material.REDSTONE_LAMP,"登记个人工业工坊",x->nativeCommand(x,"wq industry register"),"当前生产代表可同步核验个人首次通电和真实加工");
+            }
+        }
         if(active){
             card(h,22,Material.BOOK,"现场与原生操作说明",x->nativeCommand(x,"wq next"),"核验、登记、NPC位置和详细任务条件");
         }

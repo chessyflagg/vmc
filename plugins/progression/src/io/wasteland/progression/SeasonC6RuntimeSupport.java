@@ -857,10 +857,13 @@ final class SeasonC6RuntimeSupport implements Listener, AutoCloseable {
      * storage + real same-claim ownership for the fixed representative and every fixed member. No online-player
      * count, nearby player or async event field can influence attribution.
      */
+    UUID chapterProductionRepresentative(){return productionMode?productionTeam.representative():null;}
+    boolean releaseProductionTeam(Player p){
+        return productionMode&&c6PlayerAllowed(p)&&productionTeam.releaseWhenIdle(plugin,p,List.of(coalFacility,regulatorFacility),inbound.isEmpty());
+    }
     boolean registerProductionTeam(Player p) {
         if(!productionMode||!c6PlayerAllowed(p)||!ledger.isGoalOpen(6,Era2C6Models.GOAL_TEAM_COAL_GEN_ORDER))return false;
-        if(!productionTeam.register(plugin,p,List.of(coalFacility,regulatorFacility)))return false;
-        inbound.clear();return true;
+        return productionTeam.registerWhenIdle(plugin,p,List.of(coalFacility,regulatorFacility),inbound.isEmpty());
     }
     private CoalFacilityRegistration buildCoalRegistration(Era2C6Engine eng) {
         UUID teamRepresentative=productionMode?productionTeam.representative():this.teamRepresentative;
@@ -1377,6 +1380,8 @@ final class SeasonC6RuntimeSupport implements Listener, AutoCloseable {
                             ? "完成全部前置后右键营地工程师签收" : "右键营地工程师领取供电任务", NamedTextColor.GRAY));
                 }
             }
+            String guidance=MidgameGuide.hint(plugin,g.goalId(),"");
+            if(!guidance.isBlank())line=line.append(Component.text(" · "+guidance,NamedTextColor.GRAY));
             p.sendMessage(line);
         }
         // Never expose internal transaction ids / UUIDs in player-facing text.
