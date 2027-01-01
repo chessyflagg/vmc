@@ -1,0 +1,70 @@
+weekly:
+  region_signal_patrol:
+    title: 复兴委托·信号巡查
+    era: 1
+    requires-region: demo_signal
+    reward: BREAD
+    amount: 4
+    goals:
+      regional_survey:
+        type: visit
+        arg: 1000,70,1000,8
+        target: 1
+      regional_infected:
+        type: kill
+        arg: managed_local
+        target: 6
+      supplies:
+        type: donate
+        arg: COBBLESTONE
+        target: 24
+      lights:
+        type: donate
+        arg: TORCH
+        target: 8
+  region_relief_supply:
+    title: 复兴委托·救援补给
+    era: 0
+    requires-region: demo_relief
+    reward: BREAD
+    amount: 4
+    goals:
+      regional_survey:
+        type: visit
+        arg: 1100,70,1100,8
+        target: 1
+      regional_infected:
+        type: kill
+        arg: managed_local
+        target: 6
+      bottles:
+        type: donate
+        arg: GLASS_BOTTLE
+        target: 8
+      food:
+        type: donate
+        arg: BAKED_POTATO
+        target: 12
+  region_workshop_order:
+    title: 复兴委托·工坊订单
+    era: 1
+    requires-region: demo_workshop
+    reward: BREAD
+    amount: 4
+    goals:
+      regional_survey:
+        type: visit
+        arg: 1200,70,1200,8
+        target: 1
+      regional_infected:
+        type: kill
+        arg: managed_local
+        target: 6
+      boards:
+        type: donate
+        arg: sf:BASIC_CIRCUIT_BOARD
+        target: 2
+      redstone:
+        type: donate
+        arg: REDSTONE
+        target: 8

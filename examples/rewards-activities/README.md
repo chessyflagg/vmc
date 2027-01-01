@@ -61,3 +61,5 @@ templates/ 文件都是示例；未复制到生产 rules/，未安排2099节日�
 - 已有 merchant 角色实际冻结两目标 i2_meet/i2_supplies 的20/80权重。
 
 未重建主插件、未运行服务、未改正式服/真实账本，也未做真实物资/NPC发放。验证仅此离线演示，不是新游戏内容验收。
+
+区域复兴后的周常配置示例见 [regional-weeklies](regional-weeklies/README.md)。

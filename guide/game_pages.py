@@ -211,6 +211,7 @@ def events(d):
     if d.get('activity_bonus'):
         doc+='<p>新增共享物资池独立于基础奖励，除标注专属权重的活动外，每个目标等权，按实际有效贡献占比结算（各材料按比例取整、余量分配）。贡献≥1分但没有获得池内物资时可得面包×1。即使未达基础领奖门槛，也可以领到自己分到的额外物资；基础资格与7天领奖期限保留。个人可用 <code>/wq activities</code> 查看结算。已开启周期保留原奖励快照，以当前周期活动为准。</p>'
     if d.get('activity_policy'):doc+='<p>未来新版周常、远征、突发和旅人按冻结目标权重结算，科技条件不足时选择可完成的委托。自然超时且有实际投入者可领取有限补偿：普通实物捐献约返还一半；合格战斗或调查另按实际进度、最多正常共享池20%分配低阶补给，无完整礼包、纪念物或额外权益券。旧周期和元旦保持原规则；春节新周期也采用冻结权重。</p>'
+    if any(a.get('regional_weekly') for a in d['events']):doc+='<p>区域复兴后，相关委托加入下一期世界周常轮换，不额外新增周常次数。当期在指定区域调查、清理附近感染者，物资提交与领奖均在联络员附近。未复兴站点不会进入轮换。</p>'
     for cat in ('festival','weekly','expedition','incident'):
         doc+=f'<h3>{CATEGORIES[cat]}</h3>'
         for a in [x for x in d['events'] if x['category']==cat]:
@@ -239,7 +240,7 @@ def events(d):
                 signin=d['spring_policy']
                 doc+=f'<details class="quest" id="spring2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>收获成熟作物、筹备面包和灯笼，到联络员附近登记。作物按不同位置计数。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}<p><b>个人签到：</b>在联络员附近 (13,72,12)，打开 <code>/menu events</code> 点击春节个人签到，或输入 <code>/wq activities spring</code>。独立领取团圆纪念灯 ×{signin["LANTERN"]}、烟花 ×{signin["FIREWORK_ROCKET"]}，无需等待共享完成。2月14日0点前签到，2月21日0点前领取。</p></details>'
             else:
-                doc+=f'<details class="quest"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>基础奖励：</b>{E(a["reward"])}</p>{bonus}</details>' 
+                doc+=f'<details class="quest"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起{(" · 复兴后轮换" if a.get("regional_weekly") else "")}</span></summary>{when}<ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>基础奖励：</b>{E(a["reward"])}</p>{bonus}</details>'
     return doc+'</section></div></details>'
 def make_pages(d,page,title,demo=False):
     if d.get('p3_plan'):

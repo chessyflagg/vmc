@@ -44,6 +44,7 @@ final class Expansion implements Listener {
     private final JavaPlugin plugin;private final xApocalypse xa;private final String world;
     private final IntSupplier era;private final BooleanSupplier allowed,safeEvent;
     private final ExpansionLedger db;private final List<Template> weekly,expeditions,incidents;
+    private final Map<String,String> weeklyRegionGates;
     private final List<Festival> festivals;private final List<ExpansionLedger.Credit> queue=new ArrayList<>();
     private SupplyInvestigation supplyInvestigation;
     private boolean fault;private long nextRefresh, nextPrune, nextTrackedVisit;private final Set<String> queued=new HashSet<>();
@@ -92,7 +93,9 @@ final class Expansion implements Listener {
     Expansion(JavaPlugin plugin,xApocalypse xa,String world,IntSupplier era,BooleanSupplier allowed,BooleanSupplier safeEvent,Supplier<AccountEntitlementLedger> accountLedger)throws Exception{
         this.plugin=plugin;this.xa=xa;this.world=world;this.era=era;this.allowed=allowed;this.safeEvent=safeEvent;
         for(String name:List.of("rotation.yml","calendar.yml","expeditions.yml","event-rules.yml"))if(!Files.exists(plugin.getDataFolder().toPath().resolve(name)))plugin.saveResource(name,false);
-        List<Template> w=templates(load("rotation.yml"),"weekly");
+        YamlConfiguration rotation=load("rotation.yml");
+        List<Template> w=templates(rotation,"weekly");
+        weeklyRegionGates=RegionalWeeklyPolicy.gates(rotation,w);
         List<Template> e=templates(load("expeditions.yml"),"expeditions");
         List<Template> i=templates(load("event-rules.yml"),"incidents");
         YamlConfiguration cal=load("calendar.yml");List<Festival> f=new ArrayList<>();
@@ -372,15 +375,25 @@ final class Expansion implements Listener {
         var c=new ExpansionLedger.Cycle(key,t.title,category,start,end,t.era,t.reward,t.amount,goals,bonus,v2?t.pack:Map.of(),v2?t.coupons:0L,v2?t.display:"");var frozen=(special||activityPolicyEnabled()&&v2)?ActivityPolicy.freeze(c,t.id):c;if(special&&SceneKind.of(frozen)==null)throw new IllegalArgumentException("invalid frozen scene "+t.id);return frozen;
     }
     private Template select(List<Template> ts,long i){var a=ts.stream().filter(t->era.getAsInt()>=t.era).toList();return a.isEmpty()?null:a.get(Math.floorMod(i,a.size()));}
+    private boolean regionalWeeklyEligible(Template t){
+        String rid=weeklyRegionGates.get(t.id);
+        if(rid==null)return true;
+        if(!loopRewardsEnabled||!activityPolicyEnabled()||t.pack.isEmpty())return false;
+        try{
+            var query=Bukkit.getServicesManager().load(io.wasteland.progression.api.RegionQueryService.class);
+            return query!=null&&query.isBusinessAvailable()&&RegionalWeeklyPolicy.ready(query.getRegion(rid).orElse(null),rid,world,t);
+        }catch(RuntimeException|LinkageError ex){return false;}
+    }
     private void refresh(long now)throws Exception{
         LocalDate date=Instant.ofEpochMilli(now).atZone(ZONE).toLocalDate(), mon=monday(date);
         long week=Math.floorDiv(mon.toEpochDay(),7);
         String key="week-"+mon;
         if(db.cycle(key).isEmpty()){
-            Template t=select(weekly,week);
+            List<Template> availableWeekly=weekly.stream().filter(this::regionalWeeklyEligible).toList();
+            Template t=select(availableWeekly,week);
             if(activityPolicyEnabled()&&t!=null&&t.goals.stream().anyMatch(g->g.type().equals("research"))&&!hasEligiblePowerPlayer()){
                 if(plugin.getServer().getOnlinePlayers().stream().noneMatch(p->p.isOnline()&&!p.isDead()&&eligible(p)))t=null;
-                else t=select(weekly.stream().filter(x->x.goals.stream().noneMatch(g->g.type().equals("research"))).toList(),week);
+                else t=select(availableWeekly.stream().filter(x->x.goals.stream().noneMatch(g->g.type().equals("research"))).toList(),week);
             }
             int previous=db.activePlayers("week-"+mon.minusWeeks(1));
             int scale=Math.max(1,Math.min(3,(previous+1)/2));
@@ -800,7 +813,7 @@ final class Expansion implements Listener {
         festivalObservation(pilot,"boat","water_chunks",x+"_"+z);
     }
     private boolean incidentNear(ExpansionLedger.Cycle c,Player p,Entity mob){
-        if(!c.category().equals("incident")||!(mob.getLastDamageCause() instanceof org.bukkit.event.entity.EntityDamageByEntityEvent hit))return false;
+        if(!(c.category().equals("incident")||RegionalWeeklyPolicy.isRegional(c))||!(mob.getLastDamageCause() instanceof org.bukkit.event.entity.EntityDamageByEntityEvent hit))return false;
         Entity damager=hit.getDamager();if(damager instanceof Projectile projectile&&projectile.getShooter() instanceof Entity shooter)damager=shooter;
         if(!(damager instanceof Player killer)||!killer.getUniqueId().equals(p.getUniqueId()))return false;
         return c.goals().stream().filter(g->g.type().equals("visit")&&!ActivityTracking.finalCheckpoint(c,g)).anyMatch(g->{

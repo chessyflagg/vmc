@@ -46,6 +46,21 @@ def activity_weights():
     checked=0
     for filename,section,category in (("rotation.yml","weekly","weekly"),("expeditions.yml","expeditions","expedition"),("event-rules.yml","incidents","incident")):
         data=yaml.load((ROOT/"rules"/filename).read_text(encoding="utf-8"),Loader=UniqueLoader)[section]
+        if category=="weekly":
+            # Optional overlays have their own authored weights, but are never installed by the default fresh profile.
+            optional=ROOT/"examples/rewards-activities/regional-weeklies"
+            extra=yaml.load((optional/"rotation.yml").read_text(encoding="utf-8"),Loader=UniqueLoader)["weekly"]
+            rewards=yaml.load((optional/"loop-rewards.yml").read_text(encoding="utf-8"),Loader=UniqueLoader)["weekly"]
+            if set(extra)&set(data) or set(extra)!=set(rewards):
+                raise ValueError("regional weekly template/reward keys conflict")
+            for name,row in extra.items():
+                import re
+                goals=row["goals"]
+                if not re.fullmatch(r"[a-z0-9_]{1,48}",row.get("requires-region","")) or goals.get("regional_survey",{}).get("type")!="visit" or not any(g["type"]=="kill" and g["arg"]=="managed_local" for g in goals.values()):
+                    raise ValueError("invalid gated regional weekly "+name)
+                if not rewards[name].get("pack") or not rewards[name].get("bonus-pool"):
+                    raise ValueError("regional weekly rewards missing "+name)
+            data={**data,**extra}
         for template,row in data.items():
             key=f"{category}.{template}"
             goals=row["goals"]

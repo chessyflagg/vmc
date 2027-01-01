@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "6d48f4b16f3e383f78fc95ce03de06694b170386e7eb153da5cbd7d74e90be12",
-      "source_sha256": "6d48f4b16f3e383f78fc95ce03de06694b170386e7eb153da5cbd7d74e90be12",
-      "transform": "portable source only; no live records or private dictionaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "dc75bbac3348d54144625aa3b49f4c6241d9e372a4581b94e02f48a4b6864c77",
+      "source_sha256": "6f0e23c3f35ebecd5bacb15c9dde4a395cad456d830d6e8ec49bc1fd133490dd",
+      "transform": "reviewed released artifact digest; binary not included"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -206,10 +206,28 @@
       "transform": "none"
     },
     "examples/rewards-activities/README.md": {
-      "origin": "reviewed P1 export: examples/rewards-activities/README.md",
-      "repo_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "226ec13e238570f6af729786199a39d3cdfe6e6d9cc7e2a91bc426d97027b172",
       "source_sha256": "294b5b3226289ce83e07ca77c175646b3061227e21696e712a5032728803fa98",
-      "transform": "none"
+      "transform": "portable source; no live records or third-party binaries"
+    },
+    "examples/rewards-activities/regional-weeklies/README.md": {
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "14f3472827b4d1cfa3cc8a40b08b87c15bb48aaf36924e8530efb77240360887",
+      "source_sha256": "14f3472827b4d1cfa3cc8a40b08b87c15bb48aaf36924e8530efb77240360887",
+      "transform": "portable source; no live records or third-party binaries"
+    },
+    "examples/rewards-activities/regional-weeklies/loop-rewards.yml": {
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "e5298866dada0b100199498527e0eecc6f61bb1413646be4da0da7a9770e7d6a",
+      "source_sha256": "f705bbcc1b1c38a00a7f9028bc0ce264cc86017a49e154cb3c5d3a3beebd36b5",
+      "transform": "only shared reusable reward rules"
+    },
+    "examples/rewards-activities/regional-weeklies/rotation.yml": {
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "f0707ef6f474baf0284fb768494ad0eb2f7837712a8be9eafaf7bca2663b8523",
+      "source_sha256": "f82797fb17395e3fc85076ec43c97f62c11f5e0bedcd4633f3163d7c94a5a499",
+      "transform": "three optional templates, illustrative IDs and coordinates; no production locations"
     },
     "examples/rewards-activities/run.py": {
       "origin": "reviewed P1 export: examples/rewards-activities/run.py",
@@ -590,10 +608,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "approved player entry and shared command catalog",
-      "repo_sha256": "592f9b594aaa56bde8d864abd48c9e01dbb050e57f88f66a76c6fb34737ac9b5",
-      "source_sha256": "592f9b594aaa56bde8d864abd48c9e01dbb050e57f88f66a76c6fb34737ac9b5",
-      "transform": "portable source only; no live records or private dictionaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "16d1daf79872b133f8dec890d2873579f54b7b57e7117ad146d173cd807dea7e",
+      "source_sha256": "16d1daf79872b133f8dec890d2873579f54b7b57e7117ad146d173cd807dea7e",
+      "transform": "portable source; no live records or third-party binaries"
     },
     "guide/content/collectibles.json": {
       "origin": "approved player guide and original nine-model asset source",
@@ -710,16 +728,16 @@
       "transform": "portable source; no private records or jars"
     },
     "guide/game_data.py": {
-      "origin": "approved resource-world player guide, portable content retained",
-      "repo_sha256": "6a9047569f8bf72ba0c9139a8e2ed96507eb8279ac146c388e4742f628f2cbbb",
-      "source_sha256": "6a9047569f8bf72ba0c9139a8e2ed96507eb8279ac146c388e4742f628f2cbbb",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "192b9db932a8da2e01efd0a419100e521a51c58c5a11fc6b7bc4c4ef4b1bc2a3",
+      "source_sha256": "192b9db932a8da2e01efd0a419100e521a51c58c5a11fc6b7bc4c4ef4b1bc2a3",
+      "transform": "scope-only patch on portable guide; no live player data"
     },
     "guide/game_pages.py": {
-      "origin": "approved player guide and original nine-model asset source",
-      "repo_sha256": "2f68144cb0a251db880ea11a68162a8e48af557c60073a499c29f5ea96ebd237",
-      "source_sha256": "2f68144cb0a251db880ea11a68162a8e48af557c60073a499c29f5ea96ebd237",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "d39ea88bd511f64ce09b957faf13a7587eaa68946e4bea0d95b3b8a66fb7db5b",
+      "source_sha256": "b9f6fffcb814e6bdb271cbf06546655ec9a769c2bc46073fa85f909a2f94a328",
+      "transform": "scope-only patch on portable guide; no live player data"
     },
     "guide/httpd.conf": {
       "origin": "guide/httpd.conf",
@@ -734,10 +752,10 @@
       "transform": "none"
     },
     "guide/p3_pages.py": {
-      "origin": "approved tracker guide/configuration and dependency pin",
-      "repo_sha256": "246ff1c15a2808f8c97b3a3962db22b301d311029c148eafbdcddaacbfac4fb7",
-      "source_sha256": "246ff1c15a2808f8c97b3a3962db22b301d311029c148eafbdcddaacbfac4fb7",
-      "transform": "portable source; no private records or jars"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "b02b3b39a4dc9e1691e82ff82c22f3bc4195a7e80928e598e3f44436511e69df",
+      "source_sha256": "0f08b97516f48953923078c59d42a794db157fdd24c6314388b5a1b6c2d37647",
+      "transform": "scope-only patch on portable guide; no live player data"
     },
     "guide/p4_policy_projection.py": {
       "origin": "guide/p4_policy_projection.py",
@@ -986,10 +1004,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "ops/rules_check.py": {
-      "origin": "A1 shared rule-policy validation",
-      "repo_sha256": "fb9d03eeecc4095c7292a4cb3d901e70d1be054cc6fd02cca5424a47c593b2d2",
-      "source_sha256": "fb9d03eeecc4095c7292a4cb3d901e70d1be054cc6fd02cca5424a47c593b2d2",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "regional weekly optional template validator",
+      "repo_sha256": "a4e02145735b825872a704ae7075baef6cef38b1a7b007ee8e1c989b1eabd116",
+      "source_sha256": "a4e02145735b825872a704ae7075baef6cef38b1a7b007ee8e1c989b1eabd116",
+      "transform": "validate optional authored overlay without changing fresh defaults"
     },
     "ops/test_backup.py": {
       "origin": "authored portable backup tools; no instance data",
@@ -1262,10 +1280,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "plugins/progression/resources/activity-policy-v1.properties": {
-      "origin": "approved P0–P1 candidate source",
-      "repo_sha256": "4b7f42917538ba0dae2a26c48c686aa990feb53838b21a9f186b6340c7d30e38",
-      "source_sha256": "4b7f42917538ba0dae2a26c48c686aa990feb53838b21a9f186b6340c7d30e38",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "f684e7cee476a99c0ab5b28a6d60dff25f6687f7dce5d19553260cd874136c1a",
+      "source_sha256": "f684e7cee476a99c0ab5b28a6d60dff25f6687f7dce5d19553260cd874136c1a",
+      "transform": "portable source; no live records or third-party binaries"
     },
     "plugins/progression/resources/activity-policy-v2.properties": {
       "origin": "approved merged scene source",
@@ -1628,10 +1646,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/Expansion.java": {
-      "origin": "approved merged scene source",
-      "repo_sha256": "62336bb750feaa0572657b217e00d4f90f61581dd410aacc5aeb8e5872de278b",
-      "source_sha256": "62336bb750feaa0572657b217e00d4f90f61581dd410aacc5aeb8e5872de278b",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "6307f4aea1b6765dc31735917dcd24923365d088d909a408b741af6928850d17",
+      "source_sha256": "6307f4aea1b6765dc31735917dcd24923365d088d909a408b741af6928850d17",
+      "transform": "portable source; no live records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/ExpansionLedger.java": {
       "origin": "approved merged scene source",
@@ -2046,6 +2064,12 @@
       "repo_sha256": "a862beb3d31108876d5a9733c9cc8074ad6d4ab869da682ccdcbb39b72b1e888",
       "source_sha256": "a862beb3d31108876d5a9733c9cc8074ad6d4ab869da682ccdcbb39b72b1e888",
       "transform": "none"
+    },
+    "plugins/progression/src/io/wasteland/progression/RegionalWeeklyPolicy.java": {
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "6c209da79ee64ef2137fa38c2c55a4e9d463bf3b0c0b2531f71cbd227c43f0ab",
+      "source_sha256": "6c209da79ee64ef2137fa38c2c55a4e9d463bf3b0c0b2531f71cbd227c43f0ab",
+      "transform": "portable source; no live records or third-party binaries"
     },
     "plugins/progression/src/io/wasteland/progression/RescueMedicPulse.java": {
       "origin": "approved merged scene source",
@@ -3432,6 +3456,12 @@
       "repo_sha256": "a8b99ab76d7495b8cde9f216120f933d072476246d254664e6c5409313ac2c0c",
       "source_sha256": "a8b99ab76d7495b8cde9f216120f933d072476246d254664e6c5409313ac2c0c",
       "transform": "none"
+    },
+    "plugins/progression/tests/RegionalWeeklyQA.java": {
+      "origin": "approved regional restoration and regional weekly candidate",
+      "repo_sha256": "baf413db4dccd8707e2e623fe65544f395500d589226f327e1ce309b02ce4382",
+      "source_sha256": "baf413db4dccd8707e2e623fe65544f395500d589226f327e1ce309b02ce4382",
+      "transform": "portable source; no live records or third-party binaries"
     },
     "plugins/progression/tests/ResourceExperienceCheck.java": {
       "origin": "approved resource-world experience; compatible shared ledgers",

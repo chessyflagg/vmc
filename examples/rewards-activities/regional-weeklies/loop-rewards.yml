@@ -1,0 +1,62 @@
+weekly:
+  region_signal_patrol:
+    reward: BREAD
+    amount: 4
+    pack:
+      BAKED_POTATO: 12
+      TORCH: 24
+      IRON_INGOT: 12
+      COAL: 12
+      STRING: 8
+      GUNPOWDER: 6
+      EXPERIENCE_BOTTLE: 8
+    bonus-pool:
+      IRON_INGOT: 32
+      COPPER_INGOT: 24
+      COAL: 24
+      STRING: 12
+      GUNPOWDER: 12
+      EXPERIENCE_BOTTLE: 20
+    coupons: 8
+    display: ''
+  region_relief_supply:
+    reward: BREAD
+    amount: 4
+    pack:
+      GOLDEN_CARROT: 8
+      GLASS_BOTTLE: 12
+      STRING: 8
+      GUNPOWDER: 6
+      BONE: 8
+      EXPERIENCE_BOTTLE: 8
+    bonus-pool:
+      IRON_INGOT: 24
+      COPPER_INGOT: 16
+      GLASS_BOTTLE: 24
+      STRING: 16
+      BONE: 16
+      GUNPOWDER: 12
+      EXPERIENCE_BOTTLE: 20
+    coupons: 8
+    display: ''
+  region_workshop_order:
+    reward: BREAD
+    amount: 4
+    pack:
+      IRON_INGOT: 24
+      COPPER_INGOT: 24
+      REDSTONE: 16
+      LAPIS_LAZULI: 12
+      COAL: 16
+      STRING: 8
+      RAW_GOLD: 8
+      EXPERIENCE_BOTTLE: 12
+    bonus-pool:
+      IRON_INGOT: 48
+      COPPER_INGOT: 48
+      REDSTONE: 32
+      COAL: 32
+      STRING: 16
+      EXPERIENCE_BOTTLE: 24
+    coupons: 12
+    display: ''

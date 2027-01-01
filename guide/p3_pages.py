@@ -613,7 +613,7 @@ def travel_page(d=None):
     return intro+normal+extra+vouchers
 
 def regions_page():
-    return '''<section id="regions" class="section"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域状态更新。</p><p>在游戏中完成公开场地调查、设施验收和防守；未发现的地标不显示详细坐标。</p><div id="world-regions" class="quest-list"></div></section>'''
+    return '''<section id="regions" class="section"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域状态更新。</p><p>在游戏中完成公开场地调查、设施验收和防守；未发现的地标不显示详细坐标。复兴后可在现场领取每日补给，指定区域的专属委托加入后续周常轮换；已登记站点可在交通菜单查看航线开放情况。</p><p><a href="/guide/events.html#activity-rules">委托与奖励</a> · <a href="/guide/travel.html#voucher-route">公共航线</a></p><div id="world-regions" class="quest-list"></div></section>'''
 
 def combat_salvage_rules():
     path=ROOT/'content/combat-salvage.json'
