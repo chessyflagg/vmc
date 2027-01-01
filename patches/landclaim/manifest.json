@@ -1,0 +1,15 @@
+{
+  "result": "DISPLAY_ONLY",
+  "literals": 31,
+  "classes_changed": 1,
+  "base_sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+  "output_sha256": "5c3fbbf2d606c3268c7785357b6a8baf134edd97d421ec02f2e5ce4479c7a1ab",
+  "class_sha256": "21a0a70c31d6720046587a6ce41b6cd81be6a0c8b5085f838c84ecb02b2b0eba",
+  "upstream": "https://github.com/synkfr/LandClaimPlugin",
+  "license": "MIT",
+  "version": "4.0.2",
+  "status": "candidate_not_published",
+  "official_download": "https://cdn.modrinth.com/data/PAlDTriF/versions/myVqkpRB/LandClaimPlugin-4.0.2.jar",
+  "original_size": 3768486,
+  "qa_checks": 7
+}

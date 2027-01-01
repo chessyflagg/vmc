@@ -59,7 +59,7 @@
 - **禁区**：上游优先公共API；私有接口漂移时快速模式 fail-closed 而普通传送保持。不得借升级偷偷扩大权限/重置券。
 
 ## R05 汉化与窄修补工具链
-- **入口**：locale/guide（GuideLocale、CommandHelp、静态词库及SFT overlay）、locale/mechanical（MechanicalLocale、词表）、locale/guide/tinker-display、patches/jeg、patches/xapocalypse；完整 Slimefun 词库作为授权外部输入，不在仓库。
+- **入口**：locale/guide（GuideLocale、CommandHelp、静态词库及SFT overlay）、locale/mechanical（MechanicalLocale、词表）、locale/guide/tinker-display、patches/jeg、patches/xapocalypse、[领地原生界面补丁](../patches/landclaim/README.md)（候选）；完整 Slimefun 词库作为授权外部输入，不在仓库。
 - **契约**：Java25及匹配Paper/Slimefun/JEG，物品ID和语言描述分离；JEG精确版本窄修附上游、NOTICE/GPL。旧README“候选未上线”是历史证据，不是现况。
 - **合成例**：保留 GOLD_PAN ID，仅换中文；缺材料不动库存，科技机器容器不会误选。
 - **验证**：patches/jeg/LogicTest.java，按原测试注释匹配候选JAR及fastutil/error_prone/checker-qual/原依赖，javac -cp "$JEG_CANDIDATE:$JEG_DEPS/*" -d "$FIXTURE_DIR/classes" patches/jeg/LogicTest.java；java -ea -cp "$FIXTURE_DIR/classes:$JEG_CANDIDATE:$JEG_DEPS/*" LogicTest。需实际改动才查 /sfzh中文、英文、ID，正常配方与缺料两条路径。

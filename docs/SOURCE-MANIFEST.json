@@ -182,10 +182,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "docs/REUSABLE-MODULES.md": {
-      "origin": "2027-01-01 reviewed maintenance documentation",
-      "repo_sha256": "1624fe36f3f1d88868f6ab74b4ed8a736d387c956bf9e253748b0d823b630ae7",
-      "source_sha256": "1624fe36f3f1d88868f6ab74b4ed8a736d387c956bf9e253748b0d823b630ae7",
-      "transform": "repository-authored documentation; no instance runtime or player data"
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "8439d9ecc8435c032e26ef3f9ecb17000af14eb215748eb9a5cff43e12d11138",
+      "source_sha256": "8439d9ecc8435c032e26ef3f9ecb17000af14eb215748eb9a5cff43e12d11138",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
     "docs/STORAGE-MAINTENANCE.md": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -194,10 +194,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "docs/THIRD-PARTY.md": {
-      "origin": "authored maintenance baseline",
-      "repo_sha256": "e1d39f6b10be83a243030fcbe7f95066d7a725be2c35cb380b5257720daa7314",
-      "source_sha256": "453a9e2d9902adcf09b79f17d23ee243fdd94277c7ef88d216b267ed540f2855",
-      "transform": "owner-approved GPL-3.0-only licensing and documentation; resource world and storage maintenance integration"
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "8b4d83aa34bb37a63a0a7bce8707fa61bdabcff4e47c1d07bee15915780e08b9",
+      "source_sha256": "8b4d83aa34bb37a63a0a7bce8707fa61bdabcff4e47c1d07bee15915780e08b9",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
     "docs/WORLD-GOVERNANCE.md": {
       "origin": "resource-world entry, return, reconnect and shared objective maintenance",
@@ -1284,6 +1284,30 @@
       "repo_sha256": "85c2b74858276f6513b6718ed510aaca9f220b889a91ffc904c431cd2f35bf64",
       "source_sha256": "5c8346e4ab08175908d1819a72f03bffafa380faabd5bd535441a5c1edfb22ea",
       "transform": "external contributor dependencies, portable build, checks or documentation"
+    },
+    "patches/landclaim/README.md": {
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "e0681d7146bc31d843a37ffb10e15a0e6d7d3012f1bf5cebff93c721c8177b9f",
+      "source_sha256": "e0681d7146bc31d843a37ffb10e15a0e6d7d3012f1bf5cebff93c721c8177b9f",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
+    },
+    "patches/landclaim/dialog-overlay.py": {
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "0f155ea3dc6bdcd813fdf8015afa839714cbfcda33415d2d284c14dcc2044138",
+      "source_sha256": "0f155ea3dc6bdcd813fdf8015afa839714cbfcda33415d2d284c14dcc2044138",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
+    },
+    "patches/landclaim/manifest.json": {
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "f5163564b8edefdb03b83f7d156a41730cb42e61bbae3234df8c883843766b82",
+      "source_sha256": "f5163564b8edefdb03b83f7d156a41730cb42e61bbae3234df8c883843766b82",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
+    },
+    "patches/landclaim/tests/LandDialogQA.java": {
+      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
+      "repo_sha256": "90f12ce9ae40822023bc667d0eb91a594cc0c231491f19de7624e0432442c783",
+      "source_sha256": "90f12ce9ae40822023bc667d0eb91a594cc0c231491f19de7624e0432442c783",
+      "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
     "patches/xapocalypse/FrostPatch.java": {
       "origin": "reviewed source / contributor tools",
