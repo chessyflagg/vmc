@@ -156,14 +156,15 @@
       "name": "P3TpaCouponDurableBridge",
       "version": "1.0.0-p3-candidate",
       "file": "P3TpaCouponDurableBridge-1.0.0-p3-candidate.jar",
-      "sha256": "6f76426da366d9db911d153e78318b0c6f56eadf99b6ee3d29701242bf1c56ac",
+      "sha256": "0eb49aa5d625052836e9f585a33e3a5267d82bd32a31dad58b55e3914a4a411c",
       "requires": [
         "TPHandler",
         "WastelandProgression"
       ],
       "source": "repository plugins/tpa-bridge",
       "kind": "project-source",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "sha256_scope": "observed production release bytes; source builds may differ; source equivalence not inferred from hash"
     },
     {
       "name": "Quests",
@@ -369,14 +370,15 @@
       "name": "WastelandTPGuard",
       "version": "1.2.0-p3-camp-coupon-candidate",
       "file": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
-      "sha256": "fb29615082dd01f2e0eb8aaf64f69d4c773a7888f80c6c51ba9e26079a202d57",
+      "sha256": "1fb2237325494b3fb9bf00bac94aaecff708bae3bf9a9fdb37da67b5d4d71f39",
       "requires": [
         "TPHandler",
         "LandClaimPlugin"
       ],
       "source": "repository plugins/tp-guard",
       "kind": "project-source",
-      "redistribution": "not-bundled; verify license"
+      "redistribution": "not-bundled; verify license",
+      "sha256_scope": "observed production release bytes; source builds may differ; source equivalence not inferred from hash"
     },
     {
       "name": "BlueMap",
@@ -446,7 +448,8 @@
         "url": "https://repo.onarandombox.com/content/groups/public/org/mvplugins/multiverse/core/multiverse-core/5.9.0/multiverse-core-5.9.0.jar",
         "size": 4648725,
         "match": "official Maven artifact, exact SHA256 and size pinned"
-      }
+      },
+      "runtime_file": "Multiverse-Core-5.9.0.jar"
     },
     {
       "name": "XaeroTracker",

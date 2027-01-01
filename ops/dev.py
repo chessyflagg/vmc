@@ -60,6 +60,9 @@ def locate(asset_roots,name,sha,layout=None):
     for root in asset_roots:
         for p in [root/name,root/"plugins"/name,root/(layout or name)]:
             if p.is_file() and not p.is_symlink() and digest(p)==sha:return p
+            if not p.exists() and p.parent.is_dir() and p.suffix.lower()==".jar":
+                matches=[q for q in p.parent.iterdir() if q.name.casefold()==p.name.casefold()]
+                if len(matches)==1 and matches[0].is_file() and not matches[0].is_symlink() and digest(matches[0])==sha:return matches[0]
     return None
 def java_path(jdk,compiler=False):
     binname="javac" if compiler else "java"
@@ -249,7 +252,7 @@ def select(paths):
         elif p.startswith("guide/"):checks.add("guide")
         elif p.startswith(("plugins/tp-guard/","locale/","build/optional-")):checks.add("extras")
         elif p.startswith(("plugins/","build/","examples/")):checks.add("core")
-        elif p.startswith(("dev/","ops/","patches/",".github/")):checks.add("tools")
+        elif p.startswith(("dev/","ops/","patches/","release/",".github/")):checks.add("tools")
         else:checks.add("docs")
     return checks
 def check(a):
@@ -268,6 +271,8 @@ def check(a):
     print("CHECKS",", ".join(sorted(selected)) or "no changes")
     if "docs" in selected:docs_check()
     if "tools" in selected:
+        invoke("ops/release_inventory.py")
+        invoke("ops/test_release_flow.py")
         import ast
         for folder in ("ops","dev","fresh","build","patches"):
             for path in (ROOT/folder).rglob("*.py"):ast.parse(path.read_bytes(),filename=str(path))

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "status": "released",
+  "source_commit": "d220aa88b21f3bea875804031a64cfa76a032b14",
+  "released_at": "2027-01-01T12:20:32+08:00",
+  "scope": "activity access and daily-choice; observed current plugin inventory, not a byte-for-byte reproducibility claim",
+  "paper": {
+    "filename": "paper.jar",
+    "sha256": "4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20"
+  },
+  "plugins": {
+    "AirdropPro": {
+      "filename": "AirdropPro-2.2.0.jar",
+      "sha256": "9aaaad58ffaeab265925543231c436d84e37199fb8e64bcb5cdb65b0fdbfab45"
+    },
+    "bbanners": {
+      "filename": "BetterBanners-0.5.0.jar",
+      "sha256": "b5477a5346515132d1724feb89825b6f03586d0e7487b5f3dfd0dac72efa0135"
+    },
+    "BlockShips": {
+      "filename": "BlockShips-0.0.19.jar",
+      "sha256": "a3eed44326c6b9cc375e2a399d5f2e484174d90167376f4f1f124906062e1ce3"
+    },
+    "Chunky": {
+      "filename": "Chunky-Paper-1.5.123.jar",
+      "sha256": "3666cb5fe003a977db0d4acc3519584d3a08f3ddb2d0dd9f92e99ca54e58dc3b"
+    },
+    "FancyNpcs": {
+      "filename": "FancyNpcs-2.13.0.jar",
+      "sha256": "37625a6415a111ad2e1025054cfa7e2cd0888fa27d3e09c1ec5b5a5e3297c18e"
+    },
+    "PatsPets": {
+      "filename": "HeadPets-1.0.2.jar",
+      "sha256": "eef965ca902c4289a276cff3f3dae75059ceac2c877e338137f08cf6959a14c3"
+    },
+    "LandClaimPlugin": {
+      "filename": "LandClaimPlugin-4.0.2.jar",
+      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49"
+    },
+    "mech": {
+      "filename": "Mechanism-0.5.0.jar",
+      "sha256": "b5097f86e8a1fbd96645282edf6765947f76852316ba1fe1787e8290ad10a00a"
+    },
+    "NobleSteeds": {
+      "filename": "NobleSteeds-2.0.0.jar",
+      "sha256": "d659ff277c7a54cc1f7fb12c4c2127b3ecd1546d669de5ea2091bf11877dd1a8"
+    },
+    "P3TpaCouponDurableBridge": {
+      "filename": "P3TpaCouponDurableBridge-1.0.0-p3-candidate.jar",
+      "sha256": "0eb49aa5d625052836e9f585a33e3a5267d82bd32a31dad58b55e3914a4a411c"
+    },
+    "Quests": {
+      "filename": "Quests-5.3.2.jar",
+      "sha256": "d969b77c5beb8f08d54538e43cdb4765507d7faf3bf08e5ffb03d1ebe39140c0"
+    },
+    "FastMachines": {
+      "filename": "SF_FastMachines1.0.10.jar",
+      "sha256": "08f58a4828c254dd474f2f736873c7358ab585aa6476a04c25a278a6b9ac34f1"
+    },
+    "FluffyMachines": {
+      "filename": "SF_FluffyMachines26.2.26.jar",
+      "sha256": "e60628ecde23b4149b386e7ab0b9ee5a684e105cb5fc9e396455218393d988a8"
+    },
+    "JustEnoughGuide": {
+      "filename": "SF_JustEnoughGuide2.1.78.jar",
+      "sha256": "9e679dc7097ed971b210452735e2d0c878d7f8f45b26106102f18f6726c4d6f9"
+    },
+    "Networks": {
+      "filename": "SF_Networks1.0.73.jar",
+      "sha256": "807c87e90884cfd1875ac2a485042c7cb5836e0290ba94b4fd4dbccf909316a9"
+    },
+    "SlimeTinker": {
+      "filename": "SF_SlimeTinker2.0.8.jar",
+      "sha256": "779130a8c0e7bb481faaf9da8c33b1c329ca4ab6be62a72d0eb122df3374fcb6"
+    },
+    "SkinsRestorer": {
+      "filename": "SkinsRestorer-15.12.7.jar",
+      "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3"
+    },
+    "Slimefun": {
+      "filename": "Slimefun-Legacy4.1.86.jar",
+      "sha256": "8134042aa0bca68cef9446ac6d397787799874d033f1fe92ab0da7521dd1fe54"
+    },
+    "SlimefunLegacyTranslation": {
+      "filename": "SlimefunLegacyTranslation-1.0.0.jar",
+      "sha256": "8fdda9e8ca073228326478075e37ae8222cd5778349ba45fa9bba31c060cf25a"
+    },
+    "TPHandler": {
+      "filename": "TPHandler-2.2.0.jar",
+      "sha256": "0523446c54c71c554424a4bacd0659769829d4bbac7d63f16e1c31f8adc9f535"
+    },
+    "WastelandGuideLocale": {
+      "filename": "WastelandGuideLocale-1.1.8-p3-rev5-release.jar",
+      "sha256": "28d40766c4bf8375da55019e37ddc9049e1018e3ddd8085a8438077cb4ebc584"
+    },
+    "WastelandMechanicalLocale": {
+      "filename": "WastelandMechanicalLocale-1.0.3.jar",
+      "sha256": "c99b0ab3b3cd259b3ea31187f1ef9a9d5cebc49377ca46cd361c7bac6cf65eaf"
+    },
+    "WastelandProgression": {
+      "filename": "WastelandProgression-1.0.0-p3-rev5-release.jar",
+      "sha256": "eee54f6bccc9f976e1f8559a22f31983b1a4a945f45afe969ffbf7c9d54a4d89"
+    },
+    "WastelandTPGuard": {
+      "filename": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
+      "sha256": "1fb2237325494b3fb9bf00bac94aaecff708bae3bf9a9fdb37da67b5d4d71f39"
+    },
+    "BlueMap": {
+      "filename": "bluemap-5.31.jar",
+      "sha256": "161b6001aa746a047bc42f4938c7f54d55bec43f380114002a6ce46522e8cc9a"
+    },
+    "DefCoreLib": {
+      "filename": "defCoreLib-0.5.0.jar",
+      "sha256": "e84d9fab0301ed29917b0e85dc9af745b19dc9f5aa6b6b8bf3ae3798c22ece66"
+    },
+    "voicechat": {
+      "filename": "voicechat-bukkit-2.6.28.jar",
+      "sha256": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc"
+    },
+    "xApocalypse": {
+      "filename": "xApocalypse-1.8.0-volcano.jar",
+      "sha256": "4a313dd960507add40f41a798addc6751537b89b13cce47ee6ec1976e904f78a"
+    },
+    "Multiverse-Core": {
+      "filename": "Multiverse-Core-5.9.0.jar",
+      "sha256": "5eef63454113aa9a0fe1b2e7a624c24b6020b0cbd16f9b2575b102a8f719de1c"
+    },
+    "XaeroTracker": {
+      "filename": "XaeroTracker-1.4.0-all.jar",
+      "sha256": "4634426bad47da153b49690db5d90e0db6d4294ce25f6f42cf8d0bab112f6573"
+    }
+  },
+  "fixed_configs": {
+    "plugins/Quests/storage/quests.yml": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
+    "plugins/WastelandProgression/calendar.yml": "fd9523dcf898ed682bf70187fdc4cee34a7db7bf5084b70548bedd1626e8a306",
+    "plugins/WastelandProgression/campaign.tsv": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
+    "plugins/WastelandProgression/event-rules.yml": "564fb309cb43e0be721fbe6b3634d35d7edfe59c05a6e6d17ba22e8b19c1aaa9",
+    "plugins/WastelandProgression/expeditions.yml": "b77160e4b4c1b3b08b64c4c348d9d107ff994bc6803fe0a8193909668fc8f871"
+  },
+  "runtime_checks": {
+    "quests": 67,
+    "daily_choice_routes": 42,
+    "shared_cycle_preserved": true,
+    "resource_world_preserved": true
+  },
+  "rollback": {
+    "strategy": "reviewed matched static files only; do not restore or downgrade incompatible live ledgers; otherwise fix forward",
+    "cold_backup": "verified at release; private location recorded by instance",
+    "approval_required": true
+  },
+  "pending": [
+    "real player daily-choice switch/claim and self-start incident",
+    "source-to-binary equivalence of two historically rebuilt travel plugins not independently established"
+  ],
+  "provenance": {
+    "WastelandTPGuard": "exact observed bytes match released 2026-12-31 QoL candidate",
+    "P3TpaCouponDurableBridge": "observed newer artifact contains nickname and incoming prompt classes present in repository source; exact rebuild not checked"
+  }
+}

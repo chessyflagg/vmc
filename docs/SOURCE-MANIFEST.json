@@ -1,5 +1,5 @@
 {
-  "description": "Audited portable maintenance sources through combined P3 scene and resource-world experience expansion 2026-12-31; excludes runtime/player data and manifest itself.",
+  "description": "Audited portable maintenance sources through 2027-01-01 release foundation; excludes runtime/player data and manifest itself.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -32,10 +32,10 @@
       "transform": "verbatim license; third-party licenses unchanged"
     },
     "README.md": {
-      "origin": "authored maintenance baseline",
-      "repo_sha256": "ccb3d8a3b7bdc00e2207d3c66b1ceba554cbf11d5fb965370b467ec1accd5f5a",
-      "source_sha256": "675cb087a7caeecf10f24ceb33427b50d12141a29c2cc1cfa434b5c382cd774b",
-      "transform": "documented portable backup and restore utilities; resource world and storage maintenance integration"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "7cc1a2cc60db6c3dbf2d0e3afe89c6cb4b36b2a0039b296173a14d9f67f1e4e7",
+      "source_sha256": "7cc1a2cc60db6c3dbf2d0e3afe89c6cb4b36b2a0039b296173a14d9f67f1e4e7",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "approved player entry and shared command catalog",
@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "d21e34bc4300dab0eb56a898cb48416fa87adeead764a8580ce085cf39dc02a6",
-      "source_sha256": "eee54f6bccc9f976e1f8559a22f31983b1a4a945f45afe969ffbf7c9d54a4d89",
-      "transform": "approved runtime artifact digest; binary excluded"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "0679918374d5a80713d4507532ad667f4c9ce6e6de79d67e6dc4762fa01e80a9",
+      "source_sha256": "0679918374d5a80713d4507532ad667f4c9ce6e6de79d67e6dc4762fa01e80a9",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -128,10 +128,10 @@
       "transform": "integrated build evidence and status"
     },
     "docs/DEPLOY.md": {
-      "origin": "authored collaboration maintenance entry",
-      "repo_sha256": "3c1999c89dc185aa4011352577a41fc35256894de34f9ecc85ed354b86b3012f",
-      "source_sha256": "c422cf4a82aaa6e58c4334554a7b2c01444505943648d5a3d9205122db8ee6ad",
-      "transform": "documentation: concise navigation and practical usage"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "ef16406cd30195e8ab70bc9be9e48dd072e697e81bfb384b04f65a06bddd78f6",
+      "source_sha256": "ef16406cd30195e8ab70bc9be9e48dd072e697e81bfb384b04f65a06bddd78f6",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "docs/ENTRY-UX-20261231.md": {
       "origin": "approved player entry and shared command catalog",
@@ -146,10 +146,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "b76c0e8b8fe62729b712c618bfb2ca00a10e34ef5a60166c30928cf946e8e4cd",
-      "source_sha256": "034a12c5aeda50a71df9a2d9d03a1de9dd5d585bb7eb2ccea02a92ceed3faa45",
-      "transform": "portable source or rules, no live state"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "12807962639b1a08c45b5dd84f216eb9b9d25e14192d403c83163d7e66f267aa",
+      "source_sha256": "12807962639b1a08c45b5dd84f216eb9b9d25e14192d403c83163d7e66f267aa",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -158,16 +158,22 @@
       "transform": "none"
     },
     "docs/MAINTENANCE-SOP.md": {
-      "origin": "maintainer export reuse-20261229:docs/MAINTENANCE-SOP.md",
-      "repo_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
-      "source_sha256": "0ac5b904488633d71edee4b89519eddbbd3adf71c5d6ea149230f216c3b43dad",
-      "transform": "none"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "e05cc3b69be2663f56b4011d7fb7361fc0aee9cc5bfd10e973b34f9755d7b083",
+      "source_sha256": "e05cc3b69be2663f56b4011d7fb7361fc0aee9cc5bfd10e973b34f9755d7b083",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "docs/OPTIONAL-BUILD-VALIDATION.md": {
       "origin": "reviewed P1 export: docs/OPTIONAL-BUILD-VALIDATION.md",
       "repo_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
       "source_sha256": "1021df4e71d7ed1ab2df6700d7893a2f3be433b850845530869189b509852c58",
       "transform": "none"
+    },
+    "docs/RELEASE-FOUNDATION.md": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "27fc82e0e9b75884450e3f7eef061c5a68d832cfc1d3ba978ff1649a392f5722",
+      "source_sha256": "27fc82e0e9b75884450e3f7eef061c5a68d832cfc1d3ba978ff1649a392f5722",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "docs/RESOURCE-BACKUP.md": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -907,6 +913,12 @@
       "source_sha256": "44afdf9b41eea9f2d8b9ae41d3c07443ec78a4962c6b7ae33fb3097d6c94e3b9",
       "transform": "none"
     },
+    "ops/config_sources.py": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "2c3b3b9eb91edc490a969035d289341d508315c2bbc368d5d5b7afed15bc92e1",
+      "source_sha256": "2c3b3b9eb91edc490a969035d289341d508315c2bbc368d5d5b7afed15bc92e1",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+    },
     "ops/daily_backup_live.py": {
       "origin": "authored portable backup tools; no instance data",
       "repo_sha256": "20b6805d919d083e5c9ed244977b44dfe0e49344f7b27526ecafa37bc6da3d2b",
@@ -920,10 +932,10 @@
       "transform": "no server runtime/player state or third-party binary; resource world and storage maintenance integration"
     },
     "ops/dev.py": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "1f51c93df67475162c01c6e43063ce57f1e15ee2728d5d070e2086dd80564b9b",
-      "source_sha256": "e938730ae573439ee0e5eec233aceba8df887ea73fd7f2fb52f60be570120fa9",
-      "transform": "portable source or rules, no live state"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "251f74b32f1d0c318da0535c930f76f627eced32f8a7e98a0ddb47e8d9873847",
+      "source_sha256": "251f74b32f1d0c318da0535c930f76f627eced32f8a7e98a0ddb47e8d9873847",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "ops/maintain.py": {
       "origin": "authored collaboration maintenance entry",
@@ -1003,6 +1015,18 @@
       "source_sha256": "bfa2f298199bf5e2ed4f8ba3442a695308dba12855afedc6650a8c55a4e3a2d1",
       "transform": "reference template, instance path/hostname disabled example; do not execute"
     },
+    "ops/release_flow.py": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "4aa3e7b5988b98bf85f0c4ba07dc9899a8a0847faac42c5857438a0f1735f527",
+      "source_sha256": "4aa3e7b5988b98bf85f0c4ba07dc9899a8a0847faac42c5857438a0f1735f527",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+    },
+    "ops/release_inventory.py": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "a0650dd1cecc2d66ce61487618d5149aebe14d57df1194b749ab279cee8abe26",
+      "source_sha256": "a0650dd1cecc2d66ce61487618d5149aebe14d57df1194b749ab279cee8abe26",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+    },
     "ops/resource_reset.py": {
       "origin": "reviewed portable source / maintenance candidate",
       "repo_sha256": "138658eb7139e2f154656c61c9bbde4dc82c0194a0ceff681f5005650ae94ae0",
@@ -1016,10 +1040,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "ops/rules_check.py": {
-      "origin": "regional weekly optional template validator",
-      "repo_sha256": "a4e02145735b825872a704ae7075baef6cef38b1a7b007ee8e1c989b1eabd116",
-      "source_sha256": "a4e02145735b825872a704ae7075baef6cef38b1a7b007ee8e1c989b1eabd116",
-      "transform": "validate optional authored overlay without changing fresh defaults"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "cad3de57765813698fa96a2536f0658a19903d269d2c9b5c44ee465235086cad",
+      "source_sha256": "cad3de57765813698fa96a2536f0658a19903d269d2c9b5c44ee465235086cad",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "ops/test_backup.py": {
       "origin": "authored portable backup tools; no instance data",
@@ -1038,6 +1062,12 @@
       "repo_sha256": "d4e90d1169baee93f4281350250773785992abb868cc72da3733c8711edfd43b",
       "source_sha256": "d4e90d1169baee93f4281350250773785992abb868cc72da3733c8711edfd43b",
       "transform": "world governance integration; no instance/private state or binary"
+    },
+    "ops/test_release_flow.py": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "bc23e1ba2fa90f01c6e543de498f1e8c10e82d5d80dd2e5662e71262bba328c2",
+      "source_sha256": "bc23e1ba2fa90f01c6e543de498f1e8c10e82d5d80dd2e5662e71262bba328c2",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "ops/test_resource_offsite.py": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -1304,10 +1334,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "plugins/progression/resources/calendar.yml": {
-      "origin": "approved P0–P1 candidate source",
-      "repo_sha256": "6435a85da5f8e250c693be7c28f565b17be4a69e10d0312a0349bd11c05d68a3",
-      "source_sha256": "6435a85da5f8e250c693be7c28f565b17be4a69e10d0312a0349bd11c05d68a3",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "fd9523dcf898ed682bf70187fdc4cee34a7db7bf5084b70548bedd1626e8a306",
+      "source_sha256": "fd9523dcf898ed682bf70187fdc4cee34a7db7bf5084b70548bedd1626e8a306",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "plugins/progression/resources/campaign.tsv": {
       "origin": "maintained-source-next.zip:progression/resources/campaign.tsv",
@@ -4050,6 +4080,12 @@
       "repo_sha256": "9feb342f5eb0f27e235c210d0ed720883fa329bd11ad1ee3afa88c36267677e0",
       "source_sha256": "9feb342f5eb0f27e235c210d0ed720883fa329bd11ad1ee3afa88c36267677e0",
       "transform": "none"
+    },
+    "release/current.json": {
+      "origin": "2027-01-01 reviewed maintenance foundation source",
+      "repo_sha256": "dd75f95413b2930ff2ab6e2921738b3250c826b0cd20fc66dcef2481a69566c6",
+      "source_sha256": "dd75f95413b2930ff2ab6e2921738b3250c826b0cd20fc66dcef2481a69566c6",
+      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
     "release/p0p1-20261231.json": {
       "origin": "verified runtime artifact hashes",

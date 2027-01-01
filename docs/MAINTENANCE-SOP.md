@@ -23,7 +23,7 @@ Rules for all changes: do not re-run all 16 chapters unless shared irreversible 
 1. Review diffs against the current release; record scope, expected behavior, migrations, disable switches and prohibited downgrade paths.
 2. Build with pinned Java 25 dependencies in a clean directory. Pin artifact bytes/SHA256, repository commit, provenance, selected tests and any non-reproducible ZIP timestamp details. Do not claim official artifact byte-identical unless checked.
 3. Validate the game/guide projection and version alignment using **synthetic or authorized isolated state**, never a copy of a player's live ledger in Git.
-4. Confirm private backup with current release + previous release manifests. Announce actual maintenance window if required. Use existing server-specific operator runbook; archived historical scripts are evidence, not a universal deployer.
+4. Confirm private backup with current release + previous release manifests. Announce actual maintenance window if required. Use the reviewed local driver and reusable release flow; archived historical scripts are evidence, not a universal deployer.
 5. Publish only approved artifacts and configs in one coherent set; keep ordinary feature flags gated. Never run source hooks from repository against production automatically.
 6. Check main process health, plugin load/compat guard, public guide and one representative behavior; close isolation instance. Retain a concise release note and authoritative manifest; no repeated screenshots or per-chapter check for generic changes.
 
@@ -39,7 +39,7 @@ Rules for all changes: do not re-run all 16 chapters unless shared irreversible 
 
 | Area | Primary source of truth |
 |---|---|
-| Main rules | plugins/progression/resources plus active rules; verify packaged policy identity, do not edit historical frozen rows |
+| Main rules | [Canonical rule and projection mapping](RELEASE-FOUNDATION.md); never edit frozen runtime state |
 | Guide content | guide/content and generated projection; run guide/build.py only in isolated root for preview |
 | Localization | locale directories and patches with upstream revision/hash |
 | Client packs | packs lock + reviewed overrides; official binary dependencies fetched separately |

@@ -12,7 +12,7 @@ festivals:
       food: {type: donate, arg: BAKED_POTATO, target: 16}
       coal: {type: donate, arg: COAL, target: 12}
   newyear2027:
-    title: "元旦 · 重启广播站"
+    title: "元旦 · 废土第一束光"
     start: "2026-12-31"
     end: "2027-01-04"
     era: 0
@@ -24,10 +24,10 @@ festivals:
       LANTERN: 8
       FIREWORK_ROCKET: 6
     goals:
-      signal: {type: visit, arg: "36,72,36,8", target: 1}
-      liaison: {type: visit, arg: "11,72,13,8", target: 1}
-      beacon: {type: donate, arg: FIREWORK_ROCKET, target: 8}
-      patrol: {type: kill, arg: managed, target: 8}
+      ny27_v1_liaison: {type: visit, arg: "11,72,13,4", target: 1}
+      ny27_v1_lantern: {type: donate, arg: LANTERN, target: 6}
+      ny27_v1_patrol: {type: kill, arg: managed, target: 8}
+      ny27_v1_dawn: {type: visit, arg: "10,73,12,4", target: 1}
 
   spring2027:
     title: "春节 · 团圆营地"

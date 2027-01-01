@@ -96,6 +96,8 @@ def monster_profiles():
     print("MONSTER_PROFILES_OK 4 eras, fresh weights and block safety")
 
 def main():
+    from config_sources import check
+    check()
     paths=sorted((ROOT/"rules").glob("*.yml"))
     for p in paths:
         data=yaml.load(p.read_text(encoding="utf-8"),Loader=UniqueLoader)
