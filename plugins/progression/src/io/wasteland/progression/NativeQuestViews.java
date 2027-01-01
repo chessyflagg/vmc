@@ -28,6 +28,21 @@ final class NativeQuestViews {
     record View(boolean ready,List<Card> active,List<Card> today,List<Card> story) {
         static View unavailable(){return new View(false,List.of(),List.of(),List.of());}
     }
+    static boolean isPersonal(String id){return id!=null&&(id.matches("vol[0-9]{2}")||id.startsWith("convoy_"));}
+    // Prefer the separate personal storyline; an explicit pin still overrides this suggestion.
+    static String suggestedQuestId(List<String> active,List<String> available){
+        for(String id:active)if(isPersonal(id))return id;
+        for(String id:List.of("vol01","vol16","vol17","vol04","vol22"))if(available.contains(id))return id;
+        for(String id:available)if(isPersonal(id))return id;
+        return active.isEmpty()?null:active.getFirst();
+    }
+    static Card suggestedQuest(View v){
+        String id=suggestedQuestId(v.active().stream().map(c->c.quest().getId()).toList(),
+            v.story().stream().filter(c->c.state()==State.AVAILABLE).map(c->c.quest().getId()).toList());
+        if(id==null)return null;
+        return java.util.stream.Stream.concat(v.active().stream(),v.story().stream())
+            .filter(c->id.equals(c.quest().getId())).findFirst().orElse(null);
+    }
     static final DateTimeFormatter DATE=DateTimeFormatter.ofPattern("MM月dd日 HH:mm").withZone(Expansion.ZONE);
     static String at(long epoch){return DATE.format(Instant.ofEpochMilli(epoch));}
     static State state(boolean active,boolean completed,boolean repeat,long cooldown,boolean open,boolean mayTake){
@@ -52,7 +67,7 @@ final class NativeQuestViews {
             for(var q:qp.getLoadedQuests()){
                 if(!(q instanceof BukkitQuest b)||q.getId()==null)continue;
                 String id=q.getId();boolean daily=NativeDailyCouponService.isDaily(id);
-                boolean personal=id.matches("vol[0-9]{2}")||id.startsWith("convoy_");
+                boolean personal=isPersonal(id);
                 if(!daily&&!personal)continue;
                 boolean day=daily&&id.startsWith("daily_"+weekday+"_");
                 boolean started=active.containsKey(id),done=completed.contains(id);

@@ -186,19 +186,13 @@ final class ActionDashboard implements Listener {
     private void home(Holder h,Player p,Snapshot d){
         var v=d.quests();
         var next=trackedCard(p,v);
-        if(next==null)next=v.active().stream().findFirst().orElse(null);
-        if(next==null){
-            for(String id:List.of("vol01","vol16","vol17","vol04","vol22")){
-                next=v.story().stream().filter(c->id.equals(c.quest().getId())&&c.state()==NativeQuestViews.State.AVAILABLE).findFirst().orElse(null);
-                if(next!=null)break;
-            }
-        }
-        if(next==null)next=v.story().stream().filter(c->c.state()==NativeQuestViews.State.AVAILABLE).findFirst().orElse(null);
+        if(next==null)next=NativeQuestViews.suggestedQuest(v);
         var worldTrack=worldMenu.trackedWorld(p);
         var activityTrack=trackedActivity(p,d.activities());
         if(activityTrack!=null){var g=ActivityTracking.next(activityTrack.goals());card(h,10,Material.COMPASS,"追踪 · "+activityTrack.title(),new Action(Kind.EVENT,activityTrack.key(),0),g==null?"查看活动状态":g.label()+" "+g.count()+"/"+g.target(),activityClock(activityTrack,System.currentTimeMillis()),activityTrack.navigationHint().isBlank()?"点击查看参与方式":activityTrack.navigationHint(),"点击查看活动、奖励或取消追踪");}
         else if(worldTrack.isPresent()){var w=worldTrack.get();card(h,10,Material.COMPASS,"固定 · "+w.goal().title(),new Action(Kind.WORLD_TRACK,"",0),"第"+w.chapter()+"章 · "+w.count()+"/"+w.goal().target(),"点击查看详细目标或取消追踪");}
-        else if(next!=null)put(h,10,Material.WRITABLE_BOOK,"下一步 · "+next.quest().getName(),
+        else if(next!=null)put(h,10,Material.WRITABLE_BOOK,
+            (next.quest().getId().equals(trackedId(p))?"固定 · ":NativeDailyCouponService.isDaily(next.quest().getId())?(next.today()?"今日委托 · ":"未完成委托 · "):"个人下一步 · ")+next.quest().getName(),
             taskHomeLore(p,next),
             new Action(Kind.QUEST,next.quest().getId(),0));
         else card(h,10,Material.WRITABLE_BOOK,"下一步个人行动",nav("menu guide"),v.ready()?"查看生存、领地、科技的下一步":"任务状态暂不可读取");
@@ -224,9 +218,10 @@ final class ActionDashboard implements Listener {
     private List<Component> taskHomeLore(Player p,NativeQuestViews.Card c){
         List<Component> out=new ArrayList<>();out.add(t(c.status(),NamedTextColor.GREEN));
         boolean pinned=c.quest().getId().equals(trackedId(p));
-        if(pinned){out.add(t("已固定 · 点击查看或取消",NamedTextColor.GRAY));
+        if(c.state()==NativeQuestViews.State.ACTIVE){
             plugin.dashboardQuestProgress(p,c.quest().getId()).stream().limit(3).forEach(v->out.add(v.color(NamedTextColor.GRAY).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)));
-        }else out.add(t("点击查看内容",NamedTextColor.GRAY));
+        }
+        out.add(t(pinned?"已固定 · 点击查看或取消":c.state()==NativeQuestViews.State.AVAILABLE?"点击查看目标及接取方式":"点击查看完整目标",NamedTextColor.GRAY));
         return out;
     }
     private void feature(Holder h,Player p,int slot,Material m,String id){

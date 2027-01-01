@@ -630,9 +630,11 @@ def combat_salvage_rules():
 def mechanics_extra():
     return '''<section class="section"><h2>新增玩法</h2><p>每章逐步推进普通尸群警戒；原版黑暗刷怪塔、领地传送点及现有私人营地规则保留。正常刷怪塔仍需玩家与出生平台保持至少24格距离。</p><p>普通怪物、精英、首领与区域事件的新增战利品遵守实际战斗门槛。精英和首领按实际有效伤害登记个人战利品，在奖励中心领取。精英保证3瓶研究经验瓶（各21点）、战斗补给；首领保证4瓶精炼经验瓶（各42点）、3钻石与金苹果，并有额外稀有掉落机会。原版普通怪物掉落不变。周常和远征完成后可领取活动科技箱，连续两次普通结果后有合格进阶候选则第三次必出；同时可补领遗漏的普通章节纪念品、章节宠物或普通坐骑资格，不重发排名奖励。节日与巡回旅人属于可选活动，不阻挡世界主线。</p><p>领地原生传送点保留，公用/私用点共用原生配额。公共航线和坐标券是单次消耗的不同奖励，使用方式见<a href="/guide/travel.html#travel">权益券指南</a>。</p></section>'''+combat_salvage_rules()
 def start(content):
-    return (content.replace('选「个人任务与委托」，接取失联第一夜。','按手册首先与联络员报到，开始全服主线；个人任务用 /quests 接取失联第一夜。')
-        .replace('在 <code>/menu</code> 的「个人任务与委托」和「世界复兴」中查看今日委托与全服篇章（也可用 <code>/wq daily</code>、<code>/wq world</code>）。','打开 <code>/menu today</code> 查看今日个人委托，<code>/menu events</code> 查看活动；全服主线下一步会直接出现在 <code>/menu</code>。')
-        .replace('用 <code>/menu</code>「科技工坊」或 <code>/sf guide</code>','用 <code>/sf guide</code>')
+    return (content.replace('选「个人任务与委托」，接取失联第一夜。','打开手册中的「世界主线」查看全服目标；在「我的任务」接取失联第一夜（/menu tasks）。个人剧情与全服主线各自推进。')
+        .replace('在 <code>/menu</code> 的「个人任务与委托」和「世界复兴」中查看今日委托与全服篇章（也可用 <code>/wq daily</code>、<code>/wq world</code>）。','打开 <code>/menu today</code> 查看今日委托，<code>/menu events</code> 查看活动；首页「个人下一步」与「世界主线」分开显示。已接任务的当前目标可以直接在首页查看；也可固定自己想做的任务。')
+        .replace('用 <code>/menu</code>「科技工坊」或 <code>/sf guide</code>','用 <code>/menu tech</code> 或 <code>/sf guide</code>')
+        .replace('补给站、信号站探索','联络员附近、已公开的信号站探索')
+        .replace('补给站 <code>13,72,12</code>','联络员附近 <code>13,72,12</code>')
         .replace('打开 <code>/menu</code> 查看公告与网页指南。','用 <code>/cmd</code> 查询中文指令；网页公告在首页。')
         .replace('<br/>冰封矿井 <code>544,-5,-1168</code>（地下）','<br/>后续远征地点按主线线索逐步开放'))
 

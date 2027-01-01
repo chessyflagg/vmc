@@ -1274,8 +1274,12 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     private void showPersonalGuide(Player p){
         UUID id=p.getUniqueId();p.sendMessage("§6【个人行动引导】§7个人教学与全服时代独立");
         if(dashboardAvailable()){
-            var v=personalQuestView(p);var a=v.active().stream().findFirst().orElseGet(()->v.story().stream().filter(c->c.state()==NativeQuestViews.State.AVAILABLE).findFirst().orElse(null));
-            if(a!=null)p.sendMessage(Component.text("1. "+a.quest().getName()+" · "+a.status()+" ").append(nav("个人任务","/menu tasks")));
+            var v=personalQuestView(p);var a=NativeQuestViews.suggestedQuest(v);
+            if(a!=null){
+                boolean daily=NativeDailyCouponService.isDaily(a.quest().getId());
+                p.sendMessage(Component.text("1. "+a.quest().getName()+" · "+a.status()+" ").append(nav(daily?"今日委托":"个人任务",daily?"/menu today":"/menu tasks")));
+                if(a.state()==NativeQuestViews.State.ACTIVE)dashboardQuestProgress(p,a.quest().getId()).stream().limit(3).forEach(p::sendMessage);
+            }
             else p.sendMessage(Component.text("1. 查看个人任务与今日可接委托。 ").append(nav("今日委托","/menu today")));
         }else if(!entryHints().seen(id,FirstEntryHint.Kind.QUEST_COMPLETE))p.sendMessage(Component.text("1. 找联络员或查看个人任务，完成第一次委托。 ").append(nav("任务列表","/quests list")));
         if(landReady()&&!ownsLand(p))p.sendMessage(Component.text("2. 找一处安全地点，建立自己的避难所并认领领地。 ").append(nav("领地菜单","/menu land")));
@@ -1292,7 +1296,7 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
             if(e.getQuester()==null||e.getQuest()==null)return;UUID u=e.getQuester().getUUID();String id=e.getQuest().getId();
             getServer().getScheduler().runTask(WastelandProgression.this,()->{
                 Player p=getServer().getPlayer(u);if(p==null||p.isOp()||!p.hasPermission(MenuPolicy.PERM_MENU))return;
-                if(entryHints().claimOnce(u,FirstEntryHint.Kind.QUEST_COMPLETE,System.currentTimeMillis(),true))p.sendMessage(Component.text("首次个人任务完成。 ").append(nav("下一步","/menu guide")));
+                if(NativeQuestViews.isPersonal(id)&&entryHints().claimOnce(u,FirstEntryHint.Kind.QUEST_COMPLETE,System.currentTimeMillis(),true))p.sendMessage(Component.text("首次个人任务完成。 ").append(nav("查看下一步","/menu")));
                 if(id.equals("vol04"))contextHint(p,FirstEntryHint.Kind.TECH_GUIDE,"科技与机械指南","/menu tech");
                 if(id.equals("vol17"))contextHint(p,FirstEntryHint.Kind.MEDICAL,"继续战地医疗任务","/menu tasks");
                 if(id.startsWith("daily_"))contextHint(p,FirstEntryHint.Kind.FIRST_DAILY,"今日委托与轮换","/menu today");

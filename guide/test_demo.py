@@ -46,6 +46,9 @@ def main():
         assert all('id="reward-c'+str(i)+'"' in rewards for i in range(1,17))
         assert '演示不提供皮肤图片或下载' in rewards
         assert '演示不提供文件' in (out/'guide/start.html').read_text()
+        start=(out/'guide/start.html').read_text()
+        assert '个人下一步' in start and '/menu tasks' in start and '/menu tech' in start
+        assert '联络员附近 <code>13,72,12</code>' in start
         assert 'id="newyear2027"' in (out/'guide/events.html').read_text()
         # Bad combinations must fail instead of publishing or silently falling back.
         assert invoke('--demo','--publish').returncode==2

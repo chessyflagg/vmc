@@ -19,4 +19,4 @@
 6. 对照游戏内 /menu tasks、/menu today、/menu contribution、/menu chapterrewards、/menu events 和网页对应页面，确认新值、禁用状态、未知数据降级及旧锚点，不重复测试已通过的共同机制。
 
 ## 体验入口
-行动面板 /menu；文字回退 /menu text；个人 /menu tasks；日常 /menu today；活动 /menu events；科技 /menu tech；本人贡献 /menu contribution；本章预览 /menu chapterrewards；本人待领 /menu rewards、历史 /wq rewards；收藏 /menu collection。详情可选单一会话追踪，/menu track off 可取消，离线即清除。
+行动面板 /menu；文字回退 /menu text；个人 /menu tasks；日常 /menu today；活动 /menu events；科技 /menu tech；本人贡献 /menu contribution；本章预览 /menu chapterrewards；本人待领 /menu rewards、历史 /wq rewards；收藏 /menu collection。详情可固定一个个人任务、世界目标或活动；/menu track off 可取消，个人任务固定在重新登录后仍保留。

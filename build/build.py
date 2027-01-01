@@ -106,6 +106,7 @@ def main():
             ("plugins/tpa-bridge/tests/NicknameLangBridgeTest.java","io.wasteland.tpacoupon.NicknameLangBridgeTest",False),
             ("build/tests/ActivityPolicySmoke.java","io.wasteland.progression.ActivityPolicySmoke",True),
             ("plugins/progression/tests/io/wasteland/progression/ActivityAccessCheck.java","io.wasteland.progression.ActivityAccessCheck",False),
+            ("plugins/progression/tests/NativeQuestViewsRegression.java","io.wasteland.progression.NativeQuestViewsRegression",False),
         ]
         source=[ROOT/s[0] for s in cases]
         check(all(s.is_file() for s in source),"Missing representative test source(s)")
