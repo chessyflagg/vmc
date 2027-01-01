@@ -32,10 +32,10 @@
       "transform": "verbatim license; third-party licenses unchanged"
     },
     "README.md": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "7cc1a2cc60db6c3dbf2d0e3afe89c6cb4b36b2a0039b296173a14d9f67f1e4e7",
-      "source_sha256": "7cc1a2cc60db6c3dbf2d0e3afe89c6cb4b36b2a0039b296173a14d9f67f1e4e7",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "1fcee0d54a08f3cb4fa713fafa45d8f62f290dd66a7645616981db28afd65e4a",
+      "source_sha256": "1fcee0d54a08f3cb4fa713fafa45d8f62f290dd66a7645616981db28afd65e4a",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "build/OPTIONAL-PLUGINS.md": {
       "origin": "approved player entry and shared command catalog",
@@ -86,10 +86,10 @@
       "transform": "no server runtime/player state or third-party binary; resource world and storage maintenance integration"
     },
     "dev/README.md": {
-      "origin": "authorized developer environment tooling/metadata",
-      "repo_sha256": "cc493af115f5c5897a496b5cc5c7cf4b0ccac152ca9b00697dee3b6f079a62ec",
-      "source_sha256": "d4fd34467793d9023c614be8439806066b766227d9dec0a7467bd6eaf859de5e",
-      "transform": "external contributor dependencies, portable build, checks or documentation"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "6f214b4610ff56b5b89392364f285f71be86e582de82b7d270e74b7824246058",
+      "source_sha256": "6f214b4610ff56b5b89392364f285f71be86e582de82b7d270e74b7824246058",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "dev/patch-inputs.json": {
       "origin": "reviewed source / contributor tools",
@@ -146,10 +146,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "12807962639b1a08c45b5dd84f216eb9b9d25e14192d403c83163d7e66f267aa",
-      "source_sha256": "12807962639b1a08c45b5dd84f216eb9b9d25e14192d403c83163d7e66f267aa",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
+      "source_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
@@ -158,10 +158,10 @@
       "transform": "none"
     },
     "docs/MAINTENANCE-SOP.md": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "e05cc3b69be2663f56b4011d7fb7361fc0aee9cc5bfd10e973b34f9755d7b083",
-      "source_sha256": "e05cc3b69be2663f56b4011d7fb7361fc0aee9cc5bfd10e973b34f9755d7b083",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "7057a4c0159d65d607df10602b5f0b5e8f72c3e8805421c242536fac3352b442",
+      "source_sha256": "7057a4c0159d65d607df10602b5f0b5e8f72c3e8805421c242536fac3352b442",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "docs/OPTIONAL-BUILD-VALIDATION.md": {
       "origin": "reviewed P1 export: docs/OPTIONAL-BUILD-VALIDATION.md",
@@ -170,10 +170,10 @@
       "transform": "none"
     },
     "docs/RELEASE-FOUNDATION.md": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "27fc82e0e9b75884450e3f7eef061c5a68d832cfc1d3ba978ff1649a392f5722",
-      "source_sha256": "27fc82e0e9b75884450e3f7eef061c5a68d832cfc1d3ba978ff1649a392f5722",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "46aac407b66c3dc27a73984d4436e777230f9e197211eb2f4613a5509db0245f",
+      "source_sha256": "46aac407b66c3dc27a73984d4436e777230f9e197211eb2f4613a5509db0245f",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "docs/RESOURCE-BACKUP.md": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -182,10 +182,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "docs/REUSABLE-MODULES.md": {
-      "origin": "maintainer export reuse-20261229:docs/REUSABLE-MODULES.md",
-      "repo_sha256": "2cd475e6471fae6196157a540c8aa5852dcaee5c47b6d77941d8c8bd22b351e1",
-      "source_sha256": "e2e9559407fc0727c59781b9083021d2a0fb59b7923e250244296cf53c95dd68",
-      "transform": "R07 actual rebuild status and links"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "1624fe36f3f1d88868f6ab74b4ed8a736d387c956bf9e253748b0d823b630ae7",
+      "source_sha256": "1624fe36f3f1d88868f6ab74b4ed8a736d387c956bf9e253748b0d823b630ae7",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "docs/STORAGE-MAINTENANCE.md": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -204,6 +204,12 @@
       "repo_sha256": "61f882080e04b7c5fad87afa64eabfd95a9b7a0f1a3c3d824cfc074ebd7e434b",
       "source_sha256": "61f882080e04b7c5fad87afa64eabfd95a9b7a0f1a3c3d824cfc074ebd7e434b",
       "transform": "portable reviewed source; excludes live records and third-party binaries"
+    },
+    "examples/README.md": {
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "193ec77d3259209d444b11e03d3c56df34ccf9eed38b258d5ca741d9793104e4",
+      "source_sha256": "193ec77d3259209d444b11e03d3c56df34ccf9eed38b258d5ca741d9793104e4",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "examples/rewards-activities/ActivityReuseExample.java": {
       "origin": "reviewed P1 export: examples/rewards-activities/ActivityReuseExample.java",
@@ -278,10 +284,10 @@
       "transform": "none"
     },
     "fresh/README.md": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "b4a2ea35555a0ebb0778b5ce41e611f133aa68c9cfeb436265ff0fd9b27e7aff",
-      "source_sha256": "b8b6c18186014606d77f98df30b344b6d037aebe99da9e1e5a4d084d2a1efb40",
-      "transform": "external contributor dependencies, portable build, checks or documentation; resource world and storage maintenance integration"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "a76b4429625b57e09859dfb7e9cb60d2619b61616d2961e968959ba75a4c36b8",
+      "source_sha256": "a76b4429625b57e09859dfb7e9cb60d2619b61616d2961e968959ba75a4c36b8",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "fresh/VALIDATION.md": {
       "origin": "reviewed fresh-server static template/source",
@@ -1094,10 +1100,10 @@
       "transform": "portable reviewed client defaults; no third-party binaries or player data"
     },
     "packs/README-REBUILD.md": {
-      "origin": "approved client QoL defaults; exact native codecs checked",
-      "repo_sha256": "7fcff7e186c0ea4b050cb2fbac39bca4e80c619653ec7bde0cf8d4c8dc95e39a",
-      "source_sha256": "7fcff7e186c0ea4b050cb2fbac39bca4e80c619653ec7bde0cf8d4c8dc95e39a",
-      "transform": "portable reviewed client defaults; no third-party binaries or player data"
+      "origin": "2027-01-01 reviewed maintenance documentation",
+      "repo_sha256": "d8fb4b30fe1e0da024e2fd236937367c1ce5c08cee98fb8eb670a905ee153b66",
+      "source_sha256": "d8fb4b30fe1e0da024e2fd236937367c1ce5c08cee98fb8eb670a905ee153b66",
+      "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "packs/SHA256SUMS-v2.txt": {
       "origin": "approved client QoL defaults; exact native codecs checked",

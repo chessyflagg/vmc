@@ -31,6 +31,12 @@ python ops/dev.py setup-dev --root ../vmc-dev-land --jdk /path/to/jdk25 --assets
 
 测试修改过的自有插件，先用 `ops/maintain.py prepare-release` 生成新候选清单，再通过 `setup-dev --candidate-manifest /path/to/candidate/candidate-manifest.json --plugin WastelandProgression ...` 创建新的隔离测试实例；校验候选文件 SHA，同时按当前清单获取所需硬依赖。私有词库、实例区域与启用签名需由维护者提供安全的合成/授权配置。对多人、NPC、领地、战斗、数据库的实际机制测试仍需在独立实例中做代表性路径；本机 loopback 并非第三方插件的完整网络沙箱，勿运行未经信任的 JAR。
 
+## 修改玩法与配置
+
+先查[模块索引](../docs/REUSABLE-MODULES.md)定位对应源码、配置与测试。公共默认规则只改唯一源，运行 `python ops/config_sources.py --write` 生成副本；涉及新服静态源变化，审查后更新 profile 哈希。实际实例独有的地图、区域坐标、玩家状态不带进仓库。
+
+可以从[复用示例](../examples/README.md)选择奖励、活动、区域、汉化、整合包或备份的最小验证路径。
+
 ## 构建与测试
 
 ```sh

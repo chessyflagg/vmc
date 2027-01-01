@@ -13,10 +13,10 @@
 | Python | 3.11 或 3.12 |
 | Git | 用于获取源码 |
 
-取得仓库访问权限后克隆源码，并安装 Python 依赖：
+通过 HTTPS 克隆源码（私有仓库需先取得访问权限），并安装 Python 依赖：
 
 ```sh
-git clone git@github.com:chessyflagg/vmc.git
+git clone https://github.com/chessyflagg/vmc.git
 cd vmc
 python -m pip install -r dev/requirements.txt
 ```
@@ -73,7 +73,7 @@ java -Xms2G -Xmx4G -jar paper.jar --nogui
 - [玩家指南](../guide/README.md)及[客户端整合包](../packs/README-REBUILD.md)：根据实际实例单独生成。
 - [备份与恢复](../docs/BACKUP-MANIFEST.md)：迁移原服务器时需保留世界、玩家与任务数据。
 
-新服配置位于 `fresh/`。修改玩法时，应同时更新适用的新服配置，并运行 `python fresh/profile_check.py`；确认规则变更后，可用 `--refresh` 更新静态文件哈希。奖励目录的版本绑定需要单独核对。参见[初始化设计](../docs/FRESH-SERVER-ROADMAP.md)。
+新服配置位于 `fresh/`。修改玩法应从[配置归属表](../docs/RELEASE-FOUNDATION.md)指向的唯一源文件开始，执行 `python ops/config_sources.py --write` 后检查差异。若新服静态输入确有变化，审核后执行 `python fresh/profile_check.py --refresh`，再运行不带参数的检查。奖励目录的版本绑定需要单独核对。参见[初始化设计](../docs/FRESH-SERVER-ROADMAP.md)。
 
 ## 资源世界
 

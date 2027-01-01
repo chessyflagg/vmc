@@ -47,3 +47,7 @@ Rules for all changes: do not re-run all 16 chapters unless shared irreversible 
 | Data observations | tools/activity_summary.py aggregate-only template; production D/E collector, fixed cohort and raw rows remain private |
 
 Keep one maintenance entry per task: purpose, source, dependencies, example/check, rollback guard, last version/date and limitations. Reserve extraction into independent plugin packages for concrete cross-project demand.
+
+## 历史候选归档
+
+每次发布收尾，对候选按已发布证据、待观察、有效回退、已停用预览分类。源码以 Git 为主；实例私有设置、实际回退点、待观察证据单独保留。仅对停止使用的候选中 SHA-256 相同、可恢复的静态构建产物去重，写明原路径、保留路径和哈希；用既有 QA 静态清理工具时先生成计划并校验恢复源。不得以目录时间或名称判断可删，不能清理真实世界、账本、唯一输入或现行回退。已停止使用的候选不直接重跑旧发布器；新变更从当前源码重新构建。可重建预览在需要时按清单恢复，不为每次更新重新打包整个历史。

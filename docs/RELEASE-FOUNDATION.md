@@ -2,7 +2,9 @@
 
 [项目首页](../README.md) · [发布与更新](DEPLOY.md) · [开发环境](../dev/README.md)
 
-## 当前稳定版本
+## 当前发行状态
+
+本页是维护者的当前状态入口；下面的版本数据不在其他文档中重复维护。
 
 [release/current.json](../release/current.json) 记录最近已实际发布的版本：源码提交、正式 JAR 名称与 SHA-256、已发布任务静态配置和验收范围。它不是构建输出，也不是正在游玩的账号、世界或领取账本。新候选使用原有 candidate-manifest.json；只在正式验收成功后更新 current.json，不把候选冒充上线版本。
 
@@ -16,6 +18,15 @@
     python ops/release_inventory.py --instance-root /path/to/server --receipt /path/to/phase.json --out /path/to/new-release.json
 
 输出需人工复核并补充本次验收与兼容说明，再更新 current.json；不修改正式服。
+
+### 当前仍待观察
+
+- 真人玩家：每日自选路线与领奖、活动自主出勤、首次工业物流、实际队友地图显示、TPA 转动视角。
+- 资源世界：首次自动重置及重置后返程。
+- 备份：本地已核验；B2 仅完成额度内代表性恢复，不代表整服可直接启动。
+- 本地发行适配：通用流程已完成隔离校验，正式首次调用仍需随下一次实际更新。
+
+[历史实施记录](IMPLEMENTATION-STATUS.md) 保存各批验收证据和限制；[模块索引](REUSABLE-MODULES.md) 对应修改入口与复用方法。[部署](../fresh/README.md)、[开发](../dev/README.md)、[独立备份](BACKUP-MANIFEST.md) 分别服务不同场景。
 
 ## 配置归属
 
