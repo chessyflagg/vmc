@@ -197,7 +197,7 @@
     {
       "source": "fresh/configs/Quests/storage/quests.yml",
       "target": "plugins/Quests/storage/quests.yml",
-      "sha256": "a0273326e633b404f7fa4e24cf5204fab4247ab037c988952f9a81f943da99da",
+      "sha256": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },

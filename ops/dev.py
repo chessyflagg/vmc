@@ -273,6 +273,7 @@ def check(a):
             for path in (ROOT/folder).rglob("*.py"):ast.parse(path.read_bytes(),filename=str(path))
         print("TOOLS_SYNTAX_OK")
     if "fresh" in selected:invoke("fresh/profile_check.py")
+    if "fresh" in selected:yaml_module();invoke("fresh/generate_daily_choices.py")
     if "pure" in selected:invoke("ops/pure_checks.py",*( ["--jdk",a.jdk] if a.jdk else []))
     if "rules" in selected:invoke("ops/rules_check.py")
     if "guide" in selected:

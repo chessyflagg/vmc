@@ -15,6 +15,7 @@ import me.pikamug.quests.events.quester.BukkitQuesterPostCompleteQuestEvent;
 final class NativeDailyCouponService implements Listener,AutoCloseable{
     static final ZoneId ZONE=ZoneId.of("Asia/Shanghai");
     static final Set<String> DAILY=Set.of("daily_1_torch","daily_1_iron","daily_1_relay","daily_2_bread","daily_2_copper","daily_2_patrol","daily_3_bottle","daily_3_fish","daily_3_coal","daily_4_chest","daily_4_boat","daily_4_relay","daily_5_torch","daily_5_iron","daily_5_patrol","daily_6_bread","daily_6_coal","daily_6_furnace","daily_7_bottle","daily_7_fish","daily_7_copper");
+    static boolean isDaily(String id){return DAILY.contains(id)||DailyChoicePolicy.alternate(id);}
     static final java.util.Map<AccountEntitlementLedger.EntitlementKind,Long> GRANTS=loadGrantPolicy();
     private static java.util.Map<AccountEntitlementLedger.EntitlementKind,Long> loadGrantPolicy(){
         var props=new java.util.Properties();
@@ -37,11 +38,11 @@ final class NativeDailyCouponService implements Listener,AutoCloseable{
         Bukkit.getPluginManager().registerEvents(this,plugin);
     }
     static String verifiedReceiptKey(String id,UUID user,long at,long start,long now){
-        if(!DAILY.contains(id)||user==null||at<start||at>now+3000L||now-at>90L*86400000L)return null;
+        if(!isDaily(id)||user==null||at<start||at>now+3000L||now-at>90L*86400000L)return null;
         LocalDate date=Instant.ofEpochMilli(at).atZone(ZONE).toLocalDate();
         // Day restriction is enforced by the native PreStart event. Valid accepted quests may be completed later.
         // Receipt keyed by actual completion date, so a delayed completion earns its original attached coupon.
-        return "daily-"+id+"-"+date+"-"+user;
+        return "daily-"+DailyChoicePolicy.family(id)+"-"+date+"-"+user;
     }
     private boolean allowed(Player p){return p!=null&&p.isOnline()&&p.getGameMode()==GameMode.SURVIVAL&&actors.allowsPlayerAction(p.getUniqueId(),p.isOp())&&account.fault().isEmpty();}
     private void apply(BukkitQuester q,Quest quest,boolean live){
@@ -61,13 +62,13 @@ final class NativeDailyCouponService implements Listener,AutoCloseable{
     @EventHandler(priority=EventPriority.MONITOR)
     public void complete(BukkitQuesterPostCompleteQuestEvent e){
         if(!Bukkit.isPrimaryThread())return;
-        var q=e.getQuester();var quest=e.getQuest();if(q==null||quest==null||!DAILY.contains(quest.getId()))return;
+        var q=e.getQuester();var quest=e.getQuest();if(q==null||quest==null||!isDaily(quest.getId()))return;
         Bukkit.getScheduler().runTask(plugin,()->apply(q,quest,true));
     }
     @EventHandler(priority=EventPriority.MONITOR) public void join(PlayerJoinEvent e){
         UUID id=e.getPlayer().getUniqueId();Bukkit.getScheduler().runTaskLater(plugin,()->{
             Player p=Bukkit.getPlayer(id);if(!allowed(p))return;var q=quests.getQuester(id);
-            if(q!=null)for(Quest quest:quests.getLoadedQuests())if(DAILY.contains(quest.getId()))apply(q,quest,false);
+            if(q!=null)for(Quest quest:quests.getLoadedQuests())if(isDaily(quest.getId()))apply(q,quest,false);
         },20L);
     }
     @Override public void close(){HandlerList.unregisterAll(this);}

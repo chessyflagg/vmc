@@ -78,7 +78,7 @@ def quest_daily_overview(d):
     """Compact per-day presentation generated from the same existing quest records."""
     out='<article class="overview-card"><h2>今日委托</h2><p id="today-overview-label" class="small">等待北京时间轮值</p>'
     for day in range(1,8):
-        items=[q for q in d['quests'] if q.get('weekday')==day]
+        items=[q for q in d['quests'] if q.get('weekday')==day and '_alt_' not in q['id']]
         out+=f'<ul data-overview-day="{day}" hidden>'+''.join('<li>'+E(q['name'])+'</li>' for q in items)+'</ul>'
     return out+'<p><a class="action-link" href="/guide/quests.html#today-list">查看今日目标和奖励 →</a></p><p class="small">游戏内 /menu today 查看本人可接情况。</p></article>'
 
@@ -89,7 +89,7 @@ def scarce_daily_sources(d):
         entries=[]
         for q in d['quests']:
             day=q.get('weekday')
-            if not day:continue
+            if not day or '_alt_' in q['id']:continue
             for reward in q['rewards']:
                 if reward.startswith(material+' ×'):
                     entries.append(f'<li>{E(DAYS[day-1])} · <a href="#quest-{E(q["id"])}">{E(q["name"])}</a> · {E(reward)}</li>')
@@ -98,18 +98,18 @@ def scarce_daily_sources(d):
 
 def quests(d):
     groups=['个人剧情']+DAYS
-    doc=subnav('quests')+'''<section class="section" id="today-list"><h2>今日委托（北京时间）</h2><p id="today-quests">等待读取今天的轮值；也可按下方星期分类浏览。</p><p class="small">每天三项；是否可接及本人领取状态以游戏内 <code>/menu today</code> 为准。</p><div id="today-quest-cards" class="today-quest-grid"></div></section>
+    doc=subnav('quests')+'''<section class="section" id="today-list"><h2>今日委托（北京时间）</h2><p id="today-quests">等待读取今天的轮值；也可按下方星期分类浏览。</p><p class="small">每天三组，每组二选一，两条路线奖励相同；是否可接及本人领取状态以游戏内 <code>/menu today</code> 为准。</p><div id="today-quest-cards" class="today-quest-grid"></div></section>
 '''+scarce_daily_sources(d)+'''<section class="section"><h2>任务索引</h2><p><code>/menu tasks</code> 查看个人任务，<code>/menu today</code> 查看当日委托。</p><details class="focus-fold"><summary>接取方式与轮值规则</summary><div class="focus-fold-body"><p>个人剧情和每日委托独立于世界主线。<code>/quests list</code> 仍可使用；<code>/wq next</code> 专用于世界目标。接取任务后按游戏内日志完成；已接任务可跨日完成。</p></div></details>
 <div class="tools"><label>搜索任务<input id="filter-q" type="search" placeholder="任务名、目标、材料" autocomplete="off"></label><label>分类<select id="filter-group"><option value="">全部分类</option>'''+''.join(f'<option>{g}</option>' for g in groups)+'''</select></label><button type="button" id="clear-filter">清除</button></div><p id="result-count" class="small" role="status">''' + str(len(d['quests'])) + ''' 项任务</p><p id="empty" hidden class="empty">没有匹配的任务。</p><div id="filter-list" class="quest-list">'''
     partitions={}
-    for q in d['quests']:
+    for q in sorted(d['quests'],key=lambda q:(q.get('weekday') or 0,q.get('daily_family',q['id']),q['id'])):
         group='个人剧情' if q['category']=='personal' else DAYS[q['weekday']-1]
         r=[*q['rewards']]
         if q['exp']:r.append(f'经验 {q["exp"]} 点')
         if q['points']:r.append(f'任务点 ×{q["points"]}')
         r.extend(q.get('attached_rewards',[]))
         search=' '.join([q['name'],q['intro'],group,*q['steps'],*q['pre'],*r])
-        weekday=f' data-weekday="{q["weekday"]}"' if q['weekday'] else ''
+        weekday=f' data-weekday="{q["weekday"]}" data-family="{E(q.get("daily_family",q["id"]))}"' if q['weekday'] else ''
         part=f'<details id="quest-{E(q["id"])}" class="quest" data-group="{E(group)}" data-search="{E(search)}"{weekday}><summary><span class="category">{E(group)}</span> <strong>{E(q["name"])}</strong></summary><p class="quest-intro">{E(q["intro"])}</p>'
         if q['pre']:part+='<p class="quest-pre"><b>前置：</b>'+E('、'.join(q['pre']))+'</p>'
         if q['requires']:part+='<p class="quest-requires"><b>物品要求：</b>'+E('、'.join(q['requires']))+('（接取扣除）' if q['consume'] else '（仅需持有）')+'</p>'
@@ -168,7 +168,7 @@ def world(d):
     for i,h in enumerate(HONORS,1):doc+=f'<li data-honor="{i}">时代 {i} · {h}：<span>等待同步</span></li>'
     return doc+'</ol></section><section class="section" id="regions"><h2>区域复兴</h2><p id="regions-fresh" class="small">等待区域进度同步。</p><p>探索区域、完成阶段目标、领取公共奖励。未发现区域的节点和目标不公开。详细任务在游戏内 <code>/menu regions</code> 查看；已恢复且经过设施校验的据点，有对应设施功能。<a href="/guide/events.html">了解据点防守</a>。</p><div id="world-regions" class="quest-list"></div></section>'
 def events(d):
-    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a><a href="/guide/mechanics.html#scene-monsters">怪物图鉴</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">在 <code>/menu events</code> 选择突发事件并追踪，普通调查点真实到场后自动登记；也可在目标卡点击登记。最终交接、提交、科研及其他活动仍按实际目标操作。共享进度以游戏内为准。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
+    doc=subnav('events')+'''<nav class="page-jumps" aria-label="活动常用入口"><a href="#active-periods">进行中</a><a href="#completed-periods">完成与领奖</a><a href="#airdrop">空投</a><a href="#bloodmoon">血月</a><a href="#activity-rules">委托与节日</a><a href="/guide/mechanics.html#scene-monsters">怪物图鉴</a></nav><section class="section" id="active-periods"><h2>当前进行中</h2><p>没有开放的突发事件时，可在联络员附近打开 /menu events 的「自主出勤」；每90分钟与自动事件共用一次机会。</p><p id="event-fresh" class="small">等待世界活动同步。</p><div id="active-events" class="quest-list"></div><p class="small">在 <code>/menu events</code> 选择突发事件并追踪，普通调查点真实到场后自动登记；也可在目标卡点击登记。最终交接、提交、科研及其他活动仍按实际目标操作。共享进度以游戏内为准。</p></section><section class="section" id="completed-periods"><h2>已完成活动与领奖查询</h2><p class="small">这里只展示公开完成状态及期限，不代表本人有领取资格；请在游戏内 <code>/menu events</code> 查询。</p><div id="completed-events" class="quest-list"><p class="small">等待更新</p></div></section><details class="focus-fold" id="event-rule-library"><summary>玩法规则与奖池目录</summary><div class="focus-fold-body"><section class="section" id="bloodmoon"><h2>血月</h2><p>时代 I 不主动启用血月；后续档位逐渐增强。开启后无法睡过血月；有提前三游戏日预警，出现时准备盾牌、医疗物资和撤退路线。</p>'''
     if d.get('foreman_boss'):
         boss='<section class="section" id="foreman-boss"><h2>独立首领挑战 · 失控的工坊监工</h2><p>完成第3章且西部复兴工坊核验开放后，在游戏内 <code>/menu events</code> 查看并报名。地点：西部复兴工坊（-53,76,34）。每周一00:00至周五00:00、周五00:00至下周一00:00（北京时间）各可成功一次；失败后15分钟可再尝试。1–4人，报名20秒、战斗最多6分钟。</p><p>监工会发出3秒预警，走出4格预警圈即可躲避。约65%生命召出两名护卫并短暂减伤50%（最多15秒），优先击退护卫可提前解除；约25%生命时预警后出现5秒破绽。击退监工及存活护卫后，真实战斗贡献者须在60秒内于现场确认回收战利品。只会攻击参与玩家，不破坏建筑。</p><p>有效伤害与击杀合计结算贡献，监工占70%、两护卫各15%；达到整场10%可领个人礼包及专属<a href="/guide/rewards.html#collectible-art">铁甲监工铭牌</a>。真实贡献者可分配共享池，7天内到联络员附近领奖。失败不发额外补偿；不重复计入主线击杀。</p><details><summary>个人礼包与整场共享物资</summary><p><b>个人礼包：</b>'+E(d.get('foreman_personal',''))+'</p><p><b>整场共享池：</b>'+E('、'.join(f'{k} ×{v}' for k,v in d.get('foreman_shared',{}).items()))+'</p></details><p class="small"><a href="/guide/mechanics.html#scene-monsters">查看监工与护卫图鉴</a> · 实时可用状态以游戏内手册为准。</p></section>'
         doc=doc.replace('<details class="focus-fold" id="event-rule-library">',boss+'<details class="focus-fold" id="event-rule-library">',1)
@@ -219,7 +219,7 @@ def events(d):
             bonus=('<p><b>未来周期共享贡献池：</b>'+E('、'.join(f'{k} ×{v}' for k,v in a.get('bonus_pool',{}).items()))+'</p>') if a.get('bonus_pool') else ''
             if a.get('newyear'):
                 policy=d['newyear_policy'];signin=policy['pack'];rescue='<p>实际领取共享或个人物资者另附坐骑救援券 ×1。</p>' if d.get('newyear_rescue') else ''
-                doc+=f'<details class="quest" id="newyear2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>先接广播、筹备灯火与清剿感染者，最后在纪念碑登记。不依赖区域恢复或科技研究。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p><p>提交4份物资、击杀2只感染者或完成两项不同现场登记可拿个人礼包及附赠TPA/航线券。未达标的有效贡献仍按上列权重分享总池。</p>{bonus}{rescue}<p><b>独立签到：</b>活动期间到补给站 (13,72,12)，在游戏内 <code>/menu events</code> 点击「元旦个人签到」或 <code>/wq activities newyear</code>，一人一份曙光纪念钟 ×{signin["CLOCK"]}、烟花火箭 ×{signin["FIREWORK_ROCKET"]}；共享完成后仍可签到。1月4日 00:00 前签到，1月11日 00:00 前领取，不附资源池、经验或权益券。</p></details>'
+                doc+=f'<details class="quest" id="newyear2027"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起</span></summary>{when}<p>先到联络员附近接广播 (11,72,13)，交付灯笼6个 (13,72,12)，清剿感染者后在纪念碑 (10,73,12) 登记。全部共享目标完成才结算。不依赖区域恢复或科技研究。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p><b>个人礼包：</b>{E(a["reward"])}</p><p>提交4份物资、击杀2只感染者或完成两项不同现场登记可拿个人礼包及附赠TPA/航线券。未达标的有效贡献仍按上列权重分享总池。</p>{bonus}{rescue}<p><b>独立签到：</b>活动期间到联络员附近 (13,72,12)，在游戏内 <code>/menu events</code> 点击「元旦个人签到」或 <code>/wq activities newyear</code>，一人一份曙光纪念钟 ×{signin["CLOCK"]}、烟花火箭 ×{signin["FIREWORK_ROCKET"]}；共享完成后仍可签到。1月4日 00:00 前签到，1月11日 00:00 前领取，不附资源池、经验或权益券。</p></details>'
             elif a.get('id')=='supply_investigation':
                 doc+=f'<details class="quest" id="supply-investigation"><summary><strong>{E(a["title"])}</strong><span class="category">时代 {a["era"]} 起 · 1–4人</span></summary><p>活动开放时，在 <code>/menu events</code> 追踪，前往旧信号站（36,72,36）。现场依次点击调查、报名战斗（20秒内可加入）、回收补给。战斗共3只感染者，其中1只<a href="/guide/mechanics.html#scene-monsters">装甲巡卫</a>；限时4分钟。完成后由有战斗贡献的玩家在现场回收补给，7天内到联络员附近领奖。调查与回收必须主动点击，单纯到达不会结算。</p><ul>'+''.join(f'<li>{E(g["label"])} ×{g["target"]}</li>' for g in a['goals'])+f'</ul><p>有效贡献可分享物资；战斗贡献达到10%，或完成调查与回收两个现场操作（回收者须有战斗贡献），可领个人礼包。事件怪不掉落普通战利品或经验，也不计入其他任务。</p><p><b>个人礼包：</b>{E(a["reward"])}</p>{bonus}</details>'
             elif a.get('id')=='wireless_rescue':

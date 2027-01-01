@@ -19,7 +19,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 /** Production-only on-demand action dashboard. Native handlers own all actual game actions. */
 final class ActionDashboard implements Listener {
     enum Page { HOME,TASKS,TASK_RECORDS,DAILY,EVENTS,TECH,EQUIPMENT,INDUSTRIAL_ROUTES,AIRDROP,INFO }
-    enum Kind { PAGE,NAV,QUEST,EVENT,WORKSHOP_DEFENSE,BOSS_CHALLENGE,NEWYEAR_SIGNIN,WORLD_TRACK,FEATURE,LINK,INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO }
+    enum Kind { PAGE,NAV,QUEST,EVENT,WORKSHOP_DEFENSE,BOSS_CHALLENGE,NEWYEAR_SIGNIN,INCIDENT_DISPATCH,WORLD_TRACK,FEATURE,LINK,INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO }
     record Action(Kind kind,String key,int page) {}
     record WorldSummary(String title,String detail,boolean paused) {}
     record Snapshot(NativeQuestViews.View quests,List<Expansion.ActivityView> activities,
@@ -146,7 +146,7 @@ final class ActionDashboard implements Listener {
             case HOME->{if(plugin.inResourceWorld(p))resourceHome(h);else home(h,p,data);}
             case TASKS->quests(h,personalCards(data.quests(),false),data.quests().ready());
             case TASK_RECORDS->quests(h,personalCards(data.quests(),true),data.quests().ready());
-            case DAILY->quests(h,dailyCards(data.quests()),data.quests().ready());
+            case DAILY->{quests(h,dailyCards(data.quests()),data.quests().ready());card(h,4,Material.CLOCK,"按今天的计划选委托",null,"每日三组，每组二选一，同组同奖","旧委托仍可继续；完成后返回联络员附近交班");}
             case EVENTS->events(h,data,p);
             case TECH->tech(h,p,data.quests());case EQUIPMENT->equipment(h,p);case INDUSTRIAL_ROUTES->industrialRoutes(h,p);case AIRDROP->airdrop(h,p);case INFO->info(h,p);
         }
@@ -160,13 +160,13 @@ final class ActionDashboard implements Listener {
     }
     private static List<NativeQuestViews.Card> dailyCards(NativeQuestViews.View v){
         List<NativeQuestViews.Card> result=new ArrayList<>(v.today());
-        for(var c:v.active())if(NativeDailyCouponService.DAILY.contains(c.quest().getId())&&!c.today())result.add(c);
+        for(var c:v.active())if(NativeDailyCouponService.isDaily(c.quest().getId())&&!c.today())result.add(c);
         return List.copyOf(result);
     }
     static boolean actionableQuest(NativeQuestViews.State s){return s==NativeQuestViews.State.ACTIVE||s==NativeQuestViews.State.AVAILABLE;}
     private static List<NativeQuestViews.Card> personalCards(NativeQuestViews.View v,boolean history){
         List<NativeQuestViews.Card> result=new ArrayList<>(v.story());
-        for(var c:v.active())if(NativeDailyCouponService.DAILY.contains(c.quest().getId()))result.add(c);
+        for(var c:v.active())if(NativeDailyCouponService.isDaily(c.quest().getId()))result.add(c);
         result.removeIf(c->history==actionableQuest(c.state()));
         result.sort(Comparator.comparingInt((NativeQuestViews.Card c)->switch(c.state()){
             case ACTIVE->0;case AVAILABLE->1;case LOCKED->2;case COOLDOWN->3;case CLOSED->4;case DONE->5;
@@ -204,8 +204,8 @@ final class ActionDashboard implements Listener {
         else card(h,10,Material.WRITABLE_BOOK,"下一步个人行动",nav("menu guide"),v.ready()?"查看生存、领地、科技的下一步":"任务状态暂不可读取");
         card(h,12,Material.COMPASS,"世界主线 · "+d.world().title(),nav("menu world"),d.world().detail(),d.world().paused()?"暂时暂停":"目标、贡献、章节奖池与历史");
         card(h,14,Material.BOOK,"我的任务",page(Page.TASKS,0),"已接 "+v.active().size()+" 项","查看当前目标、前置、奖励");
-        long daily=v.today().stream().filter(c->c.state()==NativeQuestViews.State.AVAILABLE).count();
-        card(h,16,Material.CLOCK,"今日委托 · "+daily+" 项可接",page(Page.DAILY,0),"当天开放 "+v.today().size()+" 项","北京时间轮换");
+        long daily=v.today().stream().filter(c->c.state()==NativeQuestViews.State.AVAILABLE).map(c->DailyChoicePolicy.family(c.quest().getId())).distinct().count();
+        card(h,16,Material.CLOCK,"今日委托 · "+daily+" 组可接",page(Page.DAILY,0),"当天最多完成三组，每组二选一","北京时间轮换");
         long claims=d.activities().stream().filter(Expansion.ActivityView::claimable).count();
         card(h,20,Material.MAP,"活动与远征 · "+d.activities().size()+" 项",page(Page.EVENTS,0),"可领奖活动 "+claims+" 项","查看截止时间、奖励及追踪入口");
         card(h,22,Material.CHEST,"待领奖励 · "+(d.pending()<0?"待查询":d.pending()+" 项待领"),nav("menu rewards"),"查看本人回执与奖励","不会自动领取");
@@ -237,6 +237,7 @@ final class ActionDashboard implements Listener {
         if(!drop.available()){card(h,13,Material.BARRIER,"空投暂不可用",null);return;}
         card(h,4,Material.CHEST,drop.count()>0?"空投已出现 · "+HandbookFeatures.tierName(drop.tier()):"暂无空投",null,drop.summary(),plugin.dashboardSupplyStatus());
         feature(h,p,11,Material.COMPASS,"airdrop_status");feature(h,p,15,Material.RECOVERY_COMPASS,"airdrop_compass");
+        if(drop.count()>0&&!drop.tier().isBlank())card(h,13,Material.COMPASS,"前往当前空投",new Action(Kind.FEATURE,"airdrop_compass",0),drop.summary(),"点击设置原生指南针；到场等待解锁并打开补给箱");
         feature(h,p,19,Material.CHEST,"airdrop_common");feature(h,p,21,Material.BARREL,"airdrop_rare");feature(h,p,23,Material.RESPAWN_ANCHOR,"airdrop_mythic");feature(h,p,25,Material.ENDER_CHEST,"airdrop_legendary");
         card(h,31,Material.PAPER,"投放规则",null,"品质随时代解锁；至少一名生存玩家在线。","血月、有空投或低TPS时暂停自动投放。");
     }
@@ -264,7 +265,7 @@ final class ActionDashboard implements Listener {
             lore.add(t("经验 "+c.quest().getRewards().getExp()+" 点",NamedTextColor.GOLD));
             for(var obj:c.quest().getRewards().getItems())if(obj instanceof ItemStack i&&i.getAmount()>0)
                 lore.add(Component.translatable(i.getType().translationKey()).append(Component.text(" ×"+i.getAmount())).color(NamedTextColor.GRAY));
-            if(NativeDailyCouponService.DAILY.contains(c.quest().getId()))lore.add(t("每日附加权益见任务详情",NamedTextColor.GRAY));
+            if(NativeDailyCouponService.isDaily(c.quest().getId())){lore.add(t("类型："+NativeQuestViews.dailyCategory(c.quest().getId())+(DailyChoicePolicy.alternate(c.quest().getId())?" · 备选路线":" · 原路线"),NamedTextColor.AQUA));lore.add(t("每日附加权益见任务详情",NamedTextColor.GRAY));}
             put(h,CARDS[j++],icon,c.quest().getName(),lore,new Action(Kind.QUEST,c.quest().getId(),0));
         }
     }
@@ -294,8 +295,8 @@ final class ActionDashboard implements Listener {
             if(g.done())return "已完成"+weight;
             if(!a.open()||a.complete())return "当前目标未开放"+weight;
             return switch(g.id()){
-                case NewYear2027.LIAISON->"到营地联络员附近登记"+weight;
-                case NewYear2027.LANTERN->"补给站实际提交普通灯笼"+weight;
+                case NewYear2027.LIAISON->"到联络员附近 (11,72,13) 登记"+weight;
+                case NewYear2027.LANTERN->"联络员附近 (13,72,12) 提交普通灯笼"+weight;
                 case NewYear2027.PATROL->"主世界实际击杀受管感染者"+weight;
                 case NewYear2027.DAWN->"完成其余共享目标后到纪念碑登记"+weight;
                 default->"";
@@ -310,7 +311,7 @@ final class ActionDashboard implements Listener {
             if(g.type().equals("donate"))return "清怪后在旧信号站8格内提交实物，可由同伴分担";
             if(g.id().equals(WirelessRescuePolicy.EVAC))return "战斗与两类物资均完成后，有实际贡献者现场确认撤离";
         }
-        if(g.type().equals("donate"))return a.category().equals("roam")?"请在已知公共区域寻找旅人，交谈确认实物交付":"到补给站 (13,72,12) 实物提交";
+        if(g.type().equals("donate"))return a.category().equals("roam")?"请在已知公共区域寻找旅人，交谈确认实物交付":"到联络员附近 (13,72,12) 实物提交";
         if(g.type().equals("npc"))return "寻找已知公共区域的流动旅人并交谈";
         if(g.type().equals("visit")){
             if(!ActivityTracking.checkpointLabel(g.id()).isEmpty())return "完成其余目标后，到现场点击登记";
@@ -324,6 +325,12 @@ final class ActionDashboard implements Listener {
         if(g.type().equals("kill")&&a.category().equals("roam"))return "旅人附近64格内亲手击杀，由真实最后命中计入";
         return "实际完成后自动记录";
     }
+    static String activityNext(Expansion.ActivityView a){
+        if(!a.open()||a.complete())return a.claimable()?"前往联络员附近领取":"";
+        var g=ActivityTracking.next(a.goals());
+        if(g==null)return "";
+        return "下一步："+g.label()+" "+g.count()+"/"+g.target()+" · "+activityGoalHint(a,g);
+    }
     private static List<Expansion.ActivityView> publicEvents(List<Expansion.ActivityView> events){return events.stream().filter(a->!a.category().equals(NewYear2027.PERSONAL)).toList();}
     private void events(Holder h,Snapshot d,Player p){
         long now=System.currentTimeMillis();
@@ -331,7 +338,7 @@ final class ActionDashboard implements Listener {
         boolean window=NewYear2027.within(now)&&d.activities().stream().anyMatch(NewYear2027::isView);
         if(window||own!=null&&own.claimable()){
             boolean claimed=own!=null&&own.receipt().equals("DONE");
-            card(h,3,Material.CLOCK,"元旦个人签到 · "+(claimed?"已领取":own==null?"未签到":"待领奖"),claimed?null:new Action(Kind.NEWYEAR_SIGNIN,"",0),"到补给站签到 · 共享活动完成后也可参与","纪念钟×1、烟花×"+NewYear2027.SIGN_PACK.get("FIREWORK_ROCKET")+" · 一人一份","1月4日0点前签到；1月11日0点前领取");
+            card(h,3,Material.CLOCK,"元旦个人签到 · "+(claimed?"已领取":own==null?"未签到":"待领奖"),claimed?null:new Action(Kind.NEWYEAR_SIGNIN,"",0),"到联络员附近签到 · 共享活动完成后也可参与","纪念钟×1、烟花×"+NewYear2027.SIGN_PACK.get("FIREWORK_ROCKET")+" · 一人一份","1月4日0点前签到；1月11日0点前领取");
         }
         var spring=d.activities().stream().filter(a->a.key().equals(Spring2027.personalKey(p.getUniqueId()))&&a.category().equals(NewYear2027.PERSONAL)).findFirst().orElse(null);
         boolean springWindow=Spring2027.within(now)&&d.activities().stream().anyMatch(Spring2027::isView);
@@ -344,13 +351,15 @@ final class ActionDashboard implements Listener {
         var workshop=plugin.dashboardWorkshopDefense(p).orElse(null);
         if(workshop!=null)card(h,5,Material.SHIELD,workshop.title(),new Action(Kind.WORKSHOP_DEFENSE,"",0),workshop.state(),workshop.location(),workshop.objective(),"独立活动，不是主线站防");
         var boss=plugin.dashboardBoss(p).orElse(null);if(boss!=null)card(h,6,Material.IRON_SWORD,boss.title(),new Action(Kind.BOSS_CHALLENGE,"",0),boss.state(),boss.location(),boss.objective(),"独立可选挑战，每周两窗口");
+        var dispatch=plugin.dashboardIncidentDispatch(p);
+        if(dispatch!=null)card(h,7,Material.BELL,"自主出勤",dispatch.canStart()?new Action(Kind.INCIDENT_DISPATCH,"",0):null,dispatch.title(),dispatch.hint());
         if(publicEvents(d.activities()).isEmpty()){card(h,13,Material.PAPER,workshop==null&&boss==null?"暂无开放或可领奖活动":"暂无其他开放或可领奖活动",null,"后续活动将自动出现");return;}
         int j=0;
         for(var a:window(publicEvents(d.activities()),h.index)){
             String state=activityStatus(a);
             Material icon=a.claimable()?Material.CHEST:switch(a.category()){case "incident"->Material.BELL;case "roam"->Material.SPYGLASS;case "defense"->Material.SHIELD;case "boss"->Material.IRON_SWORD;case "festival"->Material.WHITE_BANNER;default->Material.MAP;};
             put(h,CARDS[j++],icon,a.title(),lines(activityCategory(a)+" · "+state,activityClock(a,System.currentTimeMillis()),
-                "领奖截止："+NativeQuestViews.at(a.end()+ExpansionLedger.GRACE),activityPersonalHint(a),"点击查看目标、奖励和参与方式"),new Action(Kind.EVENT,a.key(),0));
+                "领奖截止："+NativeQuestViews.at(a.end()+ExpansionLedger.GRACE),activityPersonalHint(a),activityNext(a), a.navigationHint(), "点击查看目标、奖励和参与方式"),new Action(Kind.EVENT,a.key(),0));
         }
     }
     private void tech(Holder h,Player p,NativeQuestViews.View quests){
@@ -401,6 +410,7 @@ final class ActionDashboard implements Listener {
             if(next==null)summary.add(t("全部工业里程碑已领取",NamedTextColor.GREEN));
             else{
                 summary.add(t("下一步："+next.milestone().title(),NamedTextColor.AQUA));
+                summary.add(t("研究 → 制作 → 登记 → 真实生产 → 领取",NamedTextColor.GRAY));
                 wrapLore(next.statusText()).forEach(part->summary.add(t(part,NamedTextColor.GRAY)));
                 next.lines().stream().filter(x->x.startsWith("缺：")).findFirst().ifPresent(x->wrapLore(x).forEach(part->summary.add(t(part,NamedTextColor.GRAY))));
             }
@@ -581,7 +591,7 @@ final class ActionDashboard implements Listener {
             p.sendMessage(Component.text(selected?"[取消追踪]":"[追踪本任务]",NamedTextColor.AQUA).clickEvent(ClickEvent.runCommand(selected?"/menu track off":"/menu track "+id)));
         }
 
-        p.sendMessage(Component.text("[返回任务列表]").clickEvent(ClickEvent.runCommand(NativeDailyCouponService.DAILY.contains(id)?"/menu today":"/menu tasks")));
+        p.sendMessage(Component.text("[返回任务列表]").clickEvent(ClickEvent.runCommand(NativeDailyCouponService.isDaily(id)?"/menu today":"/menu tasks")));
     }
     void onActivity(Player p,String id){
         var opt=plugin.dashboardActivity(p,id);if(opt.isEmpty()){p.sendMessage("§e活动已不在当前列表，请重新打开手册。");return;}
@@ -614,6 +624,7 @@ final class ActionDashboard implements Listener {
                 case EVENT->{if(plugin.chapterDashboardData()!=null)worldMenu.activity(p,a.key());else onActivity(p,a.key());}
                 case WORKSHOP_DEFENSE->worldMenu.workshopDefense(p);
                 case BOSS_CHALLENGE->worldMenu.bossChallenge(p);
+                case INCIDENT_DISPATCH->{plugin.dashboardStartIncident(p);open(p,Page.EVENTS,0);}
                 case NEWYEAR_SIGNIN->p.performCommand("wq activities "+("spring".equals(a.key())?"spring":"newyear"));
                 case WORLD_TRACK->worldMenu.openTrackedWorld(p);
                 case INDUSTRY_CLAIM,INDUSTRY_REGISTER,INDUSTRY_CARGO->industryAction(p,a);

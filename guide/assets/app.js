@@ -106,9 +106,12 @@ let shownDay=0;
 function refreshToday(){
  const day=nowWeek();if(day<1||day>7||day===shownDay)return;shownDay=day;
  const p=$("today-quests"),root=$("today-quest-cards"),selected=by(document,"[data-weekday]").filter(x=>Number(x.dataset.weekday)===day);
- if(p)p.textContent=days[day-1]+" · "+selected.length+" 项日常委托";
- if(root){root.replaceChildren();for(const original of selected){const card=document.createElement("article");card.className="today-quest-card";const title=document.createElement("h3");title.textContent=original.querySelector("summary strong")?.textContent||"今日委托";card.append(title);
- for(const sel of [".quest-pre",".quest-requires",".quest-steps",".quest-rewards",".cmdline"]){const el=original.querySelector(sel);if(el)card.append(el.cloneNode(true))}root.append(card)}}
+ const families=new Map();for(const q of selected){const key=q.dataset.family||q.id;if(!families.has(key))families.set(key,[]);families.get(key).push(q)}
+ if(p)p.textContent=days[day-1]+" · "+families.size+" 组委托，每组任选一路";
+ if(root){root.replaceChildren();for(const variants of families.values()){const card=document.createElement("article");card.className="today-quest-card";const title=document.createElement("h3");title.textContent=variants[0].querySelector("summary strong")?.textContent?.split("·").at(-1)||"今日委托";card.append(title);
+ for(const q of variants){const detail=document.createElement("details");const label=document.createElement("summary");label.textContent=q.id.includes("_alt_")?"备选路线："+(q.querySelector("summary strong")?.textContent?.split("·").at(-1)||""):"原路线";detail.append(label);
+ for(const sel of [".quest-pre",".quest-requires",".quest-steps",".cmdline"]){const el=q.querySelector(sel);if(el)detail.append(el.cloneNode(true))}card.append(detail)}
+ const reward=variants[0].querySelector(".quest-rewards");if(reward)card.append(reward.cloneNode(true));root.append(card)}}
  const overview=$("today-overview-label");if(overview){overview.textContent=days[day-1]+" · 北京时间";for(const e of by(document,"[data-overview-day]"))e.hidden=Number(e.dataset.overviewDay)!==day}
 }
 if($("today-quests")||$("today-overview-label")){refreshToday();document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshToday()});setInterval(()=>{if(!document.hidden)refreshToday()},60000)}
@@ -129,11 +132,11 @@ function smallText(text,cls="small",el="p"){const node=document.createElement(el
 function regionInfo(r,d){
  const goals=Array.isArray(r.stage_goals)?r.stage_goals:[],next=goals.find(g=>Number(g.count)<Number(g.target)||(g.kind==="sfplace"&&typeof g.ready_count==="number"&&g.ready_count<g.target));
  const all=goals.length>0&&!next,check=(r.verified===false)||d.regions_fresh===false,restored=r.state==="restored";
- let badge=restored&&!check?"已恢复":(regionStateLabel[r.state]||"状态未知");
+ let badge=r.waiting_next_era?"调查已完成":restored&&!check?"已恢复":(regionStateLabel[r.state]||"状态未知");
  if(r.transition&&r.transition!=="none"&&regionTransitionLabel[r.transition])badge+=" · "+regionTransitionLabel[r.transition];else if(r.verified===false&&regionVerifyLabel[r.verification_state])badge+=" · "+regionVerifyLabel[r.verification_state];else if(d.regions_fresh===false)badge+=" · 状态待核实";else if(r.paused)badge+=" · 暂缓";
  let focus="",reason="";
- if(!restored){if(next)focus="下一目标："+next.title+" · "+next.count+" / "+next.target+(next.kind==="sfplace"&&typeof next.ready_count==="number"?"（在位就绪 "+next.ready_count+"/"+next.target+"）":"");else if(all)focus="本阶段目标已齐（"+goals.length+"/"+goals.length+"），尚未确认区域恢复。";else focus="请在游戏内 /wq regions 查看下一步。"}
- if(check){const why=r.verification_state==="waiting_unloaded"?"相关区块尚未加载，设施及区域状态需重新核实。":r.verification_state==="fault_mismatch"?"设施核实结果不匹配，请以游戏内状态为准。":r.verification_state==="unverified_startup"?"启动后尚未完成现场核实。":"当前公开状态尚待复核。";reason=why+(all&&!restored?"目标计数已保存，不代表区域已经恢复。":"")}else if(r.paused)reason="当前阶段暂缓，实际可执行情况以游戏内为准。";
+ if(!restored){if(r.waiting_next_era)focus="等待第 "+r.waiting_next_era+" 时代开放抢修。";else if(next)focus="下一目标："+next.title+" · "+next.count+" / "+next.target+(next.kind==="sfplace"&&typeof next.ready_count==="number"?"（在位就绪 "+next.ready_count+"/"+next.target+"）":"");else if(all)focus="本阶段目标已齐（"+goals.length+"/"+goals.length+"），尚未确认区域恢复。";else focus="请在游戏内 /wq regions 查看下一步。"}
+ if(check){const why=r.verification_state==="waiting_unloaded"?"到场后自动加载并核实设施，不是任务进度丢失。":r.verification_state==="fault_mismatch"?"设施核实结果不匹配，请以游戏内状态为准。":r.verification_state==="unverified_startup"?"启动后尚未完成现场核实。":"当前公开状态尚待复核。";reason=why+(all&&!restored?"目标计数已保存，不代表区域已经恢复。":"")}else if(r.paused)reason="当前阶段暂缓，实际可执行情况以游戏内为准。";if(r.business_paused)reason="当前区域操作已暂缓。"+(reason?" "+reason:"");
  const feats=Array.isArray(r.restored_features)?r.restored_features:[];
  const features=restored?(r.restored_features_active===false||check?"恢复功能暂不可用或待核实。":feats.length?"已开放功能："+feats.map(f=>regionFeatLabel[f]||f).join(" · "):"恢复功能以游戏内状态为准。"):"";
  return {badge,focus,reason,features,goals};
@@ -197,7 +200,7 @@ const home=$("home-activity");if(home&&root.dataset.summary==="true"){
 home.hidden=false;f.hidden=true;const visible=d.events.filter(a=>a.state==="open");$("home-event-link").textContent=visible.length?"查看活动目标与奖励 →":"查看事件与活动 →";
 if(!visible.length){const p=document.createElement("p");p.className="small event-empty";p.textContent="当前没有进行中的共享活动。";root.append(p);return}
 for(const a of visible.slice(0,3)){const row=document.createElement("article");row.className="home-event-row";const lead=document.createElement("div");lead.className="home-event-main";const h=document.createElement("h3");h.textContent=a.title;const meta=document.createElement("span");meta.className="small home-event-meta";const mins=Math.max(0,Math.ceil((a.end-Date.now()/1000)/60));meta.textContent=(cats[a.category]||"活动")+" · "+(mins>0?(mins>=1440?Math.floor(mins/1440)+"天 "+Math.floor(mins%1440/60)+"小时":mins>=60?Math.floor(mins/60)+"小时 "+mins%60+"分钟":mins+"分钟")+"后结束":"等待结算");lead.append(h,meta);const next=document.createElement("p");next.className="home-event-goal";const g=Array.isArray(a.goals)?a.goals.find(v=>v.count<v.target):null;next.textContent=g?"下一目标："+g.label+" · "+g.count+"/"+g.target:"在游戏内 /menu events 查看当前目标";row.append(lead,next);root.append(row)}
-const hint=document.createElement("p");hint.className="small event-hint";hint.textContent=(visible.length>3?"另有 "+(visible.length-3)+" 项进行中活动；":"")+"游戏内 /menu events 查看参与条件。";root.append(hint);return
+const hint=document.createElement("p");hint.className="small event-hint";hint.textContent=(visible.length>3?"另有 "+(visible.length-3)+" 项进行中活动；":"")+"游戏内 /menu events 查看目标地点、提交物资和参与条件。";root.append(hint);return
 }
 const completed=$("completed-events");if(completed)completed.replaceChildren();
 const active=d.events.filter(a=>a.state!=="done"),ended=d.events.filter(a=>a.state==="done");
@@ -210,7 +213,7 @@ function showEventCard(a,finished){
  const kind=(cats[a.category]||"活动")+" · "+({done:"公开目标已完成",open:"进行中",paused:"暂时暂停"}[a.state]||"状态待核实");card.append(smallText(kind,"category","span"));
  card.append(smallText("活动截止："+(Number.isFinite(a.end)?date(a.end):"以游戏内为准")+(a.claim_deadline?" · 领取查询截止："+date(a.claim_deadline):"")));
  if(finished){const closed=Number.isFinite(a.claim_deadline)&&a.claim_deadline<=Date.now()/1000;card.append(smallText(closed?"公示的领取查询期限已到；实际结算以游戏内回执为准。":"游戏内 /menu events 查询本人结算与领取资格，公开完成不代表本人有奖。","event-instruction"))}
- else{card.append(smallText(a.state==="open"?"参加与前置条件：游戏内 /menu events 查看。":"活动暂缓或待核实；实际参加情况以游戏内 /menu events 为准。","event-instruction"));const goals=eventGoalList(a);if(goals.children.length)card.append(goals);const example=eventPrizePreview(a.reward);if(example)card.append(smallText("部分奖品示例："+example+"（非个人领取承诺）","event-prize-preview"))}
+ else{card.append(smallText(a.state==="open"?"参加与前置条件：游戏内 /menu events 查看。":"活动暂缓或待核实；实际参加情况以游戏内 /menu events 为准。","event-instruction"));const next=Array.isArray(a.goals)?a.goals.find(g=>Number(g.count)<Number(g.target)):null;if(next)card.append(smallText("现在做： "+next.label+" · "+next.count+"/"+next.target,"region-next"));const goals=eventGoalList(a);if(goals.children.length)card.append(goals);const example=eventPrizePreview(a.reward);if(example)card.append(smallText("部分奖品示例："+example+"（非个人领取承诺）","event-prize-preview"))}
  const details=document.createElement("details");details.className="focus-fold";const label=document.createElement("summary");label.textContent=finished?"查看活动目标、完整奖励与条件":"查看完整奖励与领取条件";details.append(label);
  if(finished){const goals=eventGoalList(a);if(goals.children.length)details.append(goals)}
  details.append(smallText(a.reward||"以游戏内实际奖励为准。","event-reward-full"));card.append(details);return card

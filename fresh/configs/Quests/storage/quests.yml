@@ -2303,3 +2303,1025 @@ quests:
         type: LAPIS_LAZULI
         amount: 8
         v: 5141
+  daily_1_torch_alt_bread:
+    name: 日常·周一·备选粮食工坊（火把补给组）
+    ask-message: 营地口粮告急，制作3个面包。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 厨房的口粮补上了。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作3个面包。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: BREAD
+            amount: 3
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 16
+        v: 5141
+  daily_1_iron_alt_copper:
+    name: 日常·周一·备选铜料加工（冶炼订单组）
+    ask-message: 电网维护需要铜料，冶炼4个铜锭。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 铜料加工完成。
+    requirements:
+      quests:
+      - vol04
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 从熔炉手取4个铜锭。
+          items-to-smelt:
+          - ==: org.bukkit.inventory.ItemStack
+            type: COPPER_INGOT
+            amount: 4
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: REDSTONE
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 4
+        v: 5141
+  daily_1_relay_alt_patrol:
+    name: 日常·周一·备选巡夜清障（联络点调查组）
+    ask-message: 前哨发现感染者，击败6只僵尸。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 巡逻结束，路上小心。
+    requirements:
+      quests:
+      - vol01
+      - vol02
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 击败6只普通僵尸或同类变种。
+          mobs-to-kill:
+          - ZOMBIE
+          mob-amounts:
+          - 6
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 70
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: BREAD
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: ARROW
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 6
+        v: 5141
+  daily_2_bread_alt_torch:
+    name: 日常·周二·备选火把补给（粮食工坊组）
+    ask-message: 夜巡队缺少照明，制作8支火把。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 火把齐了，今晚的巡逻有光了。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作8支火把。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: TORCH
+            amount: 8
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 8
+        v: 5141
+  daily_2_copper_alt_iron:
+    name: 日常·周二·备选冶炼订单（铜料加工组）
+    ask-message: 工坊急需3个铁锭，从熔炉取出新熔的铁锭。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 铁料加工完成。
+    requirements:
+      quests:
+      - vol04
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 从熔炉手取3个铁锭。
+          items-to-smelt:
+          - ==: org.bukkit.inventory.ItemStack
+            type: IRON_INGOT
+            amount: 3
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 110
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 20
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 4
+        v: 5141
+  daily_2_patrol_alt_relay:
+    name: 日常·周二·备选联络点调查（巡夜清障组）
+    ask-message: 信号站失去联络，去现场查看情况。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 信号站回执已登记。
+    requirements:
+      quests:
+      - vol02
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 前往旧信号站 (36,72,36)。
+          locations-to-reach:
+          - wasteland 36 72 36
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 140
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COOKED_BEEF
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: SPIDER_EYE
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 10
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: ARROW
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 4
+        v: 5141
+  daily_3_bottle_alt_chest:
+    name: 日常·周三·备选仓储准备（急救容器组）
+    ask-message: 仓库空间不足，制作一个箱子。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 仓储设备准备就绪。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作1个箱子。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: CHEST
+            amount: 1
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 55
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: PAPER
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: SPIDER_EYE
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GLASS_BOTTLE
+        amount: 6
+        v: 5141
+  daily_3_fish_alt_relay:
+    name: 日常·周三·备选联络点调查（渔获轮值组）
+    ask-message: 信号站失去联络，去现场查看情况。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 信号站回执已登记。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 前往旧信号站 (36,72,36)。
+          locations-to-reach:
+          - wasteland 36 72 36
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 2
+        v: 5141
+  daily_3_coal_alt_patrol:
+    name: 日常·周三·备选巡夜清障（矿工燃料组）
+    ask-message: 前哨发现感染者，击败6只僵尸。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 巡逻结束，路上小心。
+    requirements:
+      quests:
+      - vol01
+      - vol02
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 击败6只普通僵尸或同类变种。
+          mobs-to-kill:
+          - ZOMBIE
+          mob-amounts:
+          - 6
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 16
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 16
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 3
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 2
+        v: 5141
+  daily_4_chest_alt_furnace:
+    name: 日常·周四·备选工坊维护（仓储准备组）
+    ask-message: 工坊缺少熔炉，制作一个。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 工坊设备准备就绪。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作1个熔炉。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: FURNACE
+            amount: 1
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 4
+        v: 5141
+  daily_4_boat_alt_fish:
+    name: 日常·周四·备选渔获轮值（航线准备组）
+    ask-message: 厨房需要新鲜鱼获，钓鱼3次。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 渔获登记完成。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 钓鱼3次。
+          fish-to-catch: 3
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 6
+        v: 5141
+  daily_4_relay_alt_patrol:
+    name: 日常·周四·备选巡夜清障（联络点调查组）
+    ask-message: 前哨发现感染者，击败6只僵尸。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 巡逻结束，路上小心。
+    requirements:
+      quests:
+      - vol01
+      - vol02
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 击败6只普通僵尸或同类变种。
+          mobs-to-kill:
+          - ZOMBIE
+          mob-amounts:
+          - 6
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 70
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: BREAD
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: ARROW
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 6
+        v: 5141
+  daily_5_torch_alt_bread:
+    name: 日常·周五·备选粮食工坊（火把补给组）
+    ask-message: 营地口粮告急，制作3个面包。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 厨房的口粮补上了。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作3个面包。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: BREAD
+            amount: 3
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 16
+        v: 5141
+  daily_5_iron_alt_copper:
+    name: 日常·周五·备选铜料加工（冶炼订单组）
+    ask-message: 电网维护需要铜料，冶炼4个铜锭。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 铜料加工完成。
+    requirements:
+      quests:
+      - vol04
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 从熔炉手取4个铜锭。
+          items-to-smelt:
+          - ==: org.bukkit.inventory.ItemStack
+            type: COPPER_INGOT
+            amount: 4
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: REDSTONE
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 4
+        v: 5141
+  daily_5_patrol_alt_relay:
+    name: 日常·周五·备选联络点调查（巡夜清障组）
+    ask-message: 信号站失去联络，去现场查看情况。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 信号站回执已登记。
+    requirements:
+      quests:
+      - vol02
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 前往旧信号站 (36,72,36)。
+          locations-to-reach:
+          - wasteland 36 72 36
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 140
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COOKED_BEEF
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: SPIDER_EYE
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 10
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: ARROW
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 4
+        v: 5141
+  daily_6_bread_alt_bottle:
+    name: 日常·周六·备选急救容器（粮食工坊组）
+    ask-message: 医疗队需要3个玻璃瓶。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 药品容器已备妥。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作3个玻璃瓶。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: GLASS_BOTTLE
+            amount: 3
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 45
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 8
+        v: 5141
+  daily_6_coal_alt_patrol:
+    name: 日常·周六·备选巡夜清障（矿工燃料组）
+    ask-message: 前哨发现感染者，击败6只僵尸。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 巡逻结束，路上小心。
+    requirements:
+      quests:
+      - vol01
+      - vol02
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 击败6只普通僵尸或同类变种。
+          mobs-to-kill:
+          - ZOMBIE
+          mob-amounts:
+          - 6
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 16
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 16
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BONE
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 3
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 2
+        v: 5141
+  daily_6_furnace_alt_iron:
+    name: 日常·周六·备选冶炼订单（工坊维护组）
+    ask-message: 工坊急需3个铁锭，从熔炉取出新熔的铁锭。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 铁料加工完成。
+    requirements:
+      quests:
+      - vol01
+      - vol04
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 从熔炉手取3个铁锭。
+          items-to-smelt:
+          - ==: org.bukkit.inventory.ItemStack
+            type: IRON_INGOT
+            amount: 3
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 55
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 10
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 3
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: SPIDER_EYE
+        amount: 2
+        v: 5141
+  daily_7_bottle_alt_chest:
+    name: 日常·周日·备选仓储准备（急救容器组）
+    ask-message: 仓库空间不足，制作一个箱子。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 仓储设备准备就绪。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 制作1个箱子。
+          items-to-craft:
+          - ==: org.bukkit.inventory.ItemStack
+            type: CHEST
+            amount: 1
+            v: 5141
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 55
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: PAPER
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: SPIDER_EYE
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: BAKED_POTATO
+        amount: 6
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GLASS_BOTTLE
+        amount: 6
+        v: 5141
+  daily_7_fish_alt_relay:
+    name: 日常·周日·备选联络点调查（渔获轮值组）
+    ask-message: 信号站失去联络，去现场查看情况。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 信号站回执已登记。
+    requirements:
+      quests:
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 前往旧信号站 (36,72,36)。
+          locations-to-reach:
+          - wasteland 36 72 36
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 100
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 2
+        v: 5141
+  daily_7_copper_alt_coal:
+    name: 日常·周日·备选矿工燃料（铜料加工组）
+    ask-message: 燃料告急，采掘3块普通煤矿石。 今日可接，接取后可迟交。 与同组原委托二选一，奖励相同。
+    finish-message: 燃料登记完成。
+    requirements:
+      quests:
+      - vol04
+      - vol01
+      fail-requirement-message: 请先完成基础个人任务。
+    redo-delay: 86400
+    stages:
+      ordered:
+        '1':
+          start-message: 采掘3块普通煤矿石，深层煤矿石不计。
+          break-block-names:
+          - COAL_ORE
+          break-block-amounts:
+          - 3
+          break-block-durability:
+          - 0
+        '2':
+          start-message: 回补给站交班。
+          locations-to-reach:
+          - wasteland 13 72 12
+          reach-location-radii:
+          - 5
+          reach-location-names:
+          - 补给联络点
+    rewards:
+      exp: 110
+      items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: COPPER_INGOT
+        amount: 20
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: COAL
+        amount: 8
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: IRON_INGOT
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: TORCH
+        amount: 12
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: STRING
+        amount: 4
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: GUNPOWDER
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: RAW_GOLD
+        amount: 4
+        v: 5141

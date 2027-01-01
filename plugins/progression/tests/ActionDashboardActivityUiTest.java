@@ -9,7 +9,7 @@ public final class ActionDashboardActivityUiTest {
   var donate=new Expansion.GoalView("i2_parts","donate","交付铜锭","COPPER_INGOT",0,8,false);
   var roam=view("roam",true,false,false,donate);
   ok(ActionDashboard.activityCategory(roam).equals("流动旅人"));ok(!ActionDashboard.activityDonateActionable(roam,donate));ok(ActionDashboard.activityGoalHint(roam,donate).contains("交谈"));ok(ActionDashboard.activityPersonalHint(roam).contains("尚未达标"));
-  var incident=view("incident",true,false,true,donate);ok(ActionDashboard.activityDonateActionable(incident,donate));ok(ActionDashboard.activityGoalHint(incident,donate).contains("补给站"));ok(ActionDashboard.activityClock(incident,10000).contains("剩余 45 分钟"));ok(ActionDashboard.activityPersonalHint(incident).contains("已达标"));
+  var incident=view("incident",true,false,true,donate);ok(ActionDashboard.activityDonateActionable(incident,donate));ok(ActionDashboard.activityGoalHint(incident,donate).contains("联络员附近"));ok(ActionDashboard.activityClock(incident,10000).contains("剩余 45 分钟"));ok(ActionDashboard.activityPersonalHint(incident).contains("已达标"));
   var closed=view("incident",false,true,true,donate);ok(!ActionDashboard.activityDonateActionable(closed,donate));ok(!ActionDashboard.activityClock(closed,10000).contains("剩余"));ok(ActionDashboard.activityPersonalHint(closed).isEmpty());
   var kill=new Expansion.GoalView("i2_infected","kill","击败感染者","managed_local",0,4,false);ok(ActionDashboard.activityGoalHint(view("incident",true,false,true,kill),kill).contains("64格"));
   var npc=new Expansion.GoalView("i2_meet","npc","旅人","已知公共区域",0,1,false);ok(ActionDashboard.activityGoalHint(view("roam",true,false,true,npc),npc).contains("交谈"));

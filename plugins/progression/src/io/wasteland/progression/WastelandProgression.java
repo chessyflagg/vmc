@@ -878,6 +878,13 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
         try{return Optional.of(expansion.workshopView(p)).filter(WorkshopDefensePolicy.View::visible);}
         catch(RuntimeException|LinkageError ex){return Optional.empty();}
     }
+    Expansion.DispatchView dashboardIncidentDispatch(Player p){
+        if(expansion==null||inResourceWorld(p))return null;
+        try{return expansion.incidentDispatch(p,System.currentTimeMillis());}catch(RuntimeException|LinkageError ex){return null;}
+    }
+    void dashboardStartIncident(Player p){
+        if(expansion!=null&&dashboardPlayerAllowed(p)&&p.hasPermission(MenuPolicy.PERM_MENU)&&!inResourceWorld(p))expansion.startIncident(p);
+    }
     Optional<Expansion.ActivityView> dashboardActivity(Player p,String id){
         if(expansion==null||!MenuPolicy.isValidToken(id))return Optional.empty();
         try{return expansion.visibleActivities(p.getUniqueId()).stream().filter(a->a.key().equals(id)).findFirst();}
@@ -1484,7 +1491,11 @@ public final class WastelandProgression extends JavaPlugin implements Listener,T
     public void dailyWindow(me.pikamug.quests.events.quester.BukkitQuesterPreStartQuestEvent e){
         String id=e.getQuest().getId();if(!id.matches("daily_[1-7]_[a-z0-9_]+"))return;
         int weekday=id.charAt(6)-'0';Player p=e.getQuester().getPlayer();
-        if(expansion==null||!expansion.dailyAllowed()||p==null||!eligible(p)||LocalDate.now(Expansion.ZONE).getDayOfWeek().getValue()!=weekday){e.setCancelled(true);if(p!=null)p.sendMessage("§e该委托暂不可接。/wq daily 查看今日委托。");}
+        if(expansion==null||!expansion.dailyAllowed()||p==null||!eligible(p)||LocalDate.now(Expansion.ZONE).getDayOfWeek().getValue()!=weekday){e.setCancelled(true);if(p!=null)p.sendMessage("§e该委托暂不可接。/wq daily 查看今日委托。");return;}
+        if(DailyChoicePolicy.family(id)==null){e.setCancelled(true);p.sendMessage("§e该委托未登记。");return;}
+        if(DailyChoicePolicy.alternate(id)&&!DailyChoicePolicy.catalogReady(quests.getLoadedQuests().stream().map(me.pikamug.quests.quests.Quest::getId).toList())){e.setCancelled(true);p.sendMessage("§e备选委托暂未完整开放。");return;}
+        try{String blocked=DailyChoicePolicy.block(e.getQuester(),id,System.currentTimeMillis());if(!blocked.isBlank()){e.setCancelled(true);p.sendMessage("§e"+blocked);}}
+        catch(RuntimeException|LinkageError ex){e.setCancelled(true);p.sendMessage("§e委托记录暂无法核实，请稍后重试。");}
     }
     @EventHandler(priority=EventPriority.MONITOR)
     public void personalComplete(BukkitQuesterPostCompleteQuestEvent e){

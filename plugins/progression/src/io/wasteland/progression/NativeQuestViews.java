@@ -51,7 +51,7 @@ final class NativeQuestViews {
             List<Card> ongoing=new ArrayList<>(),today=new ArrayList<>(),story=new ArrayList<>();
             for(var q:qp.getLoadedQuests()){
                 if(!(q instanceof BukkitQuest b)||q.getId()==null)continue;
-                String id=q.getId();boolean daily=NativeDailyCouponService.DAILY.contains(id);
+                String id=q.getId();boolean daily=NativeDailyCouponService.isDaily(id);
                 boolean personal=id.matches("vol[0-9]{2}")||id.startsWith("convoy_");
                 if(!daily&&!personal)continue;
                 boolean day=daily&&id.startsWith("daily_"+weekday+"_");
@@ -61,8 +61,11 @@ final class NativeQuestViews {
                 long cooldown=done&&repeat?Math.max(0,u.getRemainingCooldown(q)):0L;
                 boolean open=!daily||(day&&dailyOpen);
                 boolean take=false;String hint="";
+                String slotBlock=daily?DailyChoicePolicy.block(u,id,System.currentTimeMillis()):"";
                 if(!started&&(!done||repeat)&&cooldown<=0&&open){
-                    if(!p.hasPermission("quests.take"))hint="缺少任务接取权限";
+                    if(!slotBlock.isBlank())hint=slotBlock;
+                    else if(DailyChoicePolicy.alternate(id)&&!DailyChoicePolicy.catalogReady(taskNames.keySet()))hint="备选委托尚未完整开放";
+                    else if(!p.hasPermission("quests.take"))hint="缺少任务接取权限";
                     else if(u.getCurrentQuests().size()>=qp.getConfigSettings().getMaxQuests()&&!q.getOptions().canOverrideMaxQuests())hint="已达到同时进行的任务上限";
                     else if(!b.testRequirements(u)){
                         var lacking=q.getRequirements().getNeededQuestIds().stream().filter(k->!completed.contains(k)).map(k->taskNames.getOrDefault(k,k)).toList();
@@ -72,7 +75,8 @@ final class NativeQuestViews {
                     else take=true;
                 }
                 State st=state(started,done,repeat,cooldown,open,take);
-                if(st==State.COOLDOWN)hint="可再次接取："+at(System.currentTimeMillis()+cooldown)+(daily?"，须当日开放":"");
+                if(st==State.COOLDOWN&&!slotBlock.isBlank())hint=slotBlock;
+                else if(st==State.COOLDOWN)hint="可再次接取："+at(System.currentTimeMillis()+cooldown)+(daily?"，须当日开放":"");
                 if(st==State.CLOSED)hint="今日未开放或当前无法接取";
                 if(st==State.ACTIVE)hint="点击查看原生任务当前目标";
                 Card c=new Card(q,st,started?active.get(id)+1:0,Math.max(1,q.getStages().size()),hint,reward(q,daily&&coupons),day);
@@ -92,11 +96,16 @@ final class NativeQuestViews {
         if(coupons)r=r.append(Component.text(" · "+NativeDailyCouponService.grantLabel()));
         return r;
     }
+    static String dailyCategory(String id){
+        String suffix=id.substring(id.lastIndexOf('_')+1);
+        return switch(suffix){case "patrol"->"战斗";case "relay"->"探索";case "coal","fish"->"采集";case "iron","copper","torch","bread","bottle","chest","boat","furnace"->"制作与加工";default->"委托";};
+    }
     static void sendDaily(Player p,View v){
         p.sendMessage("§b【今日委托】§7北京时间轮换，下次开放 "+LocalDate.now(Expansion.ZONE).plusDays(1)+" 00:00");
         if(!v.ready()){p.sendMessage("§e任务状态暂不可读取，请稍后使用 /quests。");return;}
+        p.sendMessage("§7每天三组委托，每组任选一路；奖励相同，不可重复结算。交班地点为联络员附近。");
         for(var c:v.today())sendCard(p,c);
-        for(var c:v.active())if(NativeDailyCouponService.DAILY.contains(c.quest().getId())&&!c.today())sendCard(p,c);
+        for(var c:v.active())if(NativeDailyCouponService.isDaily(c.quest().getId())&&!c.today())sendCard(p,c);
     }
     static void sendCard(Player p,Card c){
         Component line=Component.text("• "+c.quest().getName()+" · "+c.status(),NamedTextColor.AQUA);

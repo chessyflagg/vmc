@@ -342,7 +342,14 @@ def _region_projection(
                         if locations:gobj['coords']=locations[:16]
                     stage_goals.append(gobj)
 
+        repairing = ((rdef.get('stages') or {}).get('repairing') or {})
+        repair_era = _safe_int((repairing.get('prerequisites') or {}).get('min_era',0),0)
+        waiting_era = (state == 'INVESTIGATING' and bool(stage_goals) and
+                       all(g['count']>=g['target'] and g.get('ready_count',g['target'])>=g['target'] for g in stage_goals)
+                       and world_era_zero_based < repair_era)
         item = {
+            'waiting_next_era': repair_era+1 if waiting_era else None,
+            'business_paused': op_blocked or global_paused or transition_active,
             'id': rid_str,
             'title': str(rdef.get('title', rid_str)),
             'state': state.lower(),

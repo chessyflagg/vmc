@@ -107,7 +107,7 @@ def chapter_rewards(game,chapters):
     return True
 NEWYEAR_KEY='festival-newyear2027-2026-12-31'
 NEWYEAR_GOALS=(('ny27_v1_liaison','visit','11,72,13,4',1),('ny27_v1_lantern','donate','LANTERN',6),('ny27_v1_patrol','kill','managed',8),('ny27_v1_dawn','visit','10,73,12,4',1))
-NEWYEAR_LABELS={'ny27_v1_liaison':'接收迎新广播（营地联络员 11,72,13）','ny27_v1_lantern':'点亮营地 · 提交灯笼（补给站）','ny27_v1_patrol':'巡夜守护 · 主世界击败感染者','ny27_v1_dawn':'复兴纪念碑 · 曙光宣告（10,73,12；完成其余目标后现场登记）'}
+NEWYEAR_LABELS={'ny27_v1_liaison':'接收迎新广播（联络员 11,72,13）','ny27_v1_lantern':'点亮营地 · 提交灯笼（联络员附近 13,72,12）','ny27_v1_patrol':'巡夜守护 · 主世界击败感染者','ny27_v1_dawn':'复兴纪念碑 · 曙光宣告（10,73,12；完成其余目标后现场登记）'}
 def newyear_policy(game,progression_jar=None):
     files=[Path(progression_jar)] if progression_jar is not None else list((game/'plugins').glob('WastelandProgression*.jar'))
     if len(files)!=1:return None
@@ -323,6 +323,7 @@ def collect(game,progression_jar=None):
             requires=material_items(require.get('items',[])),consume=any(require.get('remove-items',[])),
             rewards=material_items(v.get('rewards',{}).get('items',[])),exp=int(v['rewards'].get('exp',0)),points=int(v['rewards'].get('quest-points',0)),
             repeat=int(v.get('redo-delay',0)))
+        if is_daily:q['daily_family']=k.split('_alt_',1)[0]
         if k.startswith('convoy_'):
             q['intro']='区域复兴线索，请按游戏内任务提示调查。'
             # Stage projections above retain actual components, counts and safe location labels.

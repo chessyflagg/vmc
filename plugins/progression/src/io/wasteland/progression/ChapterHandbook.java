@@ -378,7 +378,7 @@ final class ChapterHandbook implements Listener {
         var v=plugin.personalQuestView(p);return java.util.stream.Stream.of(v.active(),v.story(),v.today()).flatMap(List::stream)
             .filter(c->c.quest().getId().equals(id)).findFirst().orElse(null);
     }
-    private static String questBack(String id){return NativeDailyCouponService.DAILY.contains(id)?"menu today":"menu tasks";}
+    private static String questBack(String id){return NativeDailyCouponService.isDaily(id)?"menu today":"menu tasks";}
     void quest(Player p,String id){quest(p,id,x->nativeCommand(x,questBack(id)));}
     void quest(Player p,String id,Consumer<Player> back){
         var q=questCard(p,id);if(q==null){back.accept(p);return;}
@@ -387,7 +387,7 @@ final class ChapterHandbook implements Listener {
         card(h,4,Material.WRITABLE_BOOK,q.quest().getName(),null,q.status(),desc,q.hint());
         var detail=new ArrayList<Component>();detail.add(Component.text("经验 "+q.quest().getRewards().getExp()+" 点"));
         for(var obj:q.quest().getRewards().getItems())if(obj instanceof ItemStack item&&item.getAmount()>0)detail.add(Component.translatable(item.getType().translationKey()).append(Component.text(" ×"+item.getAmount())));
-        if(NativeDailyCouponService.DAILY.contains(id))detail.add(Component.text(NativeDailyCouponService.grantLabel()));
+        if(NativeDailyCouponService.isDaily(id))detail.add(Component.text(NativeDailyCouponService.grantLabel()));
         rich(h,13,Material.CHEST,"任务奖励",null,detail);
         if(q.state()==NativeQuestViews.State.ACTIVE){
             var progress=plugin.dashboardQuestProgress(p,id);int j=0;
@@ -447,6 +447,7 @@ final class ChapterHandbook implements Listener {
         var opt=plugin.dashboardActivity(p,id);if(opt.isEmpty()){nativeCommand(p,"menu events");return;}var a=opt.get();
         View h=new View(p,a.title());card(h,4,Material.CLOCK,a.title(),null,ActionDashboard.activityCategory(a)+" · "+ActionDashboard.activityStatus(a),ActionDashboard.activityClock(a,System.currentTimeMillis()),"领奖截止 "+NativeQuestViews.at(a.end()+ExpansionLedger.GRACE),ActionDashboard.activityPersonalHint(a));
         card(h,13,Material.CHEST,"奖励",null,a.rewardDisplay());
+        if(a.open()&&!a.complete())card(h,11,Material.PAPER,"现在做什么",null,ActionDashboard.activityNext(a),"有效贡献按实际目标结算；领取资格见上方");
         String pin=ActivityTracking.PREFIX+id;
         boolean selected=pin.equals(p.getPersistentDataContainer().get(trackKey,org.bukkit.persistence.PersistentDataType.STRING));
         if(!plugin.inResourceWorld(p)&&(a.open()||selected))card(h,8,Material.COMPASS,selected?"取消活动追踪":"追踪本活动",x->{
@@ -468,7 +469,7 @@ final class ChapterHandbook implements Listener {
             else if(!plugin.inResourceWorld(p)&&active&&Set.of("visit","research","action","combat").contains(g.type()))action=x->nativeCommand(x,"wq activities report "+id+" "+g.id());
             card(h,18+j++,g.done()?Material.LIME_DYE:g.type().equals("npc")?Material.NAME_TAG:Set.of("kill","combat").contains(g.type())?Material.IRON_SWORD:Material.PAPER,g.label(),action,g.count()+"/"+g.target(),ActionDashboard.activityGoalHint(a,g),action==null?"":g.type().equals("visit")?"点击登记（需实际到场）":"点击操作，遵守现场条件");
         }
-        if(!plugin.inResourceWorld(p)&&a.claimable())card(h,40,Material.CHEST,a.complete()?"领取本活动奖励":"领取未完成补偿",x->nativeCommand(x,"wq activities claim "+id),"返回补给站领取；原生条件实时核验");
+        if(!plugin.inResourceWorld(p)&&a.claimable())card(h,40,Material.CHEST,a.complete()?"领取本活动奖励":"领取未完成补偿",x->nativeCommand(x,"wq activities claim "+id),"返回联络员附近领取；原生条件实时核验");
         card(h,45,Material.ARROW,"返回活动",x->nativeCommand(x,"menu events"));card(h,49,Material.PAPER,"刷新",x->activity(x,id));homeAt(h,53);display(p,h);
     }
     private void activityDonation(Player p,String id,Expansion.GoalView goal){
@@ -594,18 +595,23 @@ final class ChapterHandbook implements Listener {
         card(h,32,Material.CAMPFIRE,"设置营地",x->{View v=new View(x,"确认设置营地");card(v,13,Material.CAMPFIRE,"将当前位置作为营地",null,"本人主世界领地；重设费用按原机制");card(v,21,Material.LIME_DYE,"确认",y->nativeCommand(y,"sethome"));card(v,23,Material.RED_DYE,"取消",this::land);display(x,v);});
         home(h);display(p,h);
     }
+    private static String regionDisplayState(HandbookSnapshot.RegionCard r){
+        if(r.waitingNextEra())return "调查已完成 · 等待后续时代开放抢修";
+        if(r.unverifiedPending())return r.stateLabel()+" · "+r.verificationLabel();
+        return r.stateLabel()+(r.paused()?" · 暂缓":"");
+    }
     private void regions(Player p){
         View h=new View(p,"区域复兴");var summary=plugin.dashboardRegions(p);int j=0;
         for(var r:summary.regions())if(j<GRID.length){
             if(r.hiddenUndiscovered())card(h,GRID[j++],Material.GRAY_DYE,"未发现区域",null,r.summary());
-            else card(h,GRID[j++],Material.MAP,r.title(),x->region(x,r.id()),r.stateLabel(),r.coordsText(),r.summary(),"可领 "+r.claimableReceipts().size()+" 项");
+            else card(h,GRID[j++],Material.MAP,r.title(),x->region(x,r.id()),regionDisplayState(r),r.coordsText(),r.summary(),"可领 "+r.claimableReceipts().size()+" 项");
         }
         home(h);card(h,49,Material.BOOK,"原生区域指引",x->nativeCommand(x,"wq regions"));display(p,h);
     }
     private void region(Player p,String id){
         var r=plugin.dashboardRegions(p).regions().stream().filter(x->x.id().equals(id)&&!x.hiddenUndiscovered()).findFirst().orElse(null);
         if(r==null){regions(p);return;}
-        View h=new View(p,r.title());card(h,4,Material.MAP,r.title(),null,r.stateLabel(),r.summary(),r.coordsText());
+        View h=new View(p,r.title());card(h,4,Material.MAP,r.title(),null,regionDisplayState(r),r.summary(),r.coordsText());
         var centers=TaskPlaces.region(id,null);if(!centers.isEmpty()){var center=centers.getFirst();
             card(h,6,Material.COMPASS,"导航至区域",x->{if(!plugin.inResourceWorld(x)&&TaskPlaces.region(id,null).contains(center))center.navigate(x);else region(x,id);},center.text());}
         int j=0;for(var g:r.stageGoals())if(j<21){

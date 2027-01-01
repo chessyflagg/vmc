@@ -25,7 +25,7 @@ final class ResourceWorldNativeGuards implements Listener {
  public void waypoint(WaypointCreateEvent e){if(ResourceWorldService.isResource(e.getLocation().getWorld()))e.setCancelled(true);}
  // Existing daily objectives are attached to their original quest and stage, never duplicated.
  static boolean resourceDailyObjective(String id,me.pikamug.quests.enums.ObjectiveType kind,boolean finalStage,boolean locationBound){
-  return id!=null&&NativeDailyCouponService.DAILY.contains(id)&&!finalStage&&!locationBound&&kind!=null&&switch(kind){
+  return id!=null&&NativeDailyCouponService.isDaily(id)&&!finalStage&&!locationBound&&kind!=null&&switch(kind){
    case BREAK_BLOCK,CUT_BLOCK,CRAFT_ITEM,SMELT_ITEM,CATCH_FISH,KILL_MOB->true;
    default->false;
   };

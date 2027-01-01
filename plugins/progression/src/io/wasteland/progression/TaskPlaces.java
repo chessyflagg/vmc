@@ -179,14 +179,25 @@ final class TaskPlaces {
             if(!a.open()||a.complete())return List.of();
             var g=ActivityTracking.next(a.goals());if(g==null)return List.of();
             String donationSite=PreparedScenePolicy.localDonation(a);
+            if(a.category().equals("roam")&&!g.type().equals("visit")){
+                String world=plugin.getConfig().getString("world","wasteland");
+                var q=Bukkit.getServicesManager().load(RegionQueryService.class);
+                if(q==null||!q.isBusinessAvailable())return List.of();
+                // Roaming cycle title ends in the public authored region name. Never expose actual NPC coordinates.
+                var matches=q.getAllRegions().stream().filter(r->a.title().endsWith("·"+r.title())&&(ActivityTracking.publicReady(r,world)||ActivityTracking.publicWaiting(r,world))).toList();
+                if(matches.size()!=1)return List.of();
+                var r=matches.getFirst();var loc=new Place(r.title()+"（寻找旅人）",world,r.centerX()+.5,r.centerY(),r.centerZ()+.5);
+                return loc.valid()?List.of(loc):List.of();
+            }
+            if(g.type().equals("npc"))return List.of();
             if(g.type().equals("donate")&&donationSite.isBlank())return fixedCamp(plugin).stream().toList();
-            if(g.type().equals("npc")||a.category().equals("roam"))return List.of(); // preserve search gameplay
             String world=plugin.getConfig().getString("world","wasteland");
             String pos=g.type().equals("donate")?donationSite:Set.of("visit","action","combat").contains(g.type())?g.arg():g.type().equals("kill")&&g.arg().endsWith("_local")?a.goals().stream().filter(x->x.type().equals("visit")&&ActivityTracking.checkpointLabel(x.id()).isEmpty()).map(Expansion.GoalView::arg).findFirst().orElse(""):"";
             if(pos.isBlank())return List.of();
             int[] xyz=Expansion.position(pos);var w=Bukkit.getWorld(world);if(w==null)return List.of();
             var query=Bukkit.getServicesManager().load(RegionQueryService.class);if(query==null||!query.isBusinessAvailable())return List.of();
             var at=query.getRegionAt(new Location(w,xyz[0]+.5,xyz[1],xyz[2]+.5)).orElse(null);
+            if(a.category().equals("roam")&&(at==null||!(ActivityTracking.publicReady(at,world)||ActivityTracking.publicWaiting(at,world))))return List.of();
             if(at!=null&&(!at.publicVisible()||at.state()==RegionState.UNDISCOVERED))return List.of();
             var result=new Place(ActivityTracking.visitLabel(pos),world,xyz[0]+.5,xyz[1],xyz[2]+.5);
             return result.valid()?List.of(result):List.of();

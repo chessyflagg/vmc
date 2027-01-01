@@ -37,6 +37,10 @@ def main():
         assert rows and all(len(row)==4 for row in rows)
         quests=(out/'guide/quests.html').read_text()
         assert all('id="quest-'+q['id']+'"' in quests for q in snapshot['quests'])
+        assert quests.count("data-family=")==42
+        assert len({q["daily_family"] for q in snapshot["quests"] if q.get("weekday")})==21
+        assert "每天三组，每组二选一" in quests
+        assert "每90分钟与自动事件共用一次机会" in (out/"guide/events.html").read_text()
         world=(out/'guide/world.html').read_text();rewards=(out/'guide/rewards.html').read_text()
         assert 'id="contribution-legacy"' in world and 'id="contribution-p4"' in world
         assert all('id="reward-c'+str(i)+'"' in rewards for i in range(1,17))

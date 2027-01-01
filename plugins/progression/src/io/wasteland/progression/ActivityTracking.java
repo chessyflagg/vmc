@@ -75,8 +75,8 @@ final class ActivityTracking {
         var here=p.getLocation();
         try{
             if(NewYear2027.isCycle(c))return switch(goal.id()){
-                case NewYear2027.LIAISON->describe("营地联络员",11.5,13.5,here.getX(),here.getZ());
-                case NewYear2027.LANTERN->describe("补给站",13,12,here.getX(),here.getZ());
+                case NewYear2027.LIAISON->describe("联络员",11.5,13.5,here.getX(),here.getZ());
+                case NewYear2027.LANTERN->describe("联络员附近",13,12,here.getX(),here.getZ());
                 case NewYear2027.DAWN->describe("复兴纪念碑",10.5,12.5,here.getX(),here.getZ());
                 case NewYear2027.PATROL->"在主世界寻找并清理感染者";
                 default->"";
@@ -88,7 +88,7 @@ final class ActivityTracking {
                 var meet=c.goals().stream().filter(g->g.type().equals("npc")).findFirst().orElse(null);
                 if(meet==null)return "";
                 String[] a=meet.arg().split(",",-1);if(a.length!=4)return "";
-                var r=query.getRegion(a[0]).orElse(null);if(!publicReady(r,world))return "旅人区域暂未开放或暂停";
+                var r=query.getRegion(a[0]).orElse(null);if(!publicReady(r,world)){if(publicWaiting(r,world))return describe(r.title(),r.centerX(),r.centerZ(),here.getX(),here.getZ())+" · 到场加载后寻找旅人";return "旅人区域暂未开放或暂停";}
                 if(Math.hypot(r.centerX()-here.getX(),r.centerZ()-here.getZ())>48)return describe(r.title(),r.centerX(),r.centerZ(),here.getX(),here.getZ());
                 int x=Integer.parseInt(a[1]),y=Integer.parseInt(a[2]),z=Integer.parseInt(a[3]);
                 var loc=new Location(p.getWorld(),x+.5,y,z+.5);

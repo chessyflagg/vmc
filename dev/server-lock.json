@@ -353,7 +353,7 @@
       "name": "WastelandProgression",
       "version": "1.0.0-p3-final-candidate",
       "file": "WastelandProgression-1.0.0-p3-rev5-release.jar",
-      "sha256": "aa10c1de184b4b8661e7c435cd386ba3307a84673e04a160e516dfd046fb52e0",
+      "sha256": "eee54f6bccc9f976e1f8559a22f31983b1a4a945f45afe969ffbf7c9d54a4d89",
       "requires": [
         "xApocalypse",
         "Quests",
