@@ -63,6 +63,15 @@
       "download": {
         "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/26.0.2/annotations-26.0.2.jar"
       }
+    },
+    {
+      "file": "LandClaimPlugin-4.0.2-original.jar",
+      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+      "source": "https://modrinth.com/project/PAlDTriF/version/myVqkpRB",
+      "download": {
+        "url": "https://cdn.modrinth.com/data/PAlDTriF/versions/myVqkpRB/LandClaimPlugin-4.0.2.jar",
+        "size": 3768486
+      }
     }
   ]
 }

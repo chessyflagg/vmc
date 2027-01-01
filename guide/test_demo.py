@@ -41,6 +41,9 @@ def main():
         assert len({q["daily_family"] for q in snapshot["quests"] if q.get("weekday")})==21
         assert "每天三组，每组二选一" in quests
         assert "每90分钟与自动事件共用一次机会" in (out/"guide/events.html").read_text()
+        tech=(out/"tech-zh.html").read_text()
+        assert "工程师委托可选，不做也可发展工业" in tech and "镍锭、银锭、大马士革钢锭" in tech
+        assert "同频道输出节点贴箱" in tech and "60秒核验" in tech
         world=(out/'guide/world.html').read_text();rewards=(out/'guide/rewards.html').read_text()
         assert 'id="contribution-legacy"' in world and 'id="contribution-p4"' in world
         assert all('id="reward-c'+str(i)+'"' in rewards for i in range(1,17))

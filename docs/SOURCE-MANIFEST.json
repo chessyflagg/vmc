@@ -62,10 +62,10 @@
       "transform": "portable source or documentation, no live state"
     },
     "build/dependencies.lock.json": {
-      "origin": "released xApocalypse name overlay dependency lock",
-      "repo_sha256": "a235fb83f1124aa69fdeb29b34c5653ecf7290de1e295dc7bc19f137ad52fd2e",
-      "source_sha256": "a235fb83f1124aa69fdeb29b34c5653ecf7290de1e295dc7bc19f137ad52fd2e",
-      "transform": "portable reviewed source; excludes live records and third-party binaries"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "8dc2cf34faa660fc02f5be2cbdb305279141aa29da9f8a91f2542307e168c69c",
+      "source_sha256": "8dc2cf34faa660fc02f5be2cbdb305279141aa29da9f8a91f2542307e168c69c",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "build/optional-plugins.lock.json": {
       "origin": "approved player entry and shared command catalog",
@@ -80,10 +80,10 @@
       "transform": "none"
     },
     "dev/DEPENDENCIES.md": {
-      "origin": "reviewed source / contributor tools",
-      "repo_sha256": "8a85ee863c63369e3361912d3d588d74883d6d9f8aeb108058500832e1cfb943",
-      "source_sha256": "274734a6ab9785da8e580756ea55cfe01020bbebabdad3e913aafc3728ff5145",
-      "transform": "no server runtime/player state or third-party binary; resource world and storage maintenance integration"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "30b7560faaac14cbefa8b221c63ac3d26ef7c8e48f663e8608f4f36e735d32e7",
+      "source_sha256": "30b7560faaac14cbefa8b221c63ac3d26ef7c8e48f663e8608f4f36e735d32e7",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "dev/README.md": {
       "origin": "2027-01-01 reviewed maintenance documentation",
@@ -92,10 +92,10 @@
       "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "dev/patch-inputs.json": {
-      "origin": "reviewed source / contributor tools",
-      "repo_sha256": "32bffb1b6ef044ec9a9fba083d0147015b45f0d44c294e7c05128e25cbfbddf4",
-      "source_sha256": "32bffb1b6ef044ec9a9fba083d0147015b45f0d44c294e7c05128e25cbfbddf4",
-      "transform": "no server runtime/player state or third-party binary"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "8323825ab8b46b54cedd78da15080727a4ff3912a18bb20a8d627707c199e5d3",
+      "source_sha256": "8323825ab8b46b54cedd78da15080727a4ff3912a18bb20a8d627707c199e5d3",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "dev/requirements.txt": {
       "origin": "authorized developer environment tooling/metadata",
@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "0679918374d5a80713d4507532ad667f4c9ce6e6de79d67e6dc4762fa01e80a9",
-      "source_sha256": "0679918374d5a80713d4507532ad667f4c9ce6e6de79d67e6dc4762fa01e80a9",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "c1af196b8d8ad25453a42543b587851a2870a916e3073003bca51c22ccb60e1c",
+      "source_sha256": "c1af196b8d8ad25453a42543b587851a2870a916e3073003bca51c22ccb60e1c",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -151,6 +151,12 @@
       "source_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
       "transform": "repository-authored documentation; no instance runtime or player data"
     },
+    "docs/INDUSTRIAL-PATH-REVIEW-20270101.md": {
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "c2dec3c26d4e088b3fe6eae381a3313a21ed99a3c60253e012c792bbe9242fe2",
+      "source_sha256": "c2dec3c26d4e088b3fe6eae381a3313a21ed99a3c60253e012c792bbe9242fe2",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
+    },
     "docs/MAINTENANCE-ROADMAP-20261229.md": {
       "origin": "authored maintenance baseline",
       "repo_sha256": "97889438f4fbf62a6ca5cc26199949276e576502a46c59afe14e86ec046a57b7",
@@ -170,10 +176,10 @@
       "transform": "none"
     },
     "docs/PLAYER-JOURNEY-20270101.md": {
-      "origin": "player journey phase one candidate",
-      "repo_sha256": "b59eac310368e469d39dd194e480633961dec0417bef070d42561dae0c1f56f3",
-      "source_sha256": "b59eac310368e469d39dd194e480633961dec0417bef070d42561dae0c1f56f3",
-      "transform": "portable source or documentation, no live state"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "fbcab3f290a01cecbcd5183bdd96e677527a6b322057b337e122c548b3098ad4",
+      "source_sha256": "fbcab3f290a01cecbcd5183bdd96e677527a6b322057b337e122c548b3098ad4",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "docs/RELEASE-FOUNDATION.md": {
       "origin": "2027-01-01 reviewed maintenance documentation",
@@ -674,10 +680,10 @@
       "transform": "portable public snapshot, original compact JSON format; no live state"
     },
     "guide/content/industrial-start.json": {
-      "origin": "shared portable industrial guidance",
-      "repo_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
-      "source_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
-      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "18892d802bd9277575cf028ccb5bb0f41b7dcaec0c3ece4d656e4a92e5ca546e",
+      "source_sha256": "18892d802bd9277575cf028ccb5bb0f41b7dcaec0c3ece4d656e4a92e5ca546e",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "guide/content/mechanical-index.tsv": {
       "origin": "guide/content/mechanical-index.tsv",
@@ -812,10 +818,10 @@
       "transform": "reference template, instance path/hostname disabled example; do not execute"
     },
     "guide/test_demo.py": {
-      "origin": "player journey phase one candidate",
-      "repo_sha256": "b9afead69d0dba02faf733237d5e5d3b640b14e9ee541e9ff582083ce5f1ba3a",
-      "source_sha256": "b9afead69d0dba02faf733237d5e5d3b640b14e9ee541e9ff582083ce5f1ba3a",
-      "transform": "portable source or documentation, no live state"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "10d0c3754990cb5178c6a7c696ee6da664a54ceec150ea918d6715a4e42739cf",
+      "source_sha256": "10d0c3754990cb5178c6a7c696ee6da664a54ceec150ea918d6715a4e42739cf",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "guide/tick.sh": {
       "origin": "guide/tick.sh",
@@ -1442,10 +1448,10 @@
       "transform": "portable source only; no live records or private dictionaries"
     },
     "plugins/progression/resources/industrial-start.json": {
-      "origin": "shared portable industrial guidance",
-      "repo_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
-      "source_sha256": "842d50d0c665a07b140310c5fa051614839caec5e5b978efa41a59f1c439b2a8",
-      "transform": "portable reviewed source; no runtime/player records or third-party binaries"
+      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
+      "repo_sha256": "18892d802bd9277575cf028ccb5bb0f41b7dcaec0c3ece4d656e4a92e5ca546e",
+      "source_sha256": "18892d802bd9277575cf028ccb5bb0f41b7dcaec0c3ece4d656e4a92e5ca546e",
+      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "plugins/progression/resources/loop-rewards.yml": {
       "origin": "approved merged scene source",

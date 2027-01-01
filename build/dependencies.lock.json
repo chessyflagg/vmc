@@ -79,8 +79,8 @@
     },
     {
       "file": "LandClaimPlugin-4.0.2.jar",
-      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
-      "source": "Installed pinned plugin artifact (see license register; not redistributed)",
+      "sha256": "5c3fbbf2d606c3268c7785357b6a8baf134edd97d421ec02f2e5ce4479c7a1ab",
+      "source": "Rebuilt pinned LandClaim 4.0.2 display overlay; patches/landclaim/README.md; not redistributed",
       "layout": "plugins/LandClaimPlugin-4.0.2.jar"
     },
     {

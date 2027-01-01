@@ -109,16 +109,11 @@
       "name": "LandClaimPlugin",
       "version": "4.0.2",
       "file": "LandClaimPlugin-4.0.2.jar",
-      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49",
+      "sha256": "5c3fbbf2d606c3268c7785357b6a8baf134edd97d421ec02f2e5ce4479c7a1ab",
       "requires": [],
-      "source": "https://modrinth.com/project/PAlDTriF/version/myVqkpRB",
-      "kind": "external",
-      "redistribution": "not-bundled; verify license",
-      "download": {
-        "url": "https://cdn.modrinth.com/data/PAlDTriF/versions/myVqkpRB/LandClaimPlugin-4.0.2.jar",
-        "size": 3768486,
-        "match": "publisher file SHA1 matched installed artifact; installed SHA256 matches lock"
-      }
+      "source": "patches/landclaim/README.md (pinned official 4.0.2 display overlay)",
+      "kind": "patched-upstream",
+      "redistribution": "not-bundled; verify license"
     },
     {
       "name": "mech",
@@ -354,7 +349,7 @@
       "name": "WastelandProgression",
       "version": "1.0.0-p3-final-candidate",
       "file": "WastelandProgression-1.0.0-p3-rev5-release.jar",
-      "sha256": "eee54f6bccc9f976e1f8559a22f31983b1a4a945f45afe969ffbf7c9d54a4d89",
+      "sha256": "603be549d99ce3f67a2228112e36287a3b3bf20769c7a5a84da0783fe16a74fb",
       "requires": [
         "xApocalypse",
         "Quests",
