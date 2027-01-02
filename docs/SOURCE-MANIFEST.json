@@ -1,5 +1,5 @@
 {
-  "description": "Audited portable maintenance sources through 2027-01-01 release foundation; excludes runtime/player data and manifest itself.",
+  "description": "Audited portable maintenance sources including 2027-01-02 combined release; excludes runtime/player data and manifest itself.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -146,14 +146,14 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "2027-01-01 reviewed maintenance documentation",
-      "repo_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "ae5e0b37f64d645967f4c8dd4329bafdb665ccf090b5bebb9598ced9331a2a38",
       "source_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
       "transform": "repository-authored documentation; no instance runtime or player data"
     },
     "docs/INDUSTRIAL-PATH-REVIEW-20270101.md": {
-      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
-      "repo_sha256": "c2dec3c26d4e088b3fe6eae381a3313a21ed99a3c60253e012c792bbe9242fe2",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "617187c9cfeab861038edb273b5d2cd92b4a1d048066655a53ad1ec9c003eefd",
       "source_sha256": "c2dec3c26d4e088b3fe6eae381a3313a21ed99a3c60253e012c792bbe9242fe2",
       "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
@@ -176,8 +176,8 @@
       "transform": "none"
     },
     "docs/PLAYER-JOURNEY-20270101.md": {
-      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
-      "repo_sha256": "fbcab3f290a01cecbcd5183bdd96e677527a6b322057b337e122c548b3098ad4",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "0bddb7734aadd6a7cd08cae4ac721a445f4ac0dd7c1e46198d64e69d452f3075",
       "source_sha256": "fbcab3f290a01cecbcd5183bdd96e677527a6b322057b337e122c548b3098ad4",
       "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
@@ -638,8 +638,8 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "63873a76ba077597dacdeff2ace1b46a9c728d203192c1ab8aa12c8ef14f81d7",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "d9595450ae8df57b5037d66a465f98f94c44af62f9f2fcd130632b8408e80244",
       "source_sha256": "63873a76ba077597dacdeff2ace1b46a9c728d203192c1ab8aa12c8ef14f81d7",
       "transform": "portable source or rules, no live state"
     },
@@ -1298,8 +1298,8 @@
       "transform": "external contributor dependencies, portable build, checks or documentation"
     },
     "patches/landclaim/README.md": {
-      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
-      "repo_sha256": "e0681d7146bc31d843a37ffb10e15a0e6d7d3012f1bf5cebff93c721c8177b9f",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "928a67ddb83b049a47cfffd424acc0f8d9ef552a4352227aaa6efff22a989b32",
       "source_sha256": "e0681d7146bc31d843a37ffb10e15a0e6d7d3012f1bf5cebff93c721c8177b9f",
       "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
@@ -1310,8 +1310,8 @@
       "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
     "patches/landclaim/manifest.json": {
-      "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
-      "repo_sha256": "f5163564b8edefdb03b83f7d156a41730cb42e61bbae3234df8c883843766b82",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "5dee99cd803c549a0f0c7ce2be97724a371c0bb5f9fbac3575e9cb11b921120e",
       "source_sha256": "f5163564b8edefdb03b83f7d156a41730cb42e61bbae3234df8c883843766b82",
       "transform": "authored overlay, synthetic QA, documentation; no third-party JAR or live state"
     },
@@ -4124,8 +4124,8 @@
       "transform": "none"
     },
     "release/current.json": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "dd75f95413b2930ff2ab6e2921738b3250c826b0cd20fc66dcef2481a69566c6",
+      "origin": "2027-01-02 reviewed combined release and maintenance record",
+      "repo_sha256": "3bc33609fb2d07f37391ecc14fe2acdf1fe54077ca9f26a666db3876e7ea9955",
       "source_sha256": "dd75f95413b2930ff2ab6e2921738b3250c826b0cd20fc66dcef2481a69566c6",
       "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
     },
