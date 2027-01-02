@@ -16,4 +16,4 @@ Python 3.11+，无需 Java 编译或下载额外库：
 
 2027-01-01 候选：隔离、无外网 Paper 26.4.1-81 实际启停，合成非 OP 领地主人在真实原生 Dialog 构造过程中捕获显示组件，7 项通过：插件启用、设置中文和悬停提示、另一组开关状态/粒子模式、重命名、进出标题、角色设置、领地身份不变。测试源码位于 tests/LandDialogQA.java；仅限隔离空服的 127.0.0.1:25591、白名单、QA_ONLY 标记，plugin.yml 依赖 LandClaimPlugin，禁止作为线上插件加载。没有真人图形客户端操作，也没有执行实际存盘回调。
 
-正式安装时需空服通知、冷备、停启；仅替换 LandClaimPlugin-4.0.2.jar 并保留原版回退。不得覆盖 PlayerData 或配置。实际发布通过后同步 dev/server-lock.json、build/dependencies.lock.json、dev/patch-inputs.json 中的原版下载项与 release/current.json；当前候选未发布，所以原有运行锁保持不变。构建复现时按 manifest 核验实际输出，ZIP 封装若不同先核对唯一改动类，勿绕过锁。
+正式安装时需空服通知、冷备、停启；仅替换 LandClaimPlugin-4.0.2.jar 并保留原版回退。不得覆盖 PlayerData 或配置。实际发布通过后同步 dev/server-lock.json、build/dependencies.lock.json、dev/patch-inputs.json 中的原版下载项与 release/current.json；2027-01-02 已按空服批次正式发布，启动与实际插件哈希核对通过；原生图形客户端使用待观察。构建复现时按 manifest 核验实际输出，ZIP 封装若不同先核对唯一改动类，勿绕过锁。

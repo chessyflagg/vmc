@@ -8,8 +8,9 @@
   "upstream": "https://github.com/synkfr/LandClaimPlugin",
   "license": "MIT",
   "version": "4.0.2",
-  "status": "candidate_not_published",
+  "status": "published",
   "official_download": "https://cdn.modrinth.com/data/PAlDTriF/versions/myVqkpRB/LandClaimPlugin-4.0.2.jar",
   "original_size": 3768486,
-  "qa_checks": 7
+  "qa_checks": 7,
+  "released_at": "2027-01-02T10:20:14+0800"
 }

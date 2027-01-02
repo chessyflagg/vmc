@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "status": "released",
-  "source_commit": "d220aa88b21f3bea875804031a64cfa76a032b14",
-  "released_at": "2027-01-01T12:20:32+08:00",
-  "scope": "activity access and daily-choice; observed current plugin inventory, not a byte-for-byte reproducibility claim",
+  "source_commit": "b0071f7a6232efd09bd013cde3c16300cf69c191",
+  "released_at": "2027-01-02T10:20:14+0800",
+  "scope": "2027-01-02 approved combined task navigation, LandClaim localization, industrial guide release; observed exact inventory",
   "paper": {
     "filename": "paper.jar",
     "sha256": "4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20"
@@ -35,7 +35,7 @@
     },
     "LandClaimPlugin": {
       "filename": "LandClaimPlugin-4.0.2.jar",
-      "sha256": "8f4d84fda10216dc0aad91289541587c3cf32c7aa6a66d5d1a088312bc4f7c49"
+      "sha256": "5c3fbbf2d606c3268c7785357b6a8baf134edd97d421ec02f2e5ce4479c7a1ab"
     },
     "mech": {
       "filename": "Mechanism-0.5.0.jar",
@@ -99,7 +99,7 @@
     },
     "WastelandProgression": {
       "filename": "WastelandProgression-1.0.0-p3-rev5-release.jar",
-      "sha256": "eee54f6bccc9f976e1f8559a22f31983b1a4a945f45afe969ffbf7c9d54a4d89"
+      "sha256": "603be549d99ce3f67a2228112e36287a3b3bf20769c7a5a84da0783fe16a74fb"
     },
     "WastelandTPGuard": {
       "filename": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
@@ -137,23 +137,12 @@
     "plugins/WastelandProgression/event-rules.yml": "564fb309cb43e0be721fbe6b3634d35d7edfe59c05a6e6d17ba22e8b19c1aaa9",
     "plugins/WastelandProgression/expeditions.yml": "b77160e4b4c1b3b08b64c4c348d9d107ff994bc6803fe0a8193909668fc8f871"
   },
-  "runtime_checks": {
-    "quests": 67,
-    "daily_choice_routes": 42,
-    "shared_cycle_preserved": true,
-    "resource_world_preserved": true
-  },
   "rollback": {
-    "strategy": "reviewed matched static files only; do not restore or downgrade incompatible live ledgers; otherwise fix forward",
-    "cold_backup": "verified at release; private location recorded by instance",
+    "strategy": "reviewed static files only; no old world or ledger restore",
     "approval_required": true
   },
   "pending": [
-    "real player daily-choice switch/claim and self-start incident",
-    "source-to-binary equivalence of two historically rebuilt travel plugins not independently established"
-  ],
-  "provenance": {
-    "WastelandTPGuard": "exact observed bytes match released 2026-12-31 QoL candidate",
-    "P3TpaCouponDurableBridge": "observed newer artifact contains nickname and incoming prompt classes present in repository source; exact rebuild not checked"
-  }
+    "real-client handbook and LandClaim UI observation",
+    "industrial actual progress and Tracker real-client observation"
+  ]
 }
