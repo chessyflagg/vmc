@@ -18,12 +18,12 @@
 
 * 21个每天三组的原任务中17组有调整，其备选任务保持完全相同奖励。每周完成所有组：线86不变、火药45→58，新增羽毛8、墨囊4、蜂蜜瓶2、发酵蛛眼2、紫水晶碎片4；不改变任务目标、经验、每日互斥、领取记录。
 * 普通空投火药8→12；其他条目、概率、空投数量均不变。
-* 旧信号站恢复后每日领取补给增加火药2；保留原领取锁、其他区域和补给规则，不自动发放。
+* 旧信号站复兴后的巡查周常个人包火药6→10。每日补给的四类物品上限和低阶材料白名单保持不变；不修改已生成的周常周期。
 * 未开放章的新版本共享池：C7火药0→24、蜂蜜瓶2→6、恶魂之泪2→4；C12火药0→24、海晶碎片0→16、海晶砂粒12→16；C14火药8→32、蜂蜜瓶3→6、恶魂之泪4→6。其他章、分档、排名、资格及原领取不变。已开放章绑定旧 SHA；新版本仅从下一个未开放章可选绑定。
 * 不触碰当前活动周期、历史章节、任务账本、怪物生成、科技研究、额外货币或资源世界。
 
 ## 日后维护
 
-日常奖池源是 fresh/configs/Quests/storage/quests.yml，每组的原、备选任务须保持等值；正式环境与新服模板分别核对。空投源 fresh/configs/AirdropPro/loot.yml；区域源 rules/regions.yml（正式区域实例还有自己的坐标和状态，禁止直接全文件覆盖）。章节奖池在 progression/resources 的不可变版本，旧 SHA 永久保留；新版本通过原有的 activateP4WorldRevision 绑定，只用于未开放章节。guide/content 的 JSON 由 ops/config_sources.py 投影检查；实际网页从当前实例和绑定的 SHA 选择正确章奖励。修改后运行规则/新服检查、ScarcityRewardRevisionTest 和指南演示即可；不要反复全量回归。
+日常奖池源是 fresh/configs/Quests/storage/quests.yml，每组的原、备选任务须保持等值；正式环境与新服模板分别核对。空投源 fresh/configs/AirdropPro/loot.yml；区域周常示例在 examples/rewards-activities/regional-weeklies/loop-rewards.yml（正式区域实例在 loop-rewards.yml 中有对应同名模板）。章节奖池在 progression/resources 的不可变版本，旧 SHA 永久保留；新版本通过原有的 activateP4WorldRevision 绑定，只用于未开放章节。guide/content 的 JSON 由 ops/config_sources.py 投影检查；实际网页从当前实例和绑定的 SHA 选择正确章奖励。修改后运行规则/新服检查、ScarcityRewardRevisionTest 和指南演示即可；不要反复全量回归。
 
 实际验证以候选测试结果及发布回执为准。既有领取状态和真实玩家体验不在本次合成测试范围。

@@ -195,8 +195,8 @@
     },
     "docs/RESOURCE-REWARD-REVIEW-20270102.md": {
       "origin": "reviewed scarcity reward candidate",
-      "repo_sha256": "b03addfabbe4016867bea75d54ef9227a0b426e002f11f7b7b5cb36002578fae",
-      "source_sha256": "b03addfabbe4016867bea75d54ef9227a0b426e002f11f7b7b5cb36002578fae",
+      "repo_sha256": "d56d0879d4ca6c9a02504e4a90c1240f22ce5075cb2735e917129f5169da74c3",
+      "source_sha256": "d56d0879d4ca6c9a02504e4a90c1240f22ce5075cb2735e917129f5169da74c3",
       "transform": "portable source or rules, no runtime/player state"
     },
     "docs/REUSABLE-MODULES.md": {
@@ -248,10 +248,10 @@
       "transform": "portable source; no live records or third-party binaries"
     },
     "examples/rewards-activities/regional-weeklies/loop-rewards.yml": {
-      "origin": "approved regional restoration and regional weekly candidate",
-      "repo_sha256": "e5298866dada0b100199498527e0eecc6f61bb1413646be4da0da7a9770e7d6a",
-      "source_sha256": "f705bbcc1b1c38a00a7f9028bc0ce264cc86017a49e154cb3c5d3a3beebd36b5",
-      "transform": "only shared reusable reward rules"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "bfb534141301ee7961cbd5f60b3a4b0648ca5efacabcb495a5db910a4b399f3b",
+      "source_sha256": "bfb534141301ee7961cbd5f60b3a4b0648ca5efacabcb495a5db910a4b399f3b",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "examples/rewards-activities/regional-weeklies/rotation.yml": {
       "origin": "approved regional restoration and regional weekly candidate",
@@ -567,8 +567,8 @@
     },
     "fresh/profile.json": {
       "origin": "reviewed scarcity reward candidate",
-      "repo_sha256": "7d5eedf63d78101764202d310ff748284a018b128de2294ce852aaedf5b3bf6e",
-      "source_sha256": "7d5eedf63d78101764202d310ff748284a018b128de2294ce852aaedf5b3bf6e",
+      "repo_sha256": "d82df4fdf09fc0ef6d126290d29c706d510bcd6baedd5b91d45dc0d39084feab",
+      "source_sha256": "d82df4fdf09fc0ef6d126290d29c706d510bcd6baedd5b91d45dc0d39084feab",
       "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/profile_check.py": {
@@ -4220,10 +4220,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "rules/regions.yml": {
-      "origin": "reviewed scarcity reward candidate",
-      "repo_sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
-      "source_sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
-      "transform": "portable source or rules, no runtime/player state"
+      "origin": "rules/regions.yml",
+      "repo_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "source_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "transform": "none"
     },
     "rules/rotation.yml": {
       "origin": "reviewed future-weekly goals",

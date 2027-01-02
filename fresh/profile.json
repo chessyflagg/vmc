@@ -169,7 +169,7 @@
     {
       "source": "rules/regions.yml",
       "target": "plugins/WastelandProgression/regions.yml",
-      "sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
+      "sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },

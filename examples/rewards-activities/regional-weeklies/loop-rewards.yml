@@ -8,7 +8,7 @@ weekly:
       IRON_INGOT: 12
       COAL: 12
       STRING: 8
-      GUNPOWDER: 6
+      GUNPOWDER: 10
       EXPERIENCE_BOTTLE: 8
     bonus-pool:
       IRON_INGOT: 32
