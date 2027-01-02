@@ -169,7 +169,7 @@
     {
       "source": "rules/regions.yml",
       "target": "plugins/WastelandProgression/regions.yml",
-      "sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
+      "sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
       "kind": "shared-rule",
       "origin": "existing canonical repository rule"
     },
@@ -190,14 +190,14 @@
     {
       "source": "fresh/configs/WastelandProgression/config.yml",
       "target": "plugins/WastelandProgression/config.yml",
-      "sha256": "26590c3cfbe9ab065e325362426cec739b46b482a3be18bdd0d2672821185f5c",
+      "sha256": "d6b650058c9b072d6c81ad66b7afe0f07671dabb8ee6562211ac417504831f42",
       "kind": "staged-config",
       "origin": "live gameplay settings, activation off, dates reset; resource world C4 gate and protection policy"
     },
     {
       "source": "fresh/configs/Quests/storage/quests.yml",
       "target": "plugins/Quests/storage/quests.yml",
-      "sha256": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
+      "sha256": "2625af9a39de9590e0cfae61f346b4fe27ae34d01d3ddcd24ff22f1877cc1dee",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },
@@ -281,7 +281,7 @@
     {
       "source": "fresh/configs/AirdropPro/loot.yml",
       "target": "plugins/AirdropPro/loot.yml",
-      "sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
+      "sha256": "9c3ec03ce960039f0456fbb96e794eb3d8d8383c9c9c845b66c28970558b3c15",
       "kind": "static-config",
       "origin": "gameplay configuration; external storage/credentials excluded"
     },

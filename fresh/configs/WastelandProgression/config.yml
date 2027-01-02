@@ -133,6 +133,7 @@ season-optional-bounties-v1-enabled: true
 p4-world-rewards-enabled: true
 p4-world-reward-v4-enabled: true
 p4-world-reward-midgame-enabled: true
+p4-world-reward-scarcity-enabled: true
 p4-world-reward-v4-base-for-future: false
 qa-p4-world-reward-v4-enabled: false
 qa-p4-world-reward-v4-base-for-future: false

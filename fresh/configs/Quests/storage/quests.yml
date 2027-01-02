@@ -1157,6 +1157,10 @@ quests:
       exp: 100
       items:
       - ==: org.bukkit.inventory.ItemStack
+        type: AMETHYST_SHARD
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
         type: COAL
         amount: 6
         v: 5141
@@ -1224,7 +1228,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 6
+        amount: 8
         v: 5141
   daily_2_bread:
     name: 日常·周二·粮食工坊
@@ -1255,6 +1259,10 @@ quests:
     rewards:
       exp: 45
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FEATHER
+        amount: 4
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: BAKED_POTATO
         amount: 12
@@ -1314,7 +1322,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 2
+        amount: 3
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -1362,7 +1370,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 10
+        amount: 12
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: ARROW
@@ -1401,6 +1409,14 @@ quests:
     rewards:
       exp: 55
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FERMENTED_SPIDER_EYE
+        amount: 1
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: HONEY_BOTTLE
+        amount: 1
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: PAPER
         amount: 12
@@ -1446,6 +1462,10 @@ quests:
     rewards:
       exp: 100
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: INK_SAC
+        amount: 2
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: STRING
         amount: 8
@@ -1514,7 +1534,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -1651,7 +1671,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 6
+        amount: 8
         v: 5141
   daily_5_torch:
     name: 日常·周五·火把补给
@@ -1716,6 +1736,10 @@ quests:
       exp: 100
       items:
       - ==: org.bukkit.inventory.ItemStack
+        type: AMETHYST_SHARD
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
         type: COAL
         amount: 6
         v: 5141
@@ -1779,7 +1803,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 10
+        amount: 12
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: ARROW
@@ -1814,6 +1838,10 @@ quests:
     rewards:
       exp: 45
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FEATHER
+        amount: 4
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: BAKED_POTATO
         amount: 12
@@ -1871,7 +1899,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -1924,7 +1952,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: SPIDER_EYE
@@ -1955,6 +1983,14 @@ quests:
     rewards:
       exp: 55
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FERMENTED_SPIDER_EYE
+        amount: 1
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: HONEY_BOTTLE
+        amount: 1
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: PAPER
         amount: 12
@@ -2000,6 +2036,10 @@ quests:
     rewards:
       exp: 100
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: INK_SAC
+        amount: 2
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: STRING
         amount: 8
@@ -2063,7 +2103,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 2
+        amount: 3
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -2374,6 +2414,10 @@ quests:
       exp: 100
       items:
       - ==: org.bukkit.inventory.ItemStack
+        type: AMETHYST_SHARD
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
         type: COAL
         amount: 6
         v: 5141
@@ -2440,7 +2484,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 6
+        amount: 8
         v: 5141
   daily_2_bread_alt_torch:
     name: 日常·周二·备选火把补给（粮食工坊组）
@@ -2471,6 +2515,10 @@ quests:
     rewards:
       exp: 45
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FEATHER
+        amount: 4
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: BAKED_POTATO
         amount: 12
@@ -2530,7 +2578,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 2
+        amount: 3
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -2581,7 +2629,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 10
+        amount: 12
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: ARROW
@@ -2620,6 +2668,14 @@ quests:
     rewards:
       exp: 55
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FERMENTED_SPIDER_EYE
+        amount: 1
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: HONEY_BOTTLE
+        amount: 1
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: PAPER
         amount: 12
@@ -2670,6 +2726,10 @@ quests:
     rewards:
       exp: 100
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: INK_SAC
+        amount: 2
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: STRING
         amount: 8
@@ -2737,7 +2797,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -2872,7 +2932,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 6
+        amount: 8
         v: 5141
   daily_5_torch_alt_bread:
     name: 日常·周五·备选粮食工坊（火把补给组）
@@ -2945,6 +3005,10 @@ quests:
       exp: 100
       items:
       - ==: org.bukkit.inventory.ItemStack
+        type: AMETHYST_SHARD
+        amount: 2
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
         type: COAL
         amount: 6
         v: 5141
@@ -3013,7 +3077,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 10
+        amount: 12
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: ARROW
@@ -3052,6 +3116,10 @@ quests:
     rewards:
       exp: 45
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FEATHER
+        amount: 4
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: BAKED_POTATO
         amount: 12
@@ -3111,7 +3179,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD
@@ -3165,7 +3233,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 3
+        amount: 4
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: SPIDER_EYE
@@ -3200,6 +3268,14 @@ quests:
     rewards:
       exp: 55
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: FERMENTED_SPIDER_EYE
+        amount: 1
+        v: 5141
+      - ==: org.bukkit.inventory.ItemStack
+        type: HONEY_BOTTLE
+        amount: 1
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: PAPER
         amount: 12
@@ -3250,6 +3326,10 @@ quests:
     rewards:
       exp: 100
       items:
+      - ==: org.bukkit.inventory.ItemStack
+        type: INK_SAC
+        amount: 2
+        v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: STRING
         amount: 8
@@ -3319,7 +3399,7 @@ quests:
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: GUNPOWDER
-        amount: 2
+        amount: 3
         v: 5141
       - ==: org.bukkit.inventory.ItemStack
         type: RAW_GOLD

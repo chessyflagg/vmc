@@ -1188,7 +1188,9 @@ public final class NativeTypedRewardService implements AutoCloseable {
             if(rev&&baseFuture)throw new IllegalStateException("conflicting P4 revision release direction");
             boolean midgame=plugin.getConfig().getBoolean(productionPlayers?"p4-world-reward-midgame-enabled":"qa-p4-world-reward-midgame-enabled",false);
             if(midgame&&(!rev||baseFuture))throw new IllegalStateException("conflicting P4 midgame revision direction");
-            if(rev){int next=sl.activateP4WorldRevision(midgame?P4WorldRewardPolicy.loadMidgameRevision():P4WorldRewardPolicy.loadRevision());plugin.getLogger().info("[P4-World] approved revision available from unopened chapter "+next);}
+            boolean scarcity=plugin.getConfig().getBoolean(productionPlayers?"p4-world-reward-scarcity-enabled":"qa-p4-world-reward-scarcity-enabled",false);
+            if(scarcity&&(!midgame||!rev||baseFuture))throw new IllegalStateException("conflicting P4 scarcity revision direction");
+            if(rev){int next=sl.activateP4WorldRevision(scarcity?P4WorldRewardPolicy.loadScarcityRevision():midgame?P4WorldRewardPolicy.loadMidgameRevision():P4WorldRewardPolicy.loadRevision());plugin.getLogger().info("[P4-World] approved revision available from unopened chapter "+next);}
             else if(baseFuture){boolean changed=sl.p4BaseForFuture();if(changed)plugin.getLogger().info("[P4-World] base policy selected for future only; bound chapters unchanged");}
         }catch(Exception|LinkageError ex){
             throw new IllegalStateException("P4 world reward policy could not be bound safely",ex);

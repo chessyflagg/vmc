@@ -17,7 +17,7 @@ regions:
       UNDISCOVERED: "尚未探明，等待幸存者深入探索发现。"
       INVESTIGATING: "失联的东岸运输队曾由此发出最后讯号。正在勘查东坡货桶、清理感染者并补齐应急照明。"
       REPAIRING: "抢修已启动：需补齐基础电路板与电池、在指定槽位实装发电机，并驾原版木船完成东岸海峡至南湾复航试航。"
-      RESTORED: "东岸信号中继站已通电复航：提供平时安全避难区（半径24格，非血月）与每日巡路补给（面包×2、火把×8）。"
+      RESTORED: "东岸信号中继站已通电复航：提供平时安全避难区（半径24格，非血月）与每日巡路补给（面包×2、火把×8、火药×2）。"
     prerequisites:
       min_era: 0
       required_chapters: []
@@ -277,6 +277,7 @@ regions:
         items:
           - { type: VANILLA, id: BREAD, amount: 2 }
           - { type: VANILLA, id: TORCH, amount: 8 }
+          - { type: VANILLA, id: GUNPOWDER, amount: 2 }
       # 预留接口：默认关闭，P1-A/P1-B 不自动执行空投投放
       airdrop_landing_pad:
         enabled: false

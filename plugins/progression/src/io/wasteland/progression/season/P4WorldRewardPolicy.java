@@ -47,13 +47,19 @@ public final class P4WorldRewardPolicy {
             if(in==null)throw new IOException("P4 midgame revision absent");return parse(in.readAllBytes(),EXPECTED_MIDGAME_SHA);
         }
     }
+    public static final String EXPECTED_SCARCITY_SHA="26caba015efdfc4d9e37e62af1b90daf443ab2e73a54c81c68017f089381a5d0";
+    public static P4WorldRewardPolicy loadScarcityRevision() throws IOException {
+        try(InputStream in=P4WorldRewardPolicy.class.getResourceAsStream("/p4-world-reward-policy-v4-scarcity.json")) {
+            if(in==null)throw new IOException("P4 scarcity revision absent");return parse(in.readAllBytes(),EXPECTED_SCARCITY_SHA);
+        }
+    }
     public boolean isRevision(){return REVISION_VERSION.equals(root.get("schema").getAsString());}
     // Explicit allowlist from this build; QA transforms only seasonId, not content.
     static boolean approvedRevision(P4WorldRewardPolicy p,String season){
         if(!p.isRevision()||!p.seasonId().equals(season))return false;
-        if(p.hash().equals(EXPECTED_REVISION_SHA)||p.hash().equals(EXPECTED_MIDGAME_SHA))return true;
+        if(p.hash().equals(EXPECTED_REVISION_SHA)||p.hash().equals(EXPECTED_MIDGAME_SHA)||p.hash().equals(EXPECTED_SCARCITY_SHA))return true;
         if(!season.startsWith("qa-"))return false;
-        try{return (p.hash().equals(loadRevision().forIsolatedQa(season).hash())||p.hash().equals(loadMidgameRevision().forIsolatedQa(season).hash()));}catch(IOException|RuntimeException ex){return false;}
+        try{return (p.hash().equals(loadRevision().forIsolatedQa(season).hash())||p.hash().equals(loadMidgameRevision().forIsolatedQa(season).hash())||p.hash().equals(loadScarcityRevision().forIsolatedQa(season).hash()));}catch(IOException|RuntimeException ex){return false;}
     }
     void verifyRevisionOf(P4WorldRewardPolicy old){
         if(old.isRevision()||!isRevision())throw new IllegalArgumentException("P4 revision version");

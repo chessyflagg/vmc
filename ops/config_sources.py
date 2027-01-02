@@ -7,7 +7,7 @@ import yaml
 ROOT=Path(__file__).resolve().parents[1]
 RULES=("calendar.yml","campaign.tsv","event-rules.yml","expeditions.yml","loop-rewards.yml","rotation.yml")
 GUIDE=("industrial-start.json","p4-supplement.json","p4-world-reward-policy.json",
-       "p4-world-reward-policy-v4.json","p4-world-reward-policy-v4-midgame.json")
+       "p4-world-reward-policy-v4.json","p4-world-reward-policy-v4-midgame.json","p4-world-reward-policy-v4-scarcity.json")
 
 def pairs(root):
     res=root/"plugins/progression/resources"

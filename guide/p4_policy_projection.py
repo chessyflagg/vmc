@@ -3,13 +3,13 @@ import copy, hashlib, json
 
 _ENCH={"efficiency":"效率","unbreaking":"耐久","protection":"保护","sharpness":"锋利","quick_charge":"快速装填","piercing":"穿透","feather_falling":"摔落缓冲","frost_walker":"冰霜行者","respiration":"水下呼吸","aqua_affinity":"水下速掘","projectile_protection":"弹射物保护","fortune":"时运"}
 def _digest(raw):return hashlib.sha256(raw).hexdigest()
-def project(plan,status,base_raw,rev_raw=None,midgame_raw=None):
+def project(plan,status,base_raw,rev_raw=None,midgame_raw=None,scarcity_raw=None):
     base_sha=_digest(base_raw);catalog=plan.get('catalogSha256')
     if status.get('p4PolicySha')!=base_sha or status.get('catalogSha256')!=catalog:return False
     base=json.loads(base_raw);first=status['p4FirstChapter']
     if base.get('schema')!='p4-world-reward-policy-v3' or base['baseline_catalog_sha256']!=catalog or not 1<=first<=17 or base.get('seasonId')!=status.get('seasonId'):raise ValueError('P4 base binding')
     known={base_sha:base}
-    for revision_raw in (rev_raw,midgame_raw):
+    for revision_raw in (rev_raw,midgame_raw,scarcity_raw):
         if not revision_raw:continue
         rev_sha=_digest(revision_raw);r=json.loads(revision_raw)
         if r.get('schema')!='p4-world-reward-policy-v4' or r.get('seasonId')!=base.get('seasonId') or r.get('baseline_catalog_sha256')!=catalog:raise ValueError('P4 revision identity')

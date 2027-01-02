@@ -26,7 +26,7 @@ def main():
         target.add(str(t))
     effective=sha(ROOT/"fresh/catalog/approved-rewards.json")
     plan=json.loads((ROOT/"guide/content/p3-plan.json").read_text(encoding="utf-8"))
-    policies=[json.loads((ROOT/"plugins/progression/resources"/n).read_text(encoding="utf-8")) for n in ("p4-world-reward-policy.json","p4-world-reward-policy-v4.json","p4-world-reward-policy-v4-midgame.json")]
+    policies=[json.loads((ROOT/"plugins/progression/resources"/n).read_text(encoding="utf-8")) for n in ("p4-world-reward-policy.json","p4-world-reward-policy-v4.json","p4-world-reward-policy-v4-midgame.json","p4-world-reward-policy-v4-scarcity.json")]
     require(effective==d["reward_sha256"]==plan["catalogSha256"] and all(x["baseline_catalog_sha256"]==effective for x in policies),
             "approved catalog/guide/P4 bindings differ; reward version change must be reviewed explicitly")
     first=min(c["chapter"] for c in policies[0]["chapters"] if isinstance(c.get("tierCombined"),dict))

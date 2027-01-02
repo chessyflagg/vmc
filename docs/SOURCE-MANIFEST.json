@@ -193,6 +193,12 @@
       "source_sha256": "d18973a1fe930551f060ffef5ad00b0f473dfe2e026d87e13f5186eac9796769",
       "transform": "world governance integration; no instance/private state or binary"
     },
+    "docs/RESOURCE-REWARD-REVIEW-20270102.md": {
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "b03addfabbe4016867bea75d54ef9227a0b426e002f11f7b7b5cb36002578fae",
+      "source_sha256": "b03addfabbe4016867bea75d54ef9227a0b426e002f11f7b7b5cb36002578fae",
+      "transform": "portable source or rules, no runtime/player state"
+    },
     "docs/REUSABLE-MODULES.md": {
       "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
       "repo_sha256": "8439d9ecc8435c032e26ef3f9ecb17000af14eb215748eb9a5cff43e12d11138",
@@ -404,10 +410,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "fresh/configs/AirdropPro/loot.yml": {
-      "origin": "reviewed fresh-server static template/source",
-      "repo_sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
-      "source_sha256": "7f95363afc611143a3ce83a7418801f1df61549daec32bf1a18785ba372a2a9f",
-      "transform": "fresh instance only; no runtime player state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "9c3ec03ce960039f0456fbb96e794eb3d8d8383c9c9c845b66c28970558b3c15",
+      "source_sha256": "9c3ec03ce960039f0456fbb96e794eb3d8d8383c9c9c845b66c28970558b3c15",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/configs/BlueMap/core.conf": {
       "origin": "reviewed fresh-server static template/source",
@@ -464,10 +470,10 @@
       "transform": "fresh instance only; no runtime player state"
     },
     "fresh/configs/Quests/storage/quests.yml": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
-      "source_sha256": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
-      "transform": "portable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "2625af9a39de9590e0cfae61f346b4fe27ae34d01d3ddcd24ff22f1877cc1dee",
+      "source_sha256": "2625af9a39de9590e0cfae61f346b4fe27ae34d01d3ddcd24ff22f1877cc1dee",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/configs/Slimefun/CraftingRestrictions.yml": {
       "origin": "reviewed fresh-server static template/source",
@@ -506,10 +512,10 @@
       "transform": "portable source; normalized line endings where applicable; no runtime/player records or third-party binaries"
     },
     "fresh/configs/WastelandProgression/config.yml": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "26590c3cfbe9ab065e325362426cec739b46b482a3be18bdd0d2672821185f5c",
-      "source_sha256": "eee03356d87ea59a6b6fbce8c12684feb4d684f65b3620891e603d84138e4f03",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "d6b650058c9b072d6c81ad66b7afe0f07671dabb8ee6562211ac417504831f42",
+      "source_sha256": "d6b650058c9b072d6c81ad66b7afe0f07671dabb8ee6562211ac417504831f42",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/configs/XaeroTracker/config.yml": {
       "origin": "approved tracker guide/configuration and dependency pin",
@@ -560,16 +566,16 @@
       "transform": "fresh instance only; no runtime player state; resource world and storage maintenance integration"
     },
     "fresh/profile.json": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "7cabb950bab4ac348e34a99175b978136dc3fcffc5ae78922cceefee4692d766",
-      "source_sha256": "550b9d638d0e4aa9ff5276e8edda1e0175c7eedcc5749c19843457831152ad89",
-      "transform": "portable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "7d5eedf63d78101764202d310ff748284a018b128de2294ce852aaedf5b3bf6e",
+      "source_sha256": "7d5eedf63d78101764202d310ff748284a018b128de2294ce852aaedf5b3bf6e",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/profile_check.py": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "cdbcf0d5998214cb83115509e9a07d33dd2350ff16e3e499d3c39159a6157dd4",
-      "source_sha256": "94aaf6a383e0f144f87692f2049437e7f8a51ea14bf5b57252a26aca27ec7529",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "d5be67c26f33072a94d06623ed2316e4a21b087eed39927c7c8a9082bb3e54db",
+      "source_sha256": "d5be67c26f33072a94d06623ed2316e4a21b087eed39927c7c8a9082bb3e54db",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "fresh/scene.py": {
       "origin": "reviewed fresh-server static template/source",
@@ -626,10 +632,10 @@
       "transform": "shared guide action affordance and start-page flow"
     },
     "guide/build.py": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "4fd3e781575e6c4a0053bbec08b6a2a7ea61bf57162e6a252ab4af4caa1e4d9c",
-      "source_sha256": "1fc07c65126a91af3a2b41410fab44829f17e703043128802b6e8886da7215d6",
-      "transform": "preserve portable demo and actual instance modes"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "ff443fe6390c91a1b3c18091ee450ae59d2aca15816422ce1b334fbbc888d42b",
+      "source_sha256": "ff443fe6390c91a1b3c18091ee450ae59d2aca15816422ce1b334fbbc888d42b",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "guide/content/admin.html": {
       "origin": "guide/content/admin.html",
@@ -674,10 +680,10 @@
       "transform": "none"
     },
     "guide/content/game-data.json": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "72244167274389755bb629c5ea5e6a14b913d8480612353caa337d5124d6d7d0",
-      "source_sha256": "5f63059834a3fb461036585816cc85601141da67c8fabe3b92ce9c3ebc65abe9",
-      "transform": "portable public snapshot, original compact JSON format; no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "1971d4694e30c0cd808ca8ddd014dbc2eb999dff070826cc67c9f15657dec6cc",
+      "source_sha256": "1971d4694e30c0cd808ca8ddd014dbc2eb999dff070826cc67c9f15657dec6cc",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "guide/content/industrial-start.json": {
       "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
@@ -714,6 +720,12 @@
       "repo_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
       "source_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
       "transform": "reusable source or rules, no live state"
+    },
+    "guide/content/p4-world-reward-policy-v4-scarcity.json": {
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "26caba015efdfc4d9e37e62af1b90daf443ab2e73a54c81c68017f089381a5d0",
+      "source_sha256": "26caba015efdfc4d9e37e62af1b90daf443ab2e73a54c81c68017f089381a5d0",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "guide/content/p4-world-reward-policy-v4.json": {
       "origin": "guide/content/p4-world-reward-policy-v4.json",
@@ -764,10 +776,10 @@
       "transform": "portable source; no private records or jars"
     },
     "guide/game_data.py": {
-      "origin": "approved activity access and daily choice release",
-      "repo_sha256": "5b2a4d6b1d0b0bad0bc618343cfc5c83c98c59be524256c0b7f2b5f9ada88fce",
-      "source_sha256": "5b2a4d6b1d0b0bad0bc618343cfc5c83c98c59be524256c0b7f2b5f9ada88fce",
-      "transform": "portable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "f3aab0978d493ff5b8846b5277bb23d04c15efd5629d8cfe449e9d8613808c38",
+      "source_sha256": "f3aab0978d493ff5b8846b5277bb23d04c15efd5629d8cfe449e9d8613808c38",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "guide/game_pages.py": {
       "origin": "approved activity access and daily choice release",
@@ -794,10 +806,10 @@
       "transform": "portable source or documentation, no live state"
     },
     "guide/p4_policy_projection.py": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "f0a05b8f2d412514ceaf92d7c537e950b350b37bdc867f651f66a94a1c1ea168",
-      "source_sha256": "f0a05b8f2d412514ceaf92d7c537e950b350b37bdc867f651f66a94a1c1ea168",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "e4c364f4fe15b79371067039bcc0e68e17dc43c085d3bb765ac7ed4f35c75ab3",
+      "source_sha256": "e4c364f4fe15b79371067039bcc0e68e17dc43c085d3bb765ac7ed4f35c75ab3",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "guide/refresh_status.py": {
       "origin": "guide/refresh_status.py",
@@ -932,10 +944,10 @@
       "transform": "none"
     },
     "ops/config_sources.py": {
-      "origin": "2027-01-01 reviewed maintenance foundation source",
-      "repo_sha256": "2c3b3b9eb91edc490a969035d289341d508315c2bbc368d5d5b7afed15bc92e1",
-      "source_sha256": "2c3b3b9eb91edc490a969035d289341d508315c2bbc368d5d5b7afed15bc92e1",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "5dab7342742d3fb68fb6aa73bd97e87d9c72840593320486f04e0ed0e3f67f7e",
+      "source_sha256": "5dab7342742d3fb68fb6aa73bd97e87d9c72840593320486f04e0ed0e3f67f7e",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "ops/daily_backup_live.py": {
       "origin": "authored portable backup tools; no instance data",
@@ -1400,10 +1412,10 @@
       "transform": "none"
     },
     "plugins/progression/resources/config.yml": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "c58c399178d0dd0c137c8622bec777fd68549c076e6a977bbe4528eb1df43768",
-      "source_sha256": "3cff8738f551d979eaecb28e8e9acebece206503dc07291ddbc8d6c1aa8255e3",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "bfe4c564d9604078eb1b1376661153168664c3818d99b6f74cadacc08f708732",
+      "source_sha256": "bfe4c564d9604078eb1b1376661153168664c3818d99b6f74cadacc08f708732",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "plugins/progression/resources/daily-choice.properties": {
       "origin": "approved activity access and daily choice release",
@@ -1512,6 +1524,12 @@
       "repo_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
       "source_sha256": "40b0b6ba7f79e7bfb0b641979f111672c0ce9287e8c69b03fc59885364e2ea5c",
       "transform": "reusable source or rules, no live state"
+    },
+    "plugins/progression/resources/p4-world-reward-policy-v4-scarcity.json": {
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "26caba015efdfc4d9e37e62af1b90daf443ab2e73a54c81c68017f089381a5d0",
+      "source_sha256": "26caba015efdfc4d9e37e62af1b90daf443ab2e73a54c81c68017f089381a5d0",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "plugins/progression/resources/p4-world-reward-policy-v4.json": {
       "origin": "maintained-source-next.zip:progression/resources/p4-world-reward-policy-v4.json",
@@ -1988,10 +2006,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/NativeTypedRewardService.java": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "ddebe95999204793cdb1bcf646307cfcb2b7d35c499fe3d54f88785cfa8e0955",
-      "source_sha256": "ddebe95999204793cdb1bcf646307cfcb2b7d35c499fe3d54f88785cfa8e0955",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "067fb179bb0da43d2ff2419be7da7858547e0626a109b271eda4b9732b5371e9",
+      "source_sha256": "067fb179bb0da43d2ff2419be7da7858547e0626a109b271eda4b9732b5371e9",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "plugins/progression/src/io/wasteland/progression/NewYear2027.java": {
       "origin": "approved activity access and daily choice release",
@@ -2942,10 +2960,10 @@
       "transform": "none"
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardPolicy.java": {
-      "origin": "approved midgame P0",
-      "repo_sha256": "3af21474849841e747082e54369fc0140c338544633cec08e79d727e292209f2",
-      "source_sha256": "3af21474849841e747082e54369fc0140c338544633cec08e79d727e292209f2",
-      "transform": "reusable source or rules, no live state"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "7fde9439c68d6113b2329af813a9fc405bad627b8f0d31baad4b0744b14aa65f",
+      "source_sha256": "7fde9439c68d6113b2329af813a9fc405bad627b8f0d31baad4b0744b14aa65f",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "plugins/progression/src/io/wasteland/progression/season/P4WorldRewardState.java": {
       "origin": "maintained-source-next.zip:progression/src/io/wasteland/progression/season/P4WorldRewardState.java",
@@ -3943,6 +3961,12 @@
       "source_sha256": "80619e0a95b173e7536829715f3da4a01c19e1fbc0da77622f5b9815c85ebe13",
       "transform": "reusable source or rules, no live state"
     },
+    "plugins/progression/tests/io/wasteland/progression/season/ScarcityRewardRevisionTest.java": {
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "c1c7b0ff605ca1a0008c7bb2a1d4d34218f3770a64733bf8d467a3a5489fbc80",
+      "source_sha256": "c1c7b0ff605ca1a0008c7bb2a1d4d34218f3770a64733bf8d467a3a5489fbc80",
+      "transform": "portable source or rules, no runtime/player state"
+    },
     "plugins/progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java": {
       "origin": "maintained-source-next.zip:progression/tests/io/wasteland/progression/season/SeasonDefenseReceiptTest.java",
       "repo_sha256": "55170ebfadffc882231288e39f5ec4f569ffb6b986601156e12b8c049a27ea1a",
@@ -4196,10 +4220,10 @@
       "transform": "portable reviewed source; excludes live records and third-party binaries"
     },
     "rules/regions.yml": {
-      "origin": "rules/regions.yml",
-      "repo_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
-      "source_sha256": "abbbe1e2c39565cf5a0a5091c336e1a3a011f09a36f14dfe082a0a6248fa65a2",
-      "transform": "none"
+      "origin": "reviewed scarcity reward candidate",
+      "repo_sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
+      "source_sha256": "6bf835b21f61ceecb13c9ed924f00cc043d3268c519c4a2c2dd5cef45b8de987",
+      "transform": "portable source or rules, no runtime/player state"
     },
     "rules/rotation.yml": {
       "origin": "reviewed future-weekly goals",

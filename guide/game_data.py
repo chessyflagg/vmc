@@ -13,6 +13,7 @@ MATERIALS.update(dict(AMETHYST_SHARD='紫水晶碎片',BUCKET='桶',CROSSBOW='�
 MATERIALS.update(dict(IRON_SWORD='铁剑',SPIDER_EYE='蜘蛛眼',FURNACE='熔炉',CRAFTING_TABLE='工作台',COAL_ORE='普通煤矿石',IRON_ORE='普通铁矿石',REDSTONE_BLOCK='红石块',OAK_FENCE='橡木栅栏'))
 MATERIALS.update(dict(ENDER_PEARL='末影珍珠',EMERALD='绿宝石',NETHERITE_SCRAP='下界合金碎片',TOTEM_OF_UNDYING='不死图腾',NETHERITE_INGOT='下界合金锭',ENCHANTED_GOLDEN_APPLE='附魔金苹果',DIAMOND_BLOCK='钻石块',NETHERITE_UPGRADE_SMITHING_TEMPLATE='下界合金升级锻造模板',BEACON='信标',SHULKER_BOX='潜影盒',NETHERITE_SWORD='下界合金剑',NETHERITE_CHESTPLATE='下界合金胸甲',ELYTRA='鞘翅',HEAVY_CORE='沉重核心',MACE='重锤',NETHERITE_HELMET='下界合金头盔'))
 MATERIALS.update(dict(RAW_COPPER='粗铜',RAW_GOLD='粗金',RAW_IRON='粗铁',DISPENSER='发射器',IRON_NUGGET='铁粒'))
+MATERIALS.update(dict(FEATHER="羽毛",INK_SAC="墨囊",HONEY_BOTTLE="蜂蜜瓶",FERMENTED_SPIDER_EYE="发酵蛛眼",PRISMARINE_SHARD="海晶碎片"))
 def material(k):return MATERIALS.get(k.replace('sf:',''),k)
 def airdrop_item(i):
     if not isinstance(i,dict):return None

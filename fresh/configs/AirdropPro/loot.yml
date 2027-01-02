@@ -68,7 +68,7 @@ tiers:
     - ==: org.bukkit.inventory.ItemStack
       DataVersion: 5141
       id: minecraft:gunpowder
-      count: 8
+      count: 12
       schema_version: 1
     - ==: org.bukkit.inventory.ItemStack
       DataVersion: 5141
