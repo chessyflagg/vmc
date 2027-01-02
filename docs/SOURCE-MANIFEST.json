@@ -1,5 +1,5 @@
 {
-  "description": "Audited portable maintenance sources including 2027-01-02 combined release; excludes runtime/player data and manifest itself.",
+  "description": "Audited portable maintenance sources including 2027-01-02 scarce resource reward release; excludes runtime/player data and manifest itself.",
   "files": {
     ".gitattributes": {
       "origin": "reviewed source / contributor tools",
@@ -104,10 +104,10 @@
       "transform": "developer entry and current plugin dependency registry"
     },
     "dev/server-lock.json": {
-      "origin": "merged task navigation, LandClaim display and industrial guidance candidate",
-      "repo_sha256": "c1af196b8d8ad25453a42543b587851a2870a916e3073003bca51c22ccb60e1c",
-      "source_sha256": "c1af196b8d8ad25453a42543b587851a2870a916e3073003bca51c22ccb60e1c",
-      "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "e22eb0b448c269c9c0056f3e6b8f058486ea79219820839fdc15584c0479a243",
+      "source_sha256": "e22eb0b448c269c9c0056f3e6b8f058486ea79219820839fdc15584c0479a243",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
@@ -146,10 +146,10 @@
       "transform": "fresh profile compatible initialization / documentation"
     },
     "docs/IMPLEMENTATION-STATUS.md": {
-      "origin": "2027-01-02 reviewed combined release and maintenance record",
-      "repo_sha256": "ae5e0b37f64d645967f4c8dd4329bafdb665ccf090b5bebb9598ced9331a2a38",
-      "source_sha256": "fc538ef743a654788215377b44b13ace32e5aeb0db2c3928a419dd507cdf7de0",
-      "transform": "repository-authored documentation; no instance runtime or player data"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "9ecacffa9f4559d686ce238848e743617101abebd4571b7b8397a58a704fa432",
+      "source_sha256": "9ecacffa9f4559d686ce238848e743617101abebd4571b7b8397a58a704fa432",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "docs/INDUSTRIAL-PATH-REVIEW-20270101.md": {
       "origin": "2027-01-02 reviewed combined release and maintenance record",
@@ -182,10 +182,10 @@
       "transform": "portable source or docs; candidate dependency fingerprint only; no live state"
     },
     "docs/RELEASE-FOUNDATION.md": {
-      "origin": "2027-01-01 reviewed maintenance documentation",
-      "repo_sha256": "46aac407b66c3dc27a73984d4436e777230f9e197211eb2f4613a5509db0245f",
-      "source_sha256": "46aac407b66c3dc27a73984d4436e777230f9e197211eb2f4613a5509db0245f",
-      "transform": "repository-authored documentation; no instance runtime or player data"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "84042102bff9f42c2bccea448d4a7c57e40ddfae8f3066ddb1740477349df72f",
+      "source_sha256": "84042102bff9f42c2bccea448d4a7c57e40ddfae8f3066ddb1740477349df72f",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "docs/RESOURCE-BACKUP.md": {
       "origin": "reviewed portable source / maintenance candidate",
@@ -194,10 +194,10 @@
       "transform": "world governance integration; no instance/private state or binary"
     },
     "docs/RESOURCE-REWARD-REVIEW-20270102.md": {
-      "origin": "reviewed scarcity reward candidate",
-      "repo_sha256": "d56d0879d4ca6c9a02504e4a90c1240f22ce5075cb2735e917129f5169da74c3",
-      "source_sha256": "d56d0879d4ca6c9a02504e4a90c1240f22ce5075cb2735e917129f5169da74c3",
-      "transform": "portable source or rules, no runtime/player state"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "7be32139892baeb7686b7f921d01bc7289aa491b6d6ebb42f60d5e06eff961b0",
+      "source_sha256": "7be32139892baeb7686b7f921d01bc7289aa491b6d6ebb42f60d5e06eff961b0",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "docs/REUSABLE-MODULES.md": {
       "origin": "2027-01-01 reviewed LandClaim dialog overlay candidate",
@@ -644,10 +644,10 @@
       "transform": "none"
     },
     "guide/content/changelog.json": {
-      "origin": "2027-01-02 reviewed combined release and maintenance record",
-      "repo_sha256": "d9595450ae8df57b5037d66a465f98f94c44af62f9f2fcd130632b8408e80244",
-      "source_sha256": "63873a76ba077597dacdeff2ace1b46a9c728d203192c1ab8aa12c8ef14f81d7",
-      "transform": "portable source or rules, no live state"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "6fc7a1e3a9ab75dbf0fd39c57bf6563e3869433ea2171d117a5b3305c3b3b97e",
+      "source_sha256": "6fc7a1e3a9ab75dbf0fd39c57bf6563e3869433ea2171d117a5b3305c3b3b97e",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "guide/content/collectibles.json": {
       "origin": "approved player guide and original nine-model asset source",
@@ -4148,10 +4148,10 @@
       "transform": "none"
     },
     "release/current.json": {
-      "origin": "2027-01-02 reviewed combined release and maintenance record",
-      "repo_sha256": "3bc33609fb2d07f37391ecc14fe2acdf1fe54077ca9f26a666db3876e7ea9955",
-      "source_sha256": "dd75f95413b2930ff2ab6e2921738b3250c826b0cd20fc66dcef2481a69566c6",
-      "transform": "repository-authored maintenance or generated static copy; no player state; observed runtime artifact hashes only in release inventory"
+      "origin": "2027-01-02 verified release closeout",
+      "repo_sha256": "790a3ae70b9425f288ef758de6ff60066fcfb37ac62b455ac66e282e7266b257",
+      "source_sha256": "790a3ae70b9425f288ef758de6ff60066fcfb37ac62b455ac66e282e7266b257",
+      "transform": "reviewed static source; no player or runtime data"
     },
     "release/p0p1-20261231.json": {
       "origin": "verified runtime artifact hashes",

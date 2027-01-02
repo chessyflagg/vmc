@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "status": "released",
-  "source_commit": "b0071f7a6232efd09bd013cde3c16300cf69c191",
-  "released_at": "2027-01-02T10:20:14+0800",
-  "scope": "2027-01-02 approved combined task navigation, LandClaim localization, industrial guide release; observed exact inventory",
+  "source_commit": "5b9259d991fef5659483d2578b1ae14dcb994e39",
+  "released_at": "2027-01-02T19:30:11+0800",
+  "scope": "2027-01-02 scarce resource reward release; 67 quests, 10 regions, 9 weeklies, frozen active chapters and cycles retained, guide updated",
   "paper": {
     "filename": "paper.jar",
     "sha256": "4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20"
@@ -99,7 +99,7 @@
     },
     "WastelandProgression": {
       "filename": "WastelandProgression-1.0.0-p3-rev5-release.jar",
-      "sha256": "603be549d99ce3f67a2228112e36287a3b3bf20769c7a5a84da0783fe16a74fb"
+      "sha256": "4084a0ceb7f15f96cb9a72feaed638ac9f50fdfe6e629244498162b6f4ee794b"
     },
     "WastelandTPGuard": {
       "filename": "WastelandTPGuard-1.2.0-p3-camp-coupon-rev2.jar",
@@ -131,18 +131,19 @@
     }
   },
   "fixed_configs": {
-    "plugins/Quests/storage/quests.yml": "c7693b4eab0796104591fb77f8530e4b8c197d722350f105279268563619d74f",
+    "plugins/Quests/storage/quests.yml": "2625af9a39de9590e0cfae61f346b4fe27ae34d01d3ddcd24ff22f1877cc1dee",
     "plugins/WastelandProgression/calendar.yml": "fd9523dcf898ed682bf70187fdc4cee34a7db7bf5084b70548bedd1626e8a306",
     "plugins/WastelandProgression/campaign.tsv": "eeb0bd00abdc84ffd462931c21f69aafbf712b74d43fa94f6bdf4b189566bf3d",
     "plugins/WastelandProgression/event-rules.yml": "564fb309cb43e0be721fbe6b3634d35d7edfe59c05a6e6d17ba22e8b19c1aaa9",
     "plugins/WastelandProgression/expeditions.yml": "b77160e4b4c1b3b08b64c4c348d9d107ff994bc6803fe0a8193909668fc8f871"
   },
   "rollback": {
-    "strategy": "reviewed static files only; no old world or ledger restore",
+    "strategy": "Keep the compatible reader after new policy registration; disable scarcity policy for future unopened chapters; no old world or ledger restore.",
     "approval_required": true
   },
   "pending": [
     "real-client handbook and LandClaim UI observation",
-    "industrial actual progress and Tracker real-client observation"
+    "industrial actual progress and Tracker real-client observation",
+    "actual scarce-material award receipt and event participation observation"
   ]
 }
