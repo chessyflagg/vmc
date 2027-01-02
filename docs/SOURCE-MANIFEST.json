@@ -9,7 +9,7 @@
     },
     ".github/workflows/check.yml": {
       "origin": "reviewed source / contributor tools",
-      "repo_sha256": "9fe0679c97cca8b2f849b84a924ab5da03040d5b91ae264a3c84d84026a531cd",
+      "repo_sha256": "3096bb9a28857a20ef07883d49431e44dba6e8b39454704ea883e6449cdb3b98",
       "source_sha256": "bc6bd7f49fb2ebfc1552eef4cfb21f87cd60205b3fd67e3abd36fef4bc3eb15f",
       "transform": "documented portable backup and restore utilities"
     },
@@ -111,7 +111,7 @@
     },
     "docs/BACKUP-MANIFEST.md": {
       "origin": "maintainer export reuse-20261229:docs/BACKUP-MANIFEST.md",
-      "repo_sha256": "d2d3b8ee312b95492813abe889b0f5b1678bf73373b6ab6f1d40f261ca48708b",
+      "repo_sha256": "ea3cec5695f6c9e2db8342cd395983efd8bf8333f3740e5014154aafebd35a92",
       "source_sha256": "947cded26a0b7b313b920f6aa029fcb227a66e37c6c12c00fddad5445d9f0fc5",
       "transform": "documented portable backup and restore utilities"
     },
@@ -207,7 +207,7 @@
     },
     "docs/STORAGE-MAINTENANCE.md": {
       "origin": "reviewed portable source / maintenance candidate",
-      "repo_sha256": "68c0a9c8ce3cea871fb2b14d4fc0482afc646e0aa17a0b59a22b10ba1527d0e7",
+      "repo_sha256": "9bd8714fd022d46910c5822b4cc766384b0cbb18f53b09a0fcc345578634b4ab",
       "source_sha256": "68c0a9c8ce3cea871fb2b14d4fc0482afc646e0aa17a0b59a22b10ba1527d0e7",
       "transform": "world governance integration; no instance/private state or binary"
     },
@@ -909,7 +909,7 @@
     },
     "ops/backup-config.example.json": {
       "origin": "authored portable backup tools; no instance data",
-      "repo_sha256": "401746d3efeee149571ea469068d98e9f9d61200414c9798f092190ba079dc69",
+      "repo_sha256": "5446cc6a3bae87f96ddf9f0dcf719a00fe1e5c8697b8467fd18281de6902a89e",
       "source_sha256": "c40fa38d46ec8acc1f197e78a03eb3a5e8e0b8e8d3c8dbb4a6fa3ecf7b29dce9",
       "transform": "safe public source and sample configuration only"
     },
@@ -921,7 +921,7 @@
     },
     "ops/backup_manifest.py": {
       "origin": "maintainer export reuse-20261229:ops/backup_manifest.py",
-      "repo_sha256": "01a1ff1f63db686d64fe9ec1242e755307aa3f7b9af5fa1e1221ecb2cca87993",
+      "repo_sha256": "ff7e142155667eaca0bc15a20b715f3a578bbd8843865994b08d74c9d49f46e2",
       "source_sha256": "1755d224d4d1d0ca06daf5e005022c96529f83356bbc9ec91f6661f11c764f6b",
       "transform": "documented portable backup and restore utilities"
     },
@@ -951,7 +951,7 @@
     },
     "ops/daily_backup_live.py": {
       "origin": "authored portable backup tools; no instance data",
-      "repo_sha256": "20b6805d919d083e5c9ed244977b44dfe0e49344f7b27526ecafa37bc6da3d2b",
+      "repo_sha256": "1f0681014ab1c491cccb98f352cf3e0d40c4cfdd6362069b17b3760fc5d69474",
       "source_sha256": "20b6805d919d083e5c9ed244977b44dfe0e49344f7b27526ecafa37bc6da3d2b",
       "transform": "safe public source and sample configuration only"
     },
